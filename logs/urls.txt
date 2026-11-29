@@ -243,7 +243,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/a
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agw-partners	2026-10-29T04:14:10Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cloud-run-overview	2026-11-13T21:22:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/delegate-authorization	2026-11-18T23:03:06Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/extension-bindings-overview	2026-11-13T22:10:37Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/extension-bindings-overview	2026-11-28T10:02:58Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/gke-overview	2026-11-12T21:04:17Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/manage-agent-gateways	2026-11-18T23:03:47Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/monitor-agent-gateway	2026-11-12T00:21:00Z

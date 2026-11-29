@@ -45,7 +45,7 @@ First-party (1P) Google services, such as IAP and Model Armor, offer pre-package
 
 ![Extension Bindings for Google Services.](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/1pdeployment.svg)
 
-- **Consumer:** Application developers and security operators act as consumers. To enable zero-trust authentication or prompt-injection protection, you create an `ExtensionBinding` resource targeting Google's predefined service endpoint URIs directly from your consumer project.
+- **Consumer:** Application developers and security operators act as consumers. To enable zero-trust authorization or prompt-injection protection, you create an `ExtensionBinding` resource targeting Google's predefined service endpoint URIs directly from your consumer project.
 - **Producer:** Google acts as the producer. Google builds, hosts, and manages the underlying service infrastructure and extension endpoints globally (such as `iap.googleapis.com` or `modelarmor.us.rep.googleapis.com` ). You don't need to create or manage a `ProducerExtension` resource.
 
 ### Enterprise and partner (2P/3P) extensions
@@ -66,7 +66,7 @@ Extension Bindings support flexible deployment patterns to enforce consistent go
 
 You can apply Extension Bindings to intercept traffic across the following communication paths within your agentic ecosystem:
 
-- **User → Agent (Ingress):** Intercepts incoming requests from end users or client applications targeting the Agent Gateway to enforce user authentication, identity governance, or prompt-injection sanitization.
+- **User → Agent (Ingress):** Intercepts incoming requests from end users or client applications targeting the Agent Gateway to enforce client request authorization or prompt-injection sanitization.
 
 - **Agent → Tool / MCP (Egress):** Intercepts outbound calls from agents to Model Context Protocol (MCP) servers or external APIs to validate permissions and sanitize tool inputs.
 
@@ -283,7 +283,7 @@ This section provides sample YAML file configurations for common situations base
         - prefix: "urn:mcp"
   ```
 
-- **Ingress traffic (User → Agent):** Intercepts incoming requests from end users or client applications targeting agents governed by the Agent Gateway (for example, to enforce end-user authentication or prompt-injection sanitization on ingress):
+- **Ingress traffic (User → Agent):** Intercepts incoming requests from end users or client applications targeting agents governed by the Agent Gateway (for example, to enforce client request authorization or prompt-injection sanitization on ingress):
 
   ```
   # Invoke extension on incoming user requests targeting agents
