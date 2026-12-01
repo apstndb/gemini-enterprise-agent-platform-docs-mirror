@@ -704,11 +704,13 @@ Running additional import operations on the same bucket only processes files tha
 
 The [Collection managed ingestion creates](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/query-search/search-data-stores#collection) for you is just like a regular Agent Retrieval Collection. You can [query it and filter the results](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/query-search/query) , [rerank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/query-search/reranking) , [index](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/indexes/indexes) , and more.
 
+You can use the underlying Agent Retrieval APIs, or you can use the managed ingestion SearchDocuments API, which simplifies many common search tasks. For more information, see [Search managed ingestion data with the SearchDocuments API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/query-search/searchdocuments-api) .
+
 > **Important:** Your request should specify `RETRIEVAL_QUERY` for the `task_type` . You don't specify an embedding model; the server reads it from the Collection and embeds your query text with the same model that embedded the segments. The embedding call runs with your credentials, so you need `roles/aiplatform.user` on the project; without it search fails with `403 PERMISSION_DENIED` on `aiplatform.endpoints.predict` .
 
 ### Examples
 
-The following example demonstrate how to search the contents of files imported from a data store.
+The following example demonstrates how to search the contents of files imported from a data store.
 
 ### curl
 

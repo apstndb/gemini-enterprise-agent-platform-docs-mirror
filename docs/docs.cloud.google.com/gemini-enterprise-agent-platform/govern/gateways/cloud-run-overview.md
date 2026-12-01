@@ -12,7 +12,7 @@ data_source: docs.cloud.google.com
 >
 > This feature is in Limited Preview and is available only to projects on an allowlist. To request early access, [sign up here for the preview](https://docs.google.com/forms/d/e/1FAIpQLSeUpnNRtYQjLRblii-KoUbJJ7DjEV6fvQAfO21IAXgVSqFjpw/viewform) .
 
-Agent Gateway extends Gemini Enterprise Agent Platform governance to AI agents that you build and deploy on Cloud Run. By routing outbound requests from your Cloud Run services through a self-managed Agent Gateway backed by [Secure Web Proxy](https://docs.cloud.google.com/secure-web-proxy/docs/overview) , you can enforce unified access policies, inspect prompts and tool payloads for content safety, and capture logs and traces without changing your agent application code.
+Agent Gateway extends Gemini Enterprise Agent Platform governance to AI agents that you build and deploy on Cloud Run. By routing outbound requests from your Cloud Run services through an Agent Gateway backed by [Secure Web Proxy](https://docs.cloud.google.com/secure-web-proxy/docs/overview) , you can enforce unified access policies, inspect prompts and tool payloads for content safety, and capture logs and traces without changing your agent application code.
 
 For complete step-by-step setup instructions, see [Govern agents with Agent Gateway](https://docs.cloud.google.com/run/docs/securing/agent-gateway-cloud-run) in the Cloud Run documentation.
 
@@ -28,7 +28,7 @@ Using Agent Gateway with Cloud Run provides the following capabilities for your 
 
 ## Key components
 
-A self-managed Agent Gateway deployment for Cloud Run combines the following components:
+An Agent Gateway deployment for Cloud Run combines the following components:
 
 - **[Cloud Run ambient networking](https://docs.cloud.google.com/run/docs/configuring/ambient-networking)** : Runs a Google-managed Envoy sidecar alongside your agent container to intercept outbound connections and forward them over mTLS.
 - **[Secure Web Proxy](https://docs.cloud.google.com/secure-web-proxy/docs/deploy-swp-as-agent-gateway)** : Runs inside your Virtual Private Cloud (VPC) network as the outbound policy enforcement point, performing TLS inspection and evaluating authorization rules and extension bindings.
@@ -40,7 +40,7 @@ A self-managed Agent Gateway deployment for Cloud Run combines the following com
 
 When you deploy a Cloud Run service with `--ambient-networking` , `--vpc-egress=all` , `--functional-type=agent` , and `--identity-type=agent-identity` , Cloud Run provisions an ambient Envoy sidecar and assigns an Agent Identity principal to the service.
 
-You create a Network Services API `EgressRouting` policy that directs outbound traffic from your Cloud Run service to a Secure Web Proxy instance associated with your self-managed Agent Gateway resource. The ambient sidecar sends outbound connections over Direct VPC egress through an mTLS `CONNECT` tunnel that carries your agent's identity to Secure Web Proxy.
+You create a Network Services API `EgressRouting` policy that directs outbound traffic from your Cloud Run service to a Secure Web Proxy instance associated with your Agent Gateway resource. The ambient sidecar sends outbound connections over Direct VPC egress through an mTLS `CONNECT` tunnel that carries your agent's identity to Secure Web Proxy.
 
 Secure Web Proxy terminates outbound TLS sessions using a certificate authority from Certificate Authority Service or your private PKI, evaluates `ALLOW` authorization policies for MCP methods and model endpoints, and calls IAP and Model Armor through extension bindings before forwarding approved requests to their destination.
 

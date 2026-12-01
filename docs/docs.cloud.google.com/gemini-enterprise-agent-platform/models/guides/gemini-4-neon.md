@@ -6,7 +6,7 @@ description: Developer guide for Gemini 4 Neon, covering key capabilities, API c
 data_source: docs.cloud.google.com
 ---
 
-> **Note:** Gemini 4 Neon is a Google Frontier Model subject to Section 34 of the [Service Specific Terms](https://cloud.google.com/terms/service-terms) (for details, see [Abuse monitoring](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring#google-frontier-models) ).
+> **Note:** Gemini 4 Neon is a Google Frontier Model subject to Section 34 of the [Service Specific Terms](https://cloud.google.com/terms/service-terms) , and [Gemini 4 Neon for cyber](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon#cyber) is a Google Frontier Cyber Model subject to Section 31 (see [Abuse monitoring](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring#google-frontier-models) ).
 
 **Gemini 4 Neon** is our model built for complex coding, analytical reasoning, and production-grade enterprise workflows. While Carbon tackles your hardest, long-horizon projects and Hydrogen handles fast, everyday execution, Neon balances depth and efficiency and provides frontier-level reasoning for complex, high-frequency workflows quickly and efficiently.
 
@@ -20,7 +20,7 @@ Gemini 4 Neon includes the following capabilities:
 
 - **Long decodes up to 1,048,576 tokens** : Neon extends generation beyond a single 65,536-token foreground segment (streaming or non-streaming) up to 1,048,576 tokens (minus your input tokens) on both the [Interactions API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions) and `GenerateContent` ( `v1beta1` ). The Google Gen AI SDK handles `continuation_token` automatically across segments, or you can run asynchronous server-managed background decodes ( `background=true` ) or manage `continuation_token` in a custom continuation loop.
 
-- **Thinking levels** : Neon supports `LOW` , `MEDIUM` , `HIGH` (default), and `XHIGH` .
+- **Thinking levels** : Neon supports `LOW` , `MEDIUM` , `HIGH` (default on `gemini-4-neon` and `gemini-4-neon-cyber-permissive` ), and `XHIGH` .
 
 - **Multi-model orchestration** : Plan and verify multi-step software engineering or analytical workflows with `gemini-4-neon` and pass `previous_interaction_id` to `gemini-4-hydrogen` subagents on the [Interactions API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions) for lower-latency worker execution.
 
@@ -651,7 +651,7 @@ curl -s -X POST \
 
 ## Mandatory API rules and behavioral conventions
 
-> **Important:** Setting `thinking_budget` or `thinking_level="MINIMAL"` returns an HTTP `400` error. Valid values for `thinking_level` on `gemini-4-neon` are `LOW` , `MEDIUM` , `HIGH` (default), and `XHIGH` (or lowercase `"low"` , `"medium"` , `"high"` , and `"xhigh"` on the Interactions API).
+> **Important:** Setting `thinking_budget` or `thinking_level="MINIMAL"` returns an HTTP `400` error. Valid values for `thinking_level` on `gemini-4-neon` and `gemini-4-neon-cyber-permissive` are `LOW` , `MEDIUM` , `HIGH` (default), and `XHIGH` (or lowercase `"low"` , `"medium"` , `"high"` , and `"xhigh"` on the Interactions API).
 
 Neon enforces the conventions in the following sections for thinking levels, token limits, caching, generation parameters, and multi-turn tool execution.
 
@@ -659,12 +659,12 @@ Neon enforces the conventions in the following sections for thinking levels, tok
 
 Neon supports four `thinking_level` values ( `thinking_budget` and `MINIMAL` return an HTTP `400` validation error). The following table lists each thinking level and its recommended workloads:
 
-| Thinking level                       | Recommended workloads                                                                                                 |
-|--------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| `XHIGH`                              | Deep reasoning, mathematical proofs, scientific analysis, and the most complex multi-file software engineering tasks. |
-| `HIGH` (default on `gemini-4-neon` ) | Multi-step agentic tool loops, code generation, architectural refactoring, and complex multimodal analysis.           |
-| `MEDIUM`                             | General coding, tool use, document Q&A, and video understanding with balanced latency.                                |
-| `LOW`                                | High-throughput classification, routing, summarization, and structured metadata extraction.                           |
+| Thinking level                                                            | Recommended workloads                                                                                                                |
+|---------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
+| `XHIGH`                                                                   | Deep reasoning, mathematical proofs, scientific analysis, and the most complex multi-file software engineering tasks.                |
+| `HIGH` (default on `gemini-4-neon` and `gemini-4-neon-cyber-permissive` ) | Multi-step agentic tool loops, code generation, architectural refactoring, vulnerability discovery, and complex multimodal analysis. |
+| `MEDIUM`                                                                  | General coding, tool use, document Q&A, and video understanding with balanced latency.                                               |
+| `LOW`                                                                     | High-throughput classification, routing, summarization, and structured metadata extraction.                                          |
 
 ### Token limits, caching, and billing
 
@@ -742,7 +742,7 @@ Most requests finish within the 65,536-token per-segment output limit. Use long 
 
 ### Choose a continuation option
 
-Select a continuation pattern based on your API surface, storage posture, and runtime environment. All options in the following table reach the same 1,048,576-token limit (minus input tokens) on `gemini-4-neon` .
+Select a continuation pattern based on your API surface, storage posture, and runtime environment. All options in the following table reach the same 1,048,576-token limit (minus input tokens) on `gemini-4-neon` and `gemini-4-neon-cyber-permissive` .
 
 | Continuation option                                        | API surface                     | Who starts each segment                                                                                                                                                      | Tokens per segment                                                                                                              | Time limit per request                        | Server storage                                                                                                                                                             | Best for                                                              |
 |------------------------------------------------------------|---------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
@@ -804,7 +804,7 @@ Token accounting and caching across continuation segments work as follows:
 
 ## Migrate to Neon
 
-Gemini 4 Neon ( `gemini-4-neon` ) is the target upgrade for Gemini 3.1 Pro ( `gemini-3.1-pro-preview` ) and for general coding and enterprise reasoning workloads on Gemini 4 Argon ( `gemini-4-argon` ). It is also the target for complex coding or scientific workloads migrating from Gemini 3.8 Flash ( `gemini-3.8-flash` ) or earlier Gemini 3 Flash models. Keep high-volume everyday agent loops on `gemini-4-hydrogen` , bulk classification on `gemini-3.5-flash-lite` , and cybersecurity testing approved through the [Fairwind Program](https://deepmind.google/fairwind-program/) on `gemini-4-carbon-cyber-permissive` .
+Gemini 4 Neon ( `gemini-4-neon` ) is the target upgrade for Gemini 3.1 Pro ( `gemini-3.1-pro-preview` ) and for general coding and enterprise reasoning workloads on Gemini 4 Argon ( `gemini-4-argon` ). It is also the target for complex coding or scientific workloads migrating from Gemini 3.8 Flash ( `gemini-3.8-flash` ) or earlier Gemini 3 Flash models. Keep high-volume everyday agent loops on `gemini-4-hydrogen` and bulk classification on `gemini-3.5-flash-lite` ; for defensive cybersecurity workloads approved through the [Fairwind Program](https://deepmind.google/fairwind-program/) , use `gemini-4-neon-cyber-permissive` (see [Gemini 4 Neon for cyber](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon#cyber) , or `gemini-4-carbon-cyber-permissive` for long-horizon research).
 
 The following behavior differs when migrating from `gemini-3.1-pro-preview` , `gemini-4-argon` , or `gemini-3.8-flash` :
 
@@ -818,7 +818,7 @@ The following behavior differs when migrating from `gemini-3.1-pro-preview` , `g
 
 - Parallel function-calling turns enforce strict `thought_signature` placement (only the first `functionCall` part in a parallel turn carries `thought_signature` ; omitting it in the active turn or duplicating it onto subsequent sibling `functionCall` parts returns an HTTP `400` error). Preserve `thought_signature` parts across all previous turns as well (both `functionCall` and final `text` parts) to maintain reasoning quality and avoid `MALFORMED_FUNCTION_CALL` finish reasons.
 
-- `gemini-4-neon` is available on the `global` endpoint and in the `us` and `eu` multi-regions (if migrating from `europe-west2` or `asia-southeast1` on `gemini-4-argon` , switch `location` to `"global"` , `"us"` , or `"eu"` ).
+- `gemini-4-neon` and `gemini-4-neon-cyber-permissive` are available on the `global` endpoint and in the `us` and `eu` multi-regions (if migrating from `europe-west2` or `asia-southeast1` on `gemini-4-argon` , switch `location` to `"global"` , `"us"` , or `"eu"` ).
 
 - Every token the model processes is billed, including internal tool system instructions and function declarations when using grounding.
 
@@ -849,11 +849,11 @@ For a side-by-side comparison, see [Migrate from Gemini 3 models](https://docs.c
 
 To migrate from `gemini-3.1-pro-preview` , `gemini-4-argon` , or `gemini-3.8-flash` , do the following:
 
-1.  **Update the model ID** to `gemini-4-neon` (and set `location` to `"global"` , `"us"` , or `"eu"` ).
+1.  **Update the model ID** to `gemini-4-neon` (or `gemini-4-neon-cyber-permissive` for cybersecurity workloads approved through the [Fairwind Program](https://deepmind.google/fairwind-program/) ), and set `location` to `"global"` , `"us"` , or `"eu"` .
 
 2.  **Upgrade to the latest Google Gen AI SDK and budget for the unified input and output token limit** : Upgrade your SDK to the minimum version listed in [Installation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon#installation) ( `google-genai >= 2.34.0` for Python, `@google/genai >= 2.32.0` for JavaScript/TypeScript). Input and output tokens (including thinking and function calls) share the unified 1,048,576-token limit. To generate more than 65,536 output tokens (up to 1,048,576), set `max_output_tokens` above 65,536 on the Interactions API or `GenerateContent` . The Google Gen AI SDK then continues automatically across segments, or you can use `background=true` or a custom `continuation_token` loop (see [Long decodes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon#long-decodes) ).
 
-3.  **Update `thinking_level` configuration** : Replace `thinking_budget` and `MINIMAL` with `thinking_level` set to `LOW` , `MEDIUM` , `HIGH` (default on `gemini-4-neon` ), or `XHIGH` (use lowercase `"low"` , `"medium"` , `"high"` , or `"xhigh"` on the Interactions API). If your workload relied on `MEDIUM` as the default on `gemini-4-argon` or `gemini-3.8-flash` , explicitly set `thinking_level="MEDIUM"` to keep equivalent reasoning latency.
+3.  **Update `thinking_level` configuration** : Replace `thinking_budget` and `MINIMAL` with `thinking_level` set to `LOW` , `MEDIUM` , `HIGH` (default on `gemini-4-neon` and `gemini-4-neon-cyber-permissive` ), or `XHIGH` (use lowercase `"low"` , `"medium"` , `"high"` , or `"xhigh"` on the Interactions API). If your workload relied on `MEDIUM` as the default on `gemini-4-argon` or `gemini-3.8-flash` , explicitly set `thinking_level="MEDIUM"` to keep equivalent reasoning latency.
 
 4.  **Remove explicit caching** and front-load static prompt content (4,096 tokens or more) for automatic implicit caching.
 
@@ -871,13 +871,13 @@ To migrate from `gemini-3.1-pro-preview` , `gemini-4-argon` , or `gemini-3.8-fla
 
 Use the following checklist to verify your Neon integration:
 
-Set the model ID to `gemini-4-neon` , and upgrade to the minimum Google Gen AI SDK version listed in [Installation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon#installation) for automatic continuation.
+Set the model ID to `gemini-4-neon` (or `gemini-4-neon-cyber-permissive` for projects approved through the [Fairwind Program](https://deepmind.google/fairwind-program/) ), and upgrade to the minimum Google Gen AI SDK version listed in [Installation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon#installation) for automatic continuation.
 
-Location: `global` , `us` , or `eu`
+Location: `global` , `us` , or `eu` for `gemini-4-neon` and `gemini-4-neon-cyber-permissive`
 
 Budget for the unified 1,048,576-token limit and 65,536-token single-segment cap, and leave compaction headroom for `HIGH` and `XHIGH` thinking tokens. Set `max_output_tokens` up to 1,048,576 for [long decodes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-neon#long-decodes) .
 
-Use `thinking_level` ( `HIGH` by default on `gemini-4-neon` ; valid values: `LOW` , `MEDIUM` , `HIGH` , `XHIGH` on `GenerateContent` , or `low` , `medium` , `high` , `xhigh` on the Interactions API). Remove `thinking_budget` and `MINIMAL` .
+Use `thinking_level` ( `HIGH` by default on `gemini-4-neon` and `gemini-4-neon-cyber-permissive` ; valid values: `LOW` , `MEDIUM` , `HIGH` , `XHIGH` on `GenerateContent` , or `low` , `medium` , `high` , `xhigh` on the Interactions API). Remove `thinking_budget` and `MINIMAL` .
 
 Preserve `thought_signature` across all previous turns (both `functionCall` and final `text` parts) and keep it only on the first `functionCall` part in parallel tool calls.
 
@@ -897,6 +897,7 @@ The following known issues apply to Neon long decodes:
 ## What's next
 
 - [Gemini 4 Neon model page](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon)
+- [Gemini 4 Neon for cyber](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon#cyber)
 - [Get started with Gemini 4](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-4)
 - [Interactions API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions)
 - [Thought signatures](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures)

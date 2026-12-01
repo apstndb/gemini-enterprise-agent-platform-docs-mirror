@@ -262,7 +262,7 @@ Not supported</li>
 
 <sup>†</sup> Listed retirement dates refer to retirement of support in Gemini Enterprise Agent Platform. Models may remain accessible through the Gemini API after these dates have passed. The Gemini API is not a Google Cloud offering and is subject to its own terms of service. For details, see the [Gemini API documentation](https://ai.google.dev/) .
 
-### Image generation specifications
+## Image generation specifications
 
 Gemini 3 Pro Image consumes 560 tokens per input image.
 
@@ -279,3 +279,11 @@ Output image token consumption varies based on the generated image resolution:
 Prompts support up to 14 input images. When you pass images by using HTTP or HTTPS URLs in the `Part.from_uri` method, requests are limited to a maximum of 10 image links. To include up to 14 images, pass images as Cloud Storage URIs ( `gs://` ) or as inline data.
 
 For more information about image generation using Gemini 3 Pro Image, see [Generate and edit images with Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/image-generation) .
+
+## Thinking
+
+Gemini 3 Pro Image always uses thinking at the `HIGH` thinking level to process prompts before generating final images. You can't turn off thinking or lower the `thinking_level` on this model.
+
+During the thinking process, the model generates intermediate text and image thoughts, which are included in the response by default as `Part` objects labeled with `thought: true` . To omit intermediate thought parts from the response, set `include_thoughts` to `false` in `ThinkingConfig` (or `includeThoughts` to `false` in REST).
+
+To maintain context across multi-turn image editing requests, pass the `thought_signature` values from previous responses back in later turns. For more information, see [Thinking](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking#image-generation-models) and [Thought signatures](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures#multi-turn-image-editing) .

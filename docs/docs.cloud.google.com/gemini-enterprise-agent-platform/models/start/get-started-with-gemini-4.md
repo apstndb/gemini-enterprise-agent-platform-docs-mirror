@@ -89,7 +89,7 @@ For code samples, SDK version requirements, and implementation rules, see the [d
 
 ### Thinking levels
 
-Use `thinking_level` to control how much the model reasons before it responds. Gemini 4 models support `LOW` , `MEDIUM` (default on `gemini-4-carbon` and `gemini-4-argon` ), and `HIGH` (default on `gemini-4-neon` , `gemini-4-hydrogen` , `gemini-4-carbon-cyber-permissive` , and `gemini-4-argon-cyber-permissive` ). `gemini-4-neon` and `gemini-4-hydrogen` also support `XHIGH` for extended reasoning depth:
+Use `thinking_level` to control how much the model reasons before it responds. Gemini 4 models support `LOW` , `MEDIUM` (default on `gemini-4-carbon` and `gemini-4-argon` ), and `HIGH` (default on `gemini-4-neon` , `gemini-4-neon-cyber-permissive` , `gemini-4-hydrogen` , `gemini-4-carbon-cyber-permissive` , and `gemini-4-argon-cyber-permissive` ). `gemini-4-neon` , `gemini-4-neon-cyber-permissive` , and `gemini-4-hydrogen` also support `XHIGH` for extended reasoning depth:
 
 ```
 from google import genai
@@ -140,7 +140,7 @@ To migrate from `gemini-3.8-flash` or `gemini-3.1-pro-preview` , do the followin
 
 2.  Account for the unified 1,048,576-token input and output limit and the 65,536-token single-request output cap (32,768 tokens for non-streaming foreground calls on Carbon and 4 Argon), or configure [long decodes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-4#long-decodes) for larger outputs on the Interactions API or `GenerateContent` .
 
-3.  Replace `thinking_budget` and `thinking_level="MINIMAL"` with `thinking_level` set to `LOW` , `MEDIUM` , `HIGH` , or `XHIGH` ( `XHIGH` is supported on `gemini-4-neon` and `gemini-4-hydrogen` ).
+3.  Replace `thinking_budget` and `thinking_level="MINIMAL"` with `thinking_level` set to `LOW` , `MEDIUM` , `HIGH` , or `XHIGH` ( `XHIGH` is supported on `gemini-4-neon` , `gemini-4-neon-cyber-permissive` , and `gemini-4-hydrogen` ).
 
 4.  Remove explicit `cached_content` references.
 
@@ -148,9 +148,9 @@ To migrate from `gemini-3.8-flash` or `gemini-3.1-pro-preview` , do the followin
 
 6.  Remove `temperature` , `top_p` , and `top_k` , which have no effect.
 
-## Gemini 4 Carbon for cyber and Gemini 4 Argon Cyber Permissive
+## Gemini 4 Neon for cyber, Gemini 4 Carbon for cyber, and Gemini 4 Argon Cyber Permissive
 
-Gemini 4 Carbon for cyber and Gemini 4 Argon Cyber Permissive are versions of Gemini 4 Carbon and Gemini 4 Argon for defensive cybersecurity use cases, available behind an allowlist. For differences and access, see [Gemini 4 Carbon for cyber](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon#cyber) and [Gemini 4 Argon Cyber Permissive](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon#cyber) .
+Gemini 4 Neon for cyber, Gemini 4 Carbon for cyber, and Gemini 4 Argon Cyber Permissive are versions of Gemini 4 Neon, Gemini 4 Carbon, and Gemini 4 Argon for defensive cybersecurity use cases, available behind an allowlist. For differences and access, see [Gemini 4 Neon for cyber](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon#cyber) , [Gemini 4 Carbon for cyber](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon#cyber) , and [Gemini 4 Argon Cyber Permissive](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon#cyber) .
 
 ## What's next
 

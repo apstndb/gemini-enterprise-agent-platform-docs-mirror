@@ -213,7 +213,7 @@ func generateWithText(w io.Writer) error {
     }
 
     resp, err := client.Models.GenerateContent(ctx,
-        "gemini-2.5-flash",
+        "gemini-3.8-flash",
         genai.Text("How does AI work?"),
         nil,
     )
@@ -253,7 +253,7 @@ async function generateContent(
   });
 
   const response = await client.models.generateContent({
-    model: 'gemini-3-flash-preview',
+    model: 'gemini-3.8-flash',
     contents: 'How does AI work?',
   });
 
@@ -422,7 +422,7 @@ func generateMMFlashWithText(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
-    modelName := "gemini-2.5-flash-image"
+    modelName := "gemini-3.1-flash-lite-image"
     contents := []*genai.Content{
         {
             Parts: []*genai.Part{
@@ -705,7 +705,7 @@ func generateWithTextImage(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
     contents := []*genai.Content{
         {Parts: []*genai.Part{
             {Text: "What is shown in this image?"},
@@ -760,7 +760,7 @@ async function generateContent(
   };
 
   const response = await client.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents: [image, 'What is shown in this image?'],
   });
 
@@ -903,7 +903,7 @@ func generateWithCodeExec(w io.Writer) error {
         },
         Temperature: genai.Ptr(float32(0.0)),
     }
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
 
     resp, err := client.Models.GenerateContent(ctx, modelName, contents, config)
     if err != nil {
@@ -962,7 +962,7 @@ async function generateAndExecuteCode(
   });
 
   const response = await client.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents:
       'Calculate 20th fibonacci number. Then find the nearest palindrome to it.',
     config: {

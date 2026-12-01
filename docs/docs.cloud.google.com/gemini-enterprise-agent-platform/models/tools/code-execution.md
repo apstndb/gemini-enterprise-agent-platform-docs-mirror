@@ -188,7 +188,7 @@ func generateWithCodeExec(w io.Writer) error {
         },
         Temperature: genai.Ptr(float32(0.0)),
     }
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
 
     resp, err := client.Models.GenerateContent(ctx, modelName, contents, config)
     if err != nil {
@@ -265,7 +265,7 @@ async function generateAndExecuteCode(
   });
 
   const response = await client.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents:
       'Calculate 20th fibonacci number. Then find the nearest palindrome to it.',
     config: {

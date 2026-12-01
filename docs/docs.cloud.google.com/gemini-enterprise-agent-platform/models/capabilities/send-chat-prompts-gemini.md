@@ -171,7 +171,7 @@ func generateWithText(w io.Writer) error {
     }
 
     resp, err := client.Models.GenerateContent(ctx,
-        "gemini-2.5-flash",
+        "gemini-3.8-flash",
         genai.Text("How does AI work?"),
         nil,
     )
@@ -229,7 +229,7 @@ async function generateContent(
   });
 
   const response = await client.models.generateContent({
-    model: 'gemini-3-flash-preview',
+    model: 'gemini-3.8-flash',
     contents: 'How does AI work?',
   });
 

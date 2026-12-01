@@ -81,6 +81,8 @@ The following considerations discuss potential limitations if you plan on using 
   - To ensure 100% valid JSON objects, requests must include both a `response_schema` and `response_mime_type` set to `application/json` .
   - As a best practice, if your use case prevents you from pre-defining a schema, implement a client-side JSON validator with a retry mechanism.
 
+- A low `max_output_tokens` value can produce truncated or empty output with a `MAX_TOKENS` finish reason, even when you specify `response_mime_type` and `response_schema` . On thinking models, `max_output_tokens` includes both thinking tokens and visible output. Set a high enough `max_output_tokens` value, omit it, or lower the thinking level or budget so thinking doesn't exhaust the limit before output starts. For more information, see [Token limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking#token-limits) .
+
 - Structured output supports a subset of the [Gemini Enterprise Agent Platform schema reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Schema) . For more information, see [Supported schema fields](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output#fields) .
 
 - A complex schema can result in an `InvalidArgument: 400` error. Complexity might come from long property names, long array length limits, enums with many values, objects with lots of optional properties, or a combination of these factors.
@@ -291,7 +293,7 @@ func generateWithRespSchema(w io.Writer) error {
         },
             Role: genai.RoleUser},
     }
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
 
     resp, err := client.Models.GenerateContent(ctx, modelName, contents, config)
     if err != nil {
@@ -376,7 +378,7 @@ async function generateResponseSchema(
   };
 
   const response = await client.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -903,7 +905,7 @@ func generateWithNullables(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
     prompt := `
 The week ahead brings a mix of weather conditions.
 Sunday is expected to be sunny with a temperature of 77°F and a humidity level of 50%. Winds will be light at around 10 km/h.
@@ -1039,7 +1041,7 @@ async function generateNullableSchema(
   };
 
   const response = await client.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -1261,7 +1263,7 @@ func generateWithEnumSchema(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
     contents := []*genai.Content{
         {Parts: []*genai.Part{
             {Text: "What type of instrument is an oboe?"},
@@ -1333,7 +1335,7 @@ async function generateContent(
   };
 
   const response = await client.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents: 'What type of instrument is an oboe?',
     config: {
       responseMimeType: 'text/x.enum',

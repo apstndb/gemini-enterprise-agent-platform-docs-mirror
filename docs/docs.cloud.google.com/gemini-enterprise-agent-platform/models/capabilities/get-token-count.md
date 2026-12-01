@@ -142,7 +142,7 @@ func countWithTxt(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
     contents := []*genai.Content{
         {Parts: []*genai.Part{
             {Text: "What's the highest mountain in Africa?"},
@@ -201,7 +201,7 @@ async function countTokens(
   });
 
   const response = await client.models.countTokens({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents: 'What is the highest mountain in Africa?',
   });
 
@@ -443,7 +443,7 @@ func countWithTxtAndVid(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
     contents := []*genai.Content{
         {Parts: []*genai.Part{
             {Text: "Provide a description of the video."},
@@ -514,7 +514,7 @@ async function countTokens(
   };
 
   const response = await client.models.countTokens({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents: [video, 'Provide a description of the video.'],
   });
 

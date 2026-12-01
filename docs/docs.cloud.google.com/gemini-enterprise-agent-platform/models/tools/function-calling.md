@@ -463,8 +463,8 @@ const functionResponseParts = [
  */
 async function functionCallingStreamContent(
   projectId = 'PROJECT_ID',
-  location = 'us-central1',
-  model = 'gemini-2.5-flash'
+  location = 'global',
+  model = 'gemini-3.8-flash'
 ) {
   // Initialize client with your Cloud project and location
   const client = new GoogleGenAI({
@@ -473,19 +473,26 @@ async function functionCallingStreamContent(
     location: location,
   });
 
+  const userTurn = {
+    role: 'user',
+    parts: [{text: 'What is the weather in Boston?'}],
+  };
+
+  // First turn: let the model request the function call so its response
+  // preserves the thought signature required by Gemini 3.8.
+  const firstResponse = await client.models.generateContent({
+    model: model,
+    contents: [userTurn],
+    config: {tools: tools},
+  });
+
+  if (!firstResponse.candidates?.[0]?.content) {
+    throw new Error('No content returned from the model.');
+  }
+
   const request = [
-    {role: 'user', parts: [{text: 'What is the weather in Boston?'}]},
-    {
-      role: 'model',
-      parts: [
-        {
-          functionCall: {
-            name: 'get_current_weather',
-            args: {location: 'Boston'},
-          },
-        },
-      ],
-    },
+    userTurn,
+    firstResponse.candidates[0].content,
     {role: 'user', parts: functionResponseParts},
   ];
 
@@ -561,7 +568,7 @@ func generateWithFuncCall(w io.Writer) error {
         Temperature: genai.Ptr(float32(0.0)),
     }
 
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
     contents := []*genai.Content{
         {Parts: []*genai.Part{
             {Text: "What is the weather like in Boston?"},
@@ -603,17 +610,17 @@ func generateWithFuncCall(w io.Writer) error {
     }
 
     // Return conversation turns and API response to complete the model's response.
+    // Preserve resp.Candidates[0].Content so thought signatures from Gemini 3.8 are retained.
     contents = []*genai.Content{
         {Parts: []*genai.Part{
             {Text: "What is the weather like in Boston?"},
         },
             Role: genai.RoleUser},
-        {Parts: []*genai.Part{
-            {FunctionCall: funcCall},
-        }},
+        resp.Candidates[0].Content,
         {Parts: []*genai.Part{
             {FunctionResponse: funcResp},
-        }},
+        },
+            Role: genai.RoleUser},
     }
 
     resp, err = client.Models.GenerateContent(ctx, modelName, contents, config)
@@ -1022,6 +1029,8 @@ Invoke-WebRequest `
 Before using any of the request data, make the following replacements:
 
 - ` PROJECT_ID ` : Your [project ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifiers) .
+- ` PREVIOUS_INTERACTION_ID ` : The interaction ID returned from Step 1.
+- ` CALL_ID ` : The `id` of the `function_call` step returned from Step 1.
 
 HTTP method and URL:
 
@@ -1034,27 +1043,11 @@ Request JSON body:
 ```
 {
   "model": "gemini-3.8-flash",
+  "previous_interaction_id": "PREVIOUS_INTERACTION_ID",
   "input": [
     {
-      "type": "user_input",
-      "content": [
-        {
-          "type": "text",
-          "text": "What is the weather in Boston?"
-        }
-      ]
-    },
-    {
-      "type": "function_call",
-      "id": "call_98231",
-      "name": "get_current_weather",
-      "arguments": {
-        "location": "Boston, MA"
-      }
-    },
-    {
       "type": "function_result",
-      "call_id": "call_98231",
+      "call_id": "CALL_ID",
       "name": "get_current_weather",
       "result": {
         "temperature": 20,
@@ -1417,13 +1410,13 @@ The following command demonstrates how you can provide the function output to th
 
 Before using any of the request data, make the following replacements:
 
-- ` LOCATION ` : The region to process the request, such as `global` , `us` , or `en` .
+- ` LOCATION ` : The region to process the request, such as `us-central1` .
 - ` PROJECT_ID ` : Your [project ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifiers) .
 
 HTTP method and URL:
 
 ```
-POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/gemini-4-argon:generateContent
+POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/gemini-2.5-flash:generateContent
 ```
 
 Request JSON body:
@@ -1520,7 +1513,7 @@ curl -X POST \
      -H "Authorization: Bearer $(gcloud auth print-access-token)" \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @request.json \
-     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/gemini-4-argon:generateContent"
+     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/gemini-2.5-flash:generateContent"
 ```
 
 #### PowerShell
@@ -1538,7 +1531,7 @@ Invoke-WebRequest `
     -Headers $headers `
     -ContentType: "application/json; charset=utf-8" `
     -InFile request.json `
-    -Uri "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/gemini-4-argon:generateContent" | Select-Object -Expand Content
+    -Uri "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/gemini-2.5-flash:generateContent" | Select-Object -Expand Content
 ```
 
 The natural language response created by the model is similar to the following:
@@ -1571,6 +1564,9 @@ The natural language response created by the model is similar to the following:
 Before using any of the request data, make the following replacements:
 
 - ` PROJECT_ID ` : Your [project ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifiers) .
+- ` PREVIOUS_INTERACTION_ID ` : The interaction ID returned from the preceding turn.
+- ` CALL_ID_1 ` : The `id` of the first `function_call` step returned from the preceding turn.
+- ` CALL_ID_2 ` : The `id` of the second `function_call` step returned from the preceding turn.
 
 HTTP method and URL:
 
@@ -1583,35 +1579,11 @@ Request JSON body:
 ```
 {
   "model": "gemini-3.8-flash",
+  "previous_interaction_id": "PREVIOUS_INTERACTION_ID",
   "input": [
     {
-      "type": "user_input",
-      "content": [
-        {
-          "type": "text",
-          "text": "What is difference in temperature in Boston and San Francisco?"
-        }
-      ]
-    },
-    {
-      "type": "function_call",
-      "id": "call_98231",
-      "name": "get_current_weather",
-      "arguments": {
-        "location": "Boston"
-      }
-    },
-    {
-      "type": "function_call",
-      "id": "call_98232",
-      "name": "get_current_weather",
-      "arguments": {
-        "location": "San Francisco"
-      }
-    },
-    {
       "type": "function_result",
-      "call_id": "call_98231",
+      "call_id": "CALL_ID_1",
       "name": "get_current_weather",
       "result": {
         "temperature": 30.5,
@@ -1620,7 +1592,7 @@ Request JSON body:
     },
     {
       "type": "function_result",
-      "call_id": "call_98232",
+      "call_id": "CALL_ID_2",
       "name": "get_current_weather",
       "result": {
         "temperature": 20,
@@ -1983,7 +1955,7 @@ func generateWithParallelFunctionCalling(w io.Writer) error {
         },
     }
 
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
 
     // First API call: The model determines it needs to call tools based on the prompt.
     resp, err := client.Models.GenerateContent(ctx, modelName, contents, config)

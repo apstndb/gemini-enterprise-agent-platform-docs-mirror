@@ -10,6 +10,16 @@ This page documents production updates to Gemini Enterprise Agent Platform. Chec
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## November 30, 2026
+
+Security
+
+**Security update for Server-Side Request Forgery (SSRF) and confused deputy in Agent Studio**
+
+This release addresses a Server-Side Request Forgery (SSRF) and confused deputy vulnerability in the auto-generated `/api-proxy` endpoint for web applications created before September 2, 2026, by using App Builder in Agent Studio.
+
+If you generated or deployed a web application before September 2, 2026, regenerate and redeploy the app from Agent Studio (open the prompt and click **Update app** ). For more information, see [Quickstart: Deploy your Agent Studio prompt as a web application](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt) .
+
 ## November 23, 2026
 
 Feature

@@ -236,6 +236,7 @@ Not supported</li>
 <th><ul>
 <li>Global: <code>global</code></li>
 <li>Multi-region: <code>us</code> , <code>eu</code></li>
+<li>Americas: <code>northamerica-northeast1</code></li>
 <li>Europe: <code>europe-west2</code> , <code>europe-west3</code></li>
 <li>Asia Pacific: <code>asia-northeast1</code> , <code>asia-south1</code> , <code>asia-southeast1</code> , <code>australia-southeast1</code></li>
 </ul></th>
@@ -311,4 +312,4 @@ Not supported</li>
 
 <sup>†</sup> Listed retirement dates refer to retirement of support in Gemini Enterprise Agent Platform. Models may remain accessible through the Gemini API after these dates have passed. The Gemini API is not a Google Cloud offering and is subject to its own terms of service. For details, see the [Gemini API documentation](https://ai.google.dev/) .
 
-> **Note:** In `asia-northeast1` , `asia-south1` , `asia-southeast1` , `australia-southeast1` , and `europe-west2` , only Single Zone Provisioned Throughput is supported.
+> **Note:** In `asia-northeast1` , `asia-south1` , `asia-southeast1` , `australia-southeast1` , `europe-west2` , and `northamerica-northeast1` , only Single Zone Provisioned Throughput is supported.

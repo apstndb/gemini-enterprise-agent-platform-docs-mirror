@@ -37,7 +37,7 @@ In response to this command, CodeMender does the following:
 
 1.  Compares the pull request branch with the base branch, and scans the modified source files plus the files that directly depend on them, such as callers and importers.
 2.  Distinguishes new vulnerabilities that the pull request introduces or exposes from pre-existing findings, which are labeled `[LEGACY / UNTOUCHED]` . Your CI check blocks only on vulnerabilities caused by the pull request.
-3.  Exits with status 1 when a finding caused by the pull request matches a severity in `--fail-on` . The default is `CRITICAL,HIGH` .
+3.  Exits with status 1 when a finding caused by the pull request matches a severity in `--fail-on` . The default is `CRITICAL,HIGH` . If the scan itself fails, `cm find` exits with a different status. For more information, see [Exit status](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#exit-status) .
 
 For more information about how `--diff` compares with other scanning modes, see [CodeMender find modes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/find-modes) .
 
@@ -279,9 +279,11 @@ jobs:
 
           # Save the findings that failed the scan for the autofix job. Like the
           # CI gate, skip findings labeled [LEGACY / UNTOUCHED]: they're in code
-          # that the pull request didn't change.
+          # that the pull request didn't change. Exit status 1 means that the
+          # scan found blocking findings; any other non-zero status means that
+          # the scan failed, so there's nothing to fix.
           echo '[]' > "$RUNNER_TEMP/codemender-findings.json"
-          if [ "$status" -ne 0 ]; then
+          if [ "$status" -eq 1 ]; then
             cm report --format=json --status=OPEN \
               | jq --arg fail_on "$FAIL_ON" '
                   ($fail_on | ascii_upcase | split(",")) as $severities
@@ -624,10 +626,15 @@ To add the hook, save the following script as `.git/hooks/pre-commit` in your re
 ```
 #!/bin/sh
 # Scans staged changes with CodeMender before each commit.
-if ! cm find . --diff --staged --fail-on=CRITICAL,HIGH \
-    --yes --bypass-warning; then
+cm find . --diff --staged --fail-on=CRITICAL,HIGH --yes --bypass-warning
+status=$?
+if [ "$status" -eq 1 ]; then
   echo "CodeMender blocked this commit. To see the findings, run:" >&2
   echo "  cm report --status=OPEN" >&2
+elif [ "$status" -ne 0 ]; then
+  echo "CodeMender couldn't scan this commit (exit status $status)." >&2
+fi
+if [ "$status" -ne 0 ]; then
   echo "To commit anyway, run git commit --no-verify." >&2
   exit 1
 fi
@@ -660,6 +667,20 @@ The following `cm find` flags control pull request scans. For all flags, run `cm
 | `--output `` FILE`                                     | Standard output  | The file to write the report to.                                                                                                                                                                                                                                                                                                 |
 | `--plain`                                              | Off              | Outputs ASCII-only logs and `table` reports without emoji, Unicode symbols, or terminal colors. You can also set `CM_PLAIN=true` across all `cm` commands.                                                                                                                                                                       |
 | `--duration `` DURATION` (or `--timeout `` DURATION` ) | `0s` (unlimited) | Sets a maximum wall-clock execution duration for the scan (for example, `15m` or `1h` ), or set the `CM_DURATION` environment variable. If the scan reaches this limit before finishing, `cm find` saves all findings discovered so far and exits with status `1` if any finding matches `--fail-on` , or status `50` otherwise. |
+
+## Exit status
+
+`cm find` exits with one of the following statuses, so that a pipeline can tell blocking findings apart from a scan that failed:
+
+| Exit status               | Meaning                                                                                                                                                                                                                                                                |
+|---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `0`                       | The scan completed, and no finding caused by the pull request matches `--fail-on` .                                                                                                                                                                                    |
+| `1`                       | A finding caused by the pull request matches `--fail-on` , or `--fail-on-truncation` is set and CodeMender found more dependent files than `--diff-max-neighbors` allows. This includes scans in which some files timed out.                                           |
+| `2`                       | The scan failed, for example because the base branch wasn't found or no file could be scanned. This status says nothing about findings.                                                                                                                                |
+| `10` , `20` , `30` , `40` | A credentials, configuration, network reachability, or authorization error. For more information, see [Check service connectivity and permissions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#check-health) . |
+| `60`                      | The CodeMender agent is at its limit of active tasks. Run the job again later.                                                                                                                                                                                         |
+
+To act on findings only, such as to open a fix pull request, check for exit status 1 instead of any non-zero status. Earlier releases of the CLI also exit with status 1 when the scan fails.
 
 ## Export token telemetry to Logging
 

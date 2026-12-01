@@ -54,12 +54,12 @@ Gemini Live API offers a comprehensive set of features for building robust voice
 
 The following table outlines the technical specifications for the Gemini Live API:
 
-| Category             | Details                                                                            |
-|----------------------|------------------------------------------------------------------------------------|
-| Input modalities     | Audio (raw 16-bit PCM audio, 16kHz, little-endian), images/video (JPEG 1FPS), text |
-| Output modalities    | Audio (raw 16-bit PCM audio, 24kHz, little-endian), text                           |
-| Video (live avatars) | Video (mp4)                                                                        |
-| Protocol             | Stateful WebSocket connection (WSS)                                                |
+| Category             | Details                                                                                                                                                                                                                                                                                                                                                  |
+|----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Input modalities     | Audio (raw 16-bit PCM audio, 16 kHz, little-endian), images/video (JPEG 1 FPS), text                                                                                                                                                                                                                                                                     |
+| Output modalities    | Conversational Gemini Live API models output audio (raw 16-bit PCM audio, 24 kHz, little-endian), with optional text transcripts when you enable [audio transcription](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/start-manage-session#enable-audio-transcription) . `gemini-3.5-transcribe-live` outputs text only. |
+| Video (live avatars) | Video (MP4)                                                                                                                                                                                                                                                                                                                                              |
+| Protocol             | Stateful WebSocket connection (WSS)                                                                                                                                                                                                                                                                                                                      |
 
 ## Supported models
 

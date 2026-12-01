@@ -1,7 +1,7 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-ingress
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-ingress
-title: Set up agent ingress governance on GKE
+title: Set up Agent Gateway for governed client access on GKE
 description: Gemini Enterprise Agent Platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
 data_source: docs.cloud.google.com
 ---
@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 >
 > This product or feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products and features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-This document shows you how to configure Agent Gateway for Google Kubernetes Engine (GKE) to govern and secure inbound (ingress) traffic to the self-managed AI agents and Model Context Protocol (MCP) servers running on your GKE cluster.
+This document shows you how to configure Agent Gateway on Google Kubernetes Engine (GKE) for governed client access to the AI agents and Model Context Protocol (MCP) servers running on your GKE cluster.
 
 To secure your incoming connections, you provision a regional Application Load Balancer by using the GKE Gateway API. After you configure a standard Gateway and convert it into an Agent Gateway, you can enforce identity-based access controls, restrict specific MCP tool calls, and sanitize incoming prompts by using Google Cloud Model Armor.
 
@@ -20,14 +20,14 @@ To secure your inbound connections, complete the following steps:
 2.  [Turn the Gateway into an Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-ingress#turn-gateway-agent) .
 3.  [Configure content security with Model Armor](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-ingress#configure-content-security) .
 4.  [Delegate authorization to a custom IDP](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-ingress#delegate-auth-idp) .
-5.  [Verify ingress governance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-ingress#verify-ingress) .
+5.  [Verify your Agent Gateway configuration](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-ingress#verify-ingress) .
 6.  [Verify resource status](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-ingress#verify-status) .
 
 To learn more about this architecture, see [Agent Gateway on GKE overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/gke-overview) .
 
 ## Before you begin
 
-Before you configure ingress governance, complete the following prerequisites:
+Before you configure Agent Gateway for governed client access, complete the following prerequisites:
 
 1.  Complete the common prerequisites in [Agent Gateway on GKE overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/gke-overview#prereqs) .
 
@@ -137,7 +137,7 @@ Before you configure ingress governance, complete the following prerequisites:
         **Notes:**
 
         - This manifest deploys `curl` and `nginx` containers for testing. For production deployments, replace this deployment with your actual AI agent.
-        - If you are deploying an Agent-to-Agent (A2A) workload, you must set the URL of your Agent Gateway (the GKE Gateway) in the `supportedInterfaces` section of your Agent Card. This ensures that clients discovering your agents by using Agent Registry connect through the governed ingress path.
+        - If you are deploying an Agent-to-Agent (A2A) workload, you must set the URL of your Agent Gateway (the GKE Gateway) in the `supportedInterfaces` section of your Agent Card. This ensures that clients discovering your agents by using Agent Registry connect through Agent Gateway.
         - If your agent application code needs to call Google Cloud APIs directly by using bound tokens from the metadata server, or perform direct Agent-to-Agent (A2A) mTLS authentication, you must also add the `iam.gke.io/inject-podcertificates: "true"` annotation to your Pod template.
 
     2.  Apply the manifest to your cluster:
@@ -283,9 +283,9 @@ To restrict inbound access to your MCP servers running on GKE, apply authorizati
 
 ## Configure content security with Model Armor
 
-To protect against prompt injection and sensitive data leakage on inbound traffic, you can bind Google Cloud Model Armor to your ingress Gateway using a GCPExtensionBinding custom resource.
+To protect against prompt injection and sensitive data leakage on inbound traffic, you can bind Google Cloud Model Armor to your Agent Gateway by using a `GCPExtensionBinding` custom resource.
 
-1.  Create your request and response sanitization templates. You can reuse the template you created during the [egress setup](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress#delegate-content-security-model-armor) , or create a new one by following the instructions in [Configure Model Armor](https://docs.cloud.google.com/security-command-center/docs/model-armor-overview) .
+1.  Create your request and response sanitization templates. You can reuse the template you created in [Set up Agent Gateway for governed agent outbound access on GKE](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress#delegate-content-security-model-armor) , or create a new one by following the instructions in [Configure Model Armor](https://docs.cloud.google.com/security-command-center/docs/model-armor-overview) .
 
 2.  Save the following manifest as `bind-agent-gateway-to-model-armor.yaml` :
 
@@ -348,9 +348,9 @@ To enforce centralized Identity and Access Management (IAM) controls through a C
     kubectl apply -f bind-agent-gateway-to-custom-idp.yaml
     ```
 
-## Verify ingress governance
+## Verify your Agent Gateway configuration
 
-To verify that your ingress Gateway is correctly routing traffic and enforcing both your authorization and Model Armor policies, run the following test commands from your local machine.
+To verify that your Agent Gateway is correctly routing traffic and enforcing both your authorization and Model Armor policies, run the following test commands from your local machine.
 
 These commands test the Nginx backend deployed earlier, using specific Model Context Protocol (MCP) payloads:
 

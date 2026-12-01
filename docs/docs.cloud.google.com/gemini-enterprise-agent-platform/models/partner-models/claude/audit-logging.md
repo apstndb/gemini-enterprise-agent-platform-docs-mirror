@@ -61,7 +61,6 @@ The following audit logs are associated with methods belonging to `google.cloud.
 - **Method** : `google.cloud.ai.claude.v1.ClaudeGatewayService.InvokeWorkspace`  
 - **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access)  
 - **Permissions** :
-  - `claude.googleapis.com/messageBatches.get - DATA_READ`
   - `claude.googleapis.com/messages.create - DATA_WRITE`
 - **Method is a long-running or streaming operation** : [**Streaming RPC**](https://docs.cloud.google.com/logging/docs/audit/understanding-audit-logs#streaming)  
 - **Filter for this method** : `protoPayload.methodName="google.cloud.ai.claude.v1.ClaudeGatewayService.InvokeWorkspace"`  

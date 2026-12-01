@@ -18,7 +18,7 @@ This document is intended for platform engineers who manage and secure GKE infra
 
 ## Why use Agent Gateway?
 
-Agent Gateway for GKE offers a consistent user experience for governing self-managed, GKE-hosted agents, with central enforcement of governance and access policies across all agent interactions throughout your fleet.
+Agent Gateway for GKE offers a consistent user experience for governing GKE-hosted agents, with central enforcement of governance and access policies across all agent interactions throughout your fleet.
 
 - **Apply semantic context:** enforce Zero Trust principles. The Gateway moves beyond firewall rules, accounting for the semantic context, intent, and payload content (prompts/responses) of every interaction.
 - **Compound authorization:** solve the "identity imperative." Security models can handle compound authorizations, enforcing policies that validate both the agent's identity (is the code trusted?) and the user's identity (does the person have permission?) whenever agents act on a user's behalf.
@@ -41,10 +41,10 @@ Understanding the following concepts and products is fundamental to working with
 
 ## How it works
 
-You compose Agent Gateway with Google Cloud networking services to secure specific agentic interaction flows across ingress and egress traffic patterns.
+You compose Agent Gateway with Google Cloud networking services to secure agentic interaction flows in two directions:
 
-- **Egress (Agent-to-Anywhere):** securely route your agents' outbound requests to external services, tools, and other agents. You configure the GKE ambient proxy to intercept and redirect traffic through a Google Cloud Secure Web Proxy (SWP). SWP enforces your security policies, performs TLS inspection, and lets you delegate access decisions to Google Cloud Identity-Aware Proxy (IAP) (IAP) or custom extensions.
-- **Ingress (Client-to-Agent or MCP Server):** manage how external clients and Google-hosted services interact with your self-managed agents in a GKE cluster. You provision standard Google Cloud Application Load Balancers (GKE Gateway) and use Kubernetes custom resources to apply comprehensive guardrails. You use `GCPAuthzPolicy` to enforce identity, metadata, and MCP tool RBAC controls, and `GCPExtensionBinding` for payload evaluation and delegated guardrails (like Model Armor).
+- **Agent Gateway for governed agent outbound access (Agent-to-Anywhere):** securely route your agents' outbound requests to external services, tools, and other agents. You configure the GKE ambient proxy to intercept and redirect traffic through a Google Cloud Secure Web Proxy (SWP). SWP enforces your security policies, performs TLS inspection, and lets you delegate access decisions to Google Cloud Identity-Aware Proxy (IAP) (IAP) or custom extensions.
+- **Agent Gateway for governed client access (Client-to-Agent or MCP Server):** manage how external clients and Google-hosted services interact with your agents in a GKE cluster. You provision standard Google Cloud Application Load Balancers (GKE Gateway) and use Kubernetes custom resources to apply comprehensive guardrails. You use `GCPAuthzPolicy` to enforce identity, metadata, and MCP tool RBAC controls, and `GCPExtensionBinding` for payload evaluation and delegated guardrails (like Model Armor).
 
 ## Supported versions and regions
 
@@ -57,7 +57,7 @@ Additionally, you can use Agent Gateway for GKE only in the following regions:
 
 ## When to use Agent Gateway
 
-Use Agent Gateway if you are deploying self-managed AI agents on GKE clusters and need to accomplish any of the following:
+Use Agent Gateway if you are deploying AI agents on GKE clusters and need to accomplish any of the following:
 
 - Secure and govern how your agents interact with users, other agents, and external tools and services.
 - Maintain a strict security posture without slowing down your developers.
@@ -67,7 +67,7 @@ Use Agent Gateway if you are deploying self-managed AI agents on GKE clusters an
 
 ## Prerequisites and requirements
 
-Before you configure ingress or egress governance, complete the following prerequisites:
+Before you configure Agent Gateway for governed client access or governed agent outbound access, complete the following prerequisites:
 
 1.  Enable the required APIs:
 
@@ -121,6 +121,6 @@ Before you configure ingress or egress governance, complete the following prereq
 ## What's next
 
 - To register your agents with Agent Registry, see [Register GKE-hosted agents](https://docs.cloud.google.com/agent-registry/register-agents) .
-- To secure and govern your agents' outbound traffic, see [Set up agent egress governance on GKE](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress) .
-- To secure and govern your agents' inbound traffic, see [Set up agent ingress governance on GKE](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-ingress) .
+- To secure and govern your agents' outbound traffic, see [Set up Agent Gateway for governed agent outbound access on GKE](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress) .
+- To secure and govern your agents' inbound traffic, see [Set up Agent Gateway for governed client access on GKE](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-ingress) .
 - To monitor your agents' traffic and behavior, see [Monitor Agent Gateway traffic](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/monitor-agent-gateway) .

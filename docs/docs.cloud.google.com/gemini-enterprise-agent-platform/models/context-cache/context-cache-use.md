@@ -119,7 +119,7 @@ func useContentCacheWithTxt(w io.Writer, cacheName string) error {
     }
 
     resp, err := client.Models.GenerateContent(ctx,
-        "gemini-2.5-flash",
+        "gemini-3.8-flash",
         genai.Text("Summarize the pdfs"),
         &genai.GenerateContentConfig{
             CachedContent: cacheName,
@@ -245,7 +245,7 @@ async function useContentCache(
   });
 
   const response = await client.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents: 'Summarize the pdfs',
     config: {
       cachedContent: cacheName,

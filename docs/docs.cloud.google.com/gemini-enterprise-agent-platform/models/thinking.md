@@ -135,6 +135,15 @@ The following table lists supported `thinking_level` values and default configur
 | [Gemini 3 Pro Image](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-pro-image)                                        | `HIGH`                                | `HIGH`    |
 | [Gemini 3 Flash](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-flash) preview                                        | `MINIMAL` , `LOW` , `MEDIUM` , `HIGH` | `HIGH`    |
 
+#### Image generation models
+
+The following describes how image generation models handle `thinking_level` :
+
+- **Gemini 3 Pro Image (Nano Banana Pro)** : Always uses thinking at the `HIGH` thinking level. You can't turn off thinking or lower the `thinking_level` on this model.
+- **Gemini 3.1 Flash Image, Gemini 3.1 Flash-Lite Image, and Gemini Nano Banana 2.1** : Support configurable `thinking_level` values as listed in the preceding table.
+
+During the thinking process, these image generation models can generate intermediate text and image thoughts. The response includes thoughts by default as `Part` objects labeled with `thought: true` . With Gemini 3.1 Flash Image and Gemini 3.1 Flash-Lite Image, responses at the `MINIMAL` level (their default) don't include intermediate image thoughts. To omit intermediate thought parts from the response without turning off thinking, set `include_thoughts` to `false` in `ThinkingConfig` (or `includeThoughts` to `false` in REST). To preserve reasoning context across multi-turn image editing requests, pass `thought_signature` values from previous responses back in later turns. For more information, see [Thought signatures for multi-turn image editing](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures#multi-turn-image-editing) .
+
 ### Gemini 2.5 and earlier models
 
 > **Caution:** Don't use the `thinking_level` parameter with Gemini 2.5 and earlier models. Your requests will return an error if this parameter is present.
@@ -244,7 +253,7 @@ async function generateWithThoughts(
   });
 
   const response = await client.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents: 'solve x^2 + 4x + 4 = 0',
     config: {
       thinkingConfig: {
@@ -313,7 +322,7 @@ func generateThinkingBudgetContentWithText(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
     thinkingBudget := int32(1024) //Use `0` to turn off thinking
     contents := []*genai.Content{
         {
@@ -459,9 +468,15 @@ You can turn off thinking for Gemini 2.5 Flash and Gemini 2.5 Flash-Lite by sett
 
 You can't turn off thinking for Gemini 2.5 Pro.
 
+### Token limits
+
+The `max_output_tokens` parameter limits the total number of tokens a model can generate in a response, including both thinking tokens and final output tokens. Setting `max_output_tokens` enforces a hard cutoff without changing how the model allocates its reasoning effort ( `thinking_level` ) or budget ( `thinking_budget` ).
+
+If the model reaches `max_output_tokens` while thinking, generation stops with `finish_reason: MAX_TOKENS` and returns truncated or empty output. You're billed for any thinking tokens generated before the cutoff. To reduce latency or token usage without truncating responses, lower `thinking_level` (or `thinking_budget` for Gemini 2.5) instead of lowering `max_output_tokens` . For more information, see [Maximum output tokens](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters#max-output-tokens) .
+
 ## View thought summaries
 
-*Thought summaries* display intermediate reasoning steps alongside the model's final response. Thought summaries are supported in Gemini 2.5 and later models.
+*Thought summaries* display intermediate reasoning steps alongside the model's final response. Thought summaries are supported in Gemini 2.5 and later models. Image generation models such as Gemini 3 Pro Image return intermediate text and image thoughts ( `thought: true` on each `Part` ) by default. Set `include_thoughts` to `false` to omit them. For more information, see [Image generation models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking#image-generation-models) .
 
 ### Console
 
@@ -584,7 +599,7 @@ async function generateWithThoughts(
   });
 
   const response = await client.models.generateContent({
-    model: 'gemini-2.5-pro',
+    model: 'gemini-3.8-flash',
     contents: 'solve x^2 + 4x + 4 = 0',
     config: {
       thinkingConfig: {
@@ -682,7 +697,7 @@ func generateContentWithThoughts(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
-    modelName := "gemini-2.5-pro"
+    modelName := "gemini-3.8-flash"
     contents := []*genai.Content{
         {
             Parts: []*genai.Part{

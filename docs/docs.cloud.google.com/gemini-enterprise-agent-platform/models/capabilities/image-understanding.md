@@ -467,7 +467,7 @@ func generateWithTextImage(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
     contents := []*genai.Content{
         {Parts: []*genai.Part{
             {Text: "What is shown in this image?"},
@@ -540,7 +540,7 @@ async function generateContent(
   };
 
   const response = await client.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents: [image, 'What is shown in this image?'],
   });
 
@@ -1188,7 +1188,7 @@ func generateWithMultiImg(w io.Writer) error {
             }},
         }},
     }
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
 
     resp, err := client.Models.GenerateContent(ctx, modelName, contents, nil)
     if err != nil {
@@ -1260,7 +1260,7 @@ async function generateContent(
   };
 
   const response = await client.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     contents: [
       image1,
       image2,

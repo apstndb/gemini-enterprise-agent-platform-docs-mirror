@@ -945,7 +945,7 @@ func generateWithText(w io.Writer) error {
     }
 
     resp, err := client.Models.GenerateContent(ctx,
-        "gemini-2.5-flash",
+        "gemini-3.8-flash",
         genai.Text("How does AI work?"),
         nil,
     )
@@ -1057,7 +1057,7 @@ func generateWithTextImage(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
     contents := []*genai.Content{
         {Parts: []*genai.Part{
             {Text: "What is shown in this image?"},
@@ -1165,7 +1165,7 @@ func generateWithTextStream(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
-    modelName := "gemini-2.5-flash"
+    modelName := "gemini-3.8-flash"
     contents := genai.Text("Why is the sky blue?")
 
     for resp, err := range client.Models.GenerateContentStream(ctx, modelName, contents, nil) {

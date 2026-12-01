@@ -34,11 +34,12 @@ Ensure the following Google Cloud APIs are enabled in your project:
 1.  **Agent Platform API** ( `aiplatform.googleapis.com` ) — Powers the streaming and management of active sessions.
 2.  **Cloud Resource Manager API** ( `cloudresourcemanager.googleapis.com` ) — Validates user authentication states and project metadata.
 
-#### Recommended predefined IAM role
+#### Recommended predefined IAM roles
 
-To run the CLI commands, users should be assigned the following IAM role:
+To run the CLI commands, users should be assigned the following IAM roles:
 
 - **Agent Platform User** ( `roles/aiplatform.user` ) — Allows users to create, stream, and manage active sessions.
+- **[Service Usage Consumer](https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage#serviceusage.serviceUsageConsumer)** ( `roles/serviceusage.serviceUsageConsumer` ) — Lets the CLI get feature updates and the current model list for your project. Without this role, the CLI uses its built-in settings and model list, and `cm health` shows the command that grants the role. The Owner and Editor roles already include the required permission.
 
 ### Download and install CodeMender CLI
 

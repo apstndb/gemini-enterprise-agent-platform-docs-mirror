@@ -1,7 +1,7 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress
-title: Set up agent egress governance on GKE
+title: Set up Agent Gateway for governed agent outbound access on GKE
 description: Gemini Enterprise Agent Platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
 data_source: docs.cloud.google.com
 ---
@@ -10,16 +10,16 @@ data_source: docs.cloud.google.com
 >
 > This product or feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products and features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-This document shows you how to configure Agent Gateway for Google Kubernetes Engine (GKE) to govern and secure outbound (egress) traffic from the self-managed AI agents running on your GKE cluster.
+This document shows you how to configure Agent Gateway on Google Kubernetes Engine (GKE) for governed agent outbound access from the AI agents running on your GKE cluster.
 
-To establish a complete egress data path, you combine several Google Cloud and GKE networking services. This setup routes your agent traffic through a secure forward proxy that enforces your policies and sanitizes content.
+To establish a complete outbound data path, you combine several Google Cloud and GKE networking services. This setup routes your agent traffic through a secure forward proxy that enforces your policies and sanitizes content.
 
 To secure your outbound agent traffic, complete the following steps:
 
 1.  [Enable the GKE ambient proxy](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress#enable-gke-ambient) .
 2.  [Create a Secure Web Proxy](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress#create-swp-name) .
 3.  [Configure mTLS authentication](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress#configure-mtls) .
-4.  [Create an egress Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress#create-egress-gateway) .
+4.  [Create an Agent Gateway for governed agent outbound access](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress#create-egress-gateway) .
 5.  [Configure egress redirection in GKE](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress#configure-egress-redirection) .
 6.  [Configure authorization and content security policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress#configure-auth-csp) .
 
@@ -27,7 +27,7 @@ To learn more about this architecture, see [Agent Gateway on GKE overview](https
 
 ## Before you begin
 
-Before you configure egress governance, complete the following prerequisites:
+Before you configure Agent Gateway for governed agent outbound access, complete the following prerequisites:
 
 1.  Complete the common prerequisites in [Agent Gateway on GKE overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/gke-overview#prereqs) .
 
@@ -387,9 +387,9 @@ gcloud iam workload-identity-pools update PROJECT_ID.svc.id.goog \
     --use-default-shared-ca
 ```
 
-## Create an egress Agent Gateway
+## Create an Agent Gateway for governed agent outbound access
 
-Create an egress Agent Gateway resource in Agent Platform and connect it to your Secure Web Proxy.
+Create an Agent Gateway resource in Agent Platform and connect it to your Secure Web Proxy.
 
 1.  Save the following manifest as a file named `agent-gateway.yaml` :
 
@@ -402,6 +402,8 @@ Create an egress Agent Gateway resource in Agent Platform and connect it to your
       resourceUris:
       - "projects/PROJECT_ID/locations/REGION/gateways/SWP_NAME"
     ```
+
+    The `selfManaged` block attaches Agent Gateway to a proxy that you deploy and run, which here is your Secure Web Proxy instance. The `resourceUris` field lists that Secure Web Proxy instance.
 
     Replace the following:
 
@@ -664,11 +666,11 @@ To authorize your outbound requests by using IAP, bind the extension to your Gat
 
 ### Delegate content security to Model Armor
 
-To protect against prompt injection and sensitive data leakage on outbound traffic, you can bind Google Cloud Model Armor to your egress Gateway.
+To protect against prompt injection and sensitive data leakage on outbound traffic, you can bind Google Cloud Model Armor to your Agent Gateway.
 
 1.  Grant the required roles to the Agent Gateway service account or the Service Extensions service account.
 
-    > **Note:** For self-managed Gateways, this account uses the format `service- `` AGENT_GATEWAY_PROJECT_NUMBER `` @gcp-sa-dep.iam.gserviceaccount.com` .
+    > **Note:** This account uses the format `service- `` AGENT_GATEWAY_PROJECT_NUMBER `` @gcp-sa-dep.iam.gserviceaccount.com` .
 
     ```
     gcloud projects add-iam-policy-binding MODEL_ARMOR_PROJECT_ID \

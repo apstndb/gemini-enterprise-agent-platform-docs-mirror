@@ -12,6 +12,20 @@ For the versioning scheme and lifecycle dates, see [Image versioning and lifecyc
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## November 15, 2026
+
+Change
+
+### M157 Release
+
+Change
+
+Installed latest packages from upstream dependencies.
+
+Deprecated
+
+Removed the deprecated open-source inverting proxy agent image (gcr.io/inverting-proxy/agent). Instances always run the current Agent Platform Workbench proxy agent, and the new-proxy-agent-enabled metadata key no longer has any effect.
+
 ## November 01, 2026
 
 Change
