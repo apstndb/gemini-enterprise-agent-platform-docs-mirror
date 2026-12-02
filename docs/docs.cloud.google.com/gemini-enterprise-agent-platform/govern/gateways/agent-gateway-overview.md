@@ -38,6 +38,8 @@ The following Agent Platform components work together to provide a unified agent
 
 - **[Agent observability](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview)** : Agent Gateway generates observability telemetry for all agent interactions at the network layer and exports it to Agent Observability to provide you with a comprehensive understanding of agent actions.
 
+To understand how Agent Gateway fits alongside other Google Cloud services such as [Apigee](https://docs.cloud.google.com/apigee/docs) , see [Apigee and Agent Gateway in your architecture](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern#apigee-and-agent-gateway) . You can compare how Apigee and Agent Gateway handle REST-to-MCP exposure, dynamic model routing, token limits, and governed agent access.
+
 ## Key benefits
 
 Agent Gateway addresses the security, compliance, and networking complexities of operating AI agents at scale across heterogeneous compute runtimes.
@@ -58,7 +60,10 @@ For enterprise security teams and platform administrators:
 
 ## Governed access paths
 
-Agent Gateway facilitates two primary governed access paths: **Client-to-Agent** (Agent Gateway for governed client access) and **Agent-to-Anywhere** (Agent Gateway for governed agent outbound access).
+Agent Gateway facilitates two primary governed access paths:
+
+- **Client-to-Agent** : Agent Gateway for governed client access
+- **Agent-to-Anywhere** : Agent Gateway for governed agent outbound access
 
 ![Agent Gateway modes of operation (click to enlarge).](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/agent-gateway-modes.png)
 

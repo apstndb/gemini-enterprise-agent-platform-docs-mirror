@@ -38,13 +38,58 @@ The following Agent Platform components work together to provide a unified agent
 
 - **[Agent observability](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview)** : Agent Gateway generates observability telemetry for all agent interactions at the network layer and exports it to Agent Observability to provide you with a comprehensive understanding of agent actions.
 
+## Apigee and Agent Gateway in your architecture
+
+Use Agent Gateway as the default governance control point for agents built on Agent Platform. When you need enterprise API management, REST-to-MCP translation, or cross-provider model routing, add [Apigee](https://docs.cloud.google.com/apigee/docs) . Designing these layers together creates a complete AI gateway solution across agents, APIs, and models while helping you avoid redundant proxies, extra network hops, and fragmented security controls.
+
+Each gateway solves distinct problems at different architectural boundaries:
+
+- **[Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview)** : Use Agent Gateway for governed agent outbound access to LLMs, Model Context Protocol (MCP) servers, tools, and other agents. You can also use Agent Gateway for governed client access on [supported deployment models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview#deployment-models) . With Agent Gateway, you verify SPIFFE-based agent identities, control access to resources in Agent Registry, and enforce IAM and semantic governance policies. You also screen prompts with Model Armor and restrict outbound network paths using VPC network controls, Secure Web Proxy for Google Kubernetes Engine (GKE) and Cloud Run deployments, and VPC Service Controls.
+
+- **[Apigee](https://docs.cloud.google.com/apigee/docs/api-platform/get-started/what-apigee)** : Use Apigee to manage APIs and AI traffic across internal, partner, multicloud, and on-premises ecosystems. You can expose existing REST APIs as [MCP tools](https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/apigee-mcp-overview) without rewriting backend code, and dynamically route and cache LLM traffic across providers. Apigee also enforces token and request quotas, mediates legacy backend credentials, and supports developer portals and monetization.
+
+The following table compares Apigee and Agent Gateway across core architectural dimensions:
+
+| Dimension                          | Apigee                                                                                                                                                                          | Agent Gateway                                                                                                                                                                                                                                                                                                                                                    |
+|------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Primary traffic boundary           | Enterprise, partner, and multicloud API proxy management; REST-to-MCP exposure; and cross-provider model routing                                                                | Agent Gateway for governed agent outbound access across all supported runtimes, and Agent Gateway for governed client access on supported runtimes                                                                                                                                                                                                               |
+| Protocols                          | REST, gRPC, SOAP, GraphQL, MCP (JSON-RPC and REST-to-MCP proxies), and Server-Sent Events (SSE)                                                                                 | MCP, Agent-to-Agent (A2A), REST, gRPC, and SSE                                                                                                                                                                                                                                                                                                                   |
+| Identity and access control        | API keys, OAuth 2.0, JSON Web Tokens, mTLS, and backend credential mediation for external or legacy systems                                                                     | Workload-bound Agent Identity, Identity-Aware Proxy, and IAM Unified Access Policies                                                                                                                                                                                                                                                                             |
+| Content and policy inspection      | Quotas, `SpikeArrest` , payload transformation, threat protection, per-tool MCP product filtering, and Model Armor sanitization                                                 | Model Armor screening, natural-language semantic governance policies, VPC and VPC Service Controls outbound controls, Secure Web Proxy for GKE and Cloud Run deployments, and custom authorization extensions                                                                                                                                                    |
+| Model routing and token governance | Cross-provider OpenAI-compatible routing and failover, Vector Search-backed semantic caching, `PromptTokenLimit` , and `LLMTokenQuota`                                          | Allow and deny access policies for registered model endpoints. [Token management policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/token-management-overview) are in early preview; [request early preview access](https://docs.google.com/forms/d/e/1FAIpQLSeUpnNRtYQjLRblii-KoUbJJ7DjEV6fvQAfO21IAXgVSqFjpw/viewform) . |
+| Catalog and discovery              | Apigee developer portal and Apigee API hub, which can [sync MCP metadata to Agent Registry](https://docs.cloud.google.com/apigee/docs/apihub/manage-agent-registry-integration) | Agent Registry for centrally approved agents, MCP servers, tools, skills, and endpoints                                                                                                                                                                                                                                                                          |
+
+### When to use Agent Gateway, Apigee, or both
+
+Choose the topology that meets your security and protocol requirements:
+
+- **Start with Agent Gateway alone** when your primary goal is to govern agents on Agent Platform, GKE, Cloud Run, or cross-cloud Kubernetes clusters. Agent Gateway provides workload-bound agent identities, IAM and semantic governance policies, Model Armor screening, and VPC Service Controls outbound network controls.
+
+- **Add or integrate Apigee** when you need any of the following capabilities:
+
+  - **Turn existing REST APIs into MCP tools** : Expose enterprise APIs as remote MCP servers without rewriting backend services. You can enforce per-tool API product quotas and `SpikeArrest` policies, and sync tool metadata from Apigee API hub into Agent Registry.
+  - **Dynamic model routing and semantic caching** : Route OpenAI-compatible prompts across Gemini and third-party model providers with automatic fallback. You can also reduce LLM cost and latency with Vector Search-backed semantic caching, or enforce token limits.
+  - **Public API frontends and legacy authentication mediation** : Productize, secure, or monetize external and partner-facing endpoints, including multi-agent API facades. Apigee also helps manage developer portals, transform payloads, and mediate OAuth 2.0 and API-key credentials for non-Google Cloud backends.
+
+### Sample architectural patterns
+
+The following patterns show how to combine Agent Gateway and Apigee without adding unnecessary proxy hops:
+
+- **Public or partner API frontend with governed agent outbound access** : Use Apigee at the public or partner boundary to manage developer onboarding, quotas, monetization, and multi-agent API routing. For simpler frontends, use Application Load Balancer and Google Cloud Armor. Place Agent Gateway for governed agent outbound access on the agent's outbound path to enforce Agent Identity and govern calls to LLMs, MCP servers, tools, and downstream agents.
+
+- **Outbound agent calls to Apigee APIs and MCP tools** : Expose existing enterprise REST APIs as [MCP tools in Apigee](https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/manage-mcp-tool-access) , and sync them into Agent Registry through Apigee API hub. Route outbound agent calls through Agent Gateway for governed agent outbound access to those endpoints. For cross-project Shared VPC setups, route private outbound traffic through a Private Service Connect network attachment. See [Set up VPC connectivity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity) .
+
+- **Apigee policy enforcement without a second proxy hop** : Connect the [Apigee extension processor](https://docs.cloud.google.com/apigee/docs/api-platform/service-extensions/extension-processor-agent-gateway) as an [authorization extension](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/delegate-authorization) on Agent Gateway to evaluate traffic without forwarding requests through a second proxy. This integration applies to `AGENT_TO_ANYWHERE` outbound gateways in the same region as your Apigee instance; client-to-agent gateways support only one `CONTENT_AUTHZ` policy and no other service extensions. You can apply [semantic caching, token limits, `SpikeArrest` , quotas, credential verification, or payload extraction](https://docs.cloud.google.com/apigee/docs/api-platform/service-extensions/extension-processor-policies) inside a no-target extensible proxy in a dedicated extension-processor environment. Apigee evaluates intercepted traffic over Private Service Connect and returns a verdict directly to Agent Gateway.
+
+- **Cross-provider model routing behind Agent Gateway** : Route outbound agent model calls through Agent Gateway into an inline Apigee API proxy configured with [model routing policies](https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/build-ai-gateway) when you need cross-provider dynamic model routing. Agent Gateway enforces agent identity and allow policies, while Apigee handles OpenAI-compatible payload translation, semantic caching, and automatic provider failover across Gemini and third-party models. Enforce Model Armor at one layer only, either on Agent Gateway or in Apigee, to avoid scanning prompts twice.
+
 ## Recommended order of configuration
 
 To ensure a smooth deployment process, we recommend that you follow this sequence when setting up a governed Agent Platform environment:
 
 1.  **Provision Agent Identities** : Provision workload identities (SPIFFE IDs) for your agents. For instructions, see [Agent identities](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview) .
 
-2.  **Register destinations in Agent Registry** : Register target tools, MCP servers, endpoints, and agents in Agent Registry. For instructions, see [Agent Registry](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry) .
+2.  **Register destinations in Agent Registry** : Register target tools, MCP servers, endpoints, and agents in Agent Registry. If you expose REST APIs as MCP tools in Apigee, you can [sync MCP metadata from Apigee API hub](https://docs.cloud.google.com/apigee/docs/apihub/manage-agent-registry-integration) into Agent Registry, or register an inline Apigee API proxy endpoint. For instructions, see [Agent Registry](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry) .
 
 3.  **Configure IAM policies** : Define IAM access policies that grant agent identities (SPIFFE IDs) access to essential platform APIs and your registered destinations. For instructions, see [Configure IAM access policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-iam-policies-uap) .
 
@@ -58,9 +103,17 @@ To ensure a smooth deployment process, we recommend that you follow this sequenc
 
     > **Tip:** For testing in audit mode, you can set `sgpEnforcementMode: "DRY_RUN"` in the authorization extension `metadata` block to evaluate constraints in log-only mode. Remove the `sgpEnforcementMode` parameter (or set it to `"ENFORCE"` ) to enforce natural language rules at runtime.
 
-6.  **Deploy Agent Gateway and monitor traffic** : Deploy Agent Gateway to begin intercepting traffic. If you enabled any of the access control mechanisms in audit mode, query Cloud Logging to generate a consolidated "would have been blocked" report and confirm that access is being evaluated as expected before transitioning your policies to active enforcement. For instructions, see [Set up Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway) and [Audit dry-run policy violations across controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/dry-run-report) .
+6.  **Deploy Agent Gateway** : Deploy Agent Gateway to begin intercepting traffic. If you plan to connect the Apigee extension processor, deploy an `AGENT_TO_ANYWHERE` gateway in the same region as your Apigee instance. For instructions, see [Set up Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway) .
 
-## Agent Registry, safety, and sharing
+7.  **Optional: Connect the Apigee extension processor** : If you want Apigee policies on outbound agent traffic without an inline proxy hop, configure your extension-processor environment and no-target proxy in Apigee. Then connect Agent Gateway over Private Service Connect and private DNS, and attach the `AuthzExtension` and `AuthzPolicy` resources as described in [Connect the Apigee extension processor to an Agent Gateway](https://docs.cloud.google.com/apigee/docs/api-platform/service-extensions/extension-processor-agent-gateway) .
+
+8.  **Verify traffic and monitor enforcement** : Confirm end-to-end traffic flow, including starting an Apigee debug session if using the extension processor. If you enabled any of the access control mechanisms in audit mode, query Cloud Logging to generate a consolidated "would have been blocked" report before transitioning your policies to active enforcement. For instructions, see [Audit dry-run policy violations across controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/dry-run-report) .
+
+## What's next
+
+The following pages provide detailed information about the core governance capabilities of Agent Platform.
+
+### Agent Registry, safety, and sharing
 
 Overview
 
@@ -92,21 +145,7 @@ Guide
 
 View real-time relationships and traffic flows across all agents and MCP servers known to Agent Registry.
 
-## Agent Gateway for cross-cloud
-
-Overview
-
-### [Agent Gateway for cross-cloud overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/overview)
-
-Extend Agent Platform governance, identity, and safety policies to Kubernetes clusters outside of Google Cloud.
-
-Guide
-
-### [Set up Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/setup)
-
-Learn how to deploy Agent Gateway for cross-cloud on standard Kubernetes clusters.
-
-## Policies
+### Policies
 
 Guide
 
@@ -120,7 +159,7 @@ Overview
 
 Get an overview of policies in Google Agent Platform.
 
-## Agent Gateway
+### Agent Gateway
 
 Guide
 
@@ -200,7 +239,21 @@ Guide
 
 Learn how to route Gemini Enterprise traffic through Agent Gateway.
 
-## Security
+### Agent Gateway for cross-cloud
+
+Overview
+
+### [Agent Gateway for cross-cloud overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/overview)
+
+Extend Agent Platform governance, identity, and safety policies to Kubernetes clusters outside of Google Cloud.
+
+Guide
+
+### [Set up Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/setup)
+
+Learn how to deploy Agent Gateway for cross-cloud on standard Kubernetes clusters.
+
+### Security
 
 Codelab
 

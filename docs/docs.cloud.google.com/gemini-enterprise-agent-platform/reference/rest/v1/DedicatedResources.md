@@ -76,7 +76,7 @@ Required. The resource metric name. Supported metrics:
 - For Online Prediction:
 - `aiplatform.googleapis.com/prediction/online/accelerator/duty_cycle`
 - `aiplatform.googleapis.com/prediction/online/cpu/utilization`
-- `aiplatform.googleapis.com/prediction/online/request_count`
+- `aiplatform.googleapis.com/prediction/online/requestCount`
 - `pubsub.googleapis.com/subscription/num_undelivered_messages`
 - `prometheus.googleapis.com/vertex_dcgm_fi_dev_gpu_util`
 - `prometheus.googleapis.com/vertex_vllm_gpu_cache_usage_perc`

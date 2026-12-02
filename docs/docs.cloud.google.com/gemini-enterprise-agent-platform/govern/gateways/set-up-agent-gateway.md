@@ -124,7 +124,7 @@ Agent Gateway governs traffic from agents running on Gemini Enterprise and Runti
 
 - **Agent Runtime** : Agent Gateway supports both Agent-to-Anywhere and Client-to-Agent modes. In Agent-to-Anywhere mode, agents can be either in the same project as the gateway or in a different one. In Client-to-Agent mode, agents must be in the same project as the gateway. In either mode, agents must be in the same region as the gateway.
 
-- **Gemini Enterprise** : Agent Gateway supports only Agent-to-Anywhere (egress) mode. With Gemini Enterprise, each gateway governs agentic interactions only within the scope of the project and region it is deployed in.
+- **Gemini Enterprise** : Agent Gateway supports only Agent-to-Anywhere (egress) mode. Apps can bind to a gateway in the same project or in a different project, provided the gateway is deployed in the region that corresponds to the app's location. For cross-project setup steps and validation, see [Connect Gemini Enterprise to a cross-project Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-ge-deploy#cross-project-integration) .
 
 To govern agents across Gemini Enterprise and Runtime, you can use a single Agent Gateway instance. Alternatively, you can also deploy independent Agent Gateway instances for Gemini Enterprise and Runtime.
 
@@ -150,7 +150,7 @@ In the **Agent Runtime projects** :
 
 - Deploy the agents and bind them to the central gateway in the governance project.
 
-Note that cross-project governance is supported only for Runtime with Agent-to-Anywhere (egress) gateways; Gemini Enterprise is not supported.
+For cross-project governance with Gemini Enterprise apps, see [Connect Gemini Enterprise to a cross-project Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-ge-deploy#cross-project-integration) .
 
 Shared governance for Gemini Enterprise and Runtime agents  
 In this deployment pattern, all traffic from Gemini Enterprise apps and Runtime agents routes through a single Agent Gateway.
@@ -191,7 +191,7 @@ To enable secure communication, you must identify your Agent Registry instance a
 
 3.  Recommended: Identify and register all tools, MCP servers, and API endpoints your agents will call (including [essential platform APIs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy) ). Agent access to destinations always requires an IAM access policy that grants the `iap.resources.egressViaIAP` permission to the agent identity. We recommend registering destinations in Agent Registry because it lets you scope policies to specific resources and apply fine-grained tool controls. If destinations are not registered in Agent Registry, you must grant the `iap.resources.egressViaIAP` permission to the agent by configuring a policy for [unregistered endpoints](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/iam-overview-uap#unregistered-resources) . Ensure that any registry-wide rule matches the regional Agent Registry instance configured for your Agent Gateway.
 
-    Destinations in a different project than the gateway must be registered with the Agent Registry in the gateway project. Such destinations are only valid for Runtime agents in Agent-to-Anywhere mode.
+    Destinations in a different project than the gateway must be registered with the Agent Registry in the gateway project. Such destinations are only valid in Agent-to-Anywhere mode (for Runtime agents and Gemini Enterprise apps).
 
     For instructions, see the following guides:
 

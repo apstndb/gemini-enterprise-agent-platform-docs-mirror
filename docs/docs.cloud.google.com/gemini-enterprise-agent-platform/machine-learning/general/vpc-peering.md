@@ -31,7 +31,7 @@ This guide covers the following tasks:
 
 - Select or create a Google Cloud project to use for Agent Platform.
 
-- [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+- Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 - Enable the Compute Engine API, Agent Platform API, and Service Networking APIs, if any are not already enabled.
 

@@ -12,6 +12,18 @@ For the versioning scheme and lifecycle dates, see [Image versioning and lifecyc
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## November 30, 2026
+
+Deprecated
+
+### End of support: December 15, 2026
+
+The `workbench-instances` (Debian 11, Python 3.10) image family will reach end of support on December 15, 2026. After this date, it will stop receiving new image versions, security updates (CVEs), and bug fixes.
+
+Existing instances will continue to run, and previously published `workbench-instances` images will remain available. You can still create instances from a specific image version in this family, though doing so isn't recommended because those images won't receive future security or bug fixes.
+
+To continue receiving security updates and bug fixes, create new instances using an actively supported image family—such as `workbench-instances-2603` (Debian 12, Python 3.12). For more information, see [Image versioning and lifecycle](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning) .
+
 ## November 15, 2026
 
 Change

@@ -30,7 +30,7 @@ Lists the PipelineJobs that match the filter expression. The following fields ar
 
 - `pipelineName` : Supports `=` and `!=` comparisons.
 - `displayName` : Supports `=` , `!=` comparisons, and `:` wildcard.
-- `pipelineJobUserId` : Supports `=` , `!=` comparisons, and `:` wildcard. for example, can check if pipeline's displayName contains *step* by doing displayName:"\*step\*"
+- `pipelineJobUserId` : Supports `=` , `!=` comparisons, and `:` wildcard. for example, can check if pipeline's displayName contains *step* by doing displayName:\\"\*step\*\\"
 - `state` : Supports `=` and `!=` comparisons.
 - `createTime` : Supports `=` , `!=` , `<` , `>` , `<=` , and `>=` comparisons. Values must be in RFC 3339 format.
 - `updateTime` : Supports `=` , `!=` , `<` , `>` , `<=` , and `>=` comparisons. Values must be in RFC 3339 format.

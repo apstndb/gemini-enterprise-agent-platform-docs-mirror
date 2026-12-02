@@ -1863,7 +1863,7 @@ Fields
 
 `environmentId` `string`
 
-Optional. The environment id for the interaction. If specified, the request will update the existing environment instead of creating a new one.
+Optional. The environment id for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields ( `env` and `sources` ) cannot be updated when resuming an existing environment.
 
 `network` `Union type`
 

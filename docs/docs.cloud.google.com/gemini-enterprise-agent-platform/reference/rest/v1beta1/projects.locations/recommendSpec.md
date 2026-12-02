@@ -78,6 +78,14 @@ Output only. The machine and model container specs.
 }
 ```
 
+### IAM Permissions
+
+Requires the following [IAM](https://cloud.google.com/iam/docs) permission on the `parent` resource:
+
+- `aiplatform.models.upload`
+
+For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
+
 ## Recommendation
 
 Recommendation of one deployment option for the given custom weights model in one region. Contains the machine and container spec, and user accelerator quota state.

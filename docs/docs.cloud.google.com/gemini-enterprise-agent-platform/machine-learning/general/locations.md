@@ -6,7 +6,7 @@ description: Learn about the available locations and accelerators for Agent Plat
 data_source: docs.cloud.google.com
 ---
 
-Support for Gemini Enterprise Agent Platform machine learning features varies by region. This page lists the availability of specific features across different [regions](https://cloud.google.com/about/locations) . Google stores and processes your data only in the region that you specify for all features of Agent Platform except for data labeling tasks and any feature in [experimental or preview launch status](https://cloud.google.com/products#product-launch-stages) .
+Support for Gemini Enterprise Agent Platform machine learning features varies by region. This page lists the availability of specific features across different [regions](https://cloud.google.com/about/locations) . Google stores and processes your data only in the region that you specify for all features of Agent Platform except for any feature in [experimental or preview launch status](https://cloud.google.com/products#product-launch-stages) .
 
 To see where Google and partner models and generative AI features are supported, see [Deployments and endpoints](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) .
 
@@ -121,9 +121,9 @@ Some Agent Platform features aren't available in all regions. The following tabl
 > - [Colab Enterprise locations](https://docs.cloud.google.com/colab/docs/locations)
 > - [Agent Platform Workbench locations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#workbench-locations)
 
-The following sortable table lets you select different options to see where Agent Platform features are available. For example, to see a list of regions where Agent Platform Feature Store is available in Europe, you can select **Europe** from the **Select a location** drop-down menu, and **Agent Platform Feature Store** from the **Select a feature** drop-down menu.
+The following sortable table lets you select different options to see where Agent Platform features are available. For example, to see a list of regions where Feature Store on Gemini Enterprise Agent Platform is available in Europe, you can select **Europe** from the **Select a location** drop-down menu, and **Agent Platform Feature Store** from the **Select a feature** drop-down menu.
 
-Africa Asia Pacific Europe Middle East North America South America AutoML for image data AutoML for tabular data AutoML Forecasting Custom model batch inference Custom model online inference Custom model training Data labeling Model Monitoring Model Registry Agent Platform Vertex AI Neural Architecture Search Ray on Agent Platform Vector Search Agent Runtime Gemini Enterprise Agent Platform Experiments Agent Platform Feature Store Agent Platform Pipelines Vertex AI TensorBoard Agent Platform Vizier Vertex Explainable AI Agent Platform ML Metadata
+Africa Asia Pacific Europe Middle East North America South America Agent Platform Feature Store Agent Platform ML Metadata Agent Platform Pipelines Agent Platform Vizier Agent Runtime AutoML for image data AutoML for tabular data AutoML Forecasting Custom model batch inference Custom model online inference Custom model training Gemini Enterprise Agent Platform Experiments Model Monitoring Model Registry Neural Architecture Search on Agent Platform Ray on Agent Platform Vector Search Vertex AI TensorBoard Vertex Explainable AI
 
 <table>
 <colgroup>
@@ -144,19 +144,21 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Changhua County, Taiwan, Asia Pacific</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Data labeling</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
-<li>Neural Architecture Search</li>
+<li>Neural Architecture Search on Agent Platform</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -165,13 +167,16 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Johannesburg, South Africa, Africa</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
 <li>Model Registry</li>
-<li>Agent Platform Pipelines</li>
+<li>Ray on Agent Platform</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -180,17 +185,19 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Hong Kong, Asia Pacific</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -199,17 +206,21 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Tokyo, Japan, Asia Pacific</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -218,6 +229,10 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Osaka, Japan, Asia Pacific</td>
 <td><ul>
+<li>Agent Platform Feature Store <sup><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#locations-footnote">1</a></sup></li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
@@ -225,9 +240,7 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <li>Custom model training</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -235,17 +248,19 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Seoul, South Korea, Asia Pacific</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -254,17 +269,20 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Mumbai, India, Asia Pacific</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -273,18 +291,22 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Jurong West, Singapore, Asia Pacific</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
-<li>Neural Architecture Search</li>
+<li>Neural Architecture Search on Agent Platform</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -293,17 +315,19 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Jakarta, Indonesia, Asia Pacific</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -312,18 +336,20 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Sydney, Australia, Asia Pacific</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -332,6 +358,10 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Melbourne, Australia, Asia Pacific</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
@@ -339,9 +369,7 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <li>Custom model training</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -349,17 +377,19 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Warsaw, Poland, Europe</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -368,6 +398,9 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Hamina, Finland, Europe</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
@@ -375,9 +408,7 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <li>Custom model training</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -385,6 +416,11 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Madrid, Spain, Europe</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
@@ -392,9 +428,7 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <li>Custom model training</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -403,18 +437,21 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>St. Ghislain, Belgium, Europe</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
-<li>Neural Architecture Search</li>
+<li>Neural Architecture Search on Agent Platform</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -423,18 +460,21 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>London, England, Europe</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Data labeling</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -443,18 +483,21 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Frankfurt, Germany, Europe</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Data labeling</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -463,21 +506,24 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Eemshaven, Netherlands, Europe</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for image data</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Data labeling</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
-<li>Neural Architecture Search</li>
+<li>Neural Architecture Search on Agent Platform</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -486,17 +532,19 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Zürich, Switzerland, Europe</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -505,6 +553,10 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Milan, Italy, Europe</td>
 <td><ul>
+<li>Agent Platform Feature Store <sup><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#locations-footnote">1</a></sup></li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
@@ -512,9 +564,7 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <li>Custom model training</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -522,17 +572,18 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Paris, France, Europe</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -541,15 +592,18 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Turin, Italy, Europe</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
 <li>Model Registry</li>
-<li>Agent Platform Pipelines</li>
+<li>Ray on Agent Platform</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -558,14 +612,17 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Doha, Qatar, Middle East</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -574,14 +631,17 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Dammam, Saudi Arabia, Middle East</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -590,17 +650,19 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Tel Aviv, Israel, Middle East</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Model Registry</li>
-<li>Vector Search</li>
 <li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
+<li>Model Registry</li>
+<li>Ray on Agent Platform</li>
+<li>Vector Search</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -609,17 +671,19 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Montréal, Québec, North America</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -628,17 +692,19 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Toronto, Ontario, North America</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -647,17 +713,19 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Osasco, São Paulo, Brazil, South America</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -666,6 +734,9 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Santiago, Chile, South America</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
@@ -673,9 +744,7 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <li>Custom model training</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -683,21 +752,24 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Council Bluffs, Iowa, North America</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for image data</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Data labeling</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
-<li>Neural Architecture Search</li>
+<li>Neural Architecture Search on Agent Platform</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -706,18 +778,21 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Moncks Corner, South Carolina, North America</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
-<li>Neural Architecture Search</li>
+<li>Neural Architecture Search on Agent Platform</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -726,18 +801,22 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Ashburn, Virginia, North America</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
-<li>Neural Architecture Search</li>
+<li>Neural Architecture Search on Agent Platform</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -746,13 +825,16 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Columbus, Ohio, North America</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
 <li>Model Registry</li>
-<li>Agent Platform Pipelines</li>
+<li>Ray on Agent Platform</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -761,17 +843,20 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Dallas, Texas, North America</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Model Registry</li>
-<li>Vector Search</li>
 <li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
+<li>Model Registry</li>
+<li>Ray on Agent Platform</li>
+<li>Vector Search</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -780,18 +865,22 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>The Dalles, Oregon, North America</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
+<li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
-<li>Neural Architecture Search</li>
+<li>Neural Architecture Search on Agent Platform</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -800,17 +889,20 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Los Angeles, California, North America</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -819,18 +911,21 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Salt Lake City, Utah, North America</td>
 <td><ul>
+<li>Agent Platform Feature Store</li>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
@@ -839,24 +934,26 @@ Africa Asia Pacific Europe Middle East North America South America AutoML for im
 </td>
 <td>Las Vegas, Nevada, North America</td>
 <td><ul>
+<li>Agent Platform ML Metadata</li>
+<li>Agent Platform Pipelines</li>
+<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini Enterprise Agent Platform Experiments</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
+<li>Ray on Agent Platform</li>
 <li>Vector Search</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
-<li>Agent Platform Pipelines</li>
 <li>Vertex AI TensorBoard</li>
-<li>Agent Platform Vizier</li>
 <li>Vertex Explainable AI</li>
 </ul></td>
 </tr>
 </tbody>
 </table>
 
-\* Cells marked with asterisks represent regions where the service is available through the Agent Platform API but not in the Google Cloud console.
+1.  <span id="locations-footnote">The service is available through the Agent Platform API but not in the Google Cloud console.</span>
 
 ### Agent Platform Workbench locations
 
@@ -864,43 +961,42 @@ Agent Platform Workbench instances are available in the following zones.
 
 Asia Pacific Europe Middle East North America South America
 
-| Region                                                                                                                                                                                                                                                                                                                        | Location                                     | Zones                                                                               |
-|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------|-------------------------------------------------------------------------------------|
-| `asia-east1` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                       | Changhua County, Taiwan, Asia Pacific        | `asia-east1-a` `asia-east1-b` `asia-east1-c`                                        |
-| `asia-east2`                                                                                                                                                                                                                                                                                                                  | Hong Kong, Asia Pacific                      | `asia-east2-a` `asia-east2-b` `asia-east2-c`                                        |
-| `asia-northeast1`                                                                                                                                                                                                                                                                                                             | Tokyo, Japan, Asia Pacific                   | `asia-northeast1-a` `asia-northeast1-b` `asia-northeast1-c`                         |
-| `asia-northeast3`                                                                                                                                                                                                                                                                                                             | Seoul, South Korea, Asia Pacific             | `asia-northeast3-a` `asia-northeast3-b` `asia-northeast3-c`                         |
-| `asia-south1`                                                                                                                                                                                                                                                                                                                 | Mumbai, India, Asia Pacific                  | `asia-south1-a` `asia-south1-b` `asia-south1-c`                                     |
-| `asia-south2`                                                                                                                                                                                                                                                                                                                 | Delhi, India, Asia Pacific                   | `asia-south2-a` `asia-south2-b` `asia-south2-c`                                     |
-| `asia-southeast1`                                                                                                                                                                                                                                                                                                             | Jurong West, Singapore, Asia Pacific         | `asia-southeast1-a` `asia-southeast1-b` `asia-southeast1-c`                         |
-| `asia-southeast2` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                  | Jakarta, Indonesia, Asia Pacific             | `asia-southeast2-a` `asia-southeast2-b` `asia-southeast2-c`                         |
-| `australia-southeast1`                                                                                                                                                                                                                                                                                                        | Sydney, Australia, Asia Pacific              | `australia-southeast1-a` `australia-southeast1-b` `australia-southeast1-c`          |
-| `europe-central2` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote) ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)         | Warsaw, Poland, Europe                       | `europe-central2-a` `europe-central2-b` `europe-central2-c`                         |
-| `europe-west1` ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)                                                                                                                                       | St. Ghislain, Belgium, Europe                | `europe-west1-b` `europe-west1-c` `europe-west1-d`                                  |
-| `europe-west2` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote) ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)            | London, England, Europe                      | `europe-west2-a` `europe-west2-b` `europe-west2-c`                                  |
-| `europe-west3` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                     | Frankfurt, Germany, Europe                   | `europe-west3-a` `europe-west3-b` `europe-west3-c`                                  |
-| `europe-west4` [†](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-second-footnote) ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)      | Eemshaven, Netherlands, Europe               | `europe-west4-a` `europe-west4-b` `europe-west4-c`                                  |
-| `europe-west6` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote) ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)            | Zürich, Switzerland, Europe                  | `europe-west6-a` `europe-west6-b` `europe-west6-c`                                  |
-| `europe-west12` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                    | Turin, Italy, Europe                         | `europe-west12-a` `europe-west12-b` `europe-west12-c`                               |
-| `me-central1` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                      | Doha, Qatar, Middle East                     | `me-central1-a` `me-central1-b` `me-central1-c`                                     |
-| `me-central2` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                      | Dammam, Saudi Arabia, Middle East            | `me-central2-a` `me-central2-b` `me-central2-c`                                     |
-| `me-west1` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                         | Tel Aviv, Israel, Middle East                | `me-west1-a` `me-west1-b` `me-west1-c`                                              |
-| `northamerica-northeast1` ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)                                                                                                                            | Montréal, Québec, North America              | `northamerica-northeast1-a` `northamerica-northeast1-b` `northamerica-northeast1-c` |
-| `northamerica-northeast2` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote) ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker) | Toronto, Ontario, North America              | `northamerica-northeast2-a` `northamerica-northeast2-b` `northamerica-northeast2-c` |
-| `southamerica-east1` ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)                                                                                                                                 | Osasco, São Paulo, Brazil, South America     | `southamerica-east1-a` `southamerica-east1-b` `southamerica-east1-c`                |
-| `us-central1` ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)                                                                                                                                        | Council Bluffs, Iowa, North America          | `us-central1-a` `us-central1-b` `us-central1-c`                                     |
-| `us-east1` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                         | Moncks Corner, South Carolina, North America | `us-east1-b` `us-east1-c` `us-east1-d`                                              |
-| `us-east4` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                         | Ashburn, Virginia, North America             | `us-east4-a` `us-east4-b` `us-east4-c`                                              |
-| `us-east5` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                         | Columbus, Ohio, North America                | `us-east5-a` `us-east5-b` `us-east5-c`                                              |
-| `us-south1` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote) ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)               | Dallas, Texas, North America                 | `us-south1-a` `us-south1-b` `us-south1-c`                                           |
-| `us-west1` ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)                                                                                                                                           | The Dalles, Oregon, North America            | `us-west1-a` `us-west1-b` `us-west1-c`                                              |
-| `us-west2` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                         | Los Angeles, California, North America       | `us-west2-a` `us-west2-b` `us-west2-c`                                              |
-| `us-west3` [\*](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote)                                                                                                                                                                                         | Salt Lake City, Utah, North America          | `us-west3-a` `us-west3-b` `us-west3-c`                                              |
-| `us-west4`                                                                                                                                                                                                                                                                                                                    | Las Vegas, Nevada, North America             | `us-west4-a` `us-west4-b` `us-west4-c`                                              |
+| Region                                                                                                                                                                                                                                                                                                                                    | Location                                     | Zones                                                                               |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------|-------------------------------------------------------------------------------------|
+| `asia-east1` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                       | Changhua County, Taiwan, Asia Pacific        | `asia-east1-a` `asia-east1-b` `asia-east1-c`                                        |
+| `asia-east2`                                                                                                                                                                                                                                                                                                                              | Hong Kong, Asia Pacific                      | `asia-east2-a` `asia-east2-b` `asia-east2-c`                                        |
+| `asia-northeast1`                                                                                                                                                                                                                                                                                                                         | Tokyo, Japan, Asia Pacific                   | `asia-northeast1-a` `asia-northeast1-b` `asia-northeast1-c`                         |
+| `asia-northeast3`                                                                                                                                                                                                                                                                                                                         | Seoul, South Korea, Asia Pacific             | `asia-northeast3-a` `asia-northeast3-b` `asia-northeast3-c`                         |
+| `asia-south1`                                                                                                                                                                                                                                                                                                                             | Mumbai, India, Asia Pacific                  | `asia-south1-a` `asia-south1-b` `asia-south1-c`                                     |
+| `asia-south2`                                                                                                                                                                                                                                                                                                                             | Delhi, India, Asia Pacific                   | `asia-south2-a` `asia-south2-b` `asia-south2-c`                                     |
+| `asia-southeast1`                                                                                                                                                                                                                                                                                                                         | Jurong West, Singapore, Asia Pacific         | `asia-southeast1-a` `asia-southeast1-b` `asia-southeast1-c`                         |
+| `asia-southeast2` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                  | Jakarta, Indonesia, Asia Pacific             | `asia-southeast2-a` `asia-southeast2-b` `asia-southeast2-c`                         |
+| `australia-southeast1`                                                                                                                                                                                                                                                                                                                    | Sydney, Australia, Asia Pacific              | `australia-southeast1-a` `australia-southeast1-b` `australia-southeast1-c`          |
+| `europe-central2` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup> ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)         | Warsaw, Poland, Europe                       | `europe-central2-a` `europe-central2-b` `europe-central2-c`                         |
+| `europe-west1` ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)                                                                                                                                                   | St. Ghislain, Belgium, Europe                | `europe-west1-b` `europe-west1-c` `europe-west1-d`                                  |
+| `europe-west2` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup> ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)            | London, England, Europe                      | `europe-west2-a` `europe-west2-b` `europe-west2-c`                                  |
+| `europe-west3` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                     | Frankfurt, Germany, Europe                   | `europe-west3-a` `europe-west3-b` `europe-west3-c`                                  |
+| `europe-west4` <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-2)</sup> ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)            | Eemshaven, Netherlands, Europe               | `europe-west4-a` `europe-west4-b` `europe-west4-c`                                  |
+| `europe-west6` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup> ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)            | Zürich, Switzerland, Europe                  | `europe-west6-a` `europe-west6-b` `europe-west6-c`                                  |
+| `europe-west12` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                    | Turin, Italy, Europe                         | `europe-west12-a` `europe-west12-b` `europe-west12-c`                               |
+| `me-central1` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                      | Doha, Qatar, Middle East                     | `me-central1-a` `me-central1-b` `me-central1-c`                                     |
+| `me-central2` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                      | Dammam, Saudi Arabia, Middle East            | `me-central2-a` `me-central2-b` `me-central2-c`                                     |
+| `me-west1` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                         | Tel Aviv, Israel, Middle East                | `me-west1-a` `me-west1-b` `me-west1-c`                                              |
+| `northamerica-northeast1` ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)                                                                                                                                        | Montréal, Québec, North America              | `northamerica-northeast1-a` `northamerica-northeast1-b` `northamerica-northeast1-c` |
+| `northamerica-northeast2` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup> ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker) | Toronto, Ontario, North America              | `northamerica-northeast2-a` `northamerica-northeast2-b` `northamerica-northeast2-c` |
+| `southamerica-east1` ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)                                                                                                                                             | Osasco, São Paulo, Brazil, South America     | `southamerica-east1-a` `southamerica-east1-b` `southamerica-east1-c`                |
+| `us-central1` ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)                                                                                                                                                    | Council Bluffs, Iowa, North America          | `us-central1-a` `us-central1-b` `us-central1-c`                                     |
+| `us-east1` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                         | Moncks Corner, South Carolina, North America | `us-east1-b` `us-east1-c` `us-east1-d`                                              |
+| `us-east4` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                         | Ashburn, Virginia, North America             | `us-east4-a` `us-east4-b` `us-east4-c`                                              |
+| `us-east5` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                         | Columbus, Ohio, North America                | `us-east5-a` `us-east5-b` `us-east5-c`                                              |
+| `us-south1` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup> ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)               | Dallas, Texas, North America                 | `us-south1-a` `us-south1-b` `us-south1-c`                                           |
+| `us-west1` ![leaf icon](https://cloud.google.com/sustainability/region-carbon/gleaf.svg) [Low CO <sub>2</sub>](https://cloud.google.com/sustainability/region-carbon#region-picker)                                                                                                                                                       | The Dalles, Oregon, North America            | `us-west1-a` `us-west1-b` `us-west1-c`                                              |
+| `us-west2` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                         | Los Angeles, California, North America       | `us-west2-a` `us-west2-b` `us-west2-c`                                              |
+| `us-west3` <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#instances-footnote-1)</sup>                                                                                                                                                                                         | Salt Lake City, Utah, North America          | `us-west3-a` `us-west3-b` `us-west3-c`                                              |
+| `us-west4`                                                                                                                                                                                                                                                                                                                                | Las Vegas, Nevada, North America             | `us-west4-a` `us-west4-b` `us-west4-c`                                              |
 
-\* Regions marked with asterisks don't support [running or scheduling notebooks by using the Agent Platform Workbench executor](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/schedule-notebook-run-quickstart) .
-
-† Regions marked with daggers don't support the ability to schedule a notebook run, but all other abilities of the Agent Platform Workbench executor are supported.
+1.  <span id="instances-footnote-1">This region doesn't support [running or scheduling notebooks by using the Agent Platform Workbench executor](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/schedule-notebook-run-quickstart) .</span>
+2.  <span id="instances-footnote-2">This region doesn't support the ability to schedule a notebook run, but all other abilities of the Agent Platform Workbench executor are supported.</span>
 
 ## Region considerations
 
@@ -918,45 +1014,43 @@ As a best practice, consider using only GPU accelerator types that are available
 
 Asia Pacific Europe North America South America A100 40GB A100 80GB B200 GB200 RTX PRO 6000 H100 H100 Mega H200 L4 P4 P100 T4 TPU v2 TPU v2 Pod TPU v3 TPU v3 Pod TPU v5e TPU v6e TPU7x V100
 
-| Region                    | Location                                     | Accelerators                                                                                                                                                                                                                                              |
-|---------------------------|----------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `asia-east1`              | Changhua County, Taiwan, Asia Pacific        | L4 <sup>†</sup> , P100, T4, TPU v2 <sup>\*</sup> , V100, H100 Mega <sup>\*</sup>                                                                                                                                                                          |
-| `asia-east2`              | Hong Kong, Asia Pacific                      | T4                                                                                                                                                                                                                                                        |
-| `asia-northeast1`         | Tokyo, Japan, Asia Pacific                   | A100 40GB <sup>†</sup> , H100, H100 Mega, B200 <sup>\*</sup> , L4 <sup>†</sup> , T4, TPU v6e                                                                                                                                                              |
-| `asia-northeast3`         | Seoul, South Korea, Asia Pacific             | A100 40GB, H100, L4, T4                                                                                                                                                                                                                                   |
-| `asia-south1`             | Mumbai, India, Asia Pacific                  | H100, L4, T4, H200                                                                                                                                                                                                                                        |
-| `asia-south2`             | Delhi, India, Asia Pacific                   | H200, RTX PRO 6000                                                                                                                                                                                                                                        |
-| `asia-southeast1`         | Jurong West, Singapore, Asia Pacific         | A100 40GB, A100 80GB, B200, H100, H100 Mega, L4, P4, T4, RTX PRO 6000                                                                                                                                                                                     |
-| `asia-southeast2`         | Jakarta, Indonesia, Asia Pacific             | T4                                                                                                                                                                                                                                                        |
-| `australia-southeast1`    | Sydney, Australia, Asia Pacific              | H100 Mega, P4, T4                                                                                                                                                                                                                                         |
-| `europe-central2`         | Warsaw, Poland, Europe                       | T4 <sup>†</sup>                                                                                                                                                                                                                                           |
-| `europe-north1`           | Hamina, Finland, Europe                      | H100 Mega <sup>\*</sup>                                                                                                                                                                                                                                   |
-| `europe-west1`            | St. Ghislain, Belgium, Europe                | H100 <sup>†</sup> , H100 Mega, H200, L4 <sup>†</sup> , P100, T4                                                                                                                                                                                           |
-| `europe-west2`            | London, England, Europe                      | H100 <sup>†</sup> , L4, T4                                                                                                                                                                                                                                |
-| `europe-west3`            | Frankfurt, Germany, Europe                   | H100, H100 Mega <sup>\*</sup> , L4 <sup>†</sup> , T4                                                                                                                                                                                                      |
-| `europe-west4`            | Eemshaven, Netherlands, Europe               | A100 40GB, A100 80GB, H100, H100 Mega, H200, B200 <sup>\*</sup> , L4, P4, T4, V100, P100 <sup>\*</sup> , RTX PRO 6000, TPU v2 <sup>\*</sup> , TPU v2 Pod <sup>\*</sup> , TPU v3 <sup>\*</sup> , TPU v3 Pod <sup>\*</sup> , TPU v5e <sup>†</sup> , TPU v6e |
-| `europe-west6`            | Zurich, Switzerland, Europe                  | L4 <sup>†</sup>                                                                                                                                                                                                                                           |
-| `me-central2`             | Dammam, Saudi Arabia, Middle East            | L4                                                                                                                                                                                                                                                        |
-| `me-west1`                | Tel Aviv, Israel, Middle East                | A100 40GB, A100 80GB <sup>†</sup> , T4 <sup>†</sup>                                                                                                                                                                                                       |
-| `northamerica-northeast1` | Montréal, Québec, North America              | P4, T4                                                                                                                                                                                                                                                    |
-| `northamerica-northeast2` | Toronto, Ontario, North America              | H100, L4                                                                                                                                                                                                                                                  |
-| `southamerica-east1`      | Osasco, São Paulo, Brazil, South America     | T4                                                                                                                                                                                                                                                        |
-| `southamerica-west1`      | Osasco, São Paulo, Brazil, South America     | T4 <sup>†</sup> ,TPU v6e <sup>\*</sup>                                                                                                                                                                                                                    |
-| `us-central1`             | Council Bluffs, Iowa, North America          | A100 40GB, A100 80GB, B200, H100, H100 Mega, GB200, H200, L4, P4, P100, T4, RTX PRO 6000, TPU v2 <sup>\*</sup> , TPU v2 Pod <sup>\*</sup> , TPU v3 <sup>\*</sup> , TPU v5e <sup>\*</sup> , TPU v6e, TPU7x, V100                                           |
-| `us-east1`                | Moncks Corner, South Carolina, North America | A100 40GB <sup>\*</sup> , B200 <sup>\*</sup> , L4, P100, T4, RTX PRO 6000, TPU v5e <sup>\*</sup> , TPU v6e <sup>+</sup> , V100                                                                                                                            |
-| `us-east4`                | Ashburn, Virginia, North America             | A100 80GB, H100, H100 Mega, H200, B200 <sup>\*</sup> , GB200 <sup>\*</sup> , L4, P4, T4, RTX PRO 6000                                                                                                                                                     |
-| `us-east5`                | Columbus, Ohio, North America                | A100 80GB, H100, H100 Mega, H200 <sup>\*</sup> , TPU v6e                                                                                                                                                                                                  |
-| `us-south1`               | Dallas, Texas, North America                 | TPU v5e <sup>†</sup> , TPU v6e <sup>\*</sup> , B200 <sup>\*</sup> , H200                                                                                                                                                                                  |
-| `us-west1`                | The Dalles, Oregon, North America            | H100 Mega, H200, L4, P100, T4, H100, TPU v5e, V100                                                                                                                                                                                                        |
-| `us-west2`                | Los Angeles, California, North America       | P4, T4, B200                                                                                                                                                                                                                                              |
-| `us-west3`                | Salt Lake City, Utah, North America          | A100 40GB, B200 <sup>\*</sup>                                                                                                                                                                                                                             |
-| `us-west4`                | Las Vegas, Nevada, North America             | A100 40GB <sup>\*</sup> , H100, H100 Mega, L4 <sup>†</sup> , T4, TPU v5e                                                                                                                                                                                  |
+| Region                    | Location                                     | Accelerators                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+|---------------------------|----------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `asia-east1`              | Changhua County, Taiwan, Asia Pacific        | L4 <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> , P100, T4, TPU v2 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , V100, H100 Mega <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `asia-east2`              | Hong Kong, Asia Pacific                      | T4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `asia-northeast1`         | Tokyo, Japan, Asia Pacific                   | A100 40GB <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> , H100, H100 Mega, B200 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , L4 <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> , T4, TPU v6e                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `asia-northeast3`         | Seoul, South Korea, Asia Pacific             | A100 40GB, H100, L4, T4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `asia-south1`             | Mumbai, India, Asia Pacific                  | H100, L4, T4, H200                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `asia-south2`             | Delhi, India, Asia Pacific                   | H200, RTX PRO 6000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `asia-southeast1`         | Jurong West, Singapore, Asia Pacific         | A100 40GB, A100 80GB, B200, H100, H100 Mega, L4, P4, T4, RTX PRO 6000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `asia-southeast2`         | Jakarta, Indonesia, Asia Pacific             | T4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `australia-southeast1`    | Sydney, Australia, Asia Pacific              | H100 Mega, P4, T4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `europe-central2`         | Warsaw, Poland, Europe                       | T4 <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `europe-north1`           | Hamina, Finland, Europe                      | H100 Mega <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `europe-west1`            | St. Ghislain, Belgium, Europe                | H100 <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> , H100 Mega, H200, L4 <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> , P100, T4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `europe-west2`            | London, England, Europe                      | H100 <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> , L4, T4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `europe-west3`            | Frankfurt, Germany, Europe                   | H100, H100 Mega <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , L4 <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> , T4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `europe-west4`            | Eemshaven, Netherlands, Europe               | A100 40GB, A100 80GB, H100, H100 Mega, H200, B200 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , L4, P4, T4, V100, P100 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , RTX PRO 6000, TPU v2 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , TPU v2 Pod <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , TPU v3 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , TPU v3 Pod <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , TPU v5e <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> , TPU v6e |
+| `europe-west6`            | Zurich, Switzerland, Europe                  | L4 <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `me-central2`             | Dammam, Saudi Arabia, Middle East            | L4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `me-west1`                | Tel Aviv, Israel, Middle East                | A100 40GB, A100 80GB <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> , T4 <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `northamerica-northeast1` | Montréal, Québec, North America              | P4, T4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `northamerica-northeast2` | Toronto, Ontario, North America              | H100, L4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `southamerica-east1`      | Osasco, São Paulo, Brazil, South America     | T4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `southamerica-west1`      | Osasco, São Paulo, Brazil, South America     | T4 <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> ,TPU v6e <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `us-central1`             | Council Bluffs, Iowa, North America          | A100 40GB, A100 80GB, B200, H100, H100 Mega, GB200, H200, L4, P4, P100, T4, RTX PRO 6000, TPU v2 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , TPU v2 Pod <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , TPU v3 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , TPU v5e <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , TPU v6e, TPU7x, V100                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `us-east1`                | Moncks Corner, South Carolina, North America | A100 40GB <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , B200 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , L4, P100, T4, RTX PRO 6000, TPU v5e <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , TPU v6e <sup>[3](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-3)</sup> , V100                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `us-east4`                | Ashburn, Virginia, North America             | A100 80GB, H100, H100 Mega, H200, B200 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , GB200 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , L4, P4, T4, RTX PRO 6000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `us-east5`                | Columbus, Ohio, North America                | A100 80GB, H100, H100 Mega, H200 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , TPU v6e                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `us-south1`               | Dallas, Texas, North America                 | TPU v5e <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> , TPU v6e <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , B200 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , H200                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `us-west1`                | The Dalles, Oregon, North America            | H100 Mega, H200, L4, P100, T4, H100, TPU v5e, V100                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `us-west2`                | Los Angeles, California, North America       | P4, T4, B200                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `us-west3`                | Salt Lake City, Utah, North America          | A100 40GB, B200 <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `us-west4`                | Las Vegas, Nevada, North America             | A100 40GB <sup>[2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-2)</sup> , H100, H100 Mega, L4 <sup>[1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators-footnote-1)</sup> , T4, TPU v5e                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
-<sup>\*</sup> The specified accelerator isn't available for [serving batch or online inferences](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute) .
-
-<sup>+</sup> The specified accelerator is available on an allowlist-only basis for [serving batch or online inferences](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute) .
-
-<sup>†</sup> The specified accelerator isn't available for [training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/configure-compute) .
+1.  <span id="accelerators-footnote-1">The specified accelerator isn't available for [training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/configure-compute) .</span>
+2.  <span id="accelerators-footnote-2">The specified accelerator isn't available for [serving batch or online inferences](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute) .</span>
+3.  <span id="accelerators-footnote-3">The specified accelerator is available on an allowlist-only basis for [serving batch or online inferences](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute) .</span>
 
 If your job uses multiple types of GPUs, they must all be available in a single zone in your region. For example, you can't run a job in `australia-southeast1` using NVIDIA Tesla P4 GPUs, NVIDIA Tesla T4 GPUs, and NVIDIA Tesla P100 GPUs. While all of these GPUs are available for jobs in `australia-southeast1` , no single zone in that region provides all three types of GPU. To learn more about the zone availability of GPUs, see [GPU locations](https://docs.cloud.google.com/compute/docs/regions-zones/gpu-regions-zones) .
 

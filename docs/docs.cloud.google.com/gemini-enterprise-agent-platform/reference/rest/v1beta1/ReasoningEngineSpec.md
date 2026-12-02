@@ -24,7 +24,7 @@ Optional. Declarations for object class methods in OpenAPI specification format.
 
 `agentFramework` `string`
 
-Optional. The OSS agent framework used to develop the agent. Currently supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-index", "custom".
+Optional. The OSS agent framework used to develop the agent. Currently supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-index", "custom", "claude-sdk", "openai-sdk".
 
 `identityType` `enum ( `[`IdentityType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ReasoningEngineSpec#IdentityType)` )`
 
@@ -417,6 +417,8 @@ Optional. Resource limits for each container. Only 'cpu' and 'memory' keys are s
 
 Optional. Specifies the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings.
 
+Pass an empty message ( `{}` ) to use the default keep-alive probe ( `maxSeconds = 3600` ), which is supported for `AdkApp` ( `agentFramework = "google-adk"` ) deployments. Custom `httpGet` and `maxSeconds` settings are only supported when deploying via `ContainerSpec` or `SourceCodeSpec.ImageSpec` .
+
 `minInstances` `integer`
 
 Optional. The minimum number of application instances that will be kept running at all times. Defaults to 1. Range: \[0, 75\].
@@ -591,6 +593,8 @@ Format: `projects/{project}/locations/{location}/agentGateways/{agentGateway}`
 
 Represents the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings.
 
+For `ContainerSpec` or Dockerfile ( `SourceCodeSpec.ImageSpec` ) deployments, specify `httpGet` (and optionally `maxSeconds` , which defaults to 900 seconds). For managed `AdkApp` ( `agentFramework = "google-adk"` ) deployments (or `SourceCodeSpec.ImageSpec` deployments running `AdkApp` ), pass an empty `KeepAliveProbe` ( `{}` ) to enable the default keep-alive probe with `maxSeconds = 3600` (other managed frameworks do not support the default probe).
+
 Fields
 
 `httpGet` `object ( `[`HttpGet`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ReasoningEngineSpec#HttpGet)` )`
@@ -599,7 +603,7 @@ Optional. Specifies the HTTP GET configuration for the probe.
 
 `maxSeconds` `integer`
 
-Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe. Can be a maximum of 3600 seconds (1 hour).
+Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe after the last request completes. Can be between 900 and 3600 seconds (15 minutes to 1 hour). Defaults to 900 seconds when `httpGet` is specified, or 3600 seconds when an empty `KeepAliveProbe` ( `{}` ) is used.
 
 **JSON representation**
 

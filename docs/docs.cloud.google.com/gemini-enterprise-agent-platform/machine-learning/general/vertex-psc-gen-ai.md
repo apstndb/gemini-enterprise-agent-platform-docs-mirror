@@ -53,7 +53,7 @@ When you finish the tasks that are described in this document, you can avoid con
     - **Select a project** : Selecting a project doesn't require a specific IAM role—you can select any project that you've been granted a role on.
     - **Create a project** : To create a project, you need the Project Creator role ( `roles/resourcemanager.projectCreator` ), which contains the `resourcemanager.projects.create` permission. [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-3.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+3.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 4.  If you aren't the project owner, the project owner must grant you the `roles/resourcemanager.projectIamAdmin` IAM role. You need to have this role in order to grant IAM roles and permissions to yourself and to service accounts.
 
