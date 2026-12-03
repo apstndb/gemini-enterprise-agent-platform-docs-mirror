@@ -77,9 +77,7 @@ Before you configure Agent Gateway for governed agent outbound access, complete 
     - `KSA_NAME` : the name of the Kubernetes service account.
     - `NAMESPACE` : the namespace for the service account.
     - `AGENT_NAME` : the name of the agent deployment.
-    - `AGENT_IMAGE` : the container image for the agent.
-    - `CONTAINER_NAME` : the name of the agent container.
-    - `ORG_ID` : the ID of your Google Cloud organization.
+    - `TRUST_DOMAIN` : the trust domain for your resource hierarchy. For projects in an organization, use `agents.global.org- `` ORGANIZATION_ID `` .system.id.goog` . For projects without an organization, use `agents.global.proj- `` PROJECT_NUMBER `` .system.id.goog` .
 
     > **Note:** If your agent application code needs to call Google Cloud APIs directly by using bound tokens from the metadata server, or perform direct Agent-to-Agent (A2A) mTLS authentication, you must also add the `iam.gke.io/inject-podcertificates: "true"` annotation to your Pod template.
 
@@ -196,7 +194,7 @@ To enforce your security policies and perform the TLS inspection required for Ag
 
     Replace the following:
 
-    - `PROJECT_NUMBER` : your project number. `PROJECT_NUMBER` with your project number.
+    - `PROJECT_NUMBER` : your project number.
     - `REGION` : the region for the CA pool.
     - `CA_POOL_NAME` : the name of the CA pool.
 
@@ -348,10 +346,11 @@ To enforce your security policies and perform the TLS inspection required for Ag
 
     Replace the following:
 
-    - `IP_ADDRESS` : an IP address for the proxy.
-    - `CERTIFICATE_NAME` : the name of the Certificate Manager certificate you created earlier (for example, `swp-cert` ).
-    - `NETWORK` : the name of the VPC network.
-    - `SUBNETWORK` : the name of the subnetwork.
+    - `SWP_NAME` : a name for your Secure Web Proxy.
+    - `IP_ADDRESS` : an unused internal IPv4 address from the primary IP range of `SUBNETWORK` . Alternatively, omit the `addresses` field to let Secure Web Proxy automatically allocate an unused IP address from `SUBNETWORK` .
+    - `CERTIFICATE_NAME` : the name of the Certificate Manager certificate that you created earlier (for example, `swp-cert` ).
+    - `NETWORK` : the name of the VPC network where your GKE cluster and proxy-only subnet reside (for example, `default` ).
+    - `SUBNETWORK` : the name of the standard ( `PRIVATE` ) VPC subnetwork in `REGION` from which Secure Web Proxy allocates its proxy IP address (for example, `default` ). Don't specify the `REGIONAL_MANAGED_PROXY` proxy-only subnetwork here; Secure Web Proxy discovers the proxy-only subnetwork in `REGION` automatically.
     - `EXPLICIT_ROUTING_MODE` : the routing mode. For Agent Gateway, this must be `EXPLICIT_ROUTING_MODE` .
     - `SERVER_TLS_POLICY_NAME` : the name of your Server TLS policy.
 
@@ -653,9 +652,18 @@ To authorize your outbound requests by using IAP, bind the extension to your Gat
 3.  To verify your IAP response, run the following test commands:
 
     ```
-    echo -n "no identity -> example.com: "; kubectl exec -n NAMESPACE deploy/plain-client -- curl -s -o /tmp/b -w "%{http_code} " --cacert /tmp/swp-ca.pem https://example.com/; kubectl exec -n NAMESPACE deploy/plain-client -- head -c 120 /tmp/b; echo
-    echo -n "agent       -> example.com: "; kubectl exec -n NAMESPACE deploy/test-agent -- curl -s -o /tmp/b -w "%{http_code} " --cacert /tmp/swp-ca.pem https://example.com/; kubectl exec -n NAMESPACE deploy/test-agent -- head -c 120 /tmp/b; echo
-    echo -n "agent       -> www.google.com (no IAP match): "; kubectl exec -n NAMESPACE deploy/test-agent -- curl -s -o /dev/null -w "%{http_code}\n" --cacert /tmp/swp-ca.pem https://www.google.com/
+    echo -n "no identity -> example.com: "
+    kubectl exec -n NAMESPACE deploy/plain-client -- curl -s -o /tmp/b -w "%{http_code} " --cacert /tmp/swp-ca.pem "https://example.com/"
+    kubectl exec -n NAMESPACE deploy/plain-client -- head -c 120 /tmp/b
+    echo
+
+    echo -n "agent       -> example.com: "
+    kubectl exec -n NAMESPACE deploy/test-agent -- curl -s -o /tmp/b -w "%{http_code} " --cacert /tmp/swp-ca.pem "https://example.com/"
+    kubectl exec -n NAMESPACE deploy/test-agent -- head -c 120 /tmp/b
+    echo
+
+    echo -n "agent       -> www.google.com (no IAP match): "
+    kubectl exec -n NAMESPACE deploy/test-agent -- curl -s -o /dev/null -w "%{http_code}\n" --cacert /tmp/swp-ca.pem "https://www.google.com/"
     ```
 
     Expected output:

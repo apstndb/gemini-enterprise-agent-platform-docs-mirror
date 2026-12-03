@@ -249,7 +249,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/g
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/manage-agent-gateways	2026-11-18T23:03:47Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/monitor-agent-gateway	2026-11-12T00:21:00Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway	2026-12-01T16:54:43Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress	2026-12-01T05:16:51Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-egress	2026-12-02T19:54:30Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-gke-ingress	2026-12-01T05:16:51Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity	2026-11-20T23:48:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/identity-delegation-architecture	2026-11-17T00:01:36Z
@@ -744,7 +744,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-ca
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/control-model-access	2026-11-17T22:57:18Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/cookbook	2026-10-22T21:46:17Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deferred-tier	2026-11-20T23:29:05Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/consumption-options	2026-11-17T04:35:39Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/consumption-options	2026-12-02T22:42:53Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/error-code-429	2026-11-02T17:22:54Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/overview	2026-11-17T22:19:54Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/open-models	2026-10-01T19:22:57Z
@@ -880,7 +880,9 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/music/musi
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/music/overview	2026-11-12T17:42:27Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/networking	2026-09-25T21:40:11Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphafold-3	2026-10-26T23:11:41Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome	2026-11-17T17:42:03Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome	2026-12-02T21:27:31Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-maas	2026-12-02T21:27:31Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-self-deployed	2026-12-02T21:27:31Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/choose-serving-option	2026-10-22T21:38:07Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm	2026-11-12T17:42:33Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-model-garden	2026-11-13T19:30:55Z
@@ -956,7 +958,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-mo
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/openai/gpt-6-luna	2026-11-17T00:01:36Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/openai/responses	2026-11-09T21:46:00Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models	2026-11-24T22:10:29Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo	2026-11-23T19:10:39Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo	2026-12-02T22:42:53Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompt-sharing	2026-11-12T17:42:27Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/adjust-parameter-values	2026-10-01T19:22:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/ai-powered-prompt-writing	2026-11-03T21:11:37Z
@@ -999,7 +1001,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overv
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls	2026-11-23T19:10:39Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/side-by-side-eval	2026-11-12T17:42:21Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/speech/speech-to-text	2026-10-01T19:22:57Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/standard-paygo	2026-11-23T19:10:39Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/standard-paygo	2026-12-02T22:42:53Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start	2026-12-01T06:32:11Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/api-keys	2026-11-07T05:21:10Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/express-mode-api-quickstart	2026-11-17T00:01:36Z
@@ -1373,7 +1375,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Sh
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Color	2026-06-09T17:57:34Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ConfusionMatrix	2026-06-09T17:56:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ContainerSpec	2026-06-09T17:57:11Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Content	2026-11-16T17:38:26Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Content	2026-12-02T17:02:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CustomJobMetadata	2026-06-09T17:57:11Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CustomJobSpec	2026-09-02T20:34:10Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CustomTask	2026-06-09T17:57:02Z
@@ -1389,7 +1391,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Sh
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ForecastingEvaluationMetrics	2026-06-09T17:56:36Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/FunctionCallingConfig	2026-06-09T17:56:36Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/FunctionDeclaration	2026-06-09T17:57:29Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample	2026-11-16T17:38:26Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample	2026-12-02T17:02:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiRequestReadConfig	2026-09-01T18:06:28Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeneralTextGenerationEvaluationMetrics	2026-06-09T17:57:15Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GenerateVideoResponse	2026-09-01T18:06:28Z
@@ -1427,7 +1429,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Sh
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ListOperationsResponse	2026-09-01T18:06:28Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/MaskMode	2026-07-22T17:38:06Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/MeasurementSelectionType	2026-06-09T17:56:26Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/MediaProcessing	2026-09-03T16:04:13Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/MediaProcessing	2026-12-02T17:02:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/MediaResolution	2026-06-09T17:56:17Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/MimeType	2026-07-15T04:32:36Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Modality	2026-06-09T17:57:11Z
@@ -1483,6 +1485,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Sh
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TimeSegment	2026-06-09T17:56:58Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TimeSeriesDatasetMetadata	2026-09-01T18:06:28Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TimeSeriesForecastingPredictionResult	2026-06-09T17:56:22Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ToolType	2026-12-02T17:02:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TrackMetrics	2026-06-09T17:56:26Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Type	2026-06-09T17:57:02Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoActionMetrics	2026-06-09T17:56:32Z
@@ -1705,7 +1708,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs/delete	2026-10-22T16:02:37Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs/get	2026-10-22T16:02:42Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs/list	2026-10-22T16:02:32Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents	2026-11-03T20:07:38Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents	2026-12-02T17:02:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents/create	2026-10-22T16:02:42Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents/delete	2026-10-22T16:02:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents/get	2026-10-22T16:02:47Z
@@ -3060,14 +3063,14 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/clo
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/genai.vertex.v1	2026-11-13T21:15:42Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/genai.vertex.v1beta1	2026-12-01T21:37:31Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.api	2026-06-09T17:57:34Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1	2026-11-19T19:06:59Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1	2026-12-02T17:02:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1/schema	2026-06-09T17:57:11Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1/schema/modelevaluation.metrics	2026-06-09T17:56:22Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1/schema/predict.instance	2026-07-22T17:38:06Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1/schema/predict.params	2026-07-22T17:38:06Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1/schema/predict.prediction	2026-07-22T17:38:06Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1/schema/trainingjob.definition	2026-06-09T17:56:22Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1beta1	2026-11-19T19:06:59Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1beta1	2026-12-02T17:02:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1beta1/schema	2026-06-09T17:56:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1beta1/schema/modelevaluation.metrics	2026-06-09T17:56:58Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1beta1/schema/predict.instance	2026-07-22T17:38:06Z
@@ -3088,7 +3091,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-l
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-quotas	2026-12-01T06:33:31Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-support	2026-10-01T19:23:03Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/billing-questions	2026-10-01T19:22:51Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency	2026-11-24T22:10:29Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency	2026-12-02T22:42:53Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/glossary	2026-10-01T19:22:34Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations	2026-11-24T22:10:29Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/supported-capabilities	2026-12-01T23:39:17Z
@@ -3149,8 +3152,8 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/ma
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api	2026-11-12T17:42:15Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting	2026-11-25T00:41:34Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/agent-creation	2026-10-01T19:23:03Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/agent-deployment	2026-11-25T00:41:34Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/agent-usage	2026-11-23T23:05:13Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/agent-deployment	2026-12-02T17:18:53Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/agent-usage	2026-12-02T17:18:53Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/code-execution	2026-11-03T17:41:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/managing-deployed-agents	2026-10-02T06:03:34Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/memory-bank	2026-10-01T19:23:03Z

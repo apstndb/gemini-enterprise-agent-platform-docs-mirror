@@ -106,6 +106,21 @@ Your agent identity [service account](https://docs.cloud.google.com/gemini-enter
 
 Make sure your service account has the proper Identity and Access Management (IAM) permissions listed in the error message. An example of an IAM permission you might be missing is `aiplatform.endpoints.predict` . See [Set up the identity and permissions for your agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#identity-and-permissions) for more information.
 
+### External Google Cloud services and tools permissions
+
+**Issue** :
+
+Your agent fails with a `403` , `PERMISSION_DENIED` error during container startup or when answering a query while calling another Google Cloud service or tool (such as Application Integration, Integration Connectors, BigQuery, or Cloud Storage).
+
+**Possible cause** :
+
+By default, your agent's runtime identity—whether it uses [Agent Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity) or the default AI Platform Reasoning Engine Service Agent—only has the default Agent Runtime permissions. It doesn't automatically include IAM roles for external Google Cloud services or toolsets (for example, ADK's `ApplicationIntegrationToolset` ). Tools that fetch connection metadata or schemas during initialization can fail with a `403` error at container startup before your agent serves traffic.
+
+**Recommended solution** :
+
+- Check your agent's logs in the Logs Explorer to find the missing permission or denied service call.
+- Grant the required IAM roles for that service to your agent's [Agent Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity) or dedicated [custom service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#custom-service-account) rather than granting broad roles to the shared default service agent. See [Set up the identity and permissions for your agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#identity-and-permissions) and the external service or tool's documentation for the exact roles needed.
+
 ## Request rejected before it reaches your agent
 
 If your request fails before Agent Runtime sends it to your agent, one of the following issues might be the cause:

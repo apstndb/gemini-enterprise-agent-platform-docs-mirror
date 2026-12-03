@@ -28,6 +28,13 @@ When you store data on Agent Platform (such as custom model weights or metadata)
 
   - **Operational efficiency (unified capacity)** : Multi-region endpoints eliminate regional resource siloes. Instead of purchasing and managing separate Provisioned Throughput allocations for individual regions (such as `us-central1` and `us-east4` ), you can deploy a single Provisioned Throughput commitment that covers your entire jurisdictional boundary (such as the United States).
 
+  - **Priority pay-as-you-go and Provisioned Throughput spillover** : When you send [Priority pay-as-you-go](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo) requests to a `us` or `eu` multi-region endpoint, ML processing stays within that endpoint's jurisdiction. This commitment also applies when:
+
+    - Requests are downgraded to Standard PayGo ( `ON_DEMAND` ) because spare priority capacity isn't available.
+    - Provisioned Throughput spillover traffic is sent with the `X-Vertex-AI-LLM-Shared-Request-Type: priority` header.
+
+    For a list of features that support regional and multi-region ML processing, see [Supported capabilities](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/supported-capabilities) .
+
   - **Compliance enablement** : Multi-region endpoints provide the data-in-use isolation controls required to help satisfy stringent regulatory frameworks. While multi-region endpoints serve as a foundational technical capability for complying with Department of Defense (DoD) Impact Level 5 (IL5) or International Traffic in Arms Regulations (ITAR) requirements, fully achieving compliance also requires broader customer-managed architecture, identity, and access controls.
 
     > **Important:** Models not explicitly listed as supporting US multi-regions don't meet DoD IL5 commitments. IL5 customers are responsible for restricting access to these models on Global endpoints by configuring [organizational policies](https://docs.cloud.google.com/docs/security/compliance/restrict-endpoint-usage) to block global endpoint traffic.

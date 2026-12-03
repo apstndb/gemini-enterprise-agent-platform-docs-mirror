@@ -1,22 +1,34 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome
-title: AlphaGenome
-description: Learn how to deploy and query AlphaGenome, a deep learning foundation model for predicting regulatory variant effects and genomic modalities on Gemini Enterprise Agent Platform.
+title: AlphaGenome 1
+description: Learn how to deploy and query AlphaGenome 1 and AlphaGenome 2, deep learning foundation models for predicting regulatory variant effects and genomic modalities on Gemini Enterprise Agent Platform.
 data_source: docs.cloud.google.com
 ---
 
-> **Important:** AlphaGenome is a research tool and is **not** intended or cleared for clinical diagnostic use.
+> **Important:** AlphaGenome 1 is a research tool and is **not** intended or cleared for clinical diagnostic use.
 
 [Video](https://www.youtube.com/watch?v=Xbvloe13nak) *Video runtime: 30 minutes*
 
-[AlphaGenome](https://doi.org/10.1038/s41586-025-10014-0) is a deep learning foundation model developed by Google DeepMind that predicts the functional regulatory effects of DNA sequences in the human genome. By analyzing DNA sequences up to 1 million base pairs (1 MB) at single-base resolution, the model predicts how genetic variations affect molecular and biological mechanisms across 11 genomic modalities: gene expression ( `RNA_SEQ` , `CAGE` , `PROCAP` ), chromatin accessibility ( `ATAC` , `DNASE` ), histone modifications and transcription factor binding ( `CHIP_HISTONE` , `CHIP_TF` ), RNA splicing ( `SPLICE_SITES` , `SPLICE_SITE_USAGE` , `SPLICE_JUNCTIONS` ), and 3D chromatin contact maps ( `CONTACT_MAPS` ).
+[AlphaGenome 1](https://doi.org/10.1038/s41586-025-10014-0) is a deep learning foundation model developed by Google DeepMind that predicts the functional regulatory effects of DNA sequences in the human genome. By analyzing DNA sequences up to 1 million base pairs (1 MB) at single-base resolution, the model predicts how genetic variations affect molecular and biological mechanisms across 11 genomic modalities: gene expression ( `RNA_SEQ` , `CAGE` , `PROCAP` ), chromatin accessibility ( `ATAC` , `DNASE` ), histone modifications and transcription factor binding ( `CHIP_HISTONE` , `CHIP_TF` ), RNA splicing ( `SPLICE_SITES` , `SPLICE_SITE_USAGE` , `SPLICE_JUNCTIONS` ), and 3D chromatin contact maps ( `CONTACT_MAPS` ).
 
-This document describes the hardware and deployment requirements for AlphaGenome, and shows how to deploy and query the model on Gemini Enterprise Agent Platform.
+This document provides an overview of the AlphaGenome model family on Gemini Enterprise Agent Platform, and shows how to deploy and query AlphaGenome 1 ( `alphagenome-004` and `alphagenome-003` ).
+
+## Model versions and serving options
+
+Gemini Enterprise Agent Platform offers both AlphaGenome 2 (Private Preview) and AlphaGenome 1 (GA):
+
+| Model and serving option          | Launch stage              | Model ID                                                                               | Billing model                                              | Documentation                                                                                                                                  |
+|-----------------------------------|---------------------------|----------------------------------------------------------------------------------------|------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| **AlphaGenome 2 (MaaS)**          | Private Preview           | `publishers/google/models/alphagenome2-maas`                                           | Serverless, billed per Science Token ( `us-central1` )     | [AlphaGenome 2 (MaaS)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-maas)                   |
+| **AlphaGenome 2 (Self-deployed)** | Private Preview           | `publishers/google/models/alphagenome2` ( `alphagenome2-001` )                         | Per-GPU-hour model license fee plus compute infrastructure | [AlphaGenome 2 (Self-deployed)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-self-deployed) |
+| **AlphaGenome 1 (Self-deployed)** | General Availability (GA) | `alphagenome-004` (default, unified gRPC and HTTP) and `alphagenome-003` (legacy HTTP) | Paid subscription plus compute infrastructure              | Documented on this page                                                                                                                        |
+
+AlphaGenome 2 introduces improved cell-type specificity, modality imputation across 2,799 Human and 838 Mouse biological conditions, flexible context windows (16 KB, 100 KB, 500 KB, and 1 MB), DNA methylation and single-cell output modalities, and dynamic single-cell RNA-seq conditioning. The remaining sections on this page describe how to deploy and query AlphaGenome 1.
 
 ## Hardware and deployment requirements
 
-Because of AlphaGenome's deep architecture and 1 MB context window, the model has strict hardware and memory requirements. This section covers the following topics:
+Because of AlphaGenome 1's deep architecture and 1 MB context window, the model has strict hardware and memory requirements. This section covers the following topics:
 
 - [Supported VM and GPU configurations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome#supported-configurations)
 - [Supported accelerator and machine types](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome#supported-accelerator-and-machine-types)
@@ -24,7 +36,7 @@ Because of AlphaGenome's deep architecture and 1 MB context window, the model ha
 
 ### Supported VM and GPU configurations
 
-AlphaGenome requires at least one node. You can deploy the model to Agent Platform endpoints by using machine types equipped with NVIDIA A100 or H100 accelerators.
+AlphaGenome 1 requires at least one node. You can deploy the model to Agent Platform endpoints by using machine types equipped with NVIDIA A100 or H100 accelerators.
 
 If you need additional capacity to handle increased request volumes, you can configure autoscaling on your Agent Platform endpoint to add nodes automatically. For more information, see [Scale inference nodes by using autoscaling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling) .
 
@@ -45,15 +57,15 @@ For detailed specifications, see [Configure compute resources for inference](htt
 Before you deploy the model, ensure that your Google Cloud project has sufficient GPU serving quota in the target region for the following metrics:
 
 - `aiplatform.googleapis.com/custom_model_serving_nvidia_h100_gpus`
-- `aiplatform.googleapis.com/custom_model_serving_nvidia_a100_gpus`
+- `aiplatform.googleapis.com/custom_model_serving_nvidia_a100_80gb_gpus`
 - `aiplatform.googleapis.com/custom_model_serving_nvidia_h100_mega_gpus`
 - `compute.googleapis.com/gpus_per_gpu_family`
 
-## Deploy AlphaGenome
+## Deploy AlphaGenome 1
 
-AlphaGenome is available as a self-deployed model from Model Garden. For detailed instructions on provisioning the endpoint infrastructure and deploying the model to a Google Cloud project, see [Deploy open models from Model Garden](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-model-garden) .
+AlphaGenome 1 is available as a self-deployed model from Model Garden. For detailed instructions on provisioning the endpoint infrastructure and deploying the model to a Google Cloud project, see [Deploy open models from Model Garden](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-model-garden) .
 
-Model Garden provides the following serving versions for AlphaGenome:
+Model Garden provides the following serving versions for AlphaGenome 1:
 
 - **`alphagenome-004` (default, unified gRPC and HTTP)** : Serves all seven `DnaModelService` methods ( `predict_sequence` , `predict_interval` , `predict_variant` , `score_variant` , `score_interval` , `score_ism_variants` , and `output_metadata` ) from a unified container that supports both HTTP/2 gRPC streaming on port `8081` and HTTP streaming ( `streamRawPredict` ) on port `8080` :
   - **Public (shared endpoint) (gRPC)** : Select **Public (shared endpoint)** under **Endpoint access** when deploying in Model Garden to query the model over gRPC streaming ( `PredictionService.StreamDirectRawPredict` using `dna_client_grpc.create_vertex_client` ). Calling the model over gRPC transmits compressed binary tensor chunks directly without JSON or base64 serialization overhead, which reduces latency on 1 MB track predictions and avoids HTTP gateway timeouts on high-concurrency multi-variant workloads such as in silico saturation mutagenesis ( `score_ism_variants` ).
@@ -61,9 +73,9 @@ Model Garden provides the following serving versions for AlphaGenome:
   - **Fold selection** : Both gRPC and HTTP clients on `alphagenome-004` support model fold selection ( `ALL_FOLDS` by default, or individual folds `FOLD_0` through `FOLD_3` ) using the `model_version` parameter.
 - **`alphagenome-003` (legacy HTTP)** : Serves predictions over HTTP/1.1 streaming ( `streamRawPredict` ) on port `8080` and remains available for backward compatibility with existing HTTP client deployments.
 
-## Use AlphaGenome
+## Use AlphaGenome 1
 
-You can interact with a deployed AlphaGenome endpoint programmatically by using the Python SDK (over gRPC on shared endpoints or HTTP on dedicated endpoints).
+You can interact with a deployed AlphaGenome 1 endpoint programmatically by using the Python SDK (over gRPC on shared endpoints or HTTP on dedicated endpoints).
 
 For the complete API reference, parameter definitions, and detailed schemas, see the [official AlphaGenome documentation](https://www.alphagenomedocs.com) .
 
@@ -79,7 +91,7 @@ The following examples show how to query a deployed `alphagenome-004` endpoint u
 
 #### Install the SDK
 
-The wheel file for the AlphaGenome Cloud SDK ( `alphagenome-004` ) is available in the [GoogleCloudPlatform GitHub repository](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/alphagenome/whl/alphagenome_cloud_sdk-0.4.2.12-py3-none-any.whl) . Download and install the wheel file by running the following commands:
+The wheel file for the AlphaGenome 1 Cloud SDK ( `alphagenome-004` ) is available in the [GoogleCloudPlatform GitHub repository](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/alphagenome/whl/alphagenome_cloud_sdk-0.4.2.12-py3-none-any.whl) . Download and install the wheel file by running the following commands:
 
 ```
 # Download the wheel file
@@ -300,7 +312,7 @@ print("Number of variants scored:", len(ism_scores))
 
 #### Install the SDK
 
-The Wheel file for the AlphaGenome Cloud SDK is available at the [GoogleCloudPlatform GitHub repository](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/alphagenome/whl/alphagenome_cloud_sdk-0.4.2.11-py3-none-any.whl) . You can download the Wheel file by running the following:
+The Wheel file for the AlphaGenome 1 Cloud SDK is available at the [GoogleCloudPlatform GitHub repository](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/alphagenome/whl/alphagenome_cloud_sdk-0.4.2.11-py3-none-any.whl) . You can download the Wheel file by running the following:
 
 ```
 # Download the whl file using - 
@@ -409,34 +421,39 @@ print("Scores shape:", variant_scores[0].X.shape)
 
 ## Pricing
 
-AlphaGenome requires a paid subscription. For information about AlphaGenome pricing, [contact a Google Cloud sales specialist](https://cloud.google.com/contact) or work with your Google Cloud account team.
+AlphaGenome 1 requires a paid subscription. For information about AlphaGenome 1 pricing, [contact a Google Cloud sales specialist](https://cloud.google.com/contact) or work with your Google Cloud account team.
 
 You are responsible for the cost of infrastructure used to host the model, including the Agent Platform endpoint and the GPU instances the model is deployed on. For more information, see [Agent Platform pricing](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing) .
 
 ## Limitations
 
-AlphaGenome has the following limitations:
+AlphaGenome 1 has the following limitations:
 
-- **Research use only** : AlphaGenome is a research tool and isn't intended or cleared for clinical diagnostic use.
+- **Research use only** : AlphaGenome 1 is a research tool and isn't intended or cleared for clinical diagnostic use.
 - **1 MB context horizon** : A single prediction query can't capture genomic interactions that occur over distances larger than 1 MB.
-- **No fine-tuning support** : AlphaGenome doesn't support fine-tuning on private training datasets. The model is available for inference only.
+- **No fine-tuning support** : AlphaGenome 1 doesn't support fine-tuning on private training datasets. The model is available for inference only.
 
 ## Scientific reference directory
 
-To support the scientific and developer communities, the following table lists primary reference materials, literature, and resources for AlphaGenome:
+To support the scientific and developer communities, the following table lists primary reference materials, literature, and resources for AlphaGenome 1:
 
-| Resource type       | Title and link                                                                                                                                                                       | Description                                                                                                     |
-|---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| Peer-reviewed paper | [Advancing regulatory variant effect prediction with AlphaGenome, *Nature* (January 2026)](https://doi.org/10.1038/s41586-025-10014-0)                                               | The primary scientific publication detailing the model's architecture, evaluations, and performance benchmarks. |
-| Pre-print article   | [AlphaGenome: advancing regulatory variant effect prediction with a unified DNA sequence model, bioRxiv (July 2025)](https://www.biorxiv.org/content/10.1101/2025.06.25.661532v2)    | The initial pre-peer-review manuscript.                                                                         |
-| Announcement        | [AlphaGenome: AI for better understanding the genome, Google DeepMind blog (June 2025)](https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/)            | The high-level release blog post outlining the model's impact on genomics.                                      |
-| API documentation   | [AlphaGenome documentation](https://www.alphagenomedocs.com)                                                                                                                         | Technical documentation for the Python SDK and HTTP API schemas.                                                |
-| Video walkthrough   | [AlphaGenome: AI for better understanding the genome](https://www.youtube.com/watch?v=Xbvloe13nak)                                                                                   | Video walkthrough outlining the model capabilities and basic interaction flows. *(Video runtime: 30 minutes)*   |
-| Quickstart notebook | [AlphaGenome quickstart Colab notebook](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/alphagenome/cloudai_alphagenome_vai_quickstart.ipynb) | A notebook providing executable examples of SDK initialization and variant effect scoring.                      |
+| Resource type       | Title and link                                                                                                                                                                         | Description                                                                                                     |
+|---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| Peer-reviewed paper | [Advancing regulatory variant effect prediction with AlphaGenome, *Nature* (January 2026)](https://doi.org/10.1038/s41586-025-10014-0)                                                 | The primary scientific publication detailing the model's architecture, evaluations, and performance benchmarks. |
+| Pre-print article   | [AlphaGenome: advancing regulatory variant effect prediction with a unified DNA sequence model, bioRxiv (July 2025)](https://www.biorxiv.org/content/10.1101/2025.06.25.661532v2)      | The initial pre-peer-review manuscript.                                                                         |
+| Announcement        | [AlphaGenome: AI for better understanding the genome, Google DeepMind blog (June 2025)](https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/)              | The high-level release blog post outlining the model's impact on genomics.                                      |
+| API documentation   | [AlphaGenome documentation](https://www.alphagenomedocs.com)                                                                                                                           | Technical documentation for the Python SDK and HTTP API schemas.                                                |
+| Video walkthrough   | [AlphaGenome: AI for better understanding the genome](https://www.youtube.com/watch?v=Xbvloe13nak)                                                                                     | Video walkthrough outlining the model capabilities and basic interaction flows. *(Video runtime: 30 minutes)*   |
+| Quickstart notebook | [AlphaGenome 1 quickstart Colab notebook](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/alphagenome/cloudai_alphagenome_vai_quickstart.ipynb) | A notebook providing executable examples of SDK initialization and variant effect scoring.                      |
 
 ## Support and feedback
 
-You can get support for AlphaGenome in the following ways:
+You can get support for AlphaGenome 1 in the following ways:
 
 - **Genomic science and model output support** : For discussions about biology, model predictions, or interpretability, or to engage with Google DeepMind, join the public AlphaGenome Community Forum at [alphagenomecommunity.com](https://alphagenomecommunity.com) .
 - **Infrastructure and platform support** : For questions about Google Cloud quotas, accelerators, client library issues, or billing, contact your Google Cloud account team or open a case with Cloud Customer Care.
+
+## What's next
+
+- Run serverless predictions with [AlphaGenome 2 (MaaS)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-maas) .
+- Deploy dedicated GPU endpoints with [AlphaGenome 2 (Self-deployed)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-self-deployed) .

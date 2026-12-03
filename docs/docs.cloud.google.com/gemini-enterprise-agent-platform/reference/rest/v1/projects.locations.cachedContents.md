@@ -844,6 +844,10 @@ Optional. Function calling config.
 
 Optional. Retrieval config.
 
+`includeServerSideToolInvocations` `boolean`
+
+Optional. If true, the API response will include the server-side tool calls and responses within the `Content` message. This allows clients to observe the server's tool interactions.
+
 **JSON representation**
 
 ```
@@ -853,7 +857,8 @@ Optional. Retrieval config.
   },
   "retrievalConfig": {
     object (RetrievalConfig)
-  }
+  },
+  "includeServerSideToolInvocations": boolean
 }
 ```
 
