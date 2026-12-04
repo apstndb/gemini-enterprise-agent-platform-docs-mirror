@@ -12,6 +12,52 @@ For the versioning scheme and lifecycle dates, see [Image versioning and lifecyc
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## December 02, 2026
+
+Change
+
+### 20261201.00_p0 Release
+
+Change
+
+Installed latest packages from upstream dependencies.
+
+Change
+
+Updated the Antigravity CLI to version 1.5.14 (and Antigravity Hub on Debian 12 VMs).
+
+Feature
+
+Updated the pre-installed Antigravity CLI to v1.5.21.
+
+Breaking
+
+To address reported security vulnerabilities, the image no longer includes Emacs, the operating system's pip, wheel, and setuptools packages for Python, or Ray's Java and cross-language worker support. pip in the preinstalled environments is unchanged. virtualenv no longer creates environments for Python 3.9 unless --no-seed is passed.
+
+Deprecated
+
+Removed the legacy Gemini CLI and its JupyterLab launcher extension.
+
+Security
+
+Removed the HAProxy binary bundled by the ray-haproxy wheel from the base environment to clear HAProxy CVE findings. Ray Serve's default Python proxy is unaffected; the opt-in HAProxy proxy (RAY_SERVE_ENABLE_HA_PROXY=1) now needs a user-provided haproxy binary on PATH or via RAY_SERVE_HAPROXY_BINARY_PATH.
+
+Fixed
+
+The system Python 3 is installed using the latest upstream pip release. The `pip` command on the default path is unchanged.
+
+Security
+
+Addressed reported security vulnerabilities in bundled packages.
+
+Change
+
+Updated the Agent Platform Workbench JupyterLab extension.
+
+Change
+
+The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.
+
 ## November 16, 2026
 
 Change

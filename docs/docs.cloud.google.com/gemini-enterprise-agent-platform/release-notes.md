@@ -12,6 +12,34 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/gemini-enterprise-agent-platform-release-notes.xml) directly.
 
+## December 03, 2026
+
+Fixed
+
+**CodeMender updates (v0.26.0)**
+
+This release introduces updates to CodeMender:
+
+- **Bug fixes** :
+  - Fixed an issue where `cm` could select the wrong backend when it could not get CodeMender's server configuration, which caused "not activated" errors.
+
+For more information, see the [CodeMender documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender) .
+
+## December 02, 2026
+
+Fixed
+
+**CodeMender updates (v0.25.0)**
+
+This release introduces updates to CodeMender:
+
+- **Deep scan progress tracking** : `cm find --deep` now displays real-time progress indicators showing running and completed batch counts, along with total elapsed time and parallelism metrics in the final summary.
+- **Sandbox and workspace guardrails** : Strengthened execution isolation across `cm` sessions by mounting repository VCS metadata, runtime dependency environments, and auto-executing build configurations as read-only, and hardened delimiter sanitization in untrusted tool outputs.
+- **Bug fixes** :
+  - Fixed an issue on Windows where toolchains located on `PATH` outside default system directories were not discovered inside the sandbox, and improved diagnostics when sandbox initialization fails.
+
+For more information, see the [CodeMender documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender) .
+
 ## November 30, 2026
 
 Security

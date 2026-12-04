@@ -12,6 +12,32 @@ For the versioning scheme and lifecycle dates, see [Image versioning and lifecyc
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## December 01, 2026
+
+Change
+
+### M158 Release
+
+Change
+
+Installed latest packages from upstream dependencies.
+
+Change
+
+Updated the Agent Platform Workbench JupyterLab extension.
+
+Change
+
+The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.
+
+Fixed
+
+Removed an unused uv.lock file from the Gemini CLI Vertex AI extension.
+
+Deprecated
+
+Removed the legacy Gemini CLI and its JupyterLab launcher extension.
+
 ## November 30, 2026
 
 Deprecated

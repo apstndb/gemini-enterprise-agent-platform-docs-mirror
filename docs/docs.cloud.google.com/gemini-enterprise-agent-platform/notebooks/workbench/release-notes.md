@@ -12,6 +12,16 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/aiplatformnotebooks-release-notes.xml) directly.
 
+## December 03, 2026
+
+v2
+
+Deprecated
+
+**Gemini CLI removed from Agent Platform Workbench images**
+
+The legacy Gemini CLI and its JupyterLab launcher extension have been removed from new Agent Platform Workbench VM and custom container images. Use the Antigravity CLI instead on Debian 12 ( `workbench-instances-2603` ) or later images. For more information, see [Use the Antigravity CLI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/antigravity-cli) .
+
 ## November 30, 2026
 
 v2

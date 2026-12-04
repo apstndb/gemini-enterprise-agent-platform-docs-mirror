@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 Single Zone Provisioned Throughput lets you reserve throughput in specific regions where only one [zone](https://docs.cloud.google.com/docs/geography-and-regions) is available. This option provides predictable performance for Gemini models in use cases where ML processing is required.
 
-To view the list of supported models and regions, see [Deployments and endpoints](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) . For the list of regions and models that support ML processing, see [ML processing](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations#canada) .
+To view the list of models that support Provisioned Throughput, see [Supported models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/supported-models) . To view model availability by region, see [Deployments and endpoints](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) . For the list of regions and models that support ML processing, see [ML processing](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency#ml-processing-google-models) .
 
 ## Features of Single Zone Provisioned Throughput
 

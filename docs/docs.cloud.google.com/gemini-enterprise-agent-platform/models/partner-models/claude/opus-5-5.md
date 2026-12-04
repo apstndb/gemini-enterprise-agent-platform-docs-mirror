@@ -131,6 +131,7 @@ Europe
 Asia Pacific
 <ul>
 <li><code>asia-southeast1</code></li>
+<li><code>asia-northeast1</code></li>
 </ul></td>
 </tr>
 <tr class="even">

@@ -346,6 +346,46 @@ Returns an [Interaction](https://docs.cloud.google.com/gemini-enterprise-agent-p
 }
 ```
 
+### Multi-turn
+
+#### Example Response
+
+```
+{
+  "id": "v1_ChdNVFR1cm4xYWFtNkFwS2kxZThQZ05lbR",
+  "status": "completed",
+  "created": "2026-05-10T20:36:00Z",
+  "updated": "2026-05-10T20:36:01Z",
+  "steps": [
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "The capital of France is Paris."
+        }
+      ]
+    }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.8-flash",
+  "usage": {
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 50
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_input_tokens": 50,
+    "total_output_tokens": 10,
+    "total_thought_tokens": 0,
+    "total_tokens": 60,
+    "total_tool_use_tokens": 0
+  }
+}
+```
+
 ### Image Input
 
 #### Example Response
@@ -404,6 +444,89 @@ Returns an [Interaction](https://docs.cloud.google.com/gemini-enterprise-agent-p
     "total_output_tokens": 45,
     "total_thought_tokens": 0,
     "total_tokens": 313,
+    "total_tool_use_tokens": 0
+  }
+}
+```
+
+### Document
+
+#### Example Response
+
+```
+{
+  "id": "v1_ChdEb2NJbnAxYWFtNkFwS2kxZThQZ05lbQ",
+  "status": "completed",
+  "created": "2026-05-10T20:37:00Z",
+  "updated": "2026-05-10T20:37:02Z",
+  "steps": [
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "The quarterly report highlights a 14% year-over-year increase in recurring revenue driven by enterprise cloud adoption."
+        }
+      ]
+    }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.8-flash",
+  "usage": {
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 6
+      },
+      {
+        "modality": "document",
+        "tokens": 1032
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_input_tokens": 1038,
+    "total_output_tokens": 21,
+    "total_thought_tokens": 0,
+    "total_tokens": 1059,
+    "total_tool_use_tokens": 0
+  }
+}
+```
+
+### Function Calling
+
+#### Example Response
+
+```
+{
+  "id": "v1_ChdGbkNhbGwxYWFtNkFwS2kxZThQZ05lbQ",
+  "status": "requires_action",
+  "created": "2026-05-10T20:38:00Z",
+  "updated": "2026-05-10T20:38:01Z",
+  "steps": [
+    {
+      "type": "function_call",
+      "id": "gth23981",
+      "name": "get_weather",
+      "arguments": {
+        "location": "Boston, MA"
+      }
+    }
+  ],
+  "object": "interaction",
+  "model": "gemini-3.8-flash",
+  "usage": {
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 100
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_input_tokens": 100,
+    "total_output_tokens": 25,
+    "total_thought_tokens": 0,
+    "total_tokens": 125,
     "total_tool_use_tokens": 0
   }
 }
@@ -2071,6 +2194,44 @@ Possible values:
 - `video/wmv`
 - `video/3gpp`
 
+processing StaticMediaProcessing or enum (string) (optional)
+
+How the model processes this video for understanding. Defaults to `"static"` .
+
+Possible values:
+
+- `agentic`
+
+  Model-driven dynamic video navigation.
+
+- `static`
+
+  Fixed-rate frame extraction that places all frames in context.
+
+#### Possible types
+
+Polymorphic discriminator: `type`
+
+StaticMediaProcessing
+
+Options for static media processing.
+
+type string (required)
+
+Always set to `"static"` .
+
+start_offset string (optional)
+
+Segment start time as a decimal number of seconds with an `s` suffix (for example, `"10.5s"` ). Must be non-negative.
+
+end_offset string (optional)
+
+Segment end time as a decimal number of seconds with an `s` suffix (for example, `"30s"` ). Must be non-negative and greater than `start_offset` when `start_offset` is set.
+
+fps number (optional)
+
+Video frame-rate sampling density. Must be positive.
+
 resolution MediaResolution (optional)
 
 The resolution of the media.
@@ -2128,7 +2289,9 @@ Possible values:
 ```
 {
   "type": "video",
-  "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg"
+  "uri": "gs://cloud-samples-data/video/animals.mp4",
+  "mime_type": "video/mp4",
+  "processing": "agentic"
 }
 ```
 

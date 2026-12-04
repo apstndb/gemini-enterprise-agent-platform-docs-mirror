@@ -6,7 +6,7 @@ description: Learn how to query AlphaGenome 2 Managed Model-as-a-Service (MaaS) 
 data_source: docs.cloud.google.com
 ---
 
-> **Private Preview**
+> **Preview**
 >
 > This product is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) , and the [Additional Terms for Generative AI Preview Products](https://cloud.google.com/trustedtester/aitos) . You can process personal data for this product as outlined in the [Cloud Data Processing Addendum](https://docs.cloud.google.com/terms/data-processing-addendum) , subject to the obligations and restrictions described in the agreement under which you access Google Cloud. Pre-GA products are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
@@ -72,7 +72,7 @@ Before querying AlphaGenome 2 MaaS, complete the following steps:
 
 2.  **IAM permissions and Application Default Credentials** :
 
-    - Grant your user account or service account the Agent Platform User ( `roles/aiplatform.user` ) role on `<var>PROJECT_ID</var>` . If you use service account impersonation ( `service_account=...` ), your caller credentials also need the Service Account Token Creator ( `roles/iam.serviceAccountTokenCreator` ) role on the target service account.
+    - Grant your user account or service account the Agent Platform User ( `roles/aiplatform.user` ) role on `PROJECT_ID` . If you use service account impersonation ( `service_account=...` ), your caller credentials also need the Service Account Token Creator ( `roles/iam.serviceAccountTokenCreator` ) role on the target service account.
 
     - Authenticate Application Default Credentials (ADC) in your local terminal, VM, Gemini Enterprise Agent Platform Workbench, or Colab Enterprise environment:
 
@@ -82,19 +82,16 @@ Before querying AlphaGenome 2 MaaS, complete the following steps:
 
 ### Install the Python SDK
 
-The wheel file for the AlphaGenome 2 Cloud SDK ( `v0.1.4` ) is available in the [GoogleCloudPlatform GitHub repository](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/alphagenome/whl/alphagenomev2_cloud_sdk-0.1.4-py3-none-any.whl) . In a Python 3.11 or later virtual environment, download and install the wheel file (which also installs `alphagenome>=2.0.0` and required dependencies):
+The wheel file for the AlphaGenome 2 Cloud SDK ( `v0.1.5` ) is available in the [GoogleCloudPlatform GitHub repository](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/8a98ce8a5f3c703a5dd3488664015355ce8ce02b/notebooks/community/alphagenome/whl/alphagenomev2_cloud_sdk-0.1.5-py3-none-any.whl) . In a Python 3.11 or later virtual environment, download, verify, and install the wheel file (which also installs `alphagenome>=2.0.0` and required dependencies):
 
 ```
-# Download the AlphaGenome 2 Cloud SDK wheel file
-wget -q https://github.com/GoogleCloudPlatform/vertex-ai-samples/raw/main/notebooks/community/alphagenome/whl/alphagenomev2_cloud_sdk-0.1.4-py3-none-any.whl
-
-# Install the wheel file and runtime dependencies
-pip install alphagenomev2_cloud_sdk-0.1.4-py3-none-any.whl
+# Install the pinned AlphaGenome 2 Cloud SDK wheel file with SHA-256 verification
+pip install "https://github.com/GoogleCloudPlatform/vertex-ai-samples/raw/8a98ce8a5f3c703a5dd3488664015355ce8ce02b/notebooks/community/alphagenome/whl/alphagenomev2_cloud_sdk-0.1.5-py3-none-any.whl#sha256=13d141086edef744d3463db377467c370ccff6cb9165b7b7ad40705cbf56d442"
 ```
 
 ### Initialize the MaaS client
 
-Initialize `MaasDnaClient` by passing your Google Cloud `<var>PROJECT_ID</var>` and `location="us-central1"` . `MaasDnaClient` implements the standard AlphaGenome 2 `DnaModel` interface:
+Initialize `MaasDnaClient` by passing your Google Cloud `PROJECT_ID` and `location="us-central1"` . `MaasDnaClient` implements the standard AlphaGenome 2 `DnaModel` interface:
 
 ```
 import alphagenomev2_cloud_sdk
@@ -110,14 +107,14 @@ dna_model = alphagenomev2_cloud_sdk.create_maas_client(
 
 Replace the following:
 
-- `<var>PROJECT_ID</var>` : Your Google Cloud project ID.
-- `<var>SERVICE_ACCOUNT_EMAIL</var>` : Optional email address of a service account to impersonate.
+- `PROJECT_ID` : Your Google Cloud project ID.
+- `SERVICE_ACCOUNT_EMAIL` : Optional email address of a service account to impersonate.
 
 ## Examples and tutorials
 
 Because `dna_model` implements the standard AlphaGenome 2 `DnaModel` interface ( `predict_sequence` , `predict_interval` , `predict_variant` , `score_variant` , `score_interval` , `score_ism_variants` , `encode_cells` , `supported_conditions` , and `observed_metadata` ), you can run the examples, tutorials, and biological workflows in the [official Google DeepMind AlphaGenome documentation](https://www.alphagenomedocs.com) directly against AlphaGenome 2 MaaS ( `predict_interval_gradients` isn't available on Managed MaaS):
 
-1.  Install `alphagenomev2_cloud_sdk-0.1.4-py3-none-any.whl` as shown in [Install the Python SDK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-maas#install-the-python-sdk) .
+1.  Install `alphagenomev2_cloud_sdk-0.1.5-py3-none-any.whl` as shown in [Install the Python SDK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-maas#install-the-python-sdk) .
 2.  Replace the `dna_client.create(...)` client initialization step in the example with `dna_model = alphagenomev2_cloud_sdk.create_maas_client(project="PROJECT_ID", location="us-central1")` as shown in [Initialize the MaaS client](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-maas#initialize-the-maas-client) .
 3.  Run all downstream prediction, variant scoring, *in silico* mutagenesis, single-cell conditioning ( `cell_conditioning` ), and visualization code unchanged.
 

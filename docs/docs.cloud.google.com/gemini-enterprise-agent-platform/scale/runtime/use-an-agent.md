@@ -49,7 +49,7 @@ where
 - `RESOURCE_ID` is the ID of the deployed agent as a [`reasoningEngine` resource](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines)
 - `API_PATH` is the path of the corresponding API endpoint
 
-This endpoint is equivalent to replacing the localhost base URL with the deployed agent base URL. If you are deploying a custom container, the API endpoints and request and response structures are defined by the [runtime contract](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/runtime-contract) .
+For successful ( `2xx` ) responses, this endpoint is equivalent to replacing the localhost base URL with the deployed agent base URL. For non- `2xx` responses, Agent Runtime wraps the container response in an error envelope. For details, see [Error responses](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-an-agent#underlying-api-error-responses) . If you're deploying a custom container, the [runtime contract](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/runtime-contract) defines the API endpoints and request and response structures.
 
 To give a few examples, if you deployed the [ADK API server](https://adk.dev/runtime/api-server) from a [Dockerfile](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#from-dockerfile) or [Container Image](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#from-container-image) , invoke the [API endpoints](https://adk.dev/runtime/api-server/#api-endpoints) as follows:
 
@@ -59,7 +59,7 @@ To give a few examples, if you deployed the [ADK API server](https://adk.dev/run
 curl \
 -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json" \
-https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID/api/run -d '{
+https://LOCATION-aiplatform.googleapis.com/reasoningEngines/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID/api/run -d '{
   "appName": "my_sample_agent",
   "userId": "u_123",
   "sessionId": "s_abc",
@@ -76,7 +76,7 @@ https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCA
 curl \
 -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json" \
-https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID/api/run_sse -d '{
+https://LOCATION-aiplatform.googleapis.com/reasoningEngines/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID/api/run_sse -d '{
   "appName": "my_sample_agent",
   "userId": "u_123",
   "sessionId": "s_abc",
@@ -87,6 +87,30 @@ https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCA
   "streaming": true
 }'
 ```
+
+### Error responses
+
+When your container returns a `4xx` or `5xx` HTTP status code, Agent Runtime doesn't forward the raw response body or `Content-Type` header. Instead, the endpoint returns an `application/json` array containing an error object. When your container returns an error body, `error.message` typically embeds it as an escaped string after `Error Details:` , as shown in the following example:
+
+```
+[
+  {
+    "error": {
+      "code": 409,
+      "message": "Reasoning Engine Execution failed.\nPlease refer to our documentation (https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/agent-usage) for checking logs and other troubleshooting tips.\nError Details: {\"detail\":\"Resource already exists\"}",
+      "status": "ABORTED"
+    }
+  }
+]
+```
+
+Keep the following behavior in mind when you build clients for this endpoint:
+
+- Common `4xx` status codes ( `400` , `401` , `403` , `404` , `409` , and `429` ) keep their HTTP status code. Unmapped `4xx` status codes, such as `405` , `412` , `415` , and `422` , return HTTP `400` with `FAILED_PRECONDITION` in `error.status` .
+- The endpoint replaces custom error media types, such as `application/problem+json` , with `application/json` .
+- To read structured container error payloads, inspect the top-level JSON array for `error.message` . Then extract and parse the JSON string after `Error Details:` .
+
+For troubleshooting steps, see [Reasoning Engine Execution failed](https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/agent-usage#execution-failed) .
 
 ## Use deployed agents in the Google Cloud console
 

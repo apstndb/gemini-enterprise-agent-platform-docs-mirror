@@ -6,7 +6,7 @@ description: Learn how to self-deploy and query AlphaGenome 2 on Gemini Enterpri
 data_source: docs.cloud.google.com
 ---
 
-> **Private Preview**
+> **Preview**
 >
 > This product is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) , and the [Additional Terms for Generative AI Preview Products](https://cloud.google.com/trustedtester/aitos) . You can process personal data for this product as outlined in the [Cloud Data Processing Addendum](https://docs.cloud.google.com/terms/data-processing-addendum) , subject to the obligations and restrictions described in the agreement under which you access Google Cloud. Pre-GA products are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
@@ -96,14 +96,11 @@ Before querying your deployed AlphaGenome 2 endpoint, complete the following ste
 
 ### Install the Python SDK
 
-The wheel file for the AlphaGenome 2 Cloud SDK ( `v0.1.4` ) is available in the [GoogleCloudPlatform GitHub repository](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/community/alphagenome/whl/alphagenomev2_cloud_sdk-0.1.4-py3-none-any.whl) . In a Python 3.11 or later virtual environment, download and install the wheel file (which also installs `alphagenome>=2.0.0` and required dependencies):
+The wheel file for the AlphaGenome 2 Cloud SDK ( `v0.1.5` ) is available in the [GoogleCloudPlatform GitHub repository](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/8a98ce8a5f3c703a5dd3488664015355ce8ce02b/notebooks/community/alphagenome/whl/alphagenomev2_cloud_sdk-0.1.5-py3-none-any.whl) . In a Python 3.11 or later virtual environment, download, verify, and install the wheel file (which also installs `alphagenome>=2.0.0` and required dependencies):
 
 ```
-# Download the AlphaGenome 2 Cloud SDK wheel file
-wget -q https://github.com/GoogleCloudPlatform/vertex-ai-samples/raw/main/notebooks/community/alphagenome/whl/alphagenomev2_cloud_sdk-0.1.4-py3-none-any.whl
-
-# Install the wheel file and runtime dependencies
-pip install alphagenomev2_cloud_sdk-0.1.4-py3-none-any.whl
+# Install the pinned AlphaGenome 2 Cloud SDK wheel file with SHA-256 verification
+pip install "https://github.com/GoogleCloudPlatform/vertex-ai-samples/raw/8a98ce8a5f3c703a5dd3488664015355ce8ce02b/notebooks/community/alphagenome/whl/alphagenomev2_cloud_sdk-0.1.5-py3-none-any.whl#sha256=13d141086edef744d3463db377467c370ccff6cb9165b7b7ad40705cbf56d442"
 ```
 
 ### Initialize the client
@@ -147,17 +144,17 @@ dna_model = alphagenomev2_cloud_sdk.create_http_client(
 
 Replace the following:
 
-- `<var>PROJECT_ID</var>` : Your Google Cloud project ID.
-- `<var>LOCATION</var>` : The region where your endpoint is deployed (for example, `us-central1` ).
-- `<var>ENDPOINT_ID</var>` : The numeric ID of your deployed Agent Platform endpoint.
-- `<var>ENDPOINT_DNS</var>` : The dedicated endpoint domain name ( `<var>ENDPOINT_ID</var>.<var>LOCATION</var>-<var>PROJECT_NUMBER</var>.prediction.vertexai.goog` ), available on the endpoint details page in the Google Cloud console or in the `dedicatedEndpointDns` field of `gcloud ai endpoints describe` .
-- `<var>SERVICE_ACCOUNT_EMAIL</var>` : Optional email address of a service account to impersonate.
+- `PROJECT_ID` : Your Google Cloud project ID.
+- `LOCATION` : The region where your endpoint is deployed (for example, `us-central1` ).
+- `ENDPOINT_ID` : The numeric ID of your deployed Agent Platform endpoint.
+- `ENDPOINT_DNS` : The dedicated endpoint domain name ( `ENDPOINT_ID `` . `` LOCATION `` - `` PROJECT_NUMBER `` .prediction.vertexai.goog` ), available on the endpoint details page in the Google Cloud console or in the `dedicatedEndpointDns` field of `gcloud ai endpoints describe` .
+- `SERVICE_ACCOUNT_EMAIL` : Optional email address of a service account to impersonate.
 
 ## Examples and tutorials
 
 Because `dna_model` implements the standard AlphaGenome 2 `DnaModel` interface ( `predict_sequence` , `predict_interval` , `predict_variant` , `score_variant` , `score_interval` , `score_ism_variants` , `encode_cells` , `supported_conditions` , and `observed_metadata` ), you can run the examples, tutorials, and biological workflows in the [official Google DeepMind AlphaGenome documentation](https://www.alphagenomedocs.com) directly against your deployed Google Cloud endpoint:
 
-1.  Install `alphagenomev2_cloud_sdk-0.1.4-py3-none-any.whl` as shown in [Install the Python SDK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-self-deployed#install-the-python-sdk) .
+1.  Install `alphagenomev2_cloud_sdk-0.1.5-py3-none-any.whl` as shown in [Install the Python SDK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-self-deployed#install-the-python-sdk) .
 2.  Replace the `dna_client.create(...)` client initialization step in the example with `dna_model = alphagenomev2_cloud_sdk.create_grpc_client(...)` or `dna_model = alphagenomev2_cloud_sdk.create_http_client(...)` as shown in [Initialize the client](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/alphagenome-2-self-deployed#initialize-the-client) .
 3.  Run all downstream prediction, variant scoring, *in silico* mutagenesis, single-cell conditioning ( `cell_conditioning` ), and visualization code unchanged.
 

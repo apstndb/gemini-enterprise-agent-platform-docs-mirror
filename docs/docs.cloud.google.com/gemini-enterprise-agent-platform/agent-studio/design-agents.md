@@ -34,6 +34,8 @@ You might also be able to get the required permissions through [custom roles](ht
 
 You can create an agent in Agent Studio using prompts or the flow builder.
 
+> **Note:** While testing your agent's capabilities, you are billed for the token usage at your selected model's rate. For more information, see the [Models pricing](https://cloud.google.com/model-garden/pricing) page. The cost estimate uses the same list prices.
+
 ### Create an agent using prompts
 
 Use the following steps to create an agent using prompts:
@@ -319,7 +321,7 @@ If the system detects any permission issues, the permissions dialog displays an 
 
 - **Missing roles:** If required roles are missing, a dialog appears listing the detailed roles. Click **Grant All** in the dialog to automatically grant all necessary roles to the agent's identity in a single action. To preview or deploy the agent without granting the roles, click **Proceed anyway** .
 - **All roles granted:** If all required roles are already granted, the permissions dialog does not appear.
-- **Unsaved agents:** Unsaved agents do not have an identity yet. The permissions dialog does not appear, and the **Preview** tab and **Deploy** options are disabled until you save the agent.
+- **Unsaved agents:** Unsaved agents don't have an identity yet. The permissions dialog does not appear, and the **Preview** tab and **Deploy** options are disabled until you save the agent.
 
 #### Required roles
 

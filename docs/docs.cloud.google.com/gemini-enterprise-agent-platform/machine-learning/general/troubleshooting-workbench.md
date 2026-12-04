@@ -184,16 +184,6 @@ Adding a custom container to a Agent Platform Workbench instance isn't supported
 
 You can add a custom container to a Agent Platform Workbench instance by using the [Notebooks API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/rest/v2/projects.locations.instances/create) , but this capability isn't supported.
 
-### Unable to use the Gemini CLI
-
-**Issue**
-
-The Gemini CLI tile is in the JupyterLab launcher and opens successfully, but Gemini doesn't respond to prompts.
-
-**Solution**
-
-An administrator might have blocked access to the Gemini CLI. See [Control access to the Gemini CLI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/gemini-cli#control-access) .
-
 ### Mount shared storage button isn't there
 
 **Issue**

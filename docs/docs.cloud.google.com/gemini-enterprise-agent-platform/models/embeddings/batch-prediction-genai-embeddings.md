@@ -613,7 +613,15 @@ This section describes batch inference workflows for legacy text embedding model
 
 ### Text embeddings models that support batch inferences
 
-All stable versions of legacy text embedding models support batch inferences and are fully supported for production environments. To view the full list of embedding models, see [Embedding model and versions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions#embedding_models_and_versions) .
+All stable versions of legacy text embedding models ( `text-embedding-004` , `text-embedding-005` , and `text-multilingual-embedding-002` ) support batch inferences. Each of these legacy models has a retirement date of April 1, 2027. To view the full list of embedding models and lifecycle dates, see [Embedding model and versions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions#long-term-availability) .
+
+For supported regional endpoints, see [Deployments and endpoints](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) . ML processing data residency commitments vary by model, as listed in the [ML processing table for Google models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency#ml-processing-google-models) :
+
+- `text-embedding-004` : US multi-region, EU multi-region, Canada ( `northamerica-northeast1` ), United Kingdom ( `europe-west2` ), Japan ( `asia-northeast1` ), and Australia ( `australia-southeast1` ).
+
+- `text-embedding-005` : US multi-region, EU multi-region, and India ( `asia-south1` ). United Kingdom ( `europe-west2` ) ML processing data residency isn't supported.
+
+- `text-multilingual-embedding-002` : US multi-region, EU multi-region, Canada ( `northamerica-northeast1` ), United Kingdom ( `europe-west2` ), and Japan ( `asia-northeast1` ).
 
 ### Prepare your inputs for legacy models
 

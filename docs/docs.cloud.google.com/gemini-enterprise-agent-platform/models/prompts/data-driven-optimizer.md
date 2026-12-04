@@ -113,20 +113,17 @@ The data-driven optimizer supports custom evaluation metrics, and additionally s
 
 ## Before you begin
 
-To ensure that the [Compute Engine default service account](https://docs.cloud.google.com/iam/docs/service-account-types#default) has the necessary permissions to optimize prompts, ask your administrator to grant the following IAM roles to the [Compute Engine default service account](https://docs.cloud.google.com/iam/docs/service-account-types#default) on the project:
-
-> **Important:** You must grant these roles to the [Compute Engine default service account](https://docs.cloud.google.com/iam/docs/service-account-types#default) , *not* to your user account. Failure to grant the roles to the correct principal might result in permission errors.
+To get the permissions that you need to optimize prompts, ask your administrator to grant you the following IAM roles on the project:
 
 - [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` )
 - [Storage Object Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.objectAdmin) ( `roles/storage.objectAdmin` )
-- [Artifact Registry Reader](https://docs.cloud.google.com/iam/docs/roles-permissions/artifactregistry#artifactregistry.reader) ( `roles/artifactregistry.reader` )
-- If using custom metrics:
-  - [Cloud Run Developer](https://docs.cloud.google.com/iam/docs/roles-permissions/run#run.developer) ( `roles/run.developer` )
-  - [Cloud Run Invoker](https://docs.cloud.google.com/iam/docs/roles-permissions/run#run.invoker) ( `roles/run.invoker` )
+- If using custom metrics: [Cloud Run Developer](https://docs.cloud.google.com/iam/docs/roles-permissions/run#run.developer) ( `roles/run.developer` )
 
 For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-Your administrator might also be able to give the [Compute Engine default service account](https://docs.cloud.google.com/iam/docs/service-account-types#default) the required permissions through [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
+You might also be able to get the required permissions through [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
+
+The optimization job runs as the Agent Platform Service Agent ( `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform.iam.gserviceaccount.com` ), not as a service account that you set in the SDK. In its own project, the service agent can already read and write Cloud Storage buckets and call your custom metric service. If a bucket or your custom metric service is in a different project, grant the service agent Storage Object Admin ( `roles/storage.objectAdmin` ) on that bucket and Cloud Run Invoker ( `roles/run.invoker` ) on that service.
 
 ## Optimize prompts
 

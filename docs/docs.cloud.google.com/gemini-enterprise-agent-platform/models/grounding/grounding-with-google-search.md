@@ -323,7 +323,7 @@ async function generateGoogleSearch(
 Before using any of the request data, make the following replacements:
 
 - ` LOCATION ` : The region to process the request. To use the [global endpoint](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations#use_the_global_endpoint) , exclude the location from the endpoint name and configure the location of the resource to global.
-- ` PROJECT_ID ` : Your [project ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifiers) . .
+- ` PROJECT_ID ` : Your Google Cloud project ID.
 - ` MODEL_ID ` : The model ID of the multimodal model.
 - ` TEXT ` : The text instructions to include in the prompt.
 - ` EXCLUDE_DOMAINS ` : Optional: List of domains that aren't to be used for grounding.

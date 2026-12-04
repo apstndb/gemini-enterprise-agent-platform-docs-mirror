@@ -12,6 +12,48 @@ For the versioning scheme and lifecycle dates, see [Image versioning and lifecyc
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## November 30, 2026
+
+Change
+
+### 20261130-2130-rc0 Release
+
+Change
+
+Installed latest packages from upstream dependencies.
+
+Change
+
+The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.
+
+Change
+
+Updated the Antigravity CLI to version 1.5.14 (and Antigravity Hub on Debian 12 VMs).
+
+Fixed
+
+Idle shutdown no longer stops an instance while an Antigravity Hub agent task runs, for up to 24 hours.
+
+Security
+
+Removed the HAProxy binary bundled by the ray-haproxy wheel from the base environment to clear HAProxy CVE findings. Ray Serve's default Python proxy is unaffected; the opt-in HAProxy proxy (RAY_SERVE_ENABLE_HA_PROXY=1) now needs a user-provided haproxy binary on PATH or via RAY_SERVE_HAPROXY_BINARY_PATH.
+
+Deprecated
+
+Removed OpenCode from Workbench instances. After an upgrade, instances remove the OpenCode launcher tiles at the next start. Your OpenCode data in your home directory is not deleted.
+
+Deprecated
+
+Removed the legacy Gemini CLI and its JupyterLab launcher extension.
+
+Fixed
+
+Removed an unused uv.lock file from the Gemini CLI Vertex AI extension.
+
+Change
+
+Updated the Agent Platform Workbench JupyterLab extension.
+
 ## November 14, 2026
 
 Change

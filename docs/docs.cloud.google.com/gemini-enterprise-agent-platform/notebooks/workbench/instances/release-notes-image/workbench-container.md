@@ -12,6 +12,36 @@ For the versioning scheme and lifecycle dates, see [Image versioning and lifecyc
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## December 01, 2026
+
+Change
+
+### 20261201-2230-rc0 Release
+
+Change
+
+Installed latest packages from upstream dependencies.
+
+Change
+
+Updated the Vertex AI Workbench JupyterLab extension.
+
+Deprecated
+
+Removed the legacy Gemini CLI and its JupyterLab launcher extension.
+
+Security
+
+Removed the HAProxy binary bundled by the ray-haproxy wheel from the base environment to clear HAProxy CVE findings. Ray Serve's default Python proxy is unaffected; the opt-in HAProxy proxy (RAY_SERVE_ENABLE_HA_PROXY=1) now needs a user-provided haproxy binary on PATH or via RAY_SERVE_HAPROXY_BINARY_PATH.
+
+Security
+
+Addressed reported security vulnerabilities in bundled packages.
+
+Change
+
+The Dataproc JupyterLab plugin is now turned off on instances whose workbench-jurisdiction metadata is set to a value other than global, regardless of the disable-mixer metadata value.
+
 ## November 30, 2026
 
 Deprecated

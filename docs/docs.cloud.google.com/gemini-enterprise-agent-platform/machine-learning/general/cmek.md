@@ -48,11 +48,13 @@ For **agents** , CMEK encrypts all source files used for agent development. Addi
 
 ### External keys
 
-You can use [Cloud External Key Manager (Cloud EKM)](https://docs.cloud.google.com/kms/docs/ekm) to create external keys, that you manage, to encrypt data within Google Cloud.
+You can use [Cloud External Key Manager (Cloud EKM)](https://docs.cloud.google.com/kms/docs/ekm) symmetric keys to encrypt supported Agent Platform resources in Google Cloud, including `CachedContent` (explicit context cache). Cloud EKM over the internet ( `EXTERNAL` ) supports regional and multi-regional locations. Cloud EKM over a VPC ( `EXTERNAL_VPC` ) supports single-region locations only, so it isn't available for multi-regional `CachedContent` or `ServingProfile` resources. Cloud EKM keys aren't supported for Colab Enterprise or for `Index` and `IndexEndpoint` resources. For more information about regional and service compatibility, see [Cloud EKM regions](https://docs.cloud.google.com/kms/docs/ekm#regions) and [services that support CMEK with Cloud EKM](https://docs.cloud.google.com/kms/docs/ekm#supported_services) .
 
-When you use a Cloud EKM key, Google has no control over the availability of your externally-managed key. If you request access to a resource encrypted with an externally-managed key, and the key is unavailable, then Gemini Enterprise Agent Platform will reject the request. There can be a delay of up to 10 minutes before you can access the resource once the key becomes available.
+When you use a Cloud EKM key, Google doesn't control the availability of your externally managed key. If your key is unavailable when you request an encrypted resource, Agent Platform rejects the request. After the key becomes available again, resource access can take up to 10 minutes to resume.
 
-For more considerations when using external keys, see [Cloud EKM](https://docs.cloud.google.com/kms/docs/ekm#considerations) .
+[Key Access Justifications](https://docs.cloud.google.com/assured-workloads/key-access-justifications/docs/overview) provides access reason codes for enrolled Cloud KMS and Cloud EKM keys in supported Assured Workloads services. For more information about service-level availability, such as Agent Platform Workbench, see [Key Access Justifications supported services](https://docs.cloud.google.com/assured-workloads/key-access-justifications/docs/supported-services) .
+
+For more information about external key requirements, see [Cloud EKM considerations](https://docs.cloud.google.com/kms/docs/ekm#considerations) .
 
 ### Use CMEK with other Google Cloud products
 
@@ -290,6 +292,17 @@ The current Gemini Enterprise Agent Platform resources covered by CMEK are as fo
 <li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek#serving-profiles">Use CMEK with resourceless APIs</a></li>
 </ul></td>
 </tr>
+<tr class="even">
+<td><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents">CachedContent</a> (explicit context cache)</td>
+<td><ul>
+<li>Stored prompt content, system instructions, tools, tool config, and preprocessed multimodal input data for <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview#explicit-caching-supported-models">supported models</a> .</li>
+<li>Excludes in-memory key-value cache data, the global endpoint, and implicit in-memory or durable caching.</li>
+</ul></td>
+<td><ul>
+<li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-create#context-cache-cmek">Create a context cache with CMEK</a></li>
+<li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention#durable-data-caching">Durable data caching</a></li>
+</ul></td>
+</tr>
 </tbody>
 </table>
 
@@ -347,7 +360,7 @@ If you're using an external identity provider (IdP), you must first [sign in to 
 
 Follow the [Cloud KMS guide to creating symmetric keys](https://docs.cloud.google.com/kms/docs/creating-keys) to create a key ring and a key. When you create your key ring, specify [a region that supports Agent Platform operations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations) as [the key ring's location](https://docs.cloud.google.com/kms/docs/locations) . Agent Platform training only supports CMEK when your resource and key use the same region. You must not specify a dual-regional, multi-regional, or global location for your key ring.
 
-> **Note:** This requirement doesn't apply to serving profile CMEK for resourceless APIs, which instead requires a key in the `us` or `eu` multi-region. For more information, see [Use CMEK with resourceless APIs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek#serving-profiles) .
+> **Note:** This requirement doesn't apply to serving profile CMEK for resourceless APIs, which instead requires a key in the `us` or `eu` multi-region. For more information, see [Use CMEK with resourceless APIs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek#serving-profiles) . Multi-regional `CachedContent` resources also support keys in the `us` or `europe` (Cloud KMS location for `eu` ) multi-regions.
 
 Make sure to create your key ring and key in your Cloud KMS project.
 

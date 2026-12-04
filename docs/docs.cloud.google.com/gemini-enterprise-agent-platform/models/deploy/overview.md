@@ -42,7 +42,7 @@ Each model card displays one or more of the following deployment options:
 
   For deployment on Agent Platform, you can use the suggested settings or modify them. You can also set **Advanced** deployment settings to, for example, select a Compute Engine [reservation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/overview#reservation) .
 
-  > **Note:** Some models also support deployment to Google Kubernetes Engine which is an unmanaged solution that provides you even more control. For more information, see [Serve a model with a single GPU in GKE](https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/online-ml-inference) .
+  > **Note:** Some models also support deployment to Google Kubernetes Engine which is an unmanaged solution that provides you even more control. For more information, see [About AI/ML model inference on GKE](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/inference) .
 
 - **Open Notebook** button: This option opens a Jupyter notebook. Every model card displays this option. The Jupyter notebook includes instructions and sample code for uploading the model to Model Registry, deploying the model to an endpoint, and sending a prompt request.
 
