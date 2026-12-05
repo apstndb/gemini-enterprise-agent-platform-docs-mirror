@@ -1097,7 +1097,7 @@ Guide
 
 ### [Access Gemini models using OpenAI libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/openai)
 
-Learn how to use OpenAI libraries to implement and call Gemini models in Agent Platform.
+Learn how to use OpenAI libraries to implement and call Gemini models in the Gemini Enterprise Agent Platform.
 
 Guide
 
@@ -1109,4 +1109,4 @@ Overview
 
 ### [Explore Google models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models)
 
-Explore the latest Google models supported in Agent Platform, including Gemini, Veo, and Gemma.
+Explore the latest Google models supported in the Gemini Enterprise Agent Platform, including Gemini, Veo, and Gemma.

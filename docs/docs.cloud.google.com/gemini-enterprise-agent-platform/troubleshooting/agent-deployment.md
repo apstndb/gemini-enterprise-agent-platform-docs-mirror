@@ -606,6 +606,34 @@ When the first agent in a project and region binds to an Agent Gateway, Agent Ru
 - Changing your agent's code, `requirements` , or `resource_limits` doesn't help, because the failure occurs before Agent Runtime deploys your agent.
 - Requesting a quota increase for your project has no effect, because Google manages these networking resources.
 
+### Private Service Connect interface conflicts with Agent Gateway
+
+**Issue** :
+
+Deploying or updating an agent fails with a `400` , `FAILED_PRECONDITION` status ( `REASONING_ENGINE_PSC_INTERFACE_AGENT_GATEWAY_CONFLICT` ) and a message similar to the following:
+
+```
+The Reasoning Engine could not be deployed because `spec.deployment_spec.psc_interface_config` (network attachment `projects/PROJECT_ID/regions/LOCATION/networkAttachments/NETWORK_ATTACHMENT_NAME`) and `spec.deployment_spec.agent_gateway_config.agent_to_anywhere_config` (Agent Gateway `projects/PROJECT_NUMBER/locations/LOCATION/agentGateways/AGENT_GATEWAY_ID`) are both set, and outbound traffic can use only one of them. Clear one of them with `update_mask=spec.deployment_spec.psc_interface_config` or `update_mask=spec.deployment_spec.agent_gateway_config`, then try again.
+```
+
+**Possible cause** :
+
+Your agent has both a [Private Service Connect interface](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/private-service-connect-interface) network attachment and an Agent-to-Anywhere [Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy) . Both configurations route your agent's outbound traffic, and an agent can send outbound traffic through only one of them. Agent Runtime doesn't accept this combination when you deploy an agent, but an agent that you updated before that check was in place might still have both configurations. The failed deployment or update doesn't change the running agent, which keeps serving with its previous configuration.
+
+**Recommended solution** :
+
+Decide whether your agent's outbound traffic should go through Agent Gateway or through your network attachment, and clear the other configuration by calling the [`reasoningEngines.patch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines/patch) method with an empty value for that field:
+
+- To keep Agent Gateway, use `update_mask=spec.deployment_spec.psc_interface_config` and omit `psc_interface_config` from the request body.
+- To keep the Private Service Connect interface, use `update_mask=spec.deployment_spec.agent_gateway_config` and omit `agent_gateway_config` from the request body.
+
+After the update succeeds, retry the deployment or update that failed.
+
+**Solutions that don't apply** :
+
+- Retrying the deployment or update without clearing one of the configurations fails the same way.
+- Checking container logs or Agent Gateway traffic logs doesn't show an error for this failure, because the failure occurs before Agent Runtime deploys your agent.
+
 ## Network attachment project missing Agent Platform Service Agent
 
 **Issue** :

@@ -138,7 +138,7 @@ print(response.text)
 
 Before using any of the request data, make the following replacements:
 
-- ` LOCATION ` : The region to process the request. To use the [global endpoint](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations#use_the_global_endpoint) , exclude the location from the endpoint name and configure the location of the resource to global.
+- ` LOCATION ` : The region to process the request. To use the [global endpoint](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations#global-endpoint) , exclude the location from the endpoint name and configure the location of the resource to global.
 - ` PROJECT_ID ` : Your Google Cloud project ID.
 - ` MODEL_ID ` : The model ID of the multimodal model.
 - ` PROMPT ` : The prompt to send to the model.
