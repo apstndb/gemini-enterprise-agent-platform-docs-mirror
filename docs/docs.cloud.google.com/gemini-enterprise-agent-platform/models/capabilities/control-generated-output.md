@@ -268,23 +268,24 @@ func generateWithRespSchema(w io.Writer) error {
         return fmt.Errorf("failed to create genai client: %w", err)
     }
 
+    // See the OpenAPI specification for more details and examples:
+    //   https://spec.openapis.org/oas/v3.0.3.html#schema-object
+    recipeSchema := &genai.Schema{
+        Type: genai.TypeObject,
+        Properties: map[string]*genai.Schema{
+            "recipe_name": {Type: genai.TypeString},
+            "ingredients": {
+                Type:  genai.TypeArray,
+                Items: &genai.Schema{Type: genai.TypeString},
+            },
+        },
+        Required: []string{"recipe_name", "ingredients"},
+    }
     config := &genai.GenerateContentConfig{
         ResponseMIMEType: "application/json",
-        // See the OpenAPI specification for more details and examples:
-        //   https://spec.openapis.org/oas/v3.0.3.html#schema-object
         ResponseSchema: &genai.Schema{
-            Type: "array",
-            Items: &genai.Schema{
-                Type: "object",
-                Properties: map[string]*genai.Schema{
-                    "recipe_name": {Type: "string"},
-                    "ingredients": {
-                        Type:  "array",
-                        Items: &genai.Schema{Type: "string"},
-                    },
-                },
-                Required: []string{"recipe_name", "ingredients"},
-            },
+            Type:  genai.TypeArray,
+            Items: recipeSchema,
         },
     }
     contents := []*genai.Content{
@@ -922,26 +923,27 @@ Finally, Saturday rounds off the week with sunny skies, a temperature of 80°F, 
         },
             Role: genai.RoleUser},
     }
+    // See the OpenAPI specification for more details and examples:
+    //   https://spec.openapis.org/oas/v3.0.3.html#schema-object
+    dayForecastSchema := &genai.Schema{
+        Type: genai.TypeObject,
+        Properties: map[string]*genai.Schema{
+            "Day":         {Type: genai.TypeString, Nullable: genai.Ptr(true)},
+            "Forecast":    {Type: genai.TypeString, Nullable: genai.Ptr(true)},
+            "Temperature": {Type: genai.TypeInteger, Nullable: genai.Ptr(true)},
+            "Humidity":    {Type: genai.TypeString, Nullable: genai.Ptr(true)},
+            "Wind Speed":  {Type: genai.TypeInteger, Nullable: genai.Ptr(true)},
+        },
+        Required: []string{"Day", "Temperature", "Forecast", "Wind Speed"},
+    }
     config := &genai.GenerateContentConfig{
         ResponseMIMEType: "application/json",
-        // See the OpenAPI specification for more details and examples:
-        //   https://spec.openapis.org/oas/v3.0.3.html#schema-object
         ResponseSchema: &genai.Schema{
-            Type: "object",
+            Type: genai.TypeObject,
             Properties: map[string]*genai.Schema{
                 "forecast": {
-                    Type: "array",
-                    Items: &genai.Schema{
-                        Type: "object",
-                        Properties: map[string]*genai.Schema{
-                            "Day":         {Type: "string", Nullable: genai.Ptr(true)},
-                            "Forecast":    {Type: "string", Nullable: genai.Ptr(true)},
-                            "Temperature": {Type: "integer", Nullable: genai.Ptr(true)},
-                            "Humidity":    {Type: "string", Nullable: genai.Ptr(true)},
-                            "Wind Speed":  {Type: "integer", Nullable: genai.Ptr(true)},
-                        },
-                        Required: []string{"Day", "Temperature", "Forecast", "Wind Speed"},
-                    },
+                    Type:  genai.TypeArray,
+                    Items: dayForecastSchema,
                 },
             },
         },

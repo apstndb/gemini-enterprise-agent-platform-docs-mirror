@@ -703,7 +703,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabiliti
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference/resume-job	2026-10-01T19:22:34Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters	2026-12-01T06:31:57Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters	2026-12-01T00:38:36Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output	2026-12-01T00:38:36Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output	2026-12-06T05:47:10Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/datasets	2026-11-17T22:19:54Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts	2026-11-04T22:03:56Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/document-understanding	2026-11-30T17:26:37Z
@@ -1338,7 +1338,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/code-execution-api	2026-11-23T19:10:39Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/count-tokens	2026-11-30T17:26:37Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/evaluation	2026-10-11T07:10:30Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/function-calling	2026-11-30T17:26:37Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/function-calling	2026-12-06T05:47:34Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/grounding	2026-11-30T17:26:37Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference	2026-12-01T06:33:31Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api	2026-12-04T06:08:54Z
