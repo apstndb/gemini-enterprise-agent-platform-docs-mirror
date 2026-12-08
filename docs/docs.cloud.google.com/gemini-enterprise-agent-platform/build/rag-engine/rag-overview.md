@@ -20,7 +20,7 @@ This page describes what RAG Engine is and how it works.
 
 ## Overview
 
-RAG Engine, a component of Gemini Enterprise Agent Platform, facilitates Retrieval-Augmented Generation (RAG). RAG Engine is also a data framework for developing context-augmented large language model (LLM) applications. Context augmentation occurs when you apply an LLM to your data. This implements retrieval-augmented generation (RAG).
+RAG Engine, a component of Gemini platform, facilitates Retrieval-Augmented Generation (RAG). RAG Engine is also a data framework for developing context-augmented large language model (LLM) applications. Context augmentation occurs when you apply an LLM to your data. This implements retrieval-augmented generation (RAG).
 
 A common problem with LLMs is that they don't understand private knowledge, that is, your organization's data. With RAG Engine, you can enrich the LLM context with additional private information, so that the model can reduce hallucinations and answer questions more accurately.
 
@@ -28,7 +28,7 @@ By combining additional knowledge sources with the existing knowledge that LLMs 
 
 The following image illustrates the key concepts for understanding RAG Engine.
 
-![Agent Platform RAG key concepts](https://docs.cloud.google.com/static/vertex-ai/images/Vertex-RAG-Diagram.png)
+![Gemini platform RAG key concepts](https://docs.cloud.google.com/static/vertex-ai/images/Vertex-RAG-Diagram.png)
 
 These concepts are listed in the order of the retrieval-augmented generation (RAG) process.
 

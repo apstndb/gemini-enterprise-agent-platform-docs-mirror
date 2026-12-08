@@ -6,13 +6,13 @@ description: Manage agent session resources.
 data_source: docs.cloud.google.com
 ---
 
-This section describes how to use Agent Platform Sessions to manage sessions using the Google Cloud console or direct API calls. You can use the Google Cloud console or direct API calls if you don't want to use an ADK agent to manage sessions.
+This section describes how to use Gemini platform Sessions to manage sessions using the Google Cloud console or direct API calls. You can use the Google Cloud console or direct API calls if you don't want to use an ADK agent to manage sessions.
 
 To manage sessions using the ADK agent, see [Manage sessions with Agent Development Kit (ADK)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-adk) .
 
 ## Create an Agent Runtime instance
 
-To access Agent Platform Sessions, you first need use an Agent Runtime instance. You don't need to deploy any code to start using Sessions. If you've used Agent Runtime before, creating an Agent Runtime instance only takes a few seconds without code deployment. It may take longer if this is the first time you're using Agent Runtime.
+To access Gemini platform Sessions, you first need use an Agent Runtime instance. You don't need to deploy any code to start using Sessions. If you've used Agent Runtime before, creating an Agent Runtime instance only takes a few seconds without code deployment. It may take longer if this is the first time you're using Agent Runtime.
 
 If you don't have an existing Agent Runtime instance, create one using the following code:
 
@@ -51,7 +51,7 @@ List sessions associated with your Agent Runtime instance.
 
 For deployed agents, you can use the Google Cloud console to list sessions associated with your agent:
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
     Agent Engine instances that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
 
@@ -137,7 +137,7 @@ Create a session associated with a user ID.
 
 For deployed agents, you can use the Google Cloud console to create sessions:
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
     Agent Engine instances that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
 
@@ -269,13 +269,13 @@ client.sessions.create(
 
 ## Get a session
 
-Get a specific session associated with your Agent Platform instance.
+Get a specific session associated with your Gemini platform instance.
 
 ### Console
 
 For deployed agents, you can use the Google Cloud console to create sessions:
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
     Agent Engine instances that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
 
@@ -347,13 +347,13 @@ In the response, you should see information about your session.
 
 ## Delete a session
 
-Delete a session associated with your Agent Platform instance.
+Delete a session associated with your Gemini platform instance.
 
 ### Console
 
 For deployed agents, you can use the Google Cloud console to delete sessions associated with your agent:
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
     Agent Engine instances that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
 
@@ -422,13 +422,13 @@ You should receive a successful status code (2xx) and an empty response.
 
 ## List events in a session
 
-List events in a session associated with your Agent Platform instance.
+List events in a session associated with your Gemini platform instance.
 
 ### Console
 
 For deployed agents, you can use the Google Cloud console to create sessions:
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
     Agent Engine instances that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
 
@@ -500,13 +500,13 @@ In the response, you should see a list of events associated with your session.
 
 ## Append an event to a session
 
-Append an event to a session associated with an Agent Platform instance.
+Append an event to a session associated with an Gemini platform instance.
 
 ### Console
 
 For deployed agents, you can use the Google Cloud console to create sessions:
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
     Agent Engine instances that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
 
@@ -629,7 +629,7 @@ Before using any of the request data, make the following replacements:
 
 ## Clean up
 
-To clean up all resources used in this project, you can delete the Agent Platform instance along with its child resources:
+To clean up all resources used in this project, you can delete the Gemini platform instance along with its child resources:
 
 ```
 remote_agent.delete(force=True)

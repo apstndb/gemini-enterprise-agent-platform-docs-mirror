@@ -14,13 +14,13 @@ data_source: docs.cloud.google.com
 
 This page introduces Agent Search integration with the RAG Engine.
 
-Agent Search provides a solution for retrieving and managing data within your Gemini Enterprise Agent Platform RAG applications. By using Agent Search as your retrieval backend, you can improve performance, scalability, and ease of integration.
+Agent Search provides a solution for retrieving and managing data within your Gemini platform RAG applications. By using Agent Search as your retrieval backend, you can improve performance, scalability, and ease of integration.
 
 - **Enhanced performance and scalability** : Agent Search is designed to handle large volumes of data with exceptionally low latency. This translates to faster response times and improved performance for your RAG applications, especially when dealing with complex or extensive knowledge bases.
 
 - **Simplified data management** : Import your data from various sources, such as websites, BigQuery datasets, and Cloud Storage buckets, that can streamline your [data ingestion process](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview) .
 
-- **Seamless integration** : Agent Platform provides built-in integration with Agent Search, which lets you select Agent Search as the corpus backend for your RAG application. This simplifies the integration process and helps to ensure optimal compatibility between components.
+- **Seamless integration** : Gemini platform provides built-in integration with Agent Search, which lets you select Agent Search as the corpus backend for your RAG application. This simplifies the integration process and helps to ensure optimal compatibility between components.
 
 - **Improved LLM output quality** : By using the retrieval capabilities of Agent Search, you can help to ensure that your RAG application retrieves the most relevant information from your corpus, which leads to more accurate and informative LLM-generated outputs.
 
@@ -94,9 +94,9 @@ To use the command line to create a RAG corpus, do the following:
 
 ### Python
 
-Before trying this sample, follow the Python setup instructions in the [Agent Platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
+Before trying this sample, follow the Python setup instructions in the [Gemini platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
 
-To authenticate to Agent Platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
 
 ```python
 import agentplatform
@@ -215,11 +215,11 @@ print(response)
 #   ....
 ```
 
-### Generate content using Agent Platform Gemini API
+### Generate content using Gemini platform Gemini API
 
 ### REST
 
-To generate content using Gemini models, make a call to the Agent Platform `GenerateContent` API. By specifying the `RAG_CORPUS_RESOURCE` in the request, it automatically retrieves data from Agent Search.
+To generate content using Gemini models, make a call to the Gemini platform `GenerateContent` API. By specifying the `RAG_CORPUS_RESOURCE` in the request, it automatically retrieves data from Agent Search.
 
 Replace the following variables used in the sample code:
 

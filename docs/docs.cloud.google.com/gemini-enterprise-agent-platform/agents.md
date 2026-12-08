@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/agents
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents
 title: Agents overview
-description: Get an overview of agents on Gemini Enterprise Agent Platform, conversational AI applications that use large models like Gemini to fulfill user requests.
+description: Get an overview of agents on Gemini platform, conversational AI applications that use large models like Gemini to fulfill user requests.
 data_source: docs.cloud.google.com
 ---
 
-Build, deploy, and manage AI agents that use reasoning and tools to perform complex enterprise tasks, such as automating workflows, discovering information across multiple systems, and generating content. Gemini Enterprise Agent Platform provides an end-to-end environment for the entire agent lifecycle, including low-code and code-first development tools; a managed runtime; and integrated services for security, governance, and observability.
+Build, deploy, and manage AI agents that use reasoning and tools to perform complex enterprise tasks, such as automating workflows, discovering information across multiple systems, and generating content. Gemini platform provides an end-to-end environment for the entire agent lifecycle, including low-code and code-first development tools; a managed runtime; and integrated services for security, governance, and observability.
 
 ## Choose your development path
 
@@ -20,10 +20,10 @@ Depending on your technical requirements and expertise, you can build agents usi
 
 ## Platform architecture
 
-Agent Platform provides an integrated suite of tools and services to support the end-to-end agent lifecycle across four key pillars:
+Gemini platform provides an integrated suite of tools and services to support the end-to-end agent lifecycle across four key pillars:
 
 - **[Build](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build)** : Create agents using low-code Studio or the code-first ADK. Access over 200 foundation models in Model Garden.
-- **[Scale](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale)** : Deploy agents to a fully managed runtime with integrated session management and long-term Agent Platform Memory Bank.
+- **[Scale](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale)** : Deploy agents to a fully managed runtime with integrated session management and long-term Gemini platform Memory Bank.
 - **[Govern](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern)** : Secure agents with unique identity, centralize tool access in the Registry, and enforce policies using Agent Gateway.
 - **[Optimize](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation)** : Improve quality with Gen AI evaluation and gain deep visibility with Cloud Observability and Topology.
 
@@ -48,9 +48,9 @@ The Scale pillar provides managed runtimes, serverless efficiency, and long-term
 
 #### Sessions
 
-[Agent Platform Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions) are used to maintain the history of interactions between a user and an agent over the course of a single conversation. A session provides the context for an ongoing interaction and is a source for generating long-term memory.
+[Gemini platform Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions) are used to maintain the history of interactions between a user and an agent over the course of a single conversation. A session provides the context for an ongoing interaction and is a source for generating long-term memory.
 
-#### Agent Platform Memory Bank
+#### Gemini platform Memory Bank
 
 [Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank) provides agents with long-term memory by extracting, storing, and retrieving personalized information about a user across multiple sessions, enabling personalization and cross-session continuity.
 
@@ -64,7 +64,7 @@ An [App Hub](https://docs.cloud.google.com/app-hub/docs/overview) application lo
 
 #### Agent Registry
 
-Once your agents are deployed to Agent Platform, they are automatically registered with the [Agent Registry](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry) . During deployment, you can link agents to an existing AI application or automatically create a new one.
+Once your agents are deployed to Gemini platform, they are automatically registered with the [Agent Registry](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry) . During deployment, you can link agents to an existing AI application or automatically create a new one.
 
 The registry provides a queryable, centralized store for all your own, Google, and third-party agents and MCP servers. It captures critical metadata, including versions, frameworks (like ADK), and capabilities such as MCP tool names and annotations.
 
@@ -82,8 +82,8 @@ Agent traffic is managed by the [Agent Gateway](https://docs.cloud.google.com/ge
 
 [App Design Center](https://docs.cloud.google.com/application-design-center/docs/overview) helps you design and provision secure infrastructure templates for AI applications. It ensures that dependent services—such as the Agent Gateway, Model Armor security policies, and IAM configurations—are correctly instantiated within your environment. App Design Center simplifies ensuring governance policies are enforced from the moment an agent is deployed. You can copy and customize the following Google-provided templates:
 
-- [Simple Agent Platform](https://docs.cloud.google.com/application-design-center/docs/simple-agent-platform) .
-- [Agent Platform with governance](https://docs.cloud.google.com/application-design-center/docs/agent-platform-with-governance) .
+- [Simple Gemini platform](https://docs.cloud.google.com/application-design-center/docs/simple-agent-platform) .
+- [Gemini platform with governance](https://docs.cloud.google.com/application-design-center/docs/agent-platform-with-governance) .
 
 ### Optimize
 
@@ -91,7 +91,7 @@ The Optimize pillar provides forensic observability and evaluation tools to impr
 
 #### Cloud Observability
 
-The [Cloud Observability suite](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview) (Cloud Trace, Cloud Logging, Cloud Monitoring, and Topology) collects information from your agent by default when you deploy using ADK, providing deep visibility into agent performance and behavior. It uses Open Telemetry protocols to collect traces (execution paths), logs (events and errors), and metrics (latency, token usage) from Agent Platform, Agent Gateway, and Model Armor. This unified telemetry lets you debug failures, monitor costs, trace the full path of an agent's reasoning, and view your application topology.
+The [Cloud Observability suite](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview) (Cloud Trace, Cloud Logging, Cloud Monitoring, and Topology) collects information from your agent by default when you deploy using ADK, providing deep visibility into agent performance and behavior. It uses Open Telemetry protocols to collect traces (execution paths), logs (events and errors), and metrics (latency, token usage) from Gemini platform, Agent Gateway, and Model Armor. This unified telemetry lets you debug failures, monitor costs, trace the full path of an agent's reasoning, and view your application topology.
 
 #### Evaluation
 
@@ -109,9 +109,9 @@ Agents can be applied to a wide variety of enterprise scenarios:
 
 ## Admin surfaces
 
-The Agent Platform is the central console for platform and security administrators to govern the entire agent lifecycle. Gemini Enterprise Admin manages and adds agents within a Gemini Enterprise instance. It integrates with the Agent Registry and Agent Gateway. The Google Workspace Admin Console governs interactions between Gemini Enterprise agents and Google Workspace services and data.
+The Gemini platform is the central console for platform and security administrators to govern the entire agent lifecycle. Gemini Enterprise Admin manages and adds agents within a Gemini Enterprise instance. It integrates with the Agent Registry and Agent Gateway. The Google Workspace Admin Console governs interactions between Gemini Enterprise agents and Google Workspace services and data.
 
-### Agent Platform
+### Gemini platform
 
 - **[Agent Registry](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry)** : View, manage, version, register, and monitor agents.
 - **[Agent Gateway Management](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway)** : Configure, manage, and monitor Agent Gateway instances.
@@ -120,7 +120,7 @@ The Agent Platform is the central console for platform and security administrato
 - **[Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-iam-policies)** : Manage agent service accounts and permissions.
 - **[Security](https://docs.cloud.google.com/gemini-enterprise-agent-platform/security-findings)** : Integrate with Security Command Center for threat detection.
 - **[Audit Logging](https://docs.cloud.google.com/gemini-enterprise-agent-platform/security-findings#iam-audit)** : Track agent activities.
-- **[Build](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build)** , **[Scale](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale)** , and **[Optimize](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation)** workflows within Agent Platform.
+- **[Build](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build)** , **[Scale](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale)** , and **[Optimize](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation)** workflows within Gemini platform.
 
 ### Gemini Enterprise Admin
 
@@ -130,7 +130,7 @@ The Agent Platform is the central console for platform and security administrato
 - Add agents and tools to the Gemini Enterprise instance from Agent and Tool Registry (also support existing paths for BYO-MCP and A2A agents).
 - Manage Gemini Enterprise user permissions for agents.
 - Enable observability (logs, metrics, traces) using Google Cloud tools for Gemini Enterprise agents.
-- Direct to Agent Platform for policy enforcement and additional observability.
+- Direct to Gemini platform for policy enforcement and additional observability.
 
 ### Google Workspace Admin Console
 
@@ -138,8 +138,8 @@ The Agent Platform is the central console for platform and security administrato
 - Manage Google Workspace user permissions for accessing Gemini Enterprise agents.
 - Enforce Google Workspace domain policies on agent data access.
 - Google Workspace Audit Logging for agent interactions.
-- Direct admins to Agent Platform for [Agent Gateway configuration](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway) .
-- Link to Agent Platform for [comprehensive agent governance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern) .
+- Direct admins to Gemini platform for [Agent Gateway configuration](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway) .
+- Link to Gemini platform for [comprehensive agent governance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern) .
 
 ## What's next
 

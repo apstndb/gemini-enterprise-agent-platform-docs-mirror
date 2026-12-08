@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/adk-quickstart
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/adk-quickstart
 title: 'Quickstart: Add long-term memory to an ADK agent with Memory Bank'
-description: Build an ADK agent that remembers a user preference across sessions with Agent Platform Memory Bank, and verify recall in a new session.
+description: Build an ADK agent that remembers a user preference across sessions with Gemini platform Memory Bank, and verify recall in a new session.
 data_source: docs.cloud.google.com
 ---
 
-Agent Platform Memory Bank gives agents that you build with the Agent Development Kit (ADK) long-term memory across sessions. In this quickstart, you run an agent that learns a user's preferred temperature in one session and recalls the preference in the next session.
+Gemini platform Memory Bank gives agents that you build with the Agent Development Kit (ADK) long-term memory across sessions. In this quickstart, you run an agent that learns a user's preferred temperature in one session and recalls the preference in the next session.
 
 This quickstart guides you through the following steps:
 

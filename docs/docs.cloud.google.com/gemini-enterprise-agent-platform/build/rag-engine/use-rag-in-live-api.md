@@ -20,7 +20,7 @@ This page shows you how to use RAG Engine with the [Gemini Live API](https://doc
 
 The following prerequisites must be completed before you can use RAG Engine with the Gemini Live API:
 
-1.  Enable the RAG API in Agent Platform.
+1.  Enable the RAG API in Gemini platform.
 
 2.  [Create the RAG Corpus example](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora/create) .
 

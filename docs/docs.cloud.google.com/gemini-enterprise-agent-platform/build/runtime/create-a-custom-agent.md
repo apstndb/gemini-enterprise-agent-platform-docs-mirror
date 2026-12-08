@@ -2,13 +2,13 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-custom-agent
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-custom-agent
 title: Create a custom agent
-description: Learn how to develop and deploy custom agents as Python classes on Agent Platform.
+description: Learn how to develop and deploy custom agents as Python classes on Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
-When you develop a custom agent using Agent Runtime, you define the agent's logic and capabilities as a Python class. This class-based approach gives you the flexibility to integrate with any Python-compatible library or service, while letting Agent Platform handle the deployment, scaling, and management of your agent instances.
+When you develop a custom agent using Agent Runtime, you define the agent's logic and capabilities as a Python class. This class-based approach gives you the flexibility to integrate with any Python-compatible library or service, while letting Gemini platform handle the deployment, scaling, and management of your agent instances.
 
-The following steps show you how to create a custom template for instantiating agents that are deployable on Agent Platform:
+The following steps show you how to create a custom template for instantiating agents that are deployable on Gemini platform:
 
 1.  [Basic example](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-custom-agent#basic-example)
 2.  Optional: [Stream responses](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-custom-agent#streaming-responses)
@@ -22,7 +22,7 @@ The following steps show you how to create a custom template for instantiating a
 
 ## Basic example
 
-To give a basic example, the following Python class is a template for instantiating agents that are deployable on Agent Platform (you can give the `CLASS_NAME` variable a value such as `MyAgent` ):
+To give a basic example, the following Python class is a template for instantiating agents that are deployable on Gemini platform (you can give the `CLASS_NAME` variable a value such as `MyAgent` ):
 
 ```
 from typing import Callable, Sequence
@@ -107,7 +107,7 @@ The response is a dictionary that's similar to the following:
 
 ## Querying asynchronously
 
-To respond to queries asynchronously, you can define a method (such as `async_query` ) that returns a [Python Coroutine](https://peps.python.org/pep-0492/) . As an example, the following template extends the basic example to respond asynchronously and is deployable on Agent Platform:
+To respond to queries asynchronously, you can define a method (such as `async_query` ) that returns a [Python Coroutine](https://peps.python.org/pep-0492/) . As an example, the following template extends the basic example to respond asynchronously and is deployable on Gemini platform:
 
 ```
 class AsyncAgent(CLASS_NAME):
@@ -148,7 +148,7 @@ The response is a dictionary that's similar to the following:
 
 ## Streaming responses
 
-To stream responses to queries, you can define a method named `stream_query` that yields responses. As an example, the following template extends the basic example to stream responses and is deployable on Agent Platform:
+To stream responses to queries, you can define a method named `stream_query` that yields responses. As an example, the following template extends the basic example to stream responses and is deployable on Gemini platform:
 
 ```
 from typing import Iterable
@@ -208,7 +208,7 @@ In this example, each chunk contains different information about the response, s
 
 ## Streaming responses asynchronously
 
-To stream responses asynchronously, you can define a method (such as `async_stream_query` ) that returns an [asynchronous generator](https://peps.python.org/pep-0525/) . As an example, the following template extends the basic example to stream responses asynchronously and is deployable on Agent Platform:
+To stream responses asynchronously, you can define a method (such as `async_stream_query` ) that returns an [asynchronous generator](https://peps.python.org/pep-0525/) . As an example, the following template extends the basic example to stream responses asynchronously and is deployable on Gemini platform:
 
 ```
 class AsyncStreamingAgent(CLASS_NAME):
@@ -622,7 +622,7 @@ For details, visit [Accessing resources from an OIDC identity provider](https://
 
 To ensure API errors are returned in a structured JSON format, we recommend implementing error handling within your agent code using a `try...except` block, which can be abstracted into a decorator.
 
-While Agent Platform can handle various status codes internally, Python lacks a standardized way to represent errors with associated HTTP status codes across all exception types. Attempting to map all possible Python exceptions to HTTP statuses within the underlying service would be complex and difficult to maintain.
+While Gemini platform can handle various status codes internally, Python lacks a standardized way to represent errors with associated HTTP status codes across all exception types. Attempting to map all possible Python exceptions to HTTP statuses within the underlying service would be complex and difficult to maintain.
 
 A more scalable approach is to explicitly catch relevant exceptions within your agent methods, or by using a reusable decorator like `error_wrapper` . You can then associate appropriate status codes (for example, by adding `code` and `error` attributes to custom exceptions or handling standard exceptions specifically) and format the error as a JSON dictionary for the return value. This requires minimal code change within the agent methods themselves, often only requiring you to add the decorator.
 

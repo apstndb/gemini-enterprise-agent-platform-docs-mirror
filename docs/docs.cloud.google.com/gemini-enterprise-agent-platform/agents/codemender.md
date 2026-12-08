@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender
 title: CodeMender overview
-description: Gemini Enterprise Agent Platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
+description: Gemini platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
 data_source: docs.cloud.google.com
 ---
 
@@ -229,7 +229,7 @@ Instead, the CLI strictly localizes the data it sends to the Google-hosted agent
 
 CodeMender uses a strict, short-term data retention policy:
 
-- **7-day maximum retention:** We retain session data, including code snippets and tracking states, for up to 7 days in Gemini Enterprise Agent Platform storage to allow users to seamlessly resume interrupted scans. After 7 days, the system automatically deletes it (see [Zero Data Retention](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention) ).
+- **7-day maximum retention:** We retain session data, including code snippets and tracking states, for up to 7 days in Gemini platform storage to allow users to seamlessly resume interrupted scans. After 7 days, the system automatically deletes it (see [Zero Data Retention](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention) ).
 - **Explicit deletion:** Customers do not have to wait 7 days; they can trigger an immediate cleanup of all session data by calling `DeleteInteraction` .
 - **Ephemeral findings:** We do not store vulnerability findings and patches in long-lived databases; they accumulate in-memory during the pipeline.
 

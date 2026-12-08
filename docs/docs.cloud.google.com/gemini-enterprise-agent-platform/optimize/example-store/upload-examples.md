@@ -86,7 +86,7 @@ The following samples let you improve LLM behavior and function calling performa
 
 Follow the Python setup instructions in the [Install the client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/client-libraries) and set up authentication by using Application Default Credentials.
 
-For more information, see the [Agent Platform Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest) .
+For more information, see the [Gemini platform Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest) .
 
 ### Upload an example based on an expected response
 

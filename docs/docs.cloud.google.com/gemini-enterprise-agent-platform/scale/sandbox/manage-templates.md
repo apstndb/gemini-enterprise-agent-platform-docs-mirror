@@ -54,7 +54,7 @@ operation = client.sandboxes.create(
 
 ## List templates
 
-To list all sandbox templates associated with an Agent Platform instance:
+To list all sandbox templates associated with an Gemini platform instance:
 
 ```
 import agentplatform
@@ -71,8 +71,8 @@ for template in templates_response.sandbox_environment_templates:
 Replace the following:
 
 - `PROJECT_ID` : Your Google Cloud project ID.
-- `LOCATION` : The Google Cloud region of your Agent Platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
-- `INSTANCE_ID` : The Agent Platform instance ID.
+- `LOCATION` : The Google Cloud region of your Gemini platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
+- `INSTANCE_ID` : The Gemini platform instance ID.
 
 ## View template details
 
@@ -88,8 +88,8 @@ print(template)
 Replace the following:
 
 - `PROJECT_ID` : Your Google Cloud project ID.
-- `LOCATION` : The Google Cloud region of your Agent Platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
-- `INSTANCE_ID` : The Agent Platform instance ID that contains your sandbox template.
+- `LOCATION` : The Google Cloud region of your Gemini platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
+- `INSTANCE_ID` : The Gemini platform instance ID that contains your sandbox template.
 - `TEMPLATE_ID` : The sandbox template ID.
 
 ## View a sandbox's template

@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/tracing
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/tracing
 title: Set up tracing
-description: Learn how to enable Cloud Trace for agents on Gemini Enterprise Agent Platform and use traces to analyze performance.
+description: Learn how to enable Cloud Trace for agents on Gemini platform and use traces to analyze performance.
 data_source: docs.cloud.google.com
 ---
 
@@ -157,11 +157,11 @@ This exports traces to Cloud Trace under the project in [Set up your Google Clou
 
 For deployed agents, you can use the Google Cloud console to view traces for your agent:
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
-    Agent Platform instances that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
+    Gemini platform instances that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
 
-2.  Click the name of your Agent Platform instance.
+2.  Click the name of your Gemini platform instance.
 
 3.  Click the **Traces** tab.
 

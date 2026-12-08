@@ -1,8 +1,8 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/quotas
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/quotas
-title: Gemini Enterprise Agent Platform quotas and limits
-description: Review quotas and limits that apply to Gemini Enterprise Agent Platform.
+title: Gemini platform quotas and limits
+description: Review quotas and limits that apply to Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
@@ -20,13 +20,13 @@ Quotas generally apply at the Google Cloud project level. Your use of a resource
 
 For more information, see the [Cloud Quotas overview](https://docs.cloud.google.com/docs/quotas/overview) .
 
-There are also *limits* on Gemini Enterprise Agent Platform resources. These limits are unrelated to the quota system. Limits can't be changed.
+There are also *limits* on Gemini platform resources. These limits are unrelated to the quota system. Limits can't be changed.
 
 ## Rate quotas
 
-The following quotas apply to Gemini Enterprise Agent Platform requests for a given project and supported region. For example, in a single project, you can have up to 30,000 online inference requests per minute in one region and another 30,000 online inference requests per minute in another supported region.
+The following quotas apply to Gemini platform requests for a given project and supported region. For example, in a single project, you can have up to 30,000 online inference requests per minute in one region and another 30,000 online inference requests per minute in another supported region.
 
-For the quotas of Gemini models, see [Generative AI on Agent Platform quotas and system limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas) . For information about the quota of OpenMaaS and 3P MaaS models, see [Gemini Enterprise Agent Platform managed models for MaaS](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models) . For an example of Llama 4 Maverick, see [Llama 4 Maverick 17B-128E](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/llama/llama4-maverick)
+For the quotas of Gemini models, see [Generative AI on Gemini platform quotas and system limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas) . For information about the quota of OpenMaaS and 3P MaaS models, see [Gemini platform managed models for MaaS](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models) . For an example of Llama 4 Maverick, see [Llama 4 Maverick 17B-128E](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/llama/llama4-maverick)
 
 | Request type                                                                                                                                                            | Requests per minute |
 |-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------|
@@ -38,12 +38,12 @@ For the quotas of Gemini models, see [Generative AI on Agent Platform quotas and
 | [Vertex AI TensorBoard](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-introduction) Time Series read requests | 60,000              |
 | ML Metadata (CRUD) requests                                                                                                                                             | 12,000              |
 | generative AI Caching (CRUD) requests                                                                                                                                   | 200                 |
-| Agent Platform Vizier (CRUD) requests                                                                                                                                   | 6,000               |
+| Gemini platform Vizier (CRUD) requests                                                                                                                                  | 6,000               |
 | Vertex AI Feature Store online serving requests                                                                                                                         | 300,000             |
 | Vertex ML Metadata requests                                                                                                                                             | 12,000              |
 | Number of count tokens or compute tokens requests                                                                                                                       | 3,000               |
 
-<span class="small"><sup>1</sup> Resource management requests include any request that isn't a job, an LRO, an online inference request, an Agent Platform Vizier request, an ML metadata request, a Vertex AI TensorBoard Timeseries Insights API read request, a Vertex AI Feature Store request, a Vertex AI Feature Store streaming request, or a Vector Search request. Resource management requests can be both global and regional.</span>
+<span class="small"><sup>1</sup> Resource management requests include any request that isn't a job, an LRO, an online inference request, an Gemini platform Vizier request, an ML metadata request, a Vertex AI TensorBoard Timeseries Insights API read request, a Vertex AI Feature Store request, a Vertex AI Feature Store streaming request, or a Vector Search request. Resource management requests can be both global and regional.</span>
 
 <span class="small"><sup>2</sup> This quota applies for public endpoints only.</span> <span class="small"><sup>3</sup> Job or LRO submission requests can be both global and regional.</span>  
   
@@ -127,7 +127,7 @@ The following limits apply to each data type for a given project and region. For
 
 ## Custom-trained model quotas
 
-The following quotas apply to Gemini Enterprise Agent Platform custom-trained models for a given project and region.
+The following quotas apply to Gemini platform custom-trained models for a given project and region.
 
 > **Note:** The number of CPUs or GPUs are not counted against Compute Engine quotas. They are counted separately and can't be used together.
 
@@ -2260,7 +2260,7 @@ For more information, see [View and manage quotas](https://docs.cloud.google.com
 
 ## Custom-trained model limits
 
-The following limits apply to Gemini Enterprise Agent Platform custom-trained models for a given project and region.
+The following limits apply to Gemini platform custom-trained models for a given project and region.
 
 ### Serving
 
@@ -2342,7 +2342,7 @@ You can override the data retention limit in the following ways:
 
 - To override the data retention limit for the offline store, set the `offline_storage_ttl_days` parameter while creating or updating an entity type.
 
-> **Note:** Vertex AI Feature Store (Legacy) uses column-partitioned tables from BigQuery. Your project can make up to 30,000 partition modifications per day for a column-partitioned table in BigQuery. If you exceed this limit, Gemini Enterprise Agent Platform returns an error. For more information about this error, see [Number of partition modifications for column-partitioned tables quota errors](https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas#ts-number-column-partition-quota) .  
+> **Note:** Vertex AI Feature Store (Legacy) uses column-partitioned tables from BigQuery. Your project can make up to 30,000 partition modifications per day for a column-partitioned table in BigQuery. If you exceed this limit, Gemini platform returns an error. For more information about this error, see [Number of partition modifications for column-partitioned tables quota errors](https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas#ts-number-column-partition-quota) .  
 > [Learn more about limits for BigQuery partitioned tables.](https://docs.cloud.google.com/bigquery/quotas#partitioned_tables)
 
 ## Vector Search
@@ -2427,13 +2427,13 @@ The following table lists the requests per minute for each model. Quotas are the
 
 ### Increase the quotas
 
-If you want to increase any of your quotas for Agent Platform, you can use the Google Cloud console to request a quota increase.
+If you want to increase any of your quotas for Gemini platform, you can use the Google Cloud console to request a quota increase.
 
 ## RAG Engine quotas
 
 > **Preview**
 >
-> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini Enterprise Agent Platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
+> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
 
 For each service to perform retrieval-augmented generation (RAG) using RAG Engine, the following quotas apply, with the quota measured as requests per minute (RPM).
 
@@ -2475,7 +2475,7 @@ If the number of tasks submitted exceeds the allocated quota, the tasks are plac
 
 ## Custom-trained model quotas
 
-The following quotas apply to Agent Platform tuned models for a given project and region:
+The following quotas apply to Gemini platform tuned models for a given project and region:
 
 | **Quota**                                                                                                                       | **Value** |
 |---------------------------------------------------------------------------------------------------------------------------------|-----------|
@@ -2542,7 +2542,7 @@ To troubleshoot the 429 error, see [Error code 429](https://docs.cloud.google.co
 
 ## Quota increases
 
-If you want to increase any of your quotas for Gemini Enterprise Agent Platform, you can use the Google Cloud console to request a quota increase.
+If you want to increase any of your quotas for Gemini platform, you can use the Google Cloud console to request a quota increase.
 
 > **Note:** refer to [Available locations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#available-regions) and [Region considerations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#region_considerations) and only apply for quota increase in the supported locations.
 
@@ -2552,4 +2552,4 @@ For more information about submitting a quota increase request, see the followin
 
 ## Related resources
 
-- Learn more about quotas and limits for [agents in Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-quotas) .
+- Learn more about quotas and limits for [agents in Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-quotas) .

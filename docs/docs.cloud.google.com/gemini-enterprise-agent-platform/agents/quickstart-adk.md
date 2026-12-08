@@ -1,12 +1,12 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/agents/quickstart-adk
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/quickstart-adk
-title: Build an agent with ADK and Agents CLI in Agent Platform
-description: Build and deploy a prototype AI agent using the Agent Development Kit (ADK) and Agents CLI in Agent Platform.
+title: Build an agent with ADK and Agents CLI in Gemini platform
+description: Build and deploy a prototype AI agent using the Agent Development Kit (ADK) and Agents CLI in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
-This document demonstrates how to build, evaluate, and deploy a prototype AI agent using the [Agent Development Kit (ADK)](https://adk.dev/) with the [Agents CLI](https://github.com/google/agents-cli) in Agent Platform. The ADK is an open-source, code-first framework for building sophisticated AI agents. Agents CLI provides a unified, machine-readable interface for AI development tools to interact with the ADK, enabling end-to-end agent lifecycle management. It encapsulates design patterns and best practices for ADK, agent evaluation, and deployment to Google Cloud, enabling AI development tools to perform complex actions from natural language prompts.
+This document demonstrates how to build, evaluate, and deploy a prototype AI agent using the [Agent Development Kit (ADK)](https://adk.dev/) with the [Agents CLI](https://github.com/google/agents-cli) in Gemini platform. The ADK is an open-source, code-first framework for building sophisticated AI agents. Agents CLI provides a unified, machine-readable interface for AI development tools to interact with the ADK, enabling end-to-end agent lifecycle management. It encapsulates design patterns and best practices for ADK, agent evaluation, and deployment to Google Cloud, enabling AI development tools to perform complex actions from natural language prompts.
 
 By using Agents CLI with your preferred AI-powered development tool, such as Gemini CLI, Claude Code, or Codex, you can use natural language prompts to define, test locally, and deploy a prototype agent to a Google Cloud runtime.
 
@@ -18,7 +18,7 @@ Complete the following prerequisites:
 
 1.  Ensure you have a Google Cloud project and have enabled the Agent Platform API. If not, complete one of the following quickstarts:
 
-    - [Google Cloud console quickstart for Agent Studio for Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/quickstart)
+    - [Google Cloud console quickstart for Agent Studio for Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/quickstart)
 
     - [API quickstart for Models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start)
 
@@ -174,9 +174,9 @@ Explore more complex agent designs with these prompts:
 - **Multi-agent systems:** "Create an agent that can interact with other agents using the `adk_a2a` template."
 - **RAG:** "Build an agent that answers questions based on our documentation using the `agentic_rag` template."
 
-Learn more about Agent Platform:
+Learn more about Gemini platform:
 
 - [ADK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk) : Create, deploy, and orchestrate agentic architectures.
 - [Agent Runtime](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime) : Create, deploy, and manage agents.
-- [Pricing](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing) : Learn about pricing for Agent Platform.
+- [Pricing](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing) : Learn about pricing for Gemini platform.
 - [Agents CLI Quickstart](https://google.github.io/agents-cli/guide/quickstart-tutorial/)

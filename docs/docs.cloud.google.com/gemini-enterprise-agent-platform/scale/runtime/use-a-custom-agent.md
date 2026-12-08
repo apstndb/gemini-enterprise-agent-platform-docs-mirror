@@ -295,7 +295,7 @@ https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCA
 }'
 ```
 
-Agent Platform streams responses as a sequence of iteratively generated objects. For example, a set of three responses might look like the following:
+Gemini platform streams responses as a sequence of iteratively generated objects. For example, a set of three responses might look like the following:
 
 ```
 {'actions': [{'tool': 'get_exchange_rate', ...}]}  # first response
@@ -307,7 +307,7 @@ Agent Platform streams responses as a sequence of iteratively generated objects.
 
 If an error occurs before streaming starts, `:streamQuery` returns a standard non- `200` HTTP error response.
 
-Once Agent Platform begins streaming chunks, the HTTP `200 OK` response header is already sent and can't change. If an error occurs mid-stream, Agent Platform writes a final JSON error chunk (a terminal error frame) to the stream and closes it.
+Once Gemini platform begins streaming chunks, the HTTP `200 OK` response header is already sent and can't change. If an error occurs mid-stream, Gemini platform writes a final JSON error chunk (a terminal error frame) to the stream and closes it.
 
 The fields in the terminal error frame depend on the source of the failure:
 

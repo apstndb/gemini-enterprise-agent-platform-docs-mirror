@@ -241,7 +241,7 @@ To install the control plane, do the following:
     - `POOL_ID` : the ID of the [workload identity pool](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/setup#create-pool-provider) .
     - `PROVIDER_ID` : the ID of the [workload identity pool provider](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/setup#create-pool-provider) .
 
-    If your cluster's nodes have taints—for example, arm64 nodes on most cloud providers, including Google Cloud, AWS, and Azure—set pod tolerations in the `k8s.tolerations` Helm value. The tolerations apply to the controller, the OpenTelemetry (OTel) collector, and the gateway deployments that the controller creates. For example, save the following as `tolerations-values.yaml` , and then add `--values tolerations-values.yaml` to the preceding command:
+    If your cluster's nodes have taints—for example, arm64 nodes on most cloud providers, including Google Cloud, AWS, and Azure—set pod tolerations in the `k8s.tolerations` Helm value. The tolerations apply to the controller, the [Google-Built OpenTelemetry Collector](https://docs.cloud.google.com/stackdriver/docs/instrumentation/google-built-otel) , and the gateway deployments that the controller creates. For example, save the following as `tolerations-values.yaml` , and then add `--values tolerations-values.yaml` to the preceding command:
 
     ```
     k8s:
@@ -261,11 +261,24 @@ To install the control plane, do the following:
         --namespace geap-system --timeout=180s
     ```
 
+3.  Wait for the telemetry collector deployment to become ready:
+
+    ```
+    kubectl rollout status deployment/gboc \
+        --namespace geap-system --timeout=180s
+    ```
+
+The control plane chart installs the [Google-Built OpenTelemetry Collector](https://docs.cloud.google.com/stackdriver/docs/instrumentation/google-built-otel) as a cluster-wide collector in the `geap-system` namespace:
+
+- **Cluster-wide endpoints** : The `gboc` `Deployment` and `ClusterIP` `Service` expose OpenTelemetry Protocol (OTLP) receivers on `gboc.geap-system.svc.cluster.local` , using TCP port `4317` for gRPC and TCP port `4318` for HTTP.
+- **Security and egress** : The collector authenticates to Google Cloud by using the `roles/telemetry.writer` IAM role bound to `geap-system` . It exports logs and traces outbound over TCP port `443` to the Telemetry API regional endpoint `telemetry. `` LOCATION `` .rep.googleapis.com` , using your `gcp.location` Helm value. No inbound internet ports are required.
+- **Managed configuration** : The chart manages the `collector-config` `ConfigMap` automatically, so you don't edit collector YAML files manually. For details on emitting agent traces and viewing gateway logs, see [Configure cross-cloud agent observability](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/observability) .
+
 ## Deploy the data plane
 
-Deploy the Agent Gateway for cross-cloud proxy (Envoy proxy) by creating a `GCPAgentGateway` custom resource. The proxy inspects traffic and enforces policies for the agent workloads that it governs. Each proxy runs with an Agent Identity Runtime (AIR) sidecar that brokers workload identities, Secret Discovery Service (SDS) certificates, and local token exchange for the proxy.
+Deploy the Agent Gateway for cross-cloud Envoy proxy by [creating a `GCPAgentGateway` custom resource](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/setup#create-gateway) . The proxy inspects traffic and enforces policies for the agent workloads that it governs. Each proxy runs with an Agent Identity Runtime (AIR) sidecar that brokers workload identities, Secret Discovery Service (SDS) certificates, and local token exchange for the proxy.
 
-You must deploy Agent Gateway for cross-cloud in a dedicated namespace (for example, `agent-gateway-system` ) that contains no agent workloads, MCP servers, or other application pods. A single gateway in this dedicated namespace can govern outbound traffic from agent workloads across your cluster.
+You must deploy Agent Gateway for cross-cloud in a dedicated namespace, such as `agent-gateway-system` , that contains no agent workloads, MCP servers, or other application pods. A single gateway in this dedicated namespace can govern outbound traffic from agent workloads across your cluster.
 
 ### Grant IAM roles to the gateway
 
@@ -361,6 +374,8 @@ To create the gateway, do the following:
       agentConnectivityTemplateUri: "projects/PROJECT_ID/locations/LOCATION/agentConnectivityTemplates/ACT_NAME"
     ```
 
+    You must specify the `agentConnectivityTemplateUri` field; this field links the gateway to your agent connectivity template.
+
     Replace the following:
 
     - `GATEWAY_NAME` : a name for the gateway.
@@ -374,6 +389,8 @@ To create the gateway, do the following:
     ```
     kubectl apply -f agent-gateway.yaml
     ```
+
+    After you apply the manifest, the controller provisions the backing Google Cloud `AgentGateway` along with the gateway `Deployment` , `Service` , and `ServiceAccount` in your cluster. Cloud Service Mesh configures Envoy routing, policy callouts, and gateway access logging automatically.
 
 4.  Wait for the gateway to be deployed and ready:
 

@@ -16,11 +16,11 @@ To manage sandboxes, you need the following roles on your project:
 
 ## Manage sandboxes
 
-You can list, view details for, pause, resume, and delete sandbox environments associated with an Agent Platform instance. Pause and resume let you deschedule compute resources for idle sandboxes and bring them back online later without losing file system state or connection identity. To change an existing sandbox's configuration, you must delete it and create a new one.
+You can list, view details for, pause, resume, and delete sandbox environments associated with an Gemini platform instance. Pause and resume let you deschedule compute resources for idle sandboxes and bring them back online later without losing file system state or connection identity. To change an existing sandbox's configuration, you must delete it and create a new one.
 
 ### List sandboxes
 
-To list all sandboxes associated with an Agent Platform instance:
+To list all sandboxes associated with an Gemini platform instance:
 
 ```
 import agentplatform
@@ -37,8 +37,8 @@ for sandbox in sandboxes:
 Replace the following:
 
 - `PROJECT_ID` : Your Google Cloud project ID.
-- `LOCATION` : The Google Cloud region of your Agent Platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
-- `INSTANCE_ID` : The Agent Platform instance ID.
+- `LOCATION` : The Google Cloud region of your Gemini platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
+- `INSTANCE_ID` : The Gemini platform instance ID.
 
 ### View sandbox details
 
@@ -54,8 +54,8 @@ print(sandbox)
 Replace the following:
 
 - `PROJECT_ID` : Your Google Cloud project ID.
-- `LOCATION` : The Google Cloud region of your Agent Platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
-- `INSTANCE_ID` : The Agent Platform instance ID that contains your sandbox.
+- `LOCATION` : The Google Cloud region of your Gemini platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
+- `INSTANCE_ID` : The Gemini platform instance ID that contains your sandbox.
 - `SANDBOX_ID` : The existing sandbox ID.
 
 The output includes details like creation time, state (for example, `STATE_RUNNING` ), and the sandbox specification.
@@ -91,8 +91,8 @@ print(f"Sandbox {paused_sandbox.name} state: {paused_sandbox.state}")  # STATE_P
 Replace the following:
 
 - `PROJECT_ID` : Your Google Cloud project ID.
-- `LOCATION` : The Google Cloud region of your Agent Platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
-- `INSTANCE_ID` : The Agent Platform instance ID that contains your sandbox.
+- `LOCATION` : The Google Cloud region of your Gemini platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
+- `INSTANCE_ID` : The Gemini platform instance ID that contains your sandbox.
 - `SANDBOX_ID` : The existing sandbox ID.
 
 ### Resume a sandbox
@@ -117,8 +117,8 @@ print(f"Sandbox {resumed_sandbox.name} state: {resumed_sandbox.state}")  # STATE
 Replace the following:
 
 - `PROJECT_ID` : Your Google Cloud project ID.
-- `LOCATION` : The Google Cloud region of your Agent Platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
-- `INSTANCE_ID` : The Agent Platform instance ID that contains your sandbox.
+- `LOCATION` : The Google Cloud region of your Gemini platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
+- `INSTANCE_ID` : The Gemini platform instance ID that contains your sandbox.
 - `SANDBOX_ID` : The paused sandbox ID.
 
 > **Note:** You can only resume sandboxes that are in `STATE_PAUSED` . Attempting to resume a running sandbox returns `FAILED_PRECONDITION` .
@@ -136,7 +136,7 @@ print("Sandbox deleted.")
 
 ## Audit logging and monitoring
 
-When you manage and execute commands in sandboxes, Agent Platform records API-level activity in [Cloud Audit Logs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/audit-logging) under the `aiplatform.googleapis.com` service name and the `audited_resource` monitored resource type:
+When you manage and execute commands in sandboxes, Gemini platform records API-level activity in [Cloud Audit Logs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/audit-logging) under the `aiplatform.googleapis.com` service name and the `audited_resource` monitored resource type:
 
 - **Admin Activity ( `ADMIN_WRITE` ) logs** : Recorded automatically for control-plane lifecycle mutations, including `CreateSandboxEnvironment` , `PauseSandboxEnvironment` , `ResumeSandboxEnvironment` , `SnapshotSandboxEnvironment` , and `DeleteSandboxEnvironment` (requiring `aiplatform.sandboxEnvironments.*` IAM permissions).
 - **Data Access ( `ADMIN_READ` ) logs** : Recorded when enabled for metadata read operations, including `GetSandboxEnvironment` and `ListSandboxEnvironments` .

@@ -2,15 +2,15 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/computer-use
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/computer-use
 title: Computer Use
-description: Guide on how to use Agent Platform Computer Use sandboxes in Gemini Enterprise Agent Platform.
+description: Guide on how to use Gemini platform Computer Use sandboxes in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
-Agent Platform Computer Use sandboxes provide a secure, isolated browser environment that your agents can interact with. These sandboxes allow agents to automate tasks that mimic human interactions (such as clicking, navigating sites, and taking screenshots).
+Gemini platform Computer Use sandboxes provide a secure, isolated browser environment that your agents can interact with. These sandboxes allow agents to automate tasks that mimic human interactions (such as clicking, navigating sites, and taking screenshots).
 
 ## How it works
 
-When you create a Computer Use sandbox, Gemini Enterprise Agent Platform provisions a containerized environment that runs a web browser agent. You can control the browser in two ways:
+When you create a Computer Use sandbox, Gemini platform provisions a containerized environment that runs a web browser agent. You can control the browser in two ways:
 
 - **API requests** : Send commands to the sandbox to perform actions like navigating to a URL, clicking on elements, or typing text.
 - **Browser control** : Connect to the browser by using a standard Chrome DevTools Protocol (CDP) connection, letting you use browser automation tools (such as Playwright) to automate the browser.

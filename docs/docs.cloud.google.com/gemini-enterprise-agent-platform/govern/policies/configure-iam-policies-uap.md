@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-iam-policies-uap
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-iam-policies-uap
 title: Create IAM Unified Access Policies
-description: Learn how to create Identity and Access Management policies to govern agentic communication in Agent Platform.
+description: Learn how to create Identity and Access Management policies to govern agentic communication in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
@@ -44,7 +44,7 @@ Before you create an IAM UAP, do the following:
 
 ### Required roles
 
-To get the permissions that you need to configure Agent Platform for AI agents, ask your administrator to grant you the following IAM roles on your project:
+To get the permissions that you need to configure Gemini platform for AI agents, ask your administrator to grant you the following IAM roles on your project:
 
 - Create Agent Gateway instances: IAP Policy Admin ( `roles/iap.admin` ) or Network Security Admin ( `roles/networksecurity.admin` )
 - Create and bind UAPs: [Access Policy Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.accessPolicyAdmin) ( `roles/iam.accessPolicyAdmin` )

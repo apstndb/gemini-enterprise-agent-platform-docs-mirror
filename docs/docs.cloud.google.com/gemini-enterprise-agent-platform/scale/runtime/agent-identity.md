@@ -78,7 +78,7 @@ You have the following options when creating an agent identity:
   from agentplatform import types
   from agentplatform.frameworks import AdkApp
 
-  # Initialize the Agent Platform client with v1beta1 API for agent identity support
+  # Initialize the Gemini platform client with v1beta1 API for agent identity support
   client = agentplatform.Client(
     project=PROJECT_ID,
     location=LOCATION,
@@ -170,7 +170,7 @@ We recommend the following roles:
 
 - `roles/browser` : Grant access to basic Google Cloud functionalities.
 
-- `roles/secretmanager.secretAccessor` : Grant the agent identity access to specific secrets in Secret Manager using secret-level bindings (for example, with `gcloud secrets add-iam-policy-binding` ; see [Manage access to secrets](https://docs.cloud.google.com/secret-manager/docs/manage-access-to-secrets) ) rather than project-level bindings. When referencing secrets as [environment variables](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#environment-variables) , the agent identity retrieves the referenced secrets at container startup. Because an agent identity principal is generated when the agent is created, create the agent with `AGENT_IDENTITY` first (without `secret_env` ), grant `roles/secretmanager.secretAccessor` on the specific secret to its provisioned identity (prepend `principal://` to `spec.effective_identity` when binding IAM policies—for example, `--member="principal:// `` EFFECTIVE_IDENTITY `` "` ), and then update the agent to attach `secret_env` . Don't grant `roles/secretmanager.secretAccessor` to the shared Agent Platform Service Agent ( `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform.iam.gserviceaccount.com` ) or default AI Platform Reasoning Engine Service Agent ( `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform-re.iam.gserviceaccount.com` ).
+- `roles/secretmanager.secretAccessor` : Grant the agent identity access to specific secrets in Secret Manager using secret-level bindings (for example, with `gcloud secrets add-iam-policy-binding` ; see [Manage access to secrets](https://docs.cloud.google.com/secret-manager/docs/manage-access-to-secrets) ) rather than project-level bindings. When referencing secrets as [environment variables](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#environment-variables) , the agent identity retrieves the referenced secrets at container startup. Because an agent identity principal is generated when the agent is created, create the agent with `AGENT_IDENTITY` first (without `secret_env` ), grant `roles/secretmanager.secretAccessor` on the specific secret to its provisioned identity (prepend `principal://` to `spec.effective_identity` when binding IAM policies—for example, `--member="principal:// `` EFFECTIVE_IDENTITY `` "` ), and then update the agent to attach `secret_env` . Don't grant `roles/secretmanager.secretAccessor` to the shared Gemini platform Service Agent ( `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform.iam.gserviceaccount.com` ) or default AI Platform Reasoning Engine Service Agent ( `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform-re.iam.gserviceaccount.com` ).
 
 > **Caution:** Any principal with `aiplatform.reasoningEngines.update` permission on an agent configured with `AGENT_IDENTITY` can update its code and run as that agent's identity. Restrict `aiplatform.reasoningEngines.update` permissions on agents that have access to sensitive resources such as Secret Manager secrets.
 
@@ -461,7 +461,7 @@ You can see the list of your agent identities in Agent Runtime using the Google 
 
 ### Console
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
     Deployed agents that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
 

@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/apis
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/apis
 title: APIs and reference
-description: Explore APIs, SDKs, client libraries, and command-line references for Gemini Enterprise Agent Platform.
+description: Explore APIs, SDKs, client libraries, and command-line references for Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
-Gemini Enterprise Agent Platform provides model APIs, platform REST and RPC APIs, client libraries, and command-line tools to build, deploy, and manage AI agents, generative AI applications, and machine learning workflows. This page highlights key model API references—such as the GenerateContent API, Interactions API, Gemini Live API, and APIs for embeddings, tuning, and evaluation—alongside RAG and platform SDK references across Agent Platform.
+Gemini platform provides model APIs, platform REST and RPC APIs, client libraries, and command-line tools to build, deploy, and manage AI agents, generative AI applications, and machine learning workflows. This page highlights key model API references—such as the GenerateContent API, Interactions API, Gemini Live API, and APIs for embeddings, tuning, and evaluation—alongside RAG and platform SDK references across Gemini platform.
 
 ## Model APIs
 
@@ -50,7 +50,7 @@ Understand the structure of retrieval queries and grounded generation responses.
 
 ## Platform APIs
 
-Use SDKs, command-line tools, and service-level APIs to manage Agent Platform resources, infrastructure, and developer environments.
+Use SDKs, command-line tools, and service-level APIs to manage Gemini platform resources, infrastructure, and developer environments.
 
 ### [Client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview)
 
@@ -58,23 +58,23 @@ Build with the Google Gen AI SDK and Agent Platform SDK in Python, Go, Java, Nod
 
 ### [REST API reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest)
 
-Explore all HTTP REST resources and methods for Agent Platform services.
+Explore all HTTP REST resources and methods for Gemini platform services.
 
 ### [RPC API reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc)
 
-View gRPC service definitions and protocol buffer messages for Agent Platform.
+View gRPC service definitions and protocol buffer messages for Gemini platform.
 
 ### [gcloud CLI reference](https://docs.cloud.google.com/sdk/gcloud/reference/ai)
 
-Manage Agent Platform resources from the command line.
+Manage Gemini platform resources from the command line.
 
-### [Agent Platform in express mode](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/express-mode/api-reference)
+### [Gemini platform in express mode](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/express-mode/api-reference)
 
 Prototype and test generative AI capabilities using streamlined REST endpoints and an API key.
 
 ### [MCP reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/use-agent-platform-mcp)
 
-Connect Model Context Protocol (MCP) clients and agents to Agent Platform tools.
+Connect Model Context Protocol (MCP) clients and agents to Gemini platform tools.
 
 ### [Agent Retrieval](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/reference/rest)
 

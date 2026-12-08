@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/view-results
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/view-results
 title: Analyze evaluation results and failure clusters
-description: Learn how to analyze evaluation results and identify failure clusters in Gemini Enterprise Agent Platform.
+description: Learn how to analyze evaluation results and identify failure clusters in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
@@ -14,7 +14,7 @@ To view and analyze evaluation results, ensure you have the following:
 - Configured a **Cloud Storage** bucket for evaluation output if running offline evaluations.
 - (Optional) If using the SDK to fetch results, ensure your environment is authenticated.
 
-After running an evaluation, Agent Platform provides diagnostic tools to help you identify root causes of failure. You can analyze results at three levels: aggregate trends in the dashboard, semantic groups in failure clusters, and granular logic paths in individual traces.
+After running an evaluation, Gemini platform provides diagnostic tools to help you identify root causes of failure. You can analyze results at three levels: aggregate trends in the dashboard, semantic groups in failure clusters, and granular logic paths in individual traces.
 
 ## The evaluation dashboard for online monitors
 
@@ -77,7 +77,7 @@ Predefined metrics return results in two formats depending on the metric type:
 
 ## Identify and triage failures
 
-After reviewing evaluation results, the next step is to identify systemic failure patterns and triage them to improve your agent. Agent Platform provides **Automatic Loss Analysis** , which analyzes the pass or fail signals from rubric-based metrics, classifies failures into predefined loss patterns, and groups them into semantic clusters. This helps you understand not just *that* your agent failed, but *why* and *how* it failed.
+After reviewing evaluation results, the next step is to identify systemic failure patterns and triage them to improve your agent. Gemini platform provides **Automatic Loss Analysis** , which analyzes the pass or fail signals from rubric-based metrics, classifies failures into predefined loss patterns, and groups them into semantic clusters. This helps you understand not just *that* your agent failed, but *why* and *how* it failed.
 
 ### Access failure clusters in the console
 

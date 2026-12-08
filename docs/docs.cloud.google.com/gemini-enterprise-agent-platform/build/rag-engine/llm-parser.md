@@ -52,7 +52,7 @@ The following file types are supported by the LLM parser:
 
 ## Pricing and quotas
 
-For pricing details, see [Gemini Enterprise Agent Platform pricing](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing) .
+For pricing details, see [Gemini platform pricing](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing) .
 
 For quotas that apply, see [Rate quotas](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/quotas#rate_quotas) .
 
@@ -96,7 +96,7 @@ Replace the values in the following variables used in the code samples:
 
 - **` CUSTOM_PARSING_PROMPT `** : Optional: Custom prompt that is configured by the customer for LLM parser to use for parsing documents.
 
-- **` MAX_PARSING_REQUESTS_PER_MIN `** : Optional: The maximum number of requests the job can make to the Agent Platform model per minute. For more information, see [Generative AI on Agent Platform rate limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas) and the [Quotas & System Limits](https://console.cloud.google.com/iam-admin/quotas) page for your project to set an appropriate value.
+- **` MAX_PARSING_REQUESTS_PER_MIN `** : Optional: The maximum number of requests the job can make to the Gemini platform model per minute. For more information, see [Generative AI on Gemini platform rate limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas) and the [Quotas & System Limits](https://console.cloud.google.com/iam-admin/quotas) page for your project to set an appropriate value.
 
 ### REST
 

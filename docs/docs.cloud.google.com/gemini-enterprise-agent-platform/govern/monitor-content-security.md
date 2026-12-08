@@ -59,7 +59,7 @@ The **Security** tab is populated with Model Armor insights for the following ag
 
 To view the content security insights for all supported AI agents in a project, follow these steps:
 
-1.  In the Google Cloud console, go to the Gemini Enterprise Agent Platform **Security** tab.
+1.  In the Google Cloud console, go to the Gemini platform **Security** tab.
 2.  Select your project.
 
 If you don't see content security insights on the **Security** tab and you have [supported AI agents](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/monitor-content-security#supported-agents) in your project, [make sure you have set up tracing for your agents](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/tracing) .

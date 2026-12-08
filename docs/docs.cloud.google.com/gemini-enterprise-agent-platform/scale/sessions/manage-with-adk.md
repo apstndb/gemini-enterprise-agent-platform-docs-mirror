@@ -2,13 +2,13 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-adk
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-adk
 title: Manage sessions with ADK
-description: Manage Agent Development Kit (ADK) sessions with Agent Platform Sessions
+description: Manage Agent Development Kit (ADK) sessions with Gemini platform Sessions
 data_source: docs.cloud.google.com
 ---
 
-This page describes how you can connect an Agent Development Kit (ADK) agent with Agent Platform Sessions and use managed sessions in the local and production environment.
+This page describes how you can connect an Agent Development Kit (ADK) agent with Gemini platform Sessions and use managed sessions in the local and production environment.
 
-> **Note:** If you've already followed the instructions in [Develop an ADK agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-adk-agent) , you don't need to follow this guide, since the `AdkApp` template is already connected to Agent Platform Sessions through `session_service` .
+> **Note:** If you've already followed the instructions in [Develop an ADK agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-adk-agent) , you don't need to follow this guide, since the `AdkApp` template is already connected to Gemini platform Sessions through `session_service` .
 
 > **Important:** ADK primarily uses [asynchronous functions](https://google.github.io/adk-docs/runtime/#async-is-primary-run_async) . If you're running code in a notebook like Colab, you can directly `await` async functions because an event loop is already running. If you're running this code as a standard Python script, you need to wrap your async function calls with `asyncio.run()` to create and manage an event loop to execute your async functions. Otherwise, you might get an error like `'await' outside function` .
 
@@ -44,7 +44,7 @@ Replace the following:
 
 ## Create an Agent Runtime instance
 
-To access Agent Platform Sessions, you first need use an Agent Runtime instance. You don't need to deploy any code to start using Sessions. If you've used Agent Runtime before, creating an Agent Runtime instance only takes a few seconds without code deployment. It may take longer if this is the first time you're using Agent Runtime.
+To access Gemini platform Sessions, you first need use an Agent Runtime instance. You don't need to deploy any code to start using Sessions. If you've used Agent Runtime before, creating an Agent Runtime instance only takes a few seconds without code deployment. It may take longer if this is the first time you're using Agent Runtime.
 
 ### Google Cloud Project
 
@@ -111,7 +111,7 @@ root_agent = adk.Agent(
 
 ## Set up the ADK runner
 
-The [ADK Runtime](https://google.github.io/adk-docs/runtime/) orchestrates the execution of your agents, tools, and callbacks, and orchestrates calls to read and write sessions. Initialize the Runner with [`VertexAiSessionService`](https://google.github.io/adk-docs/sessions/session/#sessionservice-implementations) , which connects with Agent Platform Sessions. Save this code in a file named `runner.py` .
+The [ADK Runtime](https://google.github.io/adk-docs/runtime/) orchestrates the execution of your agents, tools, and callbacks, and orchestrates calls to read and write sessions. Initialize the Runner with [`VertexAiSessionService`](https://google.github.io/adk-docs/sessions/session/#sessionservice-implementations) , which connects with Gemini platform Sessions. Save this code in a file named `runner.py` .
 
 ### Google Cloud Project
 
@@ -160,11 +160,11 @@ Replace the following:
 
 ## Interact with your agent
 
-After defining your agent and setting up Agent Platform Sessions, you can interact with your agent to check that the session history and states persist.
+After defining your agent and setting up Gemini platform Sessions, you can interact with your agent to check that the session history and states persist.
 
 ### ADK UI
 
-To test your agent with the ADK user interface and connect to Agent Platform Sessions, run the `adk web` command in your terminal.
+To test your agent with the ADK user interface and connect to Gemini platform Sessions, run the `adk web` command in your terminal.
 
 While `adk web` typically reads environment variables from a `.env` file, it ignores this file when you use the `--session_service_uri` flag. Instead, you must set the `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` environment variables in your terminal session before running the command.
 
@@ -211,7 +211,7 @@ asyncio.run(main())
 
 ### Create a session and query the agent
 
-Use the following code to create a session and send a query to your agent. Specify a custom session ID to organize sessions using your own naming scheme or to quickly transition from other services. If you don't specify a session ID, Agent Platform automatically generates one.
+Use the following code to create a session and send a query to your agent. Specify a custom session ID to organize sessions using your own naming scheme or to quickly transition from other services. If you don't specify a session ID, Gemini platform automatically generates one.
 
 ```
 # file: my_agent/runner.py
@@ -359,9 +359,9 @@ Delete a specific session associated with a user ID:
 await session_service.delete_session(app_name=app_name, user_id=user_id, session_id=session.id)
 ```
 
-## Deploy your agent to Agent Platform
+## Deploy your agent to Gemini platform
 
-After you test your agent locally, you can deploy the agent to production by updating the Agent Platform instance with parameters:
+After you test your agent locally, you can deploy the agent to production by updating the Gemini platform instance with parameters:
 
 ### Google Cloud Project
 

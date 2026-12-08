@@ -1,14 +1,14 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank
-title: Agent Platform Memory Bank
+title: Gemini platform Memory Bank
 description: Learn how Memory Bank lets you dynamically generate long-term memories based on user conversations to personalize responses and create cross-session continuity.
 data_source: docs.cloud.google.com
 ---
 
-> **Important:** Agent Platform Memory Bank is a generative AI feature, subject to the [Generative AI Service Specific Terms](https://cloud.google.com/terms/service-terms) .
+> **Important:** Gemini platform Memory Bank is a generative AI feature, subject to the [Generative AI Service Specific Terms](https://cloud.google.com/terms/service-terms) .
 
-Agent Platform Memory Bank lets you dynamically generate long-term memories based on conversations between the user and your agent. These memories are personalized information that persists across multiple sessions, enabling your agent to adapt and personalize responses for context and continuity.
+Gemini platform Memory Bank lets you dynamically generate long-term memories based on conversations between the user and your agent. These memories are personalized information that persists across multiple sessions, enabling your agent to adapt and personalize responses for context and continuity.
 
 ## Features
 
@@ -77,9 +77,9 @@ You can use Memory Bank to transform stateless agent interactions into stateful,
 
 ## Example usage
 
-![Agent Platform Memory Bank conceptual overview](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/memory-bank.png)
+![Gemini platform Memory Bank conceptual overview](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/memory-bank.png)
 
-You can use Memory Bank with Agent Platform Sessions to generate memories from stored sessions using the following process:
+You can use Memory Bank with Gemini platform Sessions to generate memories from stored sessions using the following process:
 
 1.  **(Sessions) `CreateSession`** : At the start of each conversation, create a new session. The conversation history used by the agent is scoped to this session. A session contains the chronological sequence of messages and actions ( `SessionEvents` ) for an interaction between a user and your agent. All sessions must have a user ID; the extracted memories (see `GenerateMemories` ) for this session are mapped to this user.
 
@@ -109,7 +109,7 @@ This section describes data governance considerations when using Memory Bank, su
 
 ### Security risks of prompt injection
 
-In addition to the security responsibilities outlined in [Agent Platform shared responsibility](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/shared-responsibility) , consider the risk of prompt injection and memory poisoning that can affect your agent when using long-term memories. Memory poisoning occurs when false information is stored in Memory Bank. The agent may then operate on this false or malicious information in future sessions.
+In addition to the security responsibilities outlined in [Gemini platform shared responsibility](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/shared-responsibility) , consider the risk of prompt injection and memory poisoning that can affect your agent when using long-term memories. Memory poisoning occurs when false information is stored in Memory Bank. The agent may then operate on this false or malicious information in future sessions.
 
 To mitigate the risk of memory poisoning, you can do the following:
 
@@ -145,11 +145,11 @@ To prevent cross-border contamination and maintain regulatory compliance, you ca
 
 - **Organizational policies** : Enforce location restrictions at the organization, folder, or project level by using the `gcp.resourceLocations` [organization policy constraint](https://docs.cloud.google.com/resource-manager/docs/organization-policy/defining-locations) . This restricts the creation and usage of Memory Bank resources to approved compliant regions and prevents unauthorized global endpoint usage.
 
-For more information on implementing conditional access policies, see [Control access to Agent Platform Memory Bank with IAM Conditions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/iam-conditions) .
+For more information on implementing conditional access policies, see [Control access to Gemini platform Memory Bank with IAM Conditions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/iam-conditions) .
 
 ### Customer-managed encryption keys (CMEK)
 
-By default, Google Cloud encrypts memories and memory revisions at rest using Google-owned and Google-managed encryption keys. To protect your Memory Bank data using encryption keys that you manage in Cloud Key Management Service (Cloud KMS), specify the `encryption_spec` ( `kms_key_name` ) when you create the parent Agent Runtime instance. For project and key setup requirements, see [CMEK for Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) .
+By default, Google Cloud encrypts memories and memory revisions at rest using Google-owned and Google-managed encryption keys. To protect your Memory Bank data using encryption keys that you manage in Cloud Key Management Service (Cloud KMS), specify the `encryption_spec` ( `kms_key_name` ) when you create the parent Agent Runtime instance. For project and key setup requirements, see [CMEK for Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) .
 
 The following limitations apply when using CMEK with Memory Bank:
 

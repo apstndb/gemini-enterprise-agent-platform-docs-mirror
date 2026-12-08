@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-online
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-online
 title: Continuous evaluation with online monitors
-description: How to run continuous online agent evaluations in Gemini Enterprise Agent Platform.
+description: How to run continuous online agent evaluations in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
@@ -59,7 +59,7 @@ For more information, see [Collect multimodal prompts and responses](https://doc
 Online Monitors run on a scheduled evaluation loop, typically every 10 minutes. The loop follows these steps:
 
 1.  **Query:** Samples data from **Cloud Trace** and **Cloud Logging** based on your filters.
-2.  **Evaluate:** Runs configured metrics using the **Gemini Enterprise Agent Platform** Evaluation Service.
+2.  **Evaluate:** Runs configured metrics using the **Gemini platform** Evaluation Service.
 3.  **Report:** Writes results back to **Cloud Logging** and exports numeric scores to **Cloud Monitoring** .
 
 ## Create an online monitor

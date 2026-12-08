@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/vector-db-choices
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/vector-db-choices
 title: Vector database choices in RAG Engine
-description: Gemini Enterprise Agent Platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
+description: Gemini platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
 data_source: docs.cloud.google.com
 ---
 
@@ -73,7 +73,7 @@ This table lists your choices of vector databases that are supported within RAG 
 <td>Generally available</td>
 </tr>
 <tr class="even">
-<td><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-vertexai-vector-search">Vector Search</a> is the vector database service within Agent Platform that's optimized for machine-learning tasks.</td>
+<td><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-vertexai-vector-search">Vector Search</a> is the vector database service within Gemini platform that's optimized for machine-learning tasks.</td>
 <td><ul>
 <li>Integrates with other Google Cloud services.</li>
 <li>Scalability and reliability are supported by Google Cloud infrastructure.</li>
@@ -99,7 +99,7 @@ This table lists your choices of vector databases that are supported within RAG 
 <tr class="odd">
 <td><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-feature-store-with-rag">Feature Store on Gemini Enterprise Agent Platform</a> is a managed service for organizing, storing, and serving machine-learning features.</td>
 <td><ul>
-<li>Integrates with Gemini Enterprise Agent Platform and other Google Cloud services.</li>
+<li>Integrates with Gemini platform and other Google Cloud services.</li>
 <li>Scalability and reliability are supported by Google Cloud infrastructure.</li>
 <li>Leverages existing BigQuery infrastructure.</li>
 </ul></td>

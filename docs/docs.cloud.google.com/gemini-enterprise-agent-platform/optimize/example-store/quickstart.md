@@ -28,7 +28,7 @@ To complete the steps demonstrated in this tutorial, you must first set up your 
 
 1.  If you selected a project, ensure that you have the [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` ) IAM role on the project.
 
-### Authenticate to Agent Platform
+### Authenticate to Gemini platform
 
 To use the Python samples on this page in a local development environment, install and initialize the gcloud CLI, and then set up Application Default Credentials with your user credentials.
 

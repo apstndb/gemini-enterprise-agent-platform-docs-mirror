@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/build/agent-garden
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/agent-garden
 title: Agent Garden
-description: The Agent Garden is a curated library within {{dynamic_data.site_values.cloud_name}}'s Gemini Enterprise Agent Platform that provides prebuilt agent samples to help developers quickly jumpstart the creation of AI agents.
+description: The Agent Garden is a curated library within {{dynamic_data.site_values.cloud_name}}'s Gemini platform that provides prebuilt agent samples to help developers quickly jumpstart the creation of AI agents.
 data_source: docs.cloud.google.com
 ---
 
@@ -10,20 +10,20 @@ data_source: docs.cloud.google.com
 >
 > This product or feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products and features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-The [Agent Garden](https://console.cloud.google.com/agent-platform/agent-garden) is a curated library within Google Cloud's Gemini Enterprise Agent Platform that provides prebuilt agent samples. These samples are designed to help developers quickly jumpstart the creation of AI agents by providing high-quality, functional templates for common AI patterns.
+The [Agent Garden](https://console.cloud.google.com/agent-platform/agent-garden) is a curated library within Google Cloud's Gemini platform that provides prebuilt agent samples. These samples are designed to help developers quickly jumpstart the creation of AI agents by providing high-quality, functional templates for common AI patterns.
 
 Agent Garden simplifies the process of building sophisticated AI applications by offering:
 
 - **Ready-to-use samples** : Templates like [Retrieval-Augmented Generation (RAG)](https://console.cloud.google.com/agent-platform/agent-garden/samples/retrieval-augmented-generation) that come with pre-configured logic.
 - **Customizable logic** : While the samples work out of the box, they provide [access to GitHub](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/gemini/agents) source code for deep customization.
-- **Integrated infrastructure** : Agents are built to work seamlessly with other Agent Platform components like **RAG Engine on Gemini Enterprise Agent Platform** , **Vector Search on Gemini Enterprise Agent Platform** , and **Gemini models** .
+- **Integrated infrastructure** : Agents are built to work seamlessly with other Gemini platform components like **RAG Engine on Gemini Enterprise Agent Platform** , **Vector Search on Gemini Enterprise Agent Platform** , and **Gemini models** .
 - **Use case focused** : Each agent is tailored for specific tasks, such as documentation-grounded customer support or industry-specific research synthesis.
 
 ## Deployment steps
 
 To deploy an agent sample from Agent Garden, follow these steps:
 
-1.  Navigate to the [Agent Platform console](https://console.cloud.google.com/agent-platform/) and select **Agent Garden** from the **Agent Builder** section in the left-hand menu to access Agent Garden.
+1.  Navigate to the [Gemini platform console](https://console.cloud.google.com/agent-platform/) and select **Agent Garden** from the **Agent Builder** section in the left-hand menu to access Agent Garden.
 2.  Choose a sample that fits your needs. For example, the [Retrieval-Augmented Generation (RAG)](https://console.cloud.google.com/agent-platform/agent-garden/samples/retrieval-augmented-generation) sample is ideal for building factually grounded Q&A systems.
 3.  Configure the following environment settings:
     - **Project** : Ensure you are in the correct Google Cloud project.
@@ -45,7 +45,7 @@ This method is the standard and most direct path for deploying agents from the A
 
 #### Deploy E2E implementation with Application Design Center
 
-This option is for full-scale, enterprise-grade deployment. It uses App Design Center, which provides a low-code visual 'ClickOps' configuration experience. You can copy and customize Google-provided templates, such as [Simple Agent Platform](https://docs.cloud.google.com/application-design-center/docs/simple-agent-platform) or [Agent Platform with governance](https://docs.cloud.google.com/application-design-center/docs/agent-platform-with-governance) . Then use your customized template to standardize the architecture for every agent that you deploy.
+This option is for full-scale, enterprise-grade deployment. It uses App Design Center, which provides a low-code visual 'ClickOps' configuration experience. You can copy and customize Google-provided templates, such as [Simple Gemini platform](https://docs.cloud.google.com/application-design-center/docs/simple-agent-platform) or [Gemini platform with governance](https://docs.cloud.google.com/application-design-center/docs/agent-platform-with-governance) . Then use your customized template to standardize the architecture for every agent that you deploy.
 
 - **Target environment** : Deploys the agent in an application, which is a complex grouping of production-ready infrastructure and configurations.
 - **Use case** : This option provides the entire enterprise deployment stack, offering significant benefits over simpler deployment methods, including the following:
@@ -59,7 +59,7 @@ This option focuses on making a production-ready agent discoverable and governed
 
 - **Process** : The agent is first deployed to a managed runtime (like Agent Runtime) using a tool like [Agents CLI](https://google.github.io/agents-cli/guide/getting-started/) . The critical second step is registration with Gemini Enterprise.
 
-- **Target environment** : A Gemini Enterprise Application, using the Agent Platform Agent Runtime as the runtime.
+- **Target environment** : A Gemini Enterprise Application, using the Gemini platform Agent Runtime as the runtime.
 
 - **Use case** : Registration is the critical bridge that connects your agent's backend logic to the Gemini Enterprise orchestration layer.
 

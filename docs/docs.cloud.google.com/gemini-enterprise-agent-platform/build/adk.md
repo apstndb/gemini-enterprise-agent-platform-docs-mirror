@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk
 title: ADK
-description: Learn how to use Agent Development Kit (ADK) in Gemini Enterprise Agent Platform.
+description: Learn how to use Agent Development Kit (ADK) in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 

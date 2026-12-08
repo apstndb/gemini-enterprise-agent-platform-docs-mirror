@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/fetch-memories
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/fetch-memories
 title: Fetch memories
-description: Retrieve generated and uploaded memories from Agent Platform Memory Bank. Use `GetMemories`, `ListMemories`, or scope-based retrieval with similarity search.
+description: Retrieve generated and uploaded memories from Gemini platform Memory Bank. Use `GetMemories`, `ListMemories`, or scope-based retrieval with similarity search.
 data_source: docs.cloud.google.com
 ---
 
-Agent Platform Memory Bank lets you retrieve stored memories using different operations depending on your needs. You can fetch a single memory, list and filter memories, or perform scope-based retrieval with similarity search.
+Gemini platform Memory Bank lets you retrieve stored memories using different operations depending on your needs. You can fetch a single memory, list and filter memories, or perform scope-based retrieval with similarity search.
 
 This document explains how to fetch and inspect memories in the Google Cloud console or with the Agent Platform SDK.
 
@@ -151,9 +151,9 @@ To view and filter memories in the Google Cloud console (requires `aiplatform.me
 
 1.  Open your instance in the Google Cloud console:
 
-    - **Standalone Memory Bank instance** : Go to the Agent Platform **Memory Bank** page and click your instance.
+    - **Standalone Memory Bank instance** : Go to the Gemini platform **Memory Bank** page and click your instance.
 
-    - **Deployed agent on Agent Runtime** : Go to the Agent Platform **Deployments** page and click your agent.
+    - **Deployed agent on Agent Runtime** : Go to the Gemini platform **Deployments** page and click your agent.
 
 2.  Open the **Memories** tab. By default, the **Unstructured** view displays a table of memories ( **Scope** , **Resource Name** , **Fact** , **Created** , and **Updated** ).
 

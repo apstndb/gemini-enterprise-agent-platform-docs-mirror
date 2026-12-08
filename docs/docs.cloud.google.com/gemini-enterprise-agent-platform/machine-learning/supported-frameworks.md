@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks
 title: Supported frameworks
-description: Lists the supported frameworks for Agent Platform services.
+description: Lists the supported frameworks for Gemini platform services.
 data_source: docs.cloud.google.com
 ---
 
@@ -16,11 +16,11 @@ This page lists the supported frameworks and their constituent packages for the 
 
 - [Gemini Enterprise Agent Platform Pipelines](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks#pipelines)
 
-For an in-depth explanation of the framework support policy, see [Agent Platform framework support policy](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/framework-support-policy) .
+For an in-depth explanation of the framework support policy, see [Gemini platform framework support policy](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/framework-support-policy) .
 
 ## Supported frameworks for custom training
 
-Gemini Enterprise Agent Platform uses container images to configure cloud resources to service your training requests. The following versions are supported for [custom training prebuilt containers](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/pre-built-containers) :
+Gemini platform uses container images to configure cloud resources to service your training requests. The following versions are supported for [custom training prebuilt containers](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/pre-built-containers) :
 
 ### TensorFlow
 
@@ -2144,7 +2144,7 @@ Included dependencies
 
 ## Supported frameworks for predictions and explanations
 
-Gemini Enterprise Agent Platform uses container images to configure cloud resources to service your prediction requests. The following versions are supported for [prebuilt containers for predictions and explanations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/pre-built-containers) :
+Gemini platform uses container images to configure cloud resources to service your prediction requests. The following versions are supported for [prebuilt containers for predictions and explanations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/pre-built-containers) :
 
 ### TensorFlow
 
@@ -3357,7 +3357,7 @@ Included dependencies
 
 - [Google Cloud Pipeline Components (GCPC)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks#gcpc_framework)
 
-Since these frameworks are periodically updated to patch bugs and vulnerabilities, it's recommended that you always use the latest patch version and stay within the end of support date. Customer support is not provided if a version is beyond the end of support date. For more information, see [Gemini Enterprise Agent Platform framework support policy](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/framework-support-policy) .
+Since these frameworks are periodically updated to patch bugs and vulnerabilities, it's recommended that you always use the latest patch version and stay within the end of support date. Customer support is not provided if a version is beyond the end of support date. For more information, see [Gemini platform framework support policy](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/framework-support-policy) .
 
 In general, follow these guidelines while using pipeline templates:
 
@@ -3408,4 +3408,4 @@ The latest version of the Google Cloud Pipeline Components SDK will drop support
 
 ## What's next
 
-- [Learn more about the Gemini Enterprise Agent Platform shared responsibility](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/shared-responsibility) .
+- [Learn more about the Gemini platform shared responsibility](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/shared-responsibility) .

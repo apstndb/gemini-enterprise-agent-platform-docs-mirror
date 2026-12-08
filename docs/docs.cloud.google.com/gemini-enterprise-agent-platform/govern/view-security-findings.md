@@ -31,12 +31,12 @@ Alternatively, to adhere to the principle of least privilege, you can create a c
 
 ### Configure Security Command Center features
 
-For the **Security** tab to populate with information, you must onboard your organization or project to Security Command Center Premium or Enterprise to take full advantage of features like AI Protection, Agent Platform Vulnerability Assessment, and attack path simulations. For more information, see [Overview of activating Security Command Center](https://docs.cloud.google.com/security-command-center/docs/activate-scc-overview) .
+For the **Security** tab to populate with information, you must onboard your organization or project to Security Command Center Premium or Enterprise to take full advantage of features like AI Protection, Gemini platform Vulnerability Assessment, and attack path simulations. For more information, see [Overview of activating Security Command Center](https://docs.cloud.google.com/security-command-center/docs/activate-scc-overview) .
 
 Enable and configure the following Security Command Center features:
 
 - **AI Protection** : Enable the AI Protection service in your Security Command Center settings. For more information, see [Set up AI Protection](https://docs.cloud.google.com/security-command-center/docs/configure-ai-protection#enable-ai-protection) .
-- **Agent Platform Vulnerability Assessment** : Enable this service in your Security Command Center Premium or Enterprise settings to identify vulnerabilities that are specific to AI agents.
+- **Gemini platform Vulnerability Assessment** : Enable this service in your Security Command Center Premium or Enterprise settings to identify vulnerabilities that are specific to AI agents.
 - **Compliance monitoring** : Ensure that compliance monitoring is enabled for your organization or project. Compliance monitoring is enabled by default for organizations and projects with Security Command Center Premium or Enterprise, but might be explicitly disabled in some environments. For more information, see [Enable Compliance Manager](https://docs.cloud.google.com/security-command-center/docs/compliance-manager-enable) .
 - **Sensitive data discovery** : Enable discovery for AI resources to identify if datasets used in training or fine-tuning contain sensitive data. For more information, see [Enable discovery](https://docs.cloud.google.com/security-command-center/docs/activate-sensitive-data-discovery) .
 - **Model Armor** : Enable Model Armor on your Agent Gateway instances and configure at least one template. Because Model Armor widgets use observability spans to aggregate data, ensure that Cloud Trace is enabled for your agent runtimes. If no relevant telemetry data is detected, the dashboard hides the related widgets behind a banner. For more information, see [Configure Model Armor](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/configure-model-armor#configure-model-armor-gateway) .

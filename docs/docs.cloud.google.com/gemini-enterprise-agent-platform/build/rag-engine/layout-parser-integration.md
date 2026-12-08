@@ -14,7 +14,7 @@ This page introduces the Document AI layout parser and how it's used with RAG En
 
 [Document AI](https://docs.cloud.google.com/document-ai) is a [document-processing and document-understanding platform](https://en.wikipedia.org/wiki/Document_processing) that takes unstructured data from documents and transforms that unstructured data into fields that are suitable for storage in a database. Structured data leads to data that you can understand, analyze, and consume.
 
-Document AI is built on top of products within Gemini Enterprise Agent Platform with generative AI to help you create scalable, end-to-end, cloud-based document processing applications. No specialized machine-learning expertise is required to use these products.
+Document AI is built on top of products within Gemini platform with generative AI to help you create scalable, end-to-end, cloud-based document processing applications. No specialized machine-learning expertise is required to use these products.
 
 ## Document AI layout parser
 

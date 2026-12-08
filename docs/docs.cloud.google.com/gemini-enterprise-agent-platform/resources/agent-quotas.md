@@ -1,12 +1,12 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-quotas
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-quotas
-title: Quotas and system limits for agents in Agent Platform
-description: Review quotas and system limits for agents deployed on Gemini Enterprise Agent Platform.
+title: Quotas and system limits for agents in Gemini platform
+description: Review quotas and system limits for agents deployed on Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
-Gemini Enterprise Agent Platform uses quotas and system limits to maintain fair resource allocation, prevent service overloads, and help you manage resource use.
+Gemini platform uses quotas and system limits to maintain fair resource allocation, prevent service overloads, and help you manage resource use.
 
 Quotas and system limits are similar but differ in the following ways:
 
@@ -29,33 +29,33 @@ For more information, see the [Cloud Quotas overview](https://docs.cloud.google.
 
 ## Quotas
 
-The following quotas apply to agents deployed on Agent Platform for a given project in each region:
+The following quotas apply to agents deployed on Gemini platform for a given project in each region:
 
-| Description                                                                                                 | Quota | Metric                                                                           |
-|-------------------------------------------------------------------------------------------------------------|-------|----------------------------------------------------------------------------------|
-| Create, delete, or update Agent Platform resources per minute                                               | 10    | `aiplatform.googleapis.com/reasoning_engine_service_write_requests`              |
-| Create, delete, or update Agent Platform non-regional (global or multiregional) resources per minute        | 10    | `aiplatform.googleapis.com/non_regional_reasoning_engine_service_write_requests` |
-| Create, delete, or update Agent Platform sessions per minute                                                | 500   | `aiplatform.googleapis.com/session_write_requests`                               |
-| `Query` or `StreamQuery` Agent Platform per minute                                                          | 90    | `aiplatform.googleapis.com/reasoning_engine_service_query_requests`              |
-| Append event to Agent Platform sessions per minute                                                          | 1000  | `aiplatform.googleapis.com/session_event_append_requests`                        |
-| Create, delete, or update Agent Platform non-regional (global or multiregional) sessions per minute         | 500   | `aiplatform.googleapis.com/non_regional_session_write_requests`                  |
-| Append event to Agent Platform non-regional (global or multiregional) sessions per minute                   | 1000  | `aiplatform.googleapis.com/non_regional_session_event_append_requests`           |
-| Maximum number of Agent Platform resources                                                                  | 100   | `aiplatform.googleapis.com/reasoning_engine_service_entities`                    |
-| Maximum number of Agent Platform non-regional (global or multiregional) resources                           | 100   | `aiplatform.googleapis.com/non_regional_reasoning_engine_service_entities`       |
-| Create, delete, or update Agent Platform memory resources per minute                                        | 100   | `aiplatform.googleapis.com/memory_bank_write_requests`                           |
-| Get, list, or retrieve from Agent Platform Memory Bank per minute                                           | 300   | `aiplatform.googleapis.com/memory_bank_read_requests`                            |
-| Create, delete, or update Agent Platform non-regional (global or multiregional) memory resources per minute | 100   | `aiplatform.googleapis.com/non_regional_memory_bank_write_requests`              |
-| Get, list, or retrieve from non-regional (global or multiregional) Agent Platform Memory Bank per minute    | 300   | `aiplatform.googleapis.com/non_regional_memory_bank_read_requests`               |
-| Sandbox environment (Code Execution) execute requests per minute                                            | 1000  | `aiplatform.googleapis.com/sandbox_environment_execute_requests`                 |
-| Sandbox environment (Code Execution) entities per region                                                    | 1000  | `aiplatform.googleapis.com/sandbox_environment_entities`                         |
-| Sandbox environment (Code Execution) write requests per minute                                              | 500   | `aiplatform.googleapis.com/sandbox_environment_write_requests`                   |
-| A2A Agent post requests like `sendMessage` and `cancelTask` per minute                                      | 60    | `aiplatform.googleapis.com/a2a_agent_post_requests`                              |
-| A2A Agent get requests like `getTask` and `getCard` per minute                                              | 600   | `aiplatform.googleapis.com/a2a_agent_get_requests`                               |
-| Concurrent live bidirectional connections using the `BidiStreamQuery` API per minute                        | 10    | `aiplatform.googleapis.com/reasoning_engine_service_concurrent_query_requests`   |
-| Maximum revisions per project per region                                                                    | 6,000 | `aiplatform.googleapis.com/agent_engine_revisions_per_project_per_region`        |
-| Maximum revisions per agent                                                                                 | 950   | `aiplatform.googleapis.com/agent_engine_revisions_per_agent`                     |
+| Description                                                                                                  | Quota | Metric                                                                           |
+|--------------------------------------------------------------------------------------------------------------|-------|----------------------------------------------------------------------------------|
+| Create, delete, or update Gemini platform resources per minute                                               | 10    | `aiplatform.googleapis.com/reasoning_engine_service_write_requests`              |
+| Create, delete, or update Gemini platform non-regional (global or multiregional) resources per minute        | 10    | `aiplatform.googleapis.com/non_regional_reasoning_engine_service_write_requests` |
+| Create, delete, or update Gemini platform sessions per minute                                                | 500   | `aiplatform.googleapis.com/session_write_requests`                               |
+| `Query` or `StreamQuery` Gemini platform per minute                                                          | 90    | `aiplatform.googleapis.com/reasoning_engine_service_query_requests`              |
+| Append event to Gemini platform sessions per minute                                                          | 1000  | `aiplatform.googleapis.com/session_event_append_requests`                        |
+| Create, delete, or update Gemini platform non-regional (global or multiregional) sessions per minute         | 500   | `aiplatform.googleapis.com/non_regional_session_write_requests`                  |
+| Append event to Gemini platform non-regional (global or multiregional) sessions per minute                   | 1000  | `aiplatform.googleapis.com/non_regional_session_event_append_requests`           |
+| Maximum number of Gemini platform resources                                                                  | 100   | `aiplatform.googleapis.com/reasoning_engine_service_entities`                    |
+| Maximum number of Gemini platform non-regional (global or multiregional) resources                           | 100   | `aiplatform.googleapis.com/non_regional_reasoning_engine_service_entities`       |
+| Create, delete, or update Gemini platform memory resources per minute                                        | 100   | `aiplatform.googleapis.com/memory_bank_write_requests`                           |
+| Get, list, or retrieve from Gemini platform Memory Bank per minute                                           | 300   | `aiplatform.googleapis.com/memory_bank_read_requests`                            |
+| Create, delete, or update Gemini platform non-regional (global or multiregional) memory resources per minute | 100   | `aiplatform.googleapis.com/non_regional_memory_bank_write_requests`              |
+| Get, list, or retrieve from non-regional (global or multiregional) Gemini platform Memory Bank per minute    | 300   | `aiplatform.googleapis.com/non_regional_memory_bank_read_requests`               |
+| Sandbox environment (Code Execution) execute requests per minute                                             | 1000  | `aiplatform.googleapis.com/sandbox_environment_execute_requests`                 |
+| Sandbox environment (Code Execution) entities per region                                                     | 1000  | `aiplatform.googleapis.com/sandbox_environment_entities`                         |
+| Sandbox environment (Code Execution) write requests per minute                                               | 500   | `aiplatform.googleapis.com/sandbox_environment_write_requests`                   |
+| A2A Agent post requests like `sendMessage` and `cancelTask` per minute                                       | 60    | `aiplatform.googleapis.com/a2a_agent_post_requests`                              |
+| A2A Agent get requests like `getTask` and `getCard` per minute                                               | 600   | `aiplatform.googleapis.com/a2a_agent_get_requests`                               |
+| Concurrent live bidirectional connections using the `BidiStreamQuery` API per minute                         | 10    | `aiplatform.googleapis.com/reasoning_engine_service_concurrent_query_requests`   |
+| Maximum revisions per project per region                                                                     | 6,000 | `aiplatform.googleapis.com/agent_engine_revisions_per_project_per_region`        |
+| Maximum revisions per agent                                                                                  | 950   | `aiplatform.googleapis.com/agent_engine_revisions_per_agent`                     |
 
-> **Note:** The maximum revisions per agent limit ( `aiplatform.googleapis.com/agent_engine_revisions_per_agent` ) is enforced as an internal system limit and is not visible on the Google Cloud console Quotas page. Revision quotas are not adjustable. However, Agent Platform automatically cleans up older revisions by default to help you stay within these limits. For more information, see [Automatic garbage collection](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-revisions-and-traffic#garbage-collection) .
+> **Note:** The maximum revisions per agent limit ( `aiplatform.googleapis.com/agent_engine_revisions_per_agent` ) is enforced as an internal system limit and is not visible on the Google Cloud console Quotas page. Revision quotas are not adjustable. However, Gemini platform automatically cleans up older revisions by default to help you stay within these limits. For more information, see [Automatic garbage collection](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-revisions-and-traffic#garbage-collection) .
 
 ### Quota management for production loads
 
@@ -81,7 +81,7 @@ Use the following steps to estimate your peak quota requirements:
 
 3.  Request a quota with a buffer: When you request a quota increase, add a buffer (for example, 50%) on top of your calculated peak to handle unexpected spikes.
 
-The following table shows calculations for key performance-related quotas for Agent Platform, using the example variables of `peak concurrent users=250` , `average requests per user per minute=2` , and `average session events generated per request=12` :
+The following table shows calculations for key performance-related quotas for Gemini platform, using the example variables of `peak concurrent users=250` , `average requests per user per minute=2` , and `average session events generated per request=12` :
 
 <table>
 <colgroup>
@@ -131,21 +131,21 @@ The following table shows calculations for key performance-related quotas for Ag
 
 To adjust most quotas, use the Google Cloud console. For more information, see [Request a quota adjustment](https://docs.cloud.google.com/docs/quotas/help/request_increase) .
 
-## Agent Platform Express mode quotas
+## Gemini platform Express mode quotas
 
-Agent Platform Free Tier express mode users have the following quotas for Agent Platform services with no cost. See the [Agent Platform in Express mode overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview) for more information about the Free Tier and express mode.
+Gemini platform Free Tier express mode users have the following quotas for Gemini platform services with no cost. See the [Gemini platform in Express mode overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview) for more information about the Free Tier and express mode.
 
-> **Note:** Agent Platform Free Tier express mode also has limited model call quotas. See [Available models and rate limits in express mode](https://cloud.google.com/vertex-ai/generative-ai/docs/start/express-mode/overview#models) for more information.
+> **Note:** Gemini platform Free Tier express mode also has limited model call quotas. See [Available models and rate limits in express mode](https://cloud.google.com/vertex-ai/generative-ai/docs/start/express-mode/overview#models) for more information.
 
-The following quotas apply to agents deployed on Agent Platform for a given express mode project in each region:
+The following quotas apply to agents deployed on Gemini platform for a given express mode project in each region:
 
 | Description                                                                          | Quota | Metric                                                                         |
 |--------------------------------------------------------------------------------------|-------|--------------------------------------------------------------------------------|
-| Maximum number of Agent Platform resources                                           | 10    | `aiplatform.googleapis.com/reasoning_engine_service_entities`                  |
-| Create, delete, or update Agent Platform resources per minute                        | 10    | `aiplatform.googleapis.com/reasoning_engine_service_write_requests`            |
-| `Query` or `StreamQuery` Agent Platform per minute                                   | 10    | `aiplatform.googleapis.com/reasoning_engine_service_query_requests`            |
+| Maximum number of Gemini platform resources                                          | 10    | `aiplatform.googleapis.com/reasoning_engine_service_entities`                  |
+| Create, delete, or update Gemini platform resources per minute                       | 10    | `aiplatform.googleapis.com/reasoning_engine_service_write_requests`            |
+| `Query` or `StreamQuery` Gemini platform per minute                                  | 10    | `aiplatform.googleapis.com/reasoning_engine_service_query_requests`            |
 | Concurrent live bidirectional connections using the `BidiStreamQuery` API per minute | 1     | `aiplatform.googleapis.com/reasoning_engine_service_concurrent_query_requests` |
-| Create, delete, or update Agent Platform sessions per minute                         | 10    | `aiplatform.googleapis.com/session_write_requests`                             |
-| Append event to Agent Platform sessions per minute                                   | 30    | `aiplatform.googleapis.com/session_event_append_requests`                      |
-| Create, delete, or update Agent Platform memory resources per minute                 | 10    | `aiplatform.googleapis.com/memory_bank_write_requests`                         |
+| Create, delete, or update Gemini platform sessions per minute                        | 10    | `aiplatform.googleapis.com/session_write_requests`                             |
+| Append event to Gemini platform sessions per minute                                  | 30    | `aiplatform.googleapis.com/session_event_append_requests`                      |
+| Create, delete, or update Gemini platform memory resources per minute                | 10    | `aiplatform.googleapis.com/memory_bank_write_requests`                         |
 | Get, list, or retrieve from Memory Bank per minute                                   | 10    | `aiplatform.googleapis.com/memory_bank_read_requests`                          |

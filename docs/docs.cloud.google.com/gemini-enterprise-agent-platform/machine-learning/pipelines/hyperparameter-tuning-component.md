@@ -6,7 +6,7 @@ description: Learn how to use Hyperparameter tuning components in Gemini Enterpr
 data_source: docs.cloud.google.com
 ---
 
-Hyperparameter tuning components perform hyperparameter tuning in Gemini Enterprise Agent Platform. For more information, see [Use hyperparameter tuning](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/using-hyperparameter-tuning) .
+Hyperparameter tuning components perform hyperparameter tuning in Gemini platform. For more information, see [Use hyperparameter tuning](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/using-hyperparameter-tuning) .
 
 The Google Cloud SDK includes the following operator related to hyperparameter tuning:
 

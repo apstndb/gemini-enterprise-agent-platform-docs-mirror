@@ -184,7 +184,7 @@ To learn more, see [Client libraries explained](https://cloud.google.com/apis/do
 
 Use these instructions to query a VPC index from the console.
 
-1.  In the Agent Platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Vector Search**
+1.  In the Gemini platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Vector Search**
 2.  Select the VPC index you want to query. The **Index info** page opens.
 3.  Scroll down to the **Deployed indexes** section and select the deployed index you want to query. The **Deployed index info** page opens.
 4.  From the **Query index** section, select your query parameters. You can choose to query by a vector, or a specific data point.
@@ -302,7 +302,7 @@ To learn more, see [Client libraries explained](https://cloud.google.com/apis/do
 
 Use these instructions to query a VPC index from the console.
 
-1.  In the Agent Platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Vector Search**
+1.  In the Gemini platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Vector Search**
 2.  Select the VPC index you want to query. The **Index info** page opens.
 3.  Scroll down to the **Deployed indexes** section and select the deployed index you want to query. The **Deployed index info** page opens.
 4.  From the **Query index** section, select your query parameters. You can choose to query by a vector, or a specific data point.

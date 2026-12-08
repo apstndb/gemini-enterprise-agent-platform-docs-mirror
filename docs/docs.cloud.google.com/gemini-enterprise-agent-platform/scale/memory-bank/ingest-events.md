@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/ingest-events
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/ingest-events
 title: Ingest events
-description: Streaming and ingesting events for memory generation with Agent Platform Memory Bank
+description: Streaming and ingesting events for memory generation with Gemini platform Memory Bank
 data_source: docs.cloud.google.com
 ---
 

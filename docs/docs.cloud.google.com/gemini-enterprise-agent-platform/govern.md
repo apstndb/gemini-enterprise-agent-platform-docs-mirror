@@ -2,19 +2,19 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/govern
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern
 title: Govern your agents
-description: Learn how to use Agent Platform to govern your AI agents at scale.
+description: Learn how to use Gemini platform to govern your AI agents at scale.
 data_source: docs.cloud.google.com
 ---
 
-Gemini Enterprise Agent Platform provides a full suite of capabilities for the complete agentic development lifecycle, to help agent developers and enterprises Build, Scale, Govern, and Optimize their agentic applications.
+Gemini platform provides a full suite of capabilities for the complete agentic development lifecycle, to help agent developers and enterprises Build, Scale, Govern, and Optimize their agentic applications.
 
 Governance provides the framework for discovering, securing, and auditing AI agents and their underlying infrastructure at scale—both in Google Cloud and on Kubernetes clusters outside of Google Cloud using [Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/overview) (Limited Preview). As organizations deploy complex agentic workflows, the Govern suite of capabilities serves as the centralized command center for administrators and security teams to maintain oversight.
 
-![Agent Platform governance ecosystem (click to enlarge).](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/geap-architecture.png)
+![Gemini platform governance ecosystem (click to enlarge).](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/geap-architecture.png)
 
 ## Core governance components
 
-The following Agent Platform components work together to provide a unified agent governance architecture:
+The following Gemini platform components work together to provide a unified agent governance architecture:
 
 - **[Agent Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview) (Who made the request?)** : Assigns a unique, secure ID (a SPIFFE ID) to each agent. This identity acts as the agent's digital signature for authentication, access control, and auditing.
 
@@ -40,7 +40,7 @@ The following Agent Platform components work together to provide a unified agent
 
 ## Apigee and Agent Gateway in your architecture
 
-Use Agent Gateway as the default governance control point for agents built on Agent Platform. When you need enterprise API management, REST-to-MCP translation, or cross-provider model routing, add [Apigee](https://docs.cloud.google.com/apigee/docs) . Designing these layers together creates a complete AI gateway solution across agents, APIs, and models while helping you avoid redundant proxies, extra network hops, and fragmented security controls.
+Use Agent Gateway as the default governance control point for agents built on Gemini platform. When you need enterprise API management, REST-to-MCP translation, or cross-provider model routing, add [Apigee](https://docs.cloud.google.com/apigee/docs) . Designing these layers together creates a complete AI gateway solution across agents, APIs, and models while helping you avoid redundant proxies, extra network hops, and fragmented security controls.
 
 Each gateway solves distinct problems at different architectural boundaries:
 
@@ -63,7 +63,7 @@ The following table compares Apigee and Agent Gateway across core architectural 
 
 Choose the topology that meets your security and protocol requirements:
 
-- **Start with Agent Gateway alone** when your primary goal is to govern agents on Agent Platform, GKE, Cloud Run, or cross-cloud Kubernetes clusters. Agent Gateway provides workload-bound agent identities, IAM and semantic governance policies, Model Armor screening, and VPC Service Controls outbound network controls.
+- **Start with Agent Gateway alone** when your primary goal is to govern agents on Gemini platform, GKE, Cloud Run, or cross-cloud Kubernetes clusters. Agent Gateway provides workload-bound agent identities, IAM and semantic governance policies, Model Armor screening, and VPC Service Controls outbound network controls.
 
 - **Add or integrate Apigee** when you need any of the following capabilities:
 
@@ -85,7 +85,7 @@ The following patterns show how to combine Agent Gateway and Apigee without addi
 
 ## Recommended order of configuration
 
-To ensure a smooth deployment process, we recommend that you follow this sequence when setting up a governed Agent Platform environment:
+To ensure a smooth deployment process, we recommend that you follow this sequence when setting up a governed Gemini platform environment:
 
 1.  **Provision Agent Identities** : Provision workload identities (SPIFFE IDs) for your agents. For instructions, see [Agent identities](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview) .
 
@@ -111,7 +111,7 @@ To ensure a smooth deployment process, we recommend that you follow this sequenc
 
 ## What's next
 
-The following pages provide detailed information about the core governance capabilities of Agent Platform.
+The following pages provide detailed information about the core governance capabilities of Gemini platform.
 
 ### Agent Registry, safety, and sharing
 

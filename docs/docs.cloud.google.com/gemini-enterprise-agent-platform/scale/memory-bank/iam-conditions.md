@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/iam-conditions
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/iam-conditions
 title: Control access to Memory Bank with IAM Conditions
-description: Learn how to use IAM Conditions to control access to Agent Platform Memory Bank resources.
+description: Learn how to use IAM Conditions to control access to Gemini platform Memory Bank resources.
 data_source: docs.cloud.google.com
 ---
 
@@ -36,17 +36,17 @@ To set up conditional IAM policies for memories and memory revisions, do the fol
 
 - **Grant IAM roles** : Ensure you have the required roles that contain the necessary permissions you need to perform the tasks in this document.
 
-  To get the permissions that you need to apply IAM Conditions to Agent Platform Memory Bank resources, ask your administrator to grant you the following IAM roles:
+  To get the permissions that you need to apply IAM Conditions to Gemini platform Memory Bank resources, ask your administrator to grant you the following IAM roles:
 
   - For projects: Project IAM Admin (\`roles/resourcemanager.projectIamAdmin\`)
 
   For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-  These predefined roles contain the permissions required to apply IAM Conditions to Agent Platform Memory Bank resources. To see the exact permissions that are required, expand the **Required permissions** section:
+  These predefined roles contain the permissions required to apply IAM Conditions to Gemini platform Memory Bank resources. To see the exact permissions that are required, expand the **Required permissions** section:
 
   #### Required permissions
 
-  The following permissions are required to apply IAM Conditions to Agent Platform Memory Bank resources:
+  The following permissions are required to apply IAM Conditions to Gemini platform Memory Bank resources:
 
   - Set conditional IAM access at the project level: \`resourcemanager.projects.setIamPolicy\`
 
@@ -323,4 +323,4 @@ This means members of the group have full read and write access to memories with
 
 - **Principal limit** : IAM policies are limited to 1500 unique principals. This limit can be managed by using Google groups. See more at [Limits on all principals](https://docs.cloud.google.com/iam/docs/allow-policies#principal-limits) .
 
-- **API support** : IAM conditions are not supported by methods that operate against multiple scopes, like [`ListMemories`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/fetch-memories#list-memories) and [`PurgeMemories`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart#purge-memories) . To grant these permissions, you must grant the principal an unconditional role, such as `aiplatform.googleapis.com/memoryViewer` , `aiplatform.googleapis.com/memoryUser` , or a relevant unconditional Gemini Enterprise Agent Platform role.
+- **API support** : IAM conditions are not supported by methods that operate against multiple scopes, like [`ListMemories`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/fetch-memories#list-memories) and [`PurgeMemories`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart#purge-memories) . To grant these permissions, you must grant the principal an unconditional role, such as `aiplatform.googleapis.com/memoryViewer` , `aiplatform.googleapis.com/memoryUser` , or a relevant unconditional Gemini platform role.

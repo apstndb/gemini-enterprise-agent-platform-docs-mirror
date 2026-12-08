@@ -1,12 +1,12 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/vertex-automl-component
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/vertex-automl-component
-title: Gemini Enterprise Agent Platform AutoML components
+title: Gemini platform AutoML components
 description: Use dedicated AutoML components within your ML pipelines for automated model training.
 data_source: docs.cloud.google.com
 ---
 
-The AutoML `TrainingPipeline` resource orchestrates tasks associated with training an AutoML model. This resource always executes the training task, and optionally may also export data from a Gemini Enterprise Agent Platform `Dataset` which becomes the training input, upload the Model to Gemini Enterprise Agent Platform, and evaluate the Model. For information about AutoML training in Agent Platform, see the [AutoML training documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training-overview#automl) . For information about Google Cloud Pipeline Components related to datasets, see [Dataset components](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/dataset-component) .
+The AutoML `TrainingPipeline` resource orchestrates tasks associated with training an AutoML model. This resource always executes the training task, and optionally may also export data from a Gemini platform `Dataset` which becomes the training input, upload the Model to Gemini platform, and evaluate the Model. For information about AutoML training in Gemini platform, see the [AutoML training documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training-overview#automl) . For information about Google Cloud Pipeline Components related to datasets, see [Dataset components](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/dataset-component) .
 
 The Google Cloud SDK includes the following operators related to AutoML models and workflows:
 
@@ -47,10 +47,10 @@ The Google Cloud SDK includes the following operators related to AutoML models a
 
 ## Tutorials
 
-- [Learn how to use the Google Cloud pipeline components to train an image classification model using Gemini Enterprise Agent Platform AutoML.](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/pipelines/google_cloud_pipeline_components_automl_images.ipynb)
-- [Learn how to use the Google Cloud pipeline components to train a classification model using tabular data and Gemini Enterprise Agent Platform AutoML.](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/pipelines/automl_tabular_classification_beans.ipynb)
-- [Learn how to use the Google Cloud pipeline components to train a linear regression model using tabular data and Gemini Enterprise Agent Platform AutoML.](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/pipelines/google_cloud_pipeline_components_automl_tabular.ipynb)
-- [Learn how to use the Google Cloud pipeline components to train a text classification model using Gemini Enterprise Agent Platform AutoML.](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/pipelines/google_cloud_pipeline_components_automl_text.ipynb)
+- [Learn how to use the Google Cloud pipeline components to train an image classification model using Gemini platform AutoML.](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/pipelines/google_cloud_pipeline_components_automl_images.ipynb)
+- [Learn how to use the Google Cloud pipeline components to train a classification model using tabular data and Gemini platform AutoML.](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/pipelines/automl_tabular_classification_beans.ipynb)
+- [Learn how to use the Google Cloud pipeline components to train a linear regression model using tabular data and Gemini platform AutoML.](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/pipelines/google_cloud_pipeline_components_automl_tabular.ipynb)
+- [Learn how to use the Google Cloud pipeline components to train a text classification model using Gemini platform AutoML.](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/pipelines/google_cloud_pipeline_components_automl_text.ipynb)
 - [Learn how to use the Google Cloud pipeline components to upload and deploy a model.](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/pipelines/google_cloud_pipeline_components_model_train_upload_deploy.ipynb)
 
 ## Version history and release notes

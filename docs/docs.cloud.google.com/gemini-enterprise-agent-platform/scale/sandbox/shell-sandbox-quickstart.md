@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/shell-sandbox-quickstart
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/shell-sandbox-quickstart
 title: Shell sandbox quickstart
-description: Learn how to create a Shell Sandbox and run shell commands in an isolated Linux container using Gemini Enterprise Agent Platform.
+description: Learn how to create a Shell Sandbox and run shell commands in an isolated Linux container using Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
-A *shell sandbox* is a managed, isolated Linux container attached to an Agent Platform instance. The sandbox runs a shell command sent by your agent and returns stdout, stderr, and an exit code. Nothing runs on your own infrastructure, and the container is destroyed when the sandbox is deleted.
+A *shell sandbox* is a managed, isolated Linux container attached to an Gemini platform instance. The sandbox runs a shell command sent by your agent and returns stdout, stderr, and an exit code. Nothing runs on your own infrastructure, and the container is destroyed when the sandbox is deleted.
 
 Use a shell sandbox when an agent needs to run untrusted or generated shell commands, install packages, manipulate files, or drive command-line tools without exposing your environment.
 
@@ -28,7 +28,7 @@ To use the sandbox, you need the following role:
 
 ### Install libraries
 
-Install the SDK with the Agent Platform module:
+Install the SDK with the Gemini platform module:
 
 ```
 pip install "google-cloud-aiplatform[agent_engines]"
@@ -42,9 +42,9 @@ To authenticate with Application Default Credentials:
 gcloud auth application-default login
 ```
 
-## Create an Agent Platform instance
+## Create an Gemini platform instance
 
-To use a shell sandbox, first create an Agent Platform instance. You don't need to deploy an agent to use a shell sandbox. Without deployment, creating an Agent Platform instance should take a few seconds.
+To use a shell sandbox, first create an Gemini platform instance. You don't need to deploy an agent to use a shell sandbox. Without deployment, creating an Gemini platform instance should take a few seconds.
 
 ```
 import vertexai
@@ -59,7 +59,7 @@ Replace the following:
 
 - `PROJECT_ID` : Your Google Cloud project ID.
 
-- `LOCATION` : The Google Cloud region for your Agent Platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
+- `LOCATION` : The Google Cloud region for your Gemini platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
 
 ## Create a shell sandbox
 

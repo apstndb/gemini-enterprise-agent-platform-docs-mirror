@@ -2,19 +2,19 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-rag-managed-vertex-ai-vector-search
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-rag-managed-vertex-ai-vector-search
 title: Use Vector Search 2.0 with RAG
-description: Use Rag Managed Gemini Enterprise Agent Platform Vector Search as vector database.
+description: Use Rag Managed Gemini platform Vector Search as vector database.
 data_source: docs.cloud.google.com
 ---
 
 > **Preview**
 >
-> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini Enterprise Agent Platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
+> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
 
 > The [VPC-SC security controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls) and CMEK are supported by RAG Engine on Gemini Enterprise Agent Platform. Data residency and AXT security controls aren't supported.
 
 > RAG Engine on Gemini Enterprise Agent Platform corpora that are backed by Vector Search 2.0 are available only in `us-central1` .
 
-This page shows you how RAG Engine on Gemini Enterprise Agent Platform uses [Gemini Enterprise Agent Platform Vector Search 2.0](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/overview) , which is a Google Cloud product that serves as a comprehensive storage and retrieval system to store and manage vector representations of your documents. The Gemini Enterprise Agent Platform Vector Search 2.0 is then used to retrieve relevant documents based on the document's semantic similarity to a given query.
+This page shows you how RAG Engine on Gemini Enterprise Agent Platform uses [Gemini platform Vector Search 2.0](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/overview) , which is a Google Cloud product that serves as a comprehensive storage and retrieval system to store and manage vector representations of your documents. The Gemini platform Vector Search 2.0 is then used to retrieve relevant documents based on the document's semantic similarity to a given query.
 
 RAG will manage the Vector Search 2.0 collections for you and you will have full access to the Vector Search 2.0 collections in your project.
 
@@ -22,17 +22,17 @@ RAG will manage the Vector Search 2.0 collections for you and you will have full
 
 When using RAG Engine on Gemini Enterprise Agent Platform, you can choose between different backend storage options for your RAG corpora. The following table summarizes the key differences:
 
-| Backend Option                 | Underlying Technology                              | Management by RAG Engine                                                         | Data Visibility in Project           | CMEK Support |
-|--------------------------------|----------------------------------------------------|----------------------------------------------------------------------------------|--------------------------------------|--------------|
-| `RagManagedVertexVectorSearch` | Gemini Enterprise Agent Platform Vector Search 2.0 | Fully managed by Google.                                                         | Visible in your Google Cloud project | No           |
-| `VertexVectorSearch`           | Gemini Enterprise Agent Platform Vector Search 1.0 | User is expected to set up, manage, and clean up the Vector Search 1.0 instance. | Visible in your Google Cloud project | No           |
-| `RagManagedDb`                 | Spanner                                            | Fully managed by Google.                                                         | Not directly visible in your project | Yes          |
+| Backend Option                 | Underlying Technology             | Management by RAG Engine                                                         | Data Visibility in Project           | CMEK Support |
+|--------------------------------|-----------------------------------|----------------------------------------------------------------------------------|--------------------------------------|--------------|
+| `RagManagedVertexVectorSearch` | Gemini platform Vector Search 2.0 | Fully managed by Google.                                                         | Visible in your Google Cloud project | No           |
+| `VertexVectorSearch`           | Gemini platform Vector Search 1.0 | User is expected to set up, manage, and clean up the Vector Search 1.0 instance. | Visible in your Google Cloud project | No           |
+| `RagManagedDb`                 | Spanner                           | Fully managed by Google.                                                         | Not directly visible in your project | Yes          |
 
 Choose `RagManagedVertexVectorSearch` for the latest features, automated management, and transparency into your Vector Search 2.0 data. If CMEK support is a strict requirement, consider `RagManagedDb` , keeping in mind the lack of direct visibility into the backend database.
 
 ## Enable Vector Search API
 
-To use RAG Managed Gemini Enterprise Agent Platform Vector Search, you need to first enable the [Vector Search API](https://console.developers.google.com/apis/api/vectorsearch.googleapis.com/) .
+To use RAG Managed Gemini platform Vector Search, you need to first enable the [Vector Search API](https://console.developers.google.com/apis/api/vectorsearch.googleapis.com/) .
 
 ### Create a RAG corpus with `RagManagedVertexVectorSearch`
 
@@ -380,6 +380,6 @@ gcloud vector-search collections indexes delete vertex-rag-RAG_CORPUS_ID-index \
 
 - To list RAG files, see [List RAG files example](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora.ragFiles/list) .
 
-- To use a reranker for retrieval, see [Reranking for Gemini Enterprise Agent Platform RAG Engine](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking)
+- To use a reranker for retrieval, see [Reranking for Gemini platform RAG Engine](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking)
 
 - To tune Index infrastructure, distance metrics, and ScaNN parameters, see [Collection Indexes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/indexes/indexes) .

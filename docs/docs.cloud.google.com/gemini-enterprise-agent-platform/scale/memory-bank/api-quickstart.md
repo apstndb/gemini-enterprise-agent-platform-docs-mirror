@@ -1,8 +1,8 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart
-title: Agent Platform Memory Bank API quickstart
-description: Learn how to make API calls directly to Sessions and Agent Platform Memory Bank using the Agent Platform SDK to manage sessions and long-term memories.
+title: Gemini platform Memory Bank API quickstart
+description: Learn how to make API calls directly to Sessions and Gemini platform Memory Bank using the Agent Platform SDK to manage sessions and long-term memories.
 data_source: docs.cloud.google.com
 ---
 
@@ -36,9 +36,9 @@ memory_bank = client.memory_banks.create()
 sessions = client.runtimes.create()
 ```
 
-## Generate memories with Agent Platform Sessions
+## Generate memories with Gemini platform Sessions
 
-After setting up Agent Platform Sessions, you can create sessions and append events to them. Then, you can use Memory Bank to generate memories from the user's conversation with the agent so that the memories are available for future user interactions. For more information, see [Generate memories](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories) and [Fetch memories](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/fetch-memories) .
+After setting up Gemini platform Sessions, you can create sessions and append events to them. Then, you can use Memory Bank to generate memories from the user's conversation with the agent so that the memories are available for future user interactions. For more information, see [Generate memories](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories) and [Fetch memories](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/fetch-memories) .
 
 > **Note:** You can also provide the conversation history directly in the `GenerateMemories` payload using [direct contents source](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories#json-format) .
 
@@ -300,7 +300,7 @@ To clean up all resources used in this project, you can [delete the Google Cloud
 
 Otherwise, you can delete the individual resources you created in this tutorial, as follows:
 
-1.  Use the following code sample to delete the Agent Platform Memory Bank and Agent Runtime on Gemini Enterprise Agent Platform instances:
+1.  Use the following code sample to delete the Gemini platform Memory Bank and Agent Runtime on Gemini Enterprise Agent Platform instances:
 
     ```
     client.memory_banks.delete(name=memory_bank.name, force=True)

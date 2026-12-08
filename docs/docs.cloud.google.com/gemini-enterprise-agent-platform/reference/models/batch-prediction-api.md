@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/batch-prediction-api
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/batch-prediction-api
 title: Get batch predictions for Gemini
-description: Gemini Enterprise Agent Platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
+description: Gemini platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
 data_source: docs.cloud.google.com
 ---
 
@@ -121,7 +121,7 @@ Before using any of the request data, make the following replacements:
 - ` OUTPUT_FORMAT ` : To output to a Cloud Storage bucket, specify `jsonl` .
 - ` DESTINATION ` : For BigQuery, specify `bigqueryDestination` . For Cloud Storage, specify `gcsDestination` .
 - ` OUTPUT_URI_FIELD_NAME ` : For BigQuery, specify `outputUri` . For Cloud Storage, specify `outputUriPrefix` .
-- ` OUTPUT_URI ` : For BigQuery, specify the table location such as `bq://myproject.mydataset.output_result` . The region of the output BigQuery dataset must be the same as the Agent Platform batch inference job. For Cloud Storage, specify the bucket and directory location such as `gs://mybucket/path/to/output` .
+- ` OUTPUT_URI ` : For BigQuery, specify the table location such as `bq://myproject.mydataset.output_result` . The region of the output BigQuery dataset must be the same as the Gemini platform batch inference job. For Cloud Storage, specify the bucket and directory location such as `gs://mybucket/path/to/output` .
 
 Request JSON body:
 
@@ -220,7 +220,7 @@ Before using any of the request data, make the following replacements:
 - ` OUTPUT_FORMAT ` : To output to a BigQuery table, specify `bigquery` . To output to a Cloud Storage bucket, specify `jsonl` .
 - ` DESTINATION ` : For BigQuery, specify `bigqueryDestination` . For Cloud Storage, specify `gcsDestination` .
 - ` OUTPUT_URI_FIELD_NAME ` : For BigQuery, specify `outputUri` . For Cloud Storage, specify `outputUriPrefix` .
-- ` OUTPUT_URI ` : For BigQuery, specify the table location such as `bq://myproject.mydataset.output_result` . The region of the output BigQuery dataset must be the same as the Agent Platform batch inference job. For Cloud Storage, specify the bucket and directory location such as `gs://mybucket/path/to/output` .
+- ` OUTPUT_URI ` : For BigQuery, specify the table location such as `bq://myproject.mydataset.output_result` . The region of the output BigQuery dataset must be the same as the Gemini platform batch inference job. For Cloud Storage, specify the bucket and directory location such as `gs://mybucket/path/to/output` .
 
 Request JSON body:
 
@@ -422,9 +422,9 @@ while job.state not in completed_states:
 
 ### Node.js
 
-Before trying this sample, follow the Node.js setup instructions in the [Agent Platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
+Before trying this sample, follow the Node.js setup instructions in the [Gemini platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
 
-To authenticate to Agent Platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
 
 ### Cloud Storage input
 
@@ -577,9 +577,9 @@ await create_batch_prediction_gemini_bq();
 
 ### Java
 
-Before trying this sample, follow the Java setup instructions in the [Agent Platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
+Before trying this sample, follow the Java setup instructions in the [Gemini platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
 
-To authenticate to Agent Platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
 
 ### Cloud Storage input
 
@@ -735,9 +735,9 @@ public class CreateBatchPredictionGeminiBigqueryJobSample {
 
 ### Go
 
-Before trying this sample, follow the Go setup instructions in the [Agent Platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
+Before trying this sample, follow the Go setup instructions in the [Gemini platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
 
-To authenticate to Agent Platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
 
 ### Cloud Storage input
 

@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/custom-containers
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/custom-containers
 title: Custom container sandbox overview
-description: Guide on how to Bring Your Own Container (BYOC) for custom execution environments in Gemini Enterprise Agent Platform.
+description: Guide on how to Bring Your Own Container (BYOC) for custom execution environments in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
@@ -14,13 +14,13 @@ Set up your project, image repository, and permissions.
 
 ### Set up your container image
 
-1.  **Build a container image** : Create a Docker image that contains your custom environment. To ensure compatibility with Gemini Enterprise Agent Platform sandboxes, your custom image must meet the following requirements:
+1.  **Build a container image** : Create a Docker image that contains your custom environment. To ensure compatibility with Gemini platform sandboxes, your custom image must meet the following requirements:
 
     - **OS** : Linux-based (for example, Debian or Ubuntu).
-    - **Runner** : Must include a compatible runner or entry point that Gemini Enterprise Agent Platform can use to execute commands.
+    - **Runner** : Must include a compatible runner or entry point that Gemini platform can use to execute commands.
     - **Security** : Must not require root privileges or access to restricted system resources, as the image will run within a secure, isolated sandbox.
 
-2.  **Add image to Artifact Registry** : Add your image to Google Cloud Artifact Registry where Agent Platform can access it. When you provision your sandbox, provide Artifact Registry image URI.
+2.  **Add image to Artifact Registry** : Add your image to Google Cloud Artifact Registry where Gemini platform can access it. When you provision your sandbox, provide Artifact Registry image URI.
 
 ### Configure permissions
 
@@ -32,9 +32,9 @@ Replace `PROJECT_NUMBER` with the project number of your project.
 
 For more information about granting roles, see [Grant permissions to a service agent](https://docs.cloud.google.com/iam/docs/create-service-agents) .
 
-### Create an Agent Platform instance
+### Create an Gemini platform instance
 
-If you don't have an Agent Platform instance, create one.
+If you don't have an Gemini platform instance, create one.
 
 ```
 import agentplatform
@@ -52,11 +52,11 @@ remote_agent_name = remote_agent.api_resource.name
 Replace the following:
 
 - `PROJECT_ID` : Your Google Cloud project ID.
-- `LOCATION` : The Google Cloud region for your Agent Platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
+- `LOCATION` : The Google Cloud region for your Gemini platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
 
 ## Create a custom container sandbox
 
-To create a custom container sandbox, you first create a sandbox template ( `SandboxEnvironmentTemplate` ). After you create a template, Agent Platform creates pre-warmed pools that are associated with the template to provide faster and more reliable startup times.
+To create a custom container sandbox, you first create a sandbox template ( `SandboxEnvironmentTemplate` ). After you create a template, Gemini platform creates pre-warmed pools that are associated with the template to provide faster and more reliable startup times.
 
 To create a template, define a `SandboxEnvironmentTemplate` resource, which specifies the configuration for your custom container:
 

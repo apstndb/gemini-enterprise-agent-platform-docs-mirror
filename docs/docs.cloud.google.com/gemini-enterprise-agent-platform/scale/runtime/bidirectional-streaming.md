@@ -20,7 +20,7 @@ Bidirectional streaming on Agent Runtime enables persistent, two-way communicati
 
 Bidirectional streaming provides a persistent, two-way communication channel between your application and the agent, letting you move beyond turn-based, request-response patterns. Bidirectional streaming works for use cases where your agent needs to process information and respond continuously, such as interacting with audio or video inputs with low latency.
 
-Bidirectional streaming with Agent Runtime supports interactive, real-time agent use cases and data exchange for multimodal live APIs. Bidirectional streaming is supported for all frameworks, and custom bidirectional streaming methods are available through [registering custom methods](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/bidirectional-streaming#register-methods) . You can use bidirectional streaming to interact with [Gemini Live API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api) directly or using Agent Development Kit (ADK) on Agent Platform.
+Bidirectional streaming with Agent Runtime supports interactive, real-time agent use cases and data exchange for multimodal live APIs. Bidirectional streaming is supported for all frameworks, and custom bidirectional streaming methods are available through [registering custom methods](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/bidirectional-streaming#register-methods) . You can use bidirectional streaming to interact with [Gemini Live API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api) directly or using Agent Development Kit (ADK) on Gemini platform.
 
 Deploying a remote agent with bidirectional query methods is well supported by the [Google Gen AI SDK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview) . To deploy a bidirectional-capable agent, set `EXPERIMENTAL` agent server mode when using the SDK or calling the Agent Platform API.
 
@@ -36,7 +36,7 @@ While developing an agent, use the following steps to implement bidirectional st
 
 ### Define a bidirectional streaming query method
 
-To make your agent "bidi-capable", you need to define a `bidi_stream_query` method that asynchronously takes stream requests as input and outputs streaming responses. As an example, the following template extends the [basic template](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-custom-agent#basic-example) to stream requests and responses and is deployable on Gemini Enterprise Agent Platform:
+To make your agent "bidi-capable", you need to define a `bidi_stream_query` method that asynchronously takes stream requests as input and outputs streaming responses. As an example, the following template extends the [basic template](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-custom-agent#basic-example) to stream requests and responses and is deployable on Gemini platform:
 
 ```
 import asyncio
@@ -157,9 +157,9 @@ class CustomAgent(BidiStreamingAgent):
 
 ## Deploy an agent
 
-Once you develop your agent as `live_agent` , you can deploy the agent to Agent Platform by creating an Agent Platform instance.
+Once you develop your agent as `live_agent` , you can deploy the agent to Gemini platform by creating an Gemini platform instance.
 
-Note that with the GenAI SDK, all deployment configurations (additional packages and customized resource controls) are assigned as a value of `config` when creating the Agent Platform instance.
+Note that with the GenAI SDK, all deployment configurations (additional packages and customized resource controls) are assigned as a value of `config` when creating the Gemini platform instance.
 
 Initialize the GenAI client:
 
@@ -170,7 +170,7 @@ from agentplatform import types as agentplatform_types
 client = agentplatform.Client(project=PROJECT, location=LOCATION)
 ```
 
-Deploy the agent to Agent Platform. Note that the `EXPERIMENTAL` `agent_server_mode` is required for an agent that supports bidirectional streaming:
+Deploy the agent to Gemini platform. Note that the `EXPERIMENTAL` `agent_server_mode` is required for an agent that supports bidirectional streaming:
 
 ```
 remote_live_agent = client.runtimes.create(

@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/troubleshoot-agent-gateway
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/troubleshoot-agent-gateway
 title: Troubleshoot Agent Gateway connectivity
-description: Learn how to troubleshoot Gemini Enterprise Agent Platform connectivity issues when Agent Gateway is enabled.
+description: Learn how to troubleshoot Gemini platform connectivity issues when Agent Gateway is enabled.
 data_source: docs.cloud.google.com
 ---
 
@@ -67,7 +67,7 @@ If your Agent Runtime instances fail to start or deploy then it might mean that 
 
     Common internal services that may require registration during startup include:
 
-    - Agent Platform (Reasoning Engine and Agent Platform Sessions): `https:// `` REGION `` -aiplatform.mtls.googleapis.com`
+    - Agent Platform (Reasoning Engine and Gemini platform Sessions): `https:// `` REGION `` -aiplatform.mtls.googleapis.com`
     - Resource Manager: `https://cloudresourcemanager.mtls.googleapis.com` and `https://cloudresourcemanager.mtls.googleapis.com/`
     - Google Cloud Observability (if enabled): `https://telemetry.mtls.googleapis.com/`
     - Cloud Logging (if enabled): `https://logging.googleapis.com/`
@@ -163,7 +163,7 @@ Additionally, `gcloud` commands (such as `gcloud network-services agent-gateways
 
 To resolve this issue, authenticate with a standard Google Account managed through Cloud Identity or Google Workspace that has the required permissions, such as `roles/networkservices.admin` .
 
-Federated identities have limited support across Agent Platform Governance and Gateway services in Preview. Granting broader IAM roles to a federated principal doesn't resolve the issue.
+Federated identities have limited support across Gemini platform Governance and Gateway services in Preview. Granting broader IAM roles to a federated principal doesn't resolve the issue.
 
 ## Debugging workflow
 

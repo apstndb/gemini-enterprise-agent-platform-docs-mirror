@@ -128,7 +128,7 @@ Represented in `spec.class_methods` from the response to the curl request.
 
 ## Manage sessions
 
-`AdkApp` uses cloud-based managed sessions after you deploy the agent to Agent Platform. This section describes how to use managed sessions.
+`AdkApp` uses cloud-based managed sessions after you deploy the agent to Gemini platform. This section describes how to use managed sessions.
 
 > **Note:** These instructions assume that you didn't [customize your database](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-adk-agent#manage-sessions) using `session_service_builder` when developing your agent.
 
@@ -445,7 +445,7 @@ If you are using the Agent Platform SDK, you should receive a continuation of th
 
 ### Handle streaming errors
 
-If an error occurs before streaming starts, `:streamQuery` returns a standard non- `200` HTTP error response. Once Agent Platform begins streaming events, the HTTP `200 OK` status header is already sent and can't change. If an error occurs mid-stream (such as an unhandled exception, a downstream rate limit, or an unauthorized outbound request), Agent Platform writes a final JSON error chunk (a terminal error frame) and closes the stream:
+If an error occurs before streaming starts, `:streamQuery` returns a standard non- `200` HTTP error response. Once Gemini platform begins streaming events, the HTTP `200 OK` status header is already sent and can't change. If an error occurs mid-stream (such as an unhandled exception, a downstream rate limit, or an unauthorized outbound request), Gemini platform writes a final JSON error chunk (a terminal error frame) and closes the stream:
 
 ```
 {
@@ -688,7 +688,7 @@ Once the job is cancelled, its operation completes with an error code of `1` ( `
 
 ## Manage memories
 
-`AdkApp` uses [Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank) if you include a `PreloadMemoryTool` in [the agent definition](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-adk-agent#manage-memories) and deploy the agent to Agent Platform. This section describes how to use generate and retrieve memories from the agent through the default implementation of the [ADK memory service](https://google.github.io/adk-docs/sessions/memory/#vertex-ai-memory-bank) .
+`AdkApp` uses [Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank) if you include a `PreloadMemoryTool` in [the agent definition](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-adk-agent#manage-memories) and deploy the agent to Gemini platform. This section describes how to use generate and retrieve memories from the agent through the default implementation of the [ADK memory service](https://google.github.io/adk-docs/sessions/memory/#vertex-ai-memory-bank) .
 
 For memory generation callbacks, retrieval tools, and other runtimes, see [Use Memory Bank with ADK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/use-with-adk) .
 

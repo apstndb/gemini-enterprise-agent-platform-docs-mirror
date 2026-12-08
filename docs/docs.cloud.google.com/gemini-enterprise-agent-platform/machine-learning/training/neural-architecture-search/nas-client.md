@@ -2,20 +2,20 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/neural-architecture-search/nas-client
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/neural-architecture-search/nas-client
 title: Neural Architecture Search client library
-description: Learn about the Agent Platform Neural Architecture Search Neural Architecture Search client library.
+description: Learn about the Gemini platform Neural Architecture Search Neural Architecture Search client library.
 data_source: docs.cloud.google.com
 ---
 
-This document describes the Agent Platform Neural Architecture Search Neural Architecture Search client library.
+This document describes the Gemini platform Neural Architecture Search Neural Architecture Search client library.
 
-Agent Platform Neural Architecture Search client (in [`vertex_nas_cli.py`](https://github.com/google/vertex-ai-nas/blob/main/vertex_nas_cli.py) ) wraps the job management API and facilitates the Agent Platform Neural Architecture Search development. It provides the following subcommands:
+Gemini platform Neural Architecture Search client (in [`vertex_nas_cli.py`](https://github.com/google/vertex-ai-nas/blob/main/vertex_nas_cli.py) ) wraps the job management API and facilitates the Gemini platform Neural Architecture Search development. It provides the following subcommands:
 
-- `vertex_nas_cli.py build` : builds Agent Platform Neural Architecture Search containers and pushes to [Artifact Registry](https://docs.cloud.google.com/artifact-registry/docs/overview) .
-- `vertex_nas_cli.py run_latency_calculator_local` : runs latency calculator locally for Agent Platform Neural Architecture Search stage-1 search job.
-- `vertex_nas_cli.py search_in_local` : runs Agent Platform Neural Architecture Search job locally on your machine with a randomly sampled architecture.
-- `vertex_nas_cli.py search` : runs Agent Platform Neural Architecture Search job with stage-1 search and stage-2 training on Google Cloud.
-- `vertex_nas_cli.py search_resume` : resumes a previous Agent Platform Neural Architecture Search job on Google Cloud.
-- `vertex_nas_cli.py list_trials` : lists Agent Platform Neural Architecture Search trials for specific job.
+- `vertex_nas_cli.py build` : builds Gemini platform Neural Architecture Search containers and pushes to [Artifact Registry](https://docs.cloud.google.com/artifact-registry/docs/overview) .
+- `vertex_nas_cli.py run_latency_calculator_local` : runs latency calculator locally for Gemini platform Neural Architecture Search stage-1 search job.
+- `vertex_nas_cli.py search_in_local` : runs Gemini platform Neural Architecture Search job locally on your machine with a randomly sampled architecture.
+- `vertex_nas_cli.py search` : runs Gemini platform Neural Architecture Search job with stage-1 search and stage-2 training on Google Cloud.
+- `vertex_nas_cli.py search_resume` : resumes a previous Gemini platform Neural Architecture Search job on Google Cloud.
+- `vertex_nas_cli.py list_trials` : lists Gemini platform Neural Architecture Search trials for specific job.
 - `vertex_nas_cli.py train` : trains searched model architecture (trial) in Google Cloud.
 
 ## Build
@@ -26,13 +26,13 @@ Run the following command to see the list of arguments supported by `vertex_nas_
 python3 vertex_nas_cli.py build -h
 ```
 
-> **Note:** Instead of building with Dockerfile, you can also use other tools like `bazel` to build the trainer, and use it with the Agent Platform Neural Architecture Search service.
+> **Note:** Instead of building with Dockerfile, you can also use other tools like `bazel` to build the trainer, and use it with the Gemini platform Neural Architecture Search service.
 
 If `--trainer_docker_id` is specified, it builds the trainer docker from the docker file specified by the flag `--trainer_docker_file` . The docker is built with full URI `gcr.io/project_id/trainer_docker_id` and pushed to [Artifact Registry](https://docs.cloud.google.com/artifact-registry/docs/overview) .
 
 If `--latency_calculator_docker_id` is specified, it builds the latency calculator docker from the docker file specified by the flag `--latency_calculator_docker_file` . The docker is built with full URI `gcr.io/project_id/latency_calculator_docker_id` and pushed to [Artifact Registry](https://docs.cloud.google.com/artifact-registry/docs/overview) .
 
-Instead of building with Dockerfile, you can also use other tools like `bazel` to build the trainer, and use it with the Agent Platform Neural Architecture Search service.
+Instead of building with Dockerfile, you can also use other tools like `bazel` to build the trainer, and use it with the Gemini platform Neural Architecture Search service.
 
 ## Run latency calculator local
 
@@ -79,7 +79,7 @@ python3 vertex_nas_cli.py search -h
 
 You need to specify either `--search_space_module` or `--prebuilt_search_space` so that [`vertex_nas_cli.py`](https://github.com/google/vertex-ai-nas/blob/main/vertex_nas_cli.py) internally creates `search_space_spec` .
 
-The machines to run Agent Platform Neural Architecture Search jobs can be specified by `--accelerator_type` . For more information or to customize for your own needs, like using more GPUs, see `add_machine_configurations` .
+The machines to run Gemini platform Neural Architecture Search jobs can be specified by `--accelerator_type` . For more information or to customize for your own needs, like using more GPUs, see `add_machine_configurations` .
 
 Use the flags with prefix `train_` to set the stage-2 training related parameters.
 
@@ -114,7 +114,7 @@ Run the following command to see the list of arguments supported by `vertex_nas_
 python3 vertex_nas_cli.py list_trials -h
 ```
 
-> **Note:** The `job_id` flag is different from the `job_name` flag. The `job_id` is a unique numeric number assigned to the Agent Platform Neural Architecture Search job.
+> **Note:** The `job_id` flag is different from the `job_name` flag. The `job_id` is a unique numeric number assigned to the Gemini platform Neural Architecture Search job.
 
 ## Train
 

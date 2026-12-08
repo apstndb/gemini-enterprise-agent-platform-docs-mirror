@@ -22,11 +22,11 @@ Embedding models are an important component of semantic retrieval systems. The p
 
 RAG Engine implements retrieval-augmented generation (RAG), and it offers you the choice of the following embedding models to use within a RAG corpus:
 
-| Embedding model type                                   | Description                                                                                                                                       |
-|--------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| Gemini Enterprise Agent Platform text embedding models | Models trained by the publisher, such as Google. The models are trained on a large dataset of text, and provide a strong baseline for many tasks. |
-| Fine-tuned Agent Platform text embedding models        | Agent Platform text embedding models are fine tuned to have specialized knowledge or highly-tailored performance.                                 |
-| OSS embedding models                                   | Third-party open-source embedding models in English-only and multilingual variants.                                                               |
+| Embedding model type                             | Description                                                                                                                                       |
+|--------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| Gemini platform text embedding models            | Models trained by the publisher, such as Google. The models are trained on a large dataset of text, and provide a strong baseline for many tasks. |
+| Fine-tuned Gemini platform text embedding models | Gemini platform text embedding models are fine tuned to have specialized knowledge or highly-tailored performance.                                |
+| OSS embedding models                             | Third-party open-source embedding models in English-only and multilingual variants.                                                               |
 
 ## Supported embedding models
 
@@ -48,9 +48,9 @@ The following open embedding models are also supported. You can find them in [Mo
 - `multilingual-e5-large`
 - `multilingual-e5-small`
 
-## Use Agent Platform text embedding models
+## Use Gemini platform text embedding models
 
-The Agent Platform text embedding API supports several embedding models, which produce a *dense embedding vector* with 768 dimensions. *Dense embeddings* store the meaning of text unlike *sparse vectors* , which tend to directly map words to numbers. The benefit of using dense vector embeddings in generative AI is that instead of searching for a direct word or syntax matches, you can better search for passages that align to the meaning of the query, even if the passages don't use the same language.
+The Gemini platform text embedding API supports several embedding models, which produce a *dense embedding vector* with 768 dimensions. *Dense embeddings* store the meaning of text unlike *sparse vectors* , which tend to directly map words to numbers. The benefit of using dense vector embeddings in generative AI is that instead of searching for a direct word or syntax matches, you can better search for passages that align to the meaning of the query, even if the passages don't use the same language.
 
 For a list of supported models, see [Embeddings models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions#embeddings-models) .
 
@@ -121,7 +121,7 @@ These code samples demonstrate how to create a RAG corpus with a publisher Gecko
   )
 ```
 
-## Use fine-tuned Agent Platform text embedding models
+## Use fine-tuned Gemini platform text embedding models
 
 Although the foundation publisher models are trained on a large dataset of text and provide a strong baseline for many tasks, there might be scenarios where you might require the models to have a specialized knowledge or highly-tailored performance. In such cases, model tuning lets you fine tune the model's representations using your relevant data. An additional benefit of this approach is that when the model is fine tuned, the resulting image is owned by you and is unaffected by the Gecko model deprecation. All fine-tuned Gecko embedding models produce embeddings with 768-dimensional vectors. To learn more about these models, see [Get text embeddings](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-text-embeddings) .
 
@@ -135,7 +135,7 @@ These code samples demonstrate how to create a RAG corpus with your deployed, fi
   ENDPOINT=us-central1-aiplatform.googleapis.com
   PROJECT_ID=YOUR_PROJECT_ID
 
-  // Your Agent Platform endpoint resource with the deployed fine-tuned Gecko model
+  // Your Gemini platform endpoint resource with the deployed fine-tuned Gecko model
   // Example: projects/${PROJECT_ID}/locations/${LOCATION}/endpoints/${ENDPOINT_ID}
   ENDPOINT_NAME=YOUR_ENDPOINT_NAME
 

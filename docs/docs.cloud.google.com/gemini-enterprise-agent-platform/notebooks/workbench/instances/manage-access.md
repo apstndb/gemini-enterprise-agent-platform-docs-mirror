@@ -6,7 +6,7 @@ description: Grant a principal access to a Agent Platform Workbench instance
 data_source: docs.cloud.google.com
 ---
 
-This guide describes how you can grant access to a specific Gemini Enterprise Agent Platform Workbench instance. To manage access to Gemini Enterprise Agent Platform resources, see the [Agent Platform page on access control](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control) .
+This guide describes how you can grant access to a specific Gemini Enterprise Agent Platform Workbench instance. To manage access to Gemini platform resources, see the [Gemini platform page on access control](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control) .
 
 You grant access to a Agent Platform Workbench instance by setting an [Identity and Access Management (IAM) policy](https://docs.cloud.google.com/iam/docs/policies) on the instance. The policy binds one or more principals, such as a user or a service account, to one or more [roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/iam#iam-roles) . Each role contains a list of permissions that let the principal interact with the instance.
 

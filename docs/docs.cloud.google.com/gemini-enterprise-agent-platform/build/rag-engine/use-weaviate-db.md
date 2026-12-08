@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 > **Preview**
 >
-> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini Enterprise Agent Platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
+> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
 
 > The [VPC-SC security controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls) and CMEK are supported by RAG Engine on Gemini Enterprise Agent Platform. Data residency and AXT security controls aren't supported.
 
@@ -139,7 +139,7 @@ Learn how to set up your environment by selecting one of the following tabs:
 
     At the bottom of the Google Cloud console, a [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
-    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Agent Platform uses Identity and Access Management instead of API keys to manage access.
+    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Gemini platform uses Identity and Access Management instead of API keys to manage access.
 
 2.  If you're using a local shell, then create local authentication credentials for your user account:
 
@@ -164,7 +164,7 @@ Learn how to set up your environment by selecting one of the following tabs:
 
     At the bottom of the Google Cloud console, a [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
-    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Agent Platform uses Identity and Access Management instead of API keys to manage access.
+    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Gemini platform uses Identity and Access Management instead of API keys to manage access.
 
 2.  If you're using a local shell, then create local authentication credentials for your user account:
 
@@ -189,7 +189,7 @@ Learn how to set up your environment by selecting one of the following tabs:
 
     At the bottom of the Google Cloud console, a [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
-    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Agent Platform uses Identity and Access Management instead of API keys to manage access.
+    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Gemini platform uses Identity and Access Management instead of API keys to manage access.
 
 2.  If you're using a local shell, then create local authentication credentials for your user account:
 
@@ -255,7 +255,7 @@ Learn how to set up your environment by selecting one of the following tabs:
 
     At the bottom of the Google Cloud console, a [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
-    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Agent Platform uses Identity and Access Management instead of API keys to manage access.
+    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Gemini platform uses Identity and Access Management instead of API keys to manage access.
 
 2.  If you're using a local shell, then create local authentication credentials for your user account:
 
@@ -299,7 +299,7 @@ Learn how to set up your environment by selecting one of the following tabs:
 
     At the bottom of the Google Cloud console, a [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
-    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Agent Platform uses Identity and Access Management instead of API keys to manage access.
+    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Gemini platform uses Identity and Access Management instead of API keys to manage access.
 
 2.  If you're using a local shell, then create local authentication credentials for your user account:
 
@@ -317,7 +317,7 @@ Learn how to set up your environment by selecting one of the following tabs:
 
     At the bottom of the Google Cloud console, a [Cloud Shell](https://docs.cloud.google.com/shell/docs/how-cloud-shell-works) session starts and displays a command-line prompt. Cloud Shell is a shell environment with the Google Cloud CLI already installed and with values already set for your current project. It can take a few seconds for the session to initialize.
 
-    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Agent Platform uses Identity and Access Management instead of API keys to manage access.
+    > **Note:** If you are familiar with Gemini API in Google AI Studio, note that Gemini API for Gemini platform uses Identity and Access Management instead of API keys to manage access.
 
 2.  Configure environment variables by entering the following. Replace ` ``PROJECT_ID`` ` with the ID of your Google Cloud project.
 
@@ -447,7 +447,7 @@ HTTP_ENDPOINT_NAME="https://your.weaviate.endpoint.com"
 # Your Weaviate API Key.
 WEAVIATE_API_KEY="example-api-key"
 
-# Select your Weaviate collection name, which roughly corresponds to a Agent Platform Knowledge Engine Corpus.
+# Select your Weaviate collection name, which roughly corresponds to a Gemini platform Knowledge Engine Corpus.
 # For example, "MyCollectionName"
 # Note that the first letter needs to be capitalized.
 # Otherwise, Weavaite will capitalize it for you.
@@ -516,9 +516,9 @@ curl "https://secretmanager.googleapis.com/v1/projects/${PROJECT_ID}/secrets?sec
 
 ### Python
 
-Before trying this sample, follow the Python setup instructions in the [Agent Platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
+Before trying this sample, follow the Python setup instructions in the [Gemini platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
 
-To authenticate to Agent Platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
 
 ```python
 # Import the Secret Manager client library.
@@ -583,9 +583,9 @@ You must grant Secret Manager permissions to your service account.
 
 ### Python
 
-Before trying this sample, follow the Python setup instructions in the [Agent Platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
+Before trying this sample, follow the Python setup instructions in the [Gemini platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
 
-To authenticate to Agent Platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
 
 ```python
 def iam_grant_access(
@@ -641,9 +641,9 @@ curl "https://secretmanager.googleapis.com/v1/projects/${PROJECT_ID}/secrets/${S
 
 ### Python
 
-Before trying this sample, follow the Python setup instructions in the [Agent Platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
+Before trying this sample, follow the Python setup instructions in the [Gemini platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
 
-To authenticate to Agent Platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
 
 ```python
 from google.cloud import secretmanager
@@ -711,7 +711,7 @@ This code sample demonstrates how to create a RAG corpus, and sets the Weaviate 
   # The HTTPS/HTTP Weaviate endpoint you created during provisioning.
   HTTP_ENDPOINT_NAME="https://your.weaviate.endpoint.com"
 
-  # Your Weaviate collection name, which roughly corresponds to a Agent Platform Knowledge Engine Corpus.
+  # Your Weaviate collection name, which roughly corresponds to a Gemini platform Knowledge Engine Corpus.
   # For example, "MyCollectionName"
   # Note that the first letter needs to be capitalized.
   # Otherwise, Weaviate will capitalize it for you.
@@ -765,9 +765,9 @@ This code sample demonstrates how to create a RAG corpus, and sets the Weaviate 
 
 ### Python
 
-Before trying this sample, follow the Python setup instructions in the [Agent Platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
+Before trying this sample, follow the Python setup instructions in the [Gemini platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
 
-To authenticate to Agent Platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
 
 ```python
 import agentplatform
@@ -1556,7 +1556,7 @@ This is an example of how to enable a hybrid search using the RAG Engine retriev
   # The HTTPS/HTTP Weaviate endpoint you created during provisioning.
   HTTP_ENDPOINT_NAME="https://your.weaviate.endpoint.com"
 
-  # Your Weaviate collection name, which roughly corresponds to a Agent Platform Knowledge Engine Corpus.
+  # Your Weaviate collection name, which roughly corresponds to a Gemini platform Knowledge Engine Corpus.
   # For example, "MyCollectionName"
   # Note that the first letter needs to be capitalized.
   # Otherwise, Weaviate will capitalize it for you.
@@ -1667,7 +1667,7 @@ This is an example of how to use hybrid search and RAG Engine for grounded gener
   # The HTTPS/HTTP Weaviate endpoint you created during provisioning.
   HTTP_ENDPOINT_NAME="https://your.weaviate.endpoint.com"
 
-  # Your Weaviate collection name, which roughly corresponds to a Agent Platform Knowledge Engine Corpus.
+  # Your Weaviate collection name, which roughly corresponds to a Gemini platform Knowledge Engine Corpus.
   # For example, "MyCollectionName"
   # Note that the first letter needs to be capitalized.
   # Otherwise, Weaviate will capitalize it for you.

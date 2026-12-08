@@ -35,7 +35,7 @@ The program focuses on select independent software vendor (ISV) and systems inte
 - Address a specific goal, potentially using tools, reasoning, or planning capabilities.
 - Uses a Gemini model or a third-party model from the Model Garden.
 - Is deployed on Google Cloud.
-- Uses or plans to migrate to Gemini Enterprise Agent Platform services beyond its Large Language Model (LLM) offerings.
+- Uses or plans to migrate to Gemini platform services beyond its Large Language Model (LLM) offerings.
 
 ## Apply to the program
 

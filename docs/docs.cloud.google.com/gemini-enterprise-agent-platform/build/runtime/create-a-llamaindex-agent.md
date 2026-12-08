@@ -35,7 +35,7 @@ Define and configure a model for your LlamaIndex Query Pipeline agent to use:
     ```
     model_kwargs = {
         # vertexai_config (dict): By providing the region and project_id parameters,
-        # you can enable model usage through Agent Platform.
+        # you can enable model usage through Gemini platform.
         "vertexai_config": {
             "project": "PROJECT_ID",
             "location": "LOCATION"

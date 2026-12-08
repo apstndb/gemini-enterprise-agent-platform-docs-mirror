@@ -6,7 +6,7 @@ description: Discover and govern agents and tools using Agent Registry.
 data_source: docs.cloud.google.com
 ---
 
-Agent Registry serves as the central hub for governance, discovery, and search for your AI ecosystem within Gemini Enterprise Agent Platform. It provides a unified catalog that lets you securely store, discover, and manage Model Context Protocol (MCP) servers, tools, standalone skills (Preview), and AI agents across your organization.
+Agent Registry serves as the central hub for governance, discovery, and search for your AI ecosystem within Gemini platform. It provides a unified catalog that lets you securely store, discover, and manage Model Context Protocol (MCP) servers, tools, standalone skills (Preview), and AI agents across your organization.
 
 As you scale your AI workloads, consolidating these agents, MCP servers, skills, and endpoints in Agent Registry helps you resolve common challenges in AI deployments, such as fragmented tool access, isolated data, and redundant implementations, while maintaining security and access controls.
 

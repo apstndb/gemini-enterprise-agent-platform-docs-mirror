@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 Agent Runtime lets you manage agents that have been deployed to the platform. You can list, get, update, and delete deployed agents using the console, SDK, or REST API.
 
-This document explains how to manage deployed agents on Agent Platform. If you want to deploy a new agent, see [Deploy an agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent) .
+This document explains how to manage deployed agents on Gemini platform. If you want to deploy a new agent, see [Deploy an agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent) .
 
 ## List deployed agents
 
@@ -16,7 +16,7 @@ List all deployed agents for a given project and location:
 
 ### Console
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
 Deployed agents that are part of the selected project appear in the list (standalone Memory Bank instances without a deployed runtime appear on the **Memory Bank** page). You can use the **Filter** field to filter the list by your specified column.
 
@@ -98,7 +98,7 @@ Each deployed agent has a unique `RESOURCE_ID` identifier. To learn more, see [D
 
 ### Console
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
     Deployed agents that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
 
@@ -183,7 +183,7 @@ The amount of time it takes to update the deployed agent depends on the update b
 
 ### Console
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
 2.  For your specified agent, click **more actions** menu ( ).
 
@@ -287,11 +287,11 @@ If you [enabled traces](https://docs.cloud.google.com/gemini-enterprise-agent-pl
 
 Configure telemetry for deployed agents with telemetry enabled:
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
-    Agent Platform instances that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
+    Gemini platform instances that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
 
-2.  Find the row for your Agent Platform instance. Under the **Telemetry configuration** column, click **Configure** . The **Service configuration** panel opens.
+2.  Find the row for your Gemini platform instance. Under the **Telemetry configuration** column, click **Configure** . The **Service configuration** panel opens.
 
 3.  You can make the following configurations:
 
@@ -323,7 +323,7 @@ Configure telemetry for deployed agents with telemetry enabled:
 
 For deployed agents, you can use the console to view metrics for your agent:
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
     Deployed agents that are part of the selected project appear in the list. You can use the **Filter** field to filter the list by your specified column.
 
@@ -341,7 +341,7 @@ For deployed agents, you can use the console to view metrics for your agent:
 
     - **Logs** : View your agent's logs, if you [enabled Cloud Logging](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/logging) for your agent.
 
-![Gemini Enterprise Agent Platform dashboard](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/agent-engine-dashboard.png)
+![Gemini platform dashboard](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/agent-engine-dashboard.png)
 
 ## Emergency stop and access revocation
 
@@ -380,7 +380,7 @@ Delete a deployed agent from the Agent Runtime managed runtime. Deleting the age
 
 ### Console
 
-1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
 2.  For your specified agent, click **more actions** menu ( ).
 

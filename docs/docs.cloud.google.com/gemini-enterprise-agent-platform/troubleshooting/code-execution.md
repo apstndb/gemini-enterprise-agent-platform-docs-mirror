@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/code-execution
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/code-execution
 title: Code Execution troubleshooting
-description: Learn how to troubleshoot execution of untrusted code securely in an isolated sandbox environment using Gemini Enterprise Agent Platform Code Execution.
+description: Learn how to troubleshoot execution of untrusted code securely in an isolated sandbox environment using Gemini platform Code Execution.
 data_source: docs.cloud.google.com
 ---
 
@@ -18,7 +18,7 @@ This document provides descriptions of common issues and their solutions when wo
 
 - **Invalid Project ID or Location:** Verify that the `PROJECT_ID` and `LOCATION` variables used in your code are correct and supported. For a list of supported regions, see [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
 
-- **Agent Engine not created:** Before creating a sandbox, confirm that the Agent Platform instance was successfully created. The `agent_engine.create()` method must complete without errors.
+- **Agent Engine not created:** Before creating a sandbox, confirm that the Gemini platform instance was successfully created. The `agent_engine.create()` method must complete without errors.
 
 ## Code execution issues
 
@@ -40,6 +40,6 @@ This document provides descriptions of common issues and their solutions when wo
 
 - **Sandbox not found for deletion:** If you're unable to delete a sandbox, ensure that the `sandbox_name` you are using is correct and that the sandbox still exists.
 
-- **Agent Engine not found for deletion:** Similar to sandboxes, verify the `agent_engine_name` when attempting to delete the Agent Platform instance.
+- **Agent Engine not found for deletion:** Similar to sandboxes, verify the `agent_engine_name` when attempting to delete the Gemini platform instance.
 
-- **Resource quotas:** If you are creating many sandboxes or performing frequent executions, you might encounter resource quota limits. Check your project's quotas for Agent Platform services and request increases if necessary. For a list of Agent Engine quotas, see [Quotas](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-quotas) .
+- **Resource quotas:** If you are creating many sandboxes or performing frequent executions, you might encounter resource quota limits. Check your project's quotas for Gemini platform services and request increases if necessary. For a list of Agent Engine quotas, see [Quotas](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-quotas) .

@@ -43,7 +43,7 @@ You can view your agent built-in metrics in the Google Cloud console using the [
 
 4.  Click **Select a metric** to open a search bar.
 
-5.  Enter **Gemini Enterprise Agent Platform Reasoning Engine** in the search bar and click **Gemini Enterprise Agent Platform Reasoning Engine** .
+5.  Enter **Gemini platform Reasoning Engine** in the search bar and click **Gemini platform Reasoning Engine** .
 
 6.  Click the **Reasoning_engine** metric category, then click a metric, such as **Request count** .
 
@@ -122,13 +122,13 @@ You can use the Cloud Monitoring API to do the following:
 
 - Query time-series data for `request_count`
 
-All Agent metrics are associated with the Agent Platform monitored resource [`aiplatform.googleapis.com/ReasoningEngine`](https://docs.cloud.google.com/monitoring/api/resources#tag_aiplatform.googleapis.com/ReasoningEngine) .
+All Agent metrics are associated with the Gemini platform monitored resource [`aiplatform.googleapis.com/ReasoningEngine`](https://docs.cloud.google.com/monitoring/api/resources#tag_aiplatform.googleapis.com/ReasoningEngine) .
 
 You can invoke these APIs through [APIs Explorer](https://docs.cloud.google.com/monitoring/api/apis-explorer) , language specific client libraries or command line. Refer to the [documentation](https://docs.cloud.google.com/monitoring/custom-metrics/reading-metrics) for reading metrics through APIs Explorer and client libraries. The following examples demonstrate the usage in command line, more specifically the `curl` tool.
 
 > **Tip:** You need to authenticate your requests when calling the API with `curl` . See [Authenticate for using REST](https://docs.cloud.google.com/docs/authentication/rest) for more details. This shell alias may come in handy: `$ alias gcurl='curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json"'` .
 
-#### Get the Agent Platform monitored resource definition
+#### Get the Gemini platform monitored resource definition
 
 The following command retrieves the definition of the monitored resource using [`projects.monitoredResourceDescriptors`](https://docs.cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.monitoredResourceDescriptors) , as well as all available labels which can be used for filtering:
 
@@ -140,7 +140,7 @@ The labels should include `resource_container` , `location` and `reasoning_engin
 
 #### List available agent metric definitions
 
-The following command uses [`projects.metricDescriptors`](https://docs.cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.metricDescriptors) to retrieve all metrics and label filters for Agent Platform:
+The following command uses [`projects.metricDescriptors`](https://docs.cloud.google.com/monitoring/api/ref_v3/rest/v3/projects.metricDescriptors) to retrieve all metrics and label filters for Gemini platform:
 
 ```
 gcurl https://monitoring.googleapis.com/v3/projects/PROJECT_ID/metricDescriptors?filter='metric.type=starts_with("aiplatform.googleapis.com/reasoning_engine")'
@@ -168,7 +168,7 @@ gcurl https://monitoring.googleapis.com/v3/projects/PROJECT_ID/timeSeries?filter
 Replace the following:
 
 - ` PROJECT_ID ` : Your Google Cloud project ID.
-- ` RESOURCE_ID ` : The Agent Platform instance ID. This is not always required. You can query across multiple Agent Platform instances within the same project.
+- ` RESOURCE_ID ` : The Gemini platform instance ID. This is not always required. You can query across multiple Gemini platform instances within the same project.
 - `interval.startTime` and `interval.endTime` : The start (inclusive) and end (exclusive) of the time interval, in RFC 3339 format. For example, `"2025-03-26T11:22:33Z"` for Coordinated Universal Time (UTC) and `"2025-03-26T11:22:33-08:00"` for Pacific Standard Time (PST). See the complete definition and more examples in [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339) .
 
 You should receive a response similar to the following:
@@ -290,7 +290,7 @@ The following steps demonstrate how to create and use a log-based metric ( `tool
 
     2.  Click **Select a metric** to open a search bar.
 
-    3.  Enter **Gemini Enterprise Agent Platform Reasoning Engine** in the search bar and click **Gemini Enterprise Agent Platform Reasoning Engine** .
+    3.  Enter **Gemini platform Reasoning Engine** in the search bar and click **Gemini platform Reasoning Engine** .
 
     4.  Click the **Logs-based metrics** metric category, then click **Logging/user/tool_calling_count** . Adjust the time range if necessary.
 
@@ -457,7 +457,7 @@ The following example demonstrates how to create a threshold alert for the `requ
 
     1.  For **Policy configuration mode** , select **Builder** .
 
-    2.  In the **Select a metric** drop-down menu, select `Agent Platform Reasoning Engine` -\> `reasoning_engine` -\> `Request Latency` .
+    2.  In the **Select a metric** drop-down menu, select `Gemini platform Reasoning Engine` -\> `reasoning_engine` -\> `Request Latency` .
 
     3.  In the **Add filters** section, optionally configure filters (such as `reasoning_engine_id` , `response_code` ).
 
@@ -523,7 +523,7 @@ The default dashboard contains only the agent [built-in metrics](https://docs.cl
 
     4.  If your custom metric is created using [log-based metrics](https://docs.cloud.google.com/logging/docs/logs-based-metrics) :
 
-        1.  Enter **Gemini Enterprise Agent Platform Reasoning Engine** in the search bar and click **Gemini Enterprise Agent Platform Reasoning Engine** .
+        1.  Enter **Gemini platform Reasoning Engine** in the search bar and click **Gemini platform Reasoning Engine** .
 
         2.  Click the **Log-based metrics** metric category, then click a metric, such as **Logging/user/tool_calling_count** .
 

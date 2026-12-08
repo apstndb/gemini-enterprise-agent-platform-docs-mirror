@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/sdk-migration
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/sdk-migration
 title: 'Agent Platform SDK for Python: version 2.0.1 migration guide'
-description: Gemini Enterprise Agent Platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
+description: Gemini platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
 data_source: docs.cloud.google.com
 ---
 
-The `google-cloud-aiplatform` package includes both the Agent Platform SDK for Python and the Agent Platform Python client library. This page covers the following categories of changes in the `google-cloud-aiplatform` package:
+The `google-cloud-aiplatform` package includes both the Agent Platform SDK for Python and the Gemini platform Python client library. This page covers the following categories of changes in the `google-cloud-aiplatform` package:
 
 > **Caution:** Don't install `google-cloud-aiplatform==2.0.0` . Instead, treat 2.0.1 as the version 2 boundary. If you stay on the `google-cloud-aiplatform` package, pin `google-cloud-aiplatform < 2.0.0` until you complete the migration to version 2.0.1.
 
@@ -124,14 +124,14 @@ If you use the generative AI modules in the `google-cloud-aiplatform` package, u
 
 4.  Audit your code for silent changes where behavior diverges without an error. These compile and run but change meaning.
 
-    | Behavior                                       | Before                                   | After                                                              |
-    |------------------------------------------------|------------------------------------------|--------------------------------------------------------------------|
-    | `response.text` on a blocked or empty response | Raises `ValueError`                      | Returns `None`                                                     |
-    | `response.text` with multiple candidates       | Raises `ValueError`                      | Logs a warning, returns the first candidate                        |
-    | Client targeting                               | `vertexai.init()` implied Agent Platform | Omitting `vertexai=True` silently targets the Gemini Developer API |
-    | Embeddings `auto_truncate`                     | Defaults to `True`                       | Unset; server default applies                                      |
-    | A Python function passed as a tool             | Not supported                            | Executed automatically by the SDK                                  |
-    | `system_instruction`                           | Bound once on the model                  | Must be passed on every call                                       |
+    | Behavior                                       | Before                                    | After                                                              |
+    |------------------------------------------------|-------------------------------------------|--------------------------------------------------------------------|
+    | `response.text` on a blocked or empty response | Raises `ValueError`                       | Returns `None`                                                     |
+    | `response.text` with multiple candidates       | Raises `ValueError`                       | Logs a warning, returns the first candidate                        |
+    | Client targeting                               | `vertexai.init()` implied Gemini platform | Omitting `vertexai=True` silently targets the Gemini Developer API |
+    | Embeddings `auto_truncate`                     | Defaults to `True`                        | Unset; server default applies                                      |
+    | A Python function passed as a tool             | Not supported                             | Executed automatically by the SDK                                  |
+    | `system_instruction`                           | Bound once on the model                   | Must be passed on every call                                       |
 
     The `response.text` change is the one to search for first. Every `try` / `except ValueError` wrapped around `.text` becomes dead code, and every unguarded `.text` can now yield `None` where a `str` was previously returned:
 
@@ -364,7 +364,7 @@ Note the following changes for multimodal input tasks:
 
 - `mime_type` is optional in `types.Part.from_uri()` (inferred server-side), but remains required in `types.Part.from_bytes()` .
 
-- `client.files.upload(...)` is supported only on the Gemini Developer API. For Agent Platform workloads, continue passing Cloud Storage URIs using `from_uri` or inline bytes using `from_bytes` .
+- `client.files.upload(...)` is supported only on the Gemini Developer API. For Gemini platform workloads, continue passing Cloud Storage URIs using `from_uri` or inline bytes using `from_bytes` .
 
 ### Before
 
@@ -664,17 +664,17 @@ If you use the `agentplatform` modules of `google-cloud-aiplatform` , use the fo
 
 2.  Use the following table to update imports and attribute paths:
 
-    | Previous                                   | New                                                                                                                                                                                                                                                                                                                                                                    |
-    |--------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | `client.agent_engines.create`              | `client.runtimes.create` (Deploy an Agent Runtime on Gemini Enterprise Agent Platform instance, which provides built-in Agent Platform Sessions, Sandbox code execution, and context memory configuration) `client.memory_banks.create` (Create standalone Agent Platform Memory Bank resources for persisting, managing, and retrieving memories across interactions) |
-    | `client.agent_engines.sandboxes`           | `client.sandboxes`                                                                                                                                                                                                                                                                                                                                                     |
-    | `client.agent_engines.sandboxes.snapshots` | `client.sandboxes.snapshots`                                                                                                                                                                                                                                                                                                                                           |
-    | `client.agent_engines.sandboxes.templates` | `client.sandboxes.templates`                                                                                                                                                                                                                                                                                                                                           |
-    | `client.agent_engines.sessions`            | `client.sessions`                                                                                                                                                                                                                                                                                                                                                      |
-    | `client.agent_engines.sessions.events`     | `client.sessions.events`                                                                                                                                                                                                                                                                                                                                               |
-    | `client.agent_engines.runtimes.revisions`  | `client.runtimes.revisions`                                                                                                                                                                                                                                                                                                                                            |
-    | `client.agent_engines.memories`            | `client.memory_banks.memories`                                                                                                                                                                                                                                                                                                                                         |
-    | `agentplatform.agent_engines.templates`    | `agentplatform.frameworks`                                                                                                                                                                                                                                                                                                                                             |
+    | Previous                                   | New                                                                                                                                                                                                                                                                                                                                                                      |
+    |--------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+    | `client.agent_engines.create`              | `client.runtimes.create` (Deploy an Agent Runtime on Gemini Enterprise Agent Platform instance, which provides built-in Gemini platform Sessions, Sandbox code execution, and context memory configuration) `client.memory_banks.create` (Create standalone Gemini platform Memory Bank resources for persisting, managing, and retrieving memories across interactions) |
+    | `client.agent_engines.sandboxes`           | `client.sandboxes`                                                                                                                                                                                                                                                                                                                                                       |
+    | `client.agent_engines.sandboxes.snapshots` | `client.sandboxes.snapshots`                                                                                                                                                                                                                                                                                                                                             |
+    | `client.agent_engines.sandboxes.templates` | `client.sandboxes.templates`                                                                                                                                                                                                                                                                                                                                             |
+    | `client.agent_engines.sessions`            | `client.sessions`                                                                                                                                                                                                                                                                                                                                                        |
+    | `client.agent_engines.sessions.events`     | `client.sessions.events`                                                                                                                                                                                                                                                                                                                                                 |
+    | `client.agent_engines.runtimes.revisions`  | `client.runtimes.revisions`                                                                                                                                                                                                                                                                                                                                              |
+    | `client.agent_engines.memories`            | `client.memory_banks.memories`                                                                                                                                                                                                                                                                                                                                           |
+    | `agentplatform.agent_engines.templates`    | `agentplatform.frameworks`                                                                                                                                                                                                                                                                                                                                               |
 
 3.  The global initializer is removed, and agent frameworks no longer read project and location from `aiplatform.init()` or `vertexai.init()` state. Replace initializer-derived configuration with environment variables for anything running inside an agent framework. Code that relies on the initializer to configure deployed agents breaks silently rather than raising an error.
 

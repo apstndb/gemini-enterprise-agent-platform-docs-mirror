@@ -2,17 +2,17 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/troubleshooting
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/troubleshooting
 title: Troubleshooting machine learning services
-description: Troubleshoot and resolve common issues when using Gemini Enterprise Agent Platform machine learning services.
+description: Troubleshoot and resolve common issues when using Gemini platform machine learning services.
 data_source: docs.cloud.google.com
 ---
 
-This page describes troubleshooting steps that you might find helpful if you run into problems when you use machine learning services on Gemini Enterprise Agent Platform.
+This page describes troubleshooting steps that you might find helpful if you run into problems when you use machine learning services on Gemini platform.
 
 To filter this page's content, click a topic:
 
 ## Troubleshooting with Cloud Assist Investigations
 
-When connecting Agent Platform with other Google Cloud products, you may find [Cloud Assist Investigations](https://docs.cloud.google.com/cloud-assist/investigations) to be helpful in troubleshooting complex integration issues.
+When connecting Gemini platform with other Google Cloud products, you may find [Cloud Assist Investigations](https://docs.cloud.google.com/cloud-assist/investigations) to be helpful in troubleshooting complex integration issues.
 
 - Enable and configure the Cloud Assist Investigations API.
 - Determine which of the products that your workload name depends on appears on the list of [supported products](https://docs.cloud.google.com/cloud-assist/investigations#products)
@@ -27,7 +27,7 @@ This section describes troubleshooting steps that you might find helpful if you 
 
 **Issue**
 
-When you use the default data split when training an AutoML classification model, Agent Platform might assign too few instances of a class to a particular set (test, validation, or training), which causes an error during training. This issue more frequently occurs when you have imbalanced classes or a small amount of training data.
+When you use the default data split when training an AutoML classification model, Gemini platform might assign too few instances of a class to a particular set (test, validation, or training), which causes an error during training. This issue more frequently occurs when you have imbalanced classes or a small amount of training data.
 
 **Solution**
 
@@ -45,7 +45,7 @@ You encounter an `Internal error encountered` error when trying to tune a model.
 
 **Solution**
 
-Run the following curl command to create an empty Gemini Enterprise Agent Platform dataset. Ensure that you configure your project ID in the command.
+Run the following curl command to create an empty Gemini platform dataset. Ensure that you configure your project ID in the command.
 
 ```
 PROJECT_ID=PROJECT_ID
@@ -77,7 +77,7 @@ PUBLIC_BASE_MODEL_NAME.
 
 **Solution**
 
-Try again later with backoff. If you still experience errors, contact Gemini Enterprise Agent Platform support.
+Try again later with backoff. If you still experience errors, contact Gemini platform support.
 
 ### Error code: 410
 
@@ -159,7 +159,7 @@ com.google.api.tenant.error.TenantManagerException: Reserved range:
 'RANGE_NAME' not found for consumer project
 ```
 
-This means that VPC peering for Agent Platform includes an IP range that has been deleted.
+This means that VPC peering for Gemini platform includes an IP range that has been deleted.
 
 **Solution**
 
@@ -197,20 +197,20 @@ The default disk space allocated to Agent Platform Pipelines components is 100 G
 
 For a component to use more than 100 GB disk space, convert the component to a custom job by using [components method](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-0.2.0/google_cloud_pipeline_components.experimental.custom_job.html#module-google_cloud_pipeline_components.experimental.custom_job.utils) . With this operator, you can assign the machine type and disk size that the component uses.
 
-For an example of how to use this operator, see [Agent Platform Pipelines: Custom training with prebuilt Google Cloud Pipeline Components](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/pipelines/custom_model_training_and_batch_prediction.ipynb) , in the **Convert the component to an Agent Platform Custom Job** section.
+For an example of how to use this operator, see [Gemini platform Pipelines: Custom training with prebuilt Google Cloud Pipeline Components](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/pipelines/custom_model_training_and_batch_prediction.ipynb) , in the **Convert the component to an Gemini platform Custom Job** section.
 
-## Agent Platform networking issues
+## Gemini platform networking issues
 
-This section describes troubleshooting steps that you might find helpful if you run into problems with networking for Agent Platform.
+This section describes troubleshooting steps that you might find helpful if you run into problems with networking for Gemini platform.
 
-> **Note:** Enabling VPC Service Controls for Peerings will change the forwarding behavior in the Agent Platform producer project that peered to your VPC. Be sure to read the discussion on [Service perimeter creation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls#service-perimeter-creation) for Agent Platform and confirm the configuration by running following command;
+> **Note:** Enabling VPC Service Controls for Peerings will change the forwarding behavior in the Gemini platform producer project that peered to your VPC. Be sure to read the discussion on [Service perimeter creation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls#service-perimeter-creation) for Gemini platform and confirm the configuration by running following command;
 
 ```
 gcloud services vpc-peerings get-vpc-service-controls \
   --network YOUR_NETWORK
 ```
 
-### Workloads can't access endpoints in your VPC network when using privately-used public IP ranges for Gemini Enterprise Agent Platform
+### Workloads can't access endpoints in your VPC network when using privately-used public IP ranges for Gemini platform
 
 **Issue**
 
@@ -236,7 +236,7 @@ Run [`gcloud services vpc-peerings update`](https://docs.cloud.google.com/sdk/gc
 
 **Issue**
 
-Your Gemini Enterprise Agent Platform pipeline times out when it attempts to connect to resources in your VPC network.
+Your Gemini platform pipeline times out when it attempts to connect to resources in your VPC network.
 
 **Solution**
 
@@ -264,9 +264,9 @@ By default, your peering configuration only exports routes to the local subnets 
 
 Additionally, [transitive peering](https://docs.cloud.google.com/vpc/docs/vpc-peering#specifications) is not supported and only directly peered networks can communicate.
 
-- To allow Gemini Enterprise Agent Platform to connect through your network and reach endpoints in other networks, you must export your network routes to your peering connection. Edit the configuration of your peered VPC network and enable [`Export custom routes`](https://docs.cloud.google.com/vpc/docs/using-vpc-peering#creating_a_peering_configuration) .
+- To allow Gemini platform to connect through your network and reach endpoints in other networks, you must export your network routes to your peering connection. Edit the configuration of your peered VPC network and enable [`Export custom routes`](https://docs.cloud.google.com/vpc/docs/using-vpc-peering#creating_a_peering_configuration) .
 
-Because transitive peering is not supported, the Gemini Enterprise Agent Platform does not learn routes to other peered networks and services, even with `Export Custom Routes` enabled. For information about workarounds, see [Extending network reachability of Agent Platform Pipelines](https://cloud.google.com/blog/products/ai-machine-learning/extending-network-reachability-of-vertex-pipelines) .
+Because transitive peering is not supported, the Gemini platform does not learn routes to other peered networks and services, even with `Export Custom Routes` enabled. For information about workarounds, see [Extending network reachability of Agent Platform Pipelines](https://cloud.google.com/blog/products/ai-machine-learning/extending-network-reachability-of-vertex-pipelines) .
 
 ### `No route to host` without route conflicts evident in Google Cloud console
 
@@ -274,9 +274,9 @@ Because transitive peering is not supported, the Gemini Enterprise Agent Platfor
 
 The only routes you can see in the Google Cloud console are those known to your own VPC as well as the ranges reserved when you complete the [VPC Network Peering](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-peering) configuration.
 
-On rare occasions, a Gemini Enterprise Agent Platform job might throw a `no route to host` complaint when trying to reach an IP address that your VPC is exporting to the Gemini Enterprise Agent Platform network.
+On rare occasions, a Gemini platform job might throw a `no route to host` complaint when trying to reach an IP address that your VPC is exporting to the Gemini platform network.
 
-This might be because Gemini Enterprise Agent Platform jobs run within a networking namespace in a managed GKE cluster whose IP range conflicts with the target IP. See [GKE networking fundamentals](https://github.com/GoogleCloudPlatform/community/blob/master/archived/gke-networking-fundamentals/index.md) for further discussion.
+This might be because Gemini platform jobs run within a networking namespace in a managed GKE cluster whose IP range conflicts with the target IP. See [GKE networking fundamentals](https://github.com/GoogleCloudPlatform/community/blob/master/archived/gke-networking-fundamentals/index.md) for further discussion.
 
 > **Note:** The source IP addresses for outbound connections from these workloads are still translated to the peering range that you configured.
 
@@ -290,9 +290,9 @@ Craft your workload to return its local namespace IP addresses and confirm that 
 
 **Issue**
 
-Errors of the form `RANGES_EXHAUSTED` and `RANGES_NOT_RESERVED` and `RANGES_DELETED_LATER` indicate a problem with the underlying [VPC network peering](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-peering) configuration. These are networking errors and not errors from the Agent Platform service itself.
+Errors of the form `RANGES_EXHAUSTED` and `RANGES_NOT_RESERVED` and `RANGES_DELETED_LATER` indicate a problem with the underlying [VPC network peering](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-peering) configuration. These are networking errors and not errors from the Gemini platform service itself.
 
-> **Note:** If you have created several ranges in the same VPC, these IP Ranges should be contiguous. Gemini Enterprise Agent Platform won't consume IP addresses from non-contiguous ranges within the same region.
+> **Note:** If you have created several ranges in the same VPC, these IP Ranges should be contiguous. Gemini platform won't consume IP addresses from non-contiguous ranges within the same region.
 
 **Solution**
 
@@ -303,7 +303,7 @@ When faced with a `RANGES_EXHAUSTED` error, you should first consider whether th
 - Visit [Network Analyzer](https://docs.cloud.google.com/network-intelligence-center/docs/network-analyzer/insight-groups-types) in Google Cloud console and look for insights of the form "Summary of IP address allocation" in the VPC network. If these indicate that the allocation is at or near 100%, you can can take one of the following steps:
 
   - [Add a new range](https://docs.cloud.google.com/vpc/docs/configure-private-services-access#modify-ip-range) to the reservation or extend the existing one. Recall that all ranges must be contiguous.
-  - If you have non-contiguous IP ranges that are allocated but *not* being consumed, launch new Gemini Enterprise Agent Platform workloads in a different region.
+  - If you have non-contiguous IP ranges that are allocated but *not* being consumed, launch new Gemini platform workloads in a different region.
 
 - Also consider the [maximum number of parallel jobs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/using-private-ip#reserving-ip-ranges) that can be run with an reservation of a given size.
 
@@ -331,20 +331,20 @@ If the error persists, [contact support](https://docs.cloud.google.com/gemini-en
 
 **Issue**
 
-Gemini Enterprise Agent Platform workloads fail to connect to hostnames configured in your VPC. You have already confirmed that these hostnames are accessible from clients within your VPC.
+Gemini platform workloads fail to connect to hostnames configured in your VPC. You have already confirmed that these hostnames are accessible from clients within your VPC.
 
 This is because the workloads run in a Google-managed project. The VPC in this managed environment must be peered to yours in order to consume any of your networking resources. In addition to this, any DNS zones that these workloads need access to must specifically be shared with the Google-managed VPC.
 
 **Solution**
 
-- Ensure that you have [set up VPC Network Peering](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-peering) for Gemini Enterprise Agent Platform in your VPC network.
+- Ensure that you have [set up VPC Network Peering](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-peering) for Gemini platform in your VPC network.
 
-- Complete the steps to share your private DNS zone with the Gemini Enterprise Agent Platform producer network. Note that the procedure for this depends on your use case:
+- Complete the steps to share your private DNS zone with the Gemini platform producer network. Note that the procedure for this depends on your use case:
 
   - [Peer DNS with Private Google Access](https://docs.cloud.google.com/vpc/docs/configure-private-services-access#dns-peering)
   - [Peer DNS with Private Service Connect](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/configure-private-service-connect#create-pipeline-run-2)
 
-- Ensure that your Gemini Enterprise Agent Platform workloads are launched with the `--network` flag specifying your VPC network. This allows them to run in the Google-managed network and access the DNS zones that you have shared.
+- Ensure that your Gemini platform workloads are launched with the `--network` flag specifying your VPC network. This allows them to run in the Google-managed network and access the DNS zones that you have shared.
 
 - Enable [DNS logging](https://docs.cloud.google.com/dns/docs/monitoring) in your DNS server policy, reproduce the issue, and then run another test. If the workload's DNS response is successful, a Cloud Logging filter for `resource.type="dns_query"` will show entries of this form;
 
@@ -407,9 +407,9 @@ To help resolve non-API connection issues, consider the following:
 - If any proxies are in the request path, consider whether they can introduce any of the issues you are experiencing. Review the documentation and be sure to troubleshoot the proxy when faced with issues like unexplained latency, dropped connections, DNS overrides, cross-origin blocks, and other similar issues.
 - Especially when handling [`429` responses](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes#429) from Google Cloud APIs, client-side logic that immediately retries the connection can make the issue worse. Ensure that you understand and implement [exponential backoff](https://en.wikipedia.org/wiki/Exponential_backoff) when implementing retries.
 
-## Agent Platform inference
+## Gemini platform inference
 
-This section describes troubleshooting steps that you might find helpful if you run into problems with Agent Platform inference.
+This section describes troubleshooting steps that you might find helpful if you run into problems with Gemini platform inference.
 
 ### Exceeded batch quota error
 
@@ -422,7 +422,7 @@ Quota exhausted. Please reach out to ai-platform-unified-feedback@google.com for
 batch prediction quota increase.
 ```
 
-A Gemini Enterprise Agent Platform batch prediction job consumes the quota from the batch prediction tenant project. For further information about requesting a quota increase, see [Gemini Enterprise Agent Platform quotas and limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/quotas#quota_increases) .
+A Gemini platform batch prediction job consumes the quota from the batch prediction tenant project. For further information about requesting a quota increase, see [Gemini platform quotas and limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/quotas#quota_increases) .
 
 ### Exceeded retries error
 
@@ -435,7 +435,7 @@ You get an error such as the following when running batch inference jobs, indica
 result 504 (upstream request timeout) from server, retry=3, elapsed=600.04s.', 16)
 ```
 
-This can happen when the Agent Platform inference service registers itself with the [Google Front End service](https://docs.cloud.google.com/docs/security/infrastructure/design#google-frontend-service) , which proxies connections from the client to the Agent Platform Inference API.
+This can happen when the Gemini platform inference service registers itself with the [Google Front End service](https://docs.cloud.google.com/docs/security/infrastructure/design#google-frontend-service) , which proxies connections from the client to the Gemini platform Inference API.
 
 The Google Front End service times out the connection and returns a 500 HTTP response code to the client if it doesn't receive a response from the API within 10 minutes.
 
@@ -450,13 +450,13 @@ To resolve this issue, you try either of the following;
 
 **Issue**
 
-When deploying an endpoint, you might see an error message such as the following, which indicates that your Agent Platform endpoints have previously used a Virtual Private Cloud network and the resources were not appropriately cleaned.
+When deploying an endpoint, you might see an error message such as the following, which indicates that your Gemini platform endpoints have previously used a Virtual Private Cloud network and the resources were not appropriately cleaned.
 
 ```
 Currently only one VPC network per user project is supported. Your project is
 already linked to
 "projects/YOUR_SHARED_VPC_HOST_PROJECT/global/networks/YOUR_SHARED_VPC_NETWORK".
-To change the VPC network, please undeploy all Agent Platform deployment
+To change the VPC network, please undeploy all Gemini platform deployment
 resources, delete all endpoint resources, and then retry creating resources in
 30 mins.
 ```
@@ -491,7 +491,7 @@ To resolve this issue, you can try the following:
 
 For more information, see [Billing questions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/support/billing-questions) .
 
-## Agent Platform custom service account issues
+## Gemini platform custom service account issues
 
 This section describes troubleshooting steps that you might find helpful if you run into problems with service accounts.
 
@@ -544,7 +544,7 @@ You encounter the following error:
 400 Machine type MACHINE_TYPE is not supported.
 ```
 
-You may see this error message if the selected machine type isn't supported for Gemini Enterprise Agent Platform training, or if a specific resource isn't available in the selected region.
+You may see this error message if the selected machine type isn't supported for Gemini platform training, or if a specific resource isn't available in the selected region.
 
 **Solution**
 
@@ -560,7 +560,7 @@ During [distributed training](https://docs.cloud.google.com/gemini-enterprise-ag
 
 To check the stack trace for the worker, [view your custom training logs in the Google Cloud console](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/create-training-pipeline#monitor) .
 
-View the other troubleshooting topics to fix common errors and then create a new `CustomJob` , `HyperparameterTuningJob` , or `TrainingPipeline` resource. In many cases, the error codes are caused by problems in your training code, not by the Agent Platform service. To determine if this is the case, you can run your training code on your local machine or on [Compute Engine](https://docs.cloud.google.com/compute/docs) .
+View the other troubleshooting topics to fix common errors and then create a new `CustomJob` , `HyperparameterTuningJob` , or `TrainingPipeline` resource. In many cases, the error codes are caused by problems in your training code, not by the Gemini platform service. To determine if this is the case, you can run your training code on your local machine or on [Compute Engine](https://docs.cloud.google.com/compute/docs) .
 
 #### Replica ran out of memory
 
@@ -584,9 +584,9 @@ You encounter a stockout issue in a region.
 
 **Solution**
 
-Agent Platform trains your models by using Compute Engine resources. Agent Platform can't schedule your workload if Compute Engine is at capacity for a certain CPU or GPU in a region. This issue is unrelated to your project quota.
+Gemini platform trains your models by using Compute Engine resources. Gemini platform can't schedule your workload if Compute Engine is at capacity for a certain CPU or GPU in a region. This issue is unrelated to your project quota.
 
-When reaching Compute Engine capacity, Agent Platform automatically retries your `CustomJob` or `HyperparameterTuningJob` up to three times. The job fails if all retries fail.
+When reaching Compute Engine capacity, Gemini platform automatically retries your `CustomJob` or `HyperparameterTuningJob` up to three times. The job fails if all retries fail.
 
 A stockout usually occurs when you are using GPUs. If you encounter this error when using GPUs, try switching to a different [GPU type](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/configure-compute#specifying_gpus) . If you can use another region, try training in a different region.
 
@@ -596,11 +596,11 @@ If you encounter a permission error when accessing another Google Cloud service 
 
 - **Issue**
 
-  The service agent or service account running your code (either the Gemini Enterprise Agent Platform Custom Code Service Agent for your project or a [custom service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/custom-service-account) ) doesn't have the required permission.
+  The service agent or service account running your code (either the Gemini platform Custom Code Service Agent for your project or a [custom service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/custom-service-account) ) doesn't have the required permission.
 
   **Solution**
 
-  Learn how to [give the Gemini Enterprise Agent Platform Custom Code Service Agent permissions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#grant_service_agents_access_to_other_resources) or [configure a custom service account with the necessary permissions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/custom-service-account#configure) .
+  Learn how to [give the Gemini platform Custom Code Service Agent permissions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#grant_service_agents_access_to_other_resources) or [configure a custom service account with the necessary permissions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/custom-service-account#configure) .
 
 - **Issue**
 
@@ -608,7 +608,7 @@ If you encounter a permission error when accessing another Google Cloud service 
 
   **Solution**
 
-  Due to the way Agent Platform runs your training code, this problem can occur inadvertently if you don't explicitly specify a project ID or project number in your code.
+  Due to the way Gemini platform runs your training code, this problem can occur inadvertently if you don't explicitly specify a project ID or project number in your code.
 
   Learn how to fix this problem by [specifying a project ID or project number](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/code-requirements#other-services) .
 
@@ -620,7 +620,7 @@ If you encounter a permission error when accessing another Google Cloud service 
 
   Add `storage.buckets.create` permission to your Vertex AI Custom Code Service Agent role for the project.
 
-  Learn how to fix this problem by [adding specific roles to Agent Platform's service agents](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#grant_service_agents_access_to_other_resources) .
+  Learn how to fix this problem by [adding specific roles to Gemini platform's service agents](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#grant_service_agents_access_to_other_resources) .
 
 #### Performance issues when using Cloud Storage FUSE
 
@@ -644,7 +644,7 @@ ModuleNotFoundError: No module named MODULE_NAME. WARNING: Retrying (Retry(total
 
 **Solution**
 
-The VPC Service Controls service perimeter blocks access from Agent Platform to third-party APIs and services on the internet. To install the packages, use [packageUris](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CustomJobSpec#PythonPackageSpec.FIELDS.package_uris) to install the dependencies from Cloud Storage buckets. For a general discussion of using this technique, see "Use custom containers" in [VPC Service Controls with Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls#use-custom-containers) .
+The VPC Service Controls service perimeter blocks access from Gemini platform to third-party APIs and services on the internet. To install the packages, use [packageUris](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CustomJobSpec#PythonPackageSpec.FIELDS.package_uris) to install the dependencies from Cloud Storage buckets. For a general discussion of using this technique, see "Use custom containers" in [VPC Service Controls with Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls#use-custom-containers) .
 
 #### Internal error
 
@@ -664,7 +664,7 @@ You see a 500 error in your logs.
 
 **Solution**
 
-This type of error is likely to be a problem with your custom container image and not an Agent Platform error.
+This type of error is likely to be a problem with your custom container image and not an Gemini platform error.
 
 #### Service account can't access Cloud Storage bucket when deploying to an endpoint
 
@@ -683,13 +683,13 @@ By default, the custom container that deploys your model uses a service account 
 
 To resolve this, try one of the following:
 
-- Copy the file that you are trying to access from the container into [model artifacts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-container-requirements#artifacts) when uploading the model. Gemini Enterprise Agent Platform will copy it to a location the default service account has access to, similar to all the other model artifacts.
+- Copy the file that you are trying to access from the container into [model artifacts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-container-requirements#artifacts) when uploading the model. Gemini platform will copy it to a location the default service account has access to, similar to all the other model artifacts.
 
 - Copy the file into the container as part of the container build process.
 
 - Specify a [custom service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/custom-service-account) .
 
-## Agent Platform Neural Architecture Search
+## Gemini platform Neural Architecture Search
 
 ### Known issues
 
@@ -723,7 +723,7 @@ To resolve this, try one of the following:
 
 - *Service account does not have permission to access Artifact Registry or bucket.* If you get an error such as `Agent Platform Service Agent service-123456789@gcp-sa-aiplatform-cc.iam.gserviceaccount.com does not have permission to access Artifact Registry repository projects/my-project/locations/my-region/repositories/nas` or a similar error for bucket access, give this service account a storage editor role in your project.
 
-## Agent Platform Feature Store
+## Gemini platform Feature Store
 
 This section describes troubleshooting steps that you might find helpful if you run into problems with [Feature Store on Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/overview) .
 
@@ -797,9 +797,9 @@ Exporting a high volume of data can fail with a resource exceeded error if the e
 
 To avoid this error, you can configure the time range parameters, `start_time` and `end_time` , to process smaller amounts of data at a time. For information about serving historical feature data, see [Serve historical feature values](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/serve-historical-features) .
 
-## Agent Platform Vizier
+## Gemini platform Vizier
 
-When using Agent Platform Vizier, you might get the following issues.
+When using Gemini platform Vizier, you might get the following issues.
 
 #### Internal error
 
@@ -811,11 +811,11 @@ The internal error occurs when there is a system error.
 
 It might be transient. Try to resend the request, and if the error persists, [contact support](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/support/getting-support) .
 
-### Permissions errors when using service account roles with Agent Platform
+### Permissions errors when using service account roles with Gemini platform
 
 **Issue**
 
-You get general permissions errors when you use service account roles with Agent Platform.
+You get general permissions errors when you use service account roles with Gemini platform.
 
 These errors can appear in Cloud Logging in either the product component logs or audit logs. They may also appear in any combination of the affected projects.
 
@@ -829,7 +829,7 @@ These issues can be caused by one or both of the following:
 
 To resolve the issue, try one or more of the following:
 
-- Determine whether the `Service Account Token Creator` or `Service Account User` role is needed. To learn more, read the IAM documentation for the Agent Platform services you are using, as well as any other product integrations that you are using.
+- Determine whether the `Service Account Token Creator` or `Service Account User` role is needed. To learn more, read the IAM documentation for the Gemini platform services you are using, as well as any other product integrations that you are using.
 
 - If you have granted a service account permissions across multiple projects, enable service accounts to be attached across projects by ensuring that [`iam.disableCrossProjectServiceAccountUsage`](https://docs.cloud.google.com/iam/docs/attach-service-accounts#enabling-cross-project) . isn't enforced. To ensure that `iam.disableCrossProjectServiceAccountUsage` isn't enforced, run the following command:
 

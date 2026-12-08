@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/traces
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/traces
 title: View agent traces
-description: Use distributed tracing to view agent behavior in Gemini Enterprise Agent Platform.
+description: Use distributed tracing to view agent behavior in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
@@ -14,7 +14,7 @@ Before you can view agent traces, you must meet the following requirements:
   - Cloud Trace API
   - Cloud Logging API
   - Telemetry API
-- **Configure agent tracing** : Your agent must be configured to send trace data to Google Cloud. For instructions on enabling tracing for different agent types, see [Set up tracing](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/tracing) .
+- **Configure agent tracing** : Your agent must be configured to send trace data to Google Cloud. For agents deployed on Agent Runtime on Gemini Enterprise Agent Platform, see [Set up tracing](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/tracing) . For agents deployed on Kubernetes clusters outside Google Cloud (Limited Preview), see [Configure cross-cloud agent observability](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/observability#agent-traces) .
 - **Configure permissions** : To view traces and logs, you need IAM roles that provide the required permissions, such as the **Cloud Trace User** ( `roles/cloudtrace.user` ) and **Logs Viewer** ( `roles/logging.viewer` ) roles. For more information, see [Cloud Trace access control](https://docs.cloud.google.com/trace/docs/iam) and [Cloud Logging access control](https://docs.cloud.google.com/logging/docs/access-control) .
 
 Distributed tracing is a diagnostic technique that tracks the progression of a single request as it travels across various distributed services and components in your architecture. Because generative AI agents employ non-deterministic reasoning loops to dynamically choose tools and execution paths, conventional point-in-time metrics are often insufficient for debugging. Traces are essential for agent observability because they provide a complete, sequential timeline of these unpredictable interactions, allowing you to see exactly why an agent made a specific decision.
@@ -39,7 +39,7 @@ The Traces tab provides three distinct views to explore your telemetry data:
 
 ### Single trace view (session context)
 
-When you select a specific session from the **Session view** , a Details pane opens with a list panel on the left side displaying all the individual traces contained within that multi-turn session. The main panel aggregates the entire session's context, displaying the formatted input and assistant messages, alongside overall session metrics such as duration, total GenAI tokens, and continuous evaluation scores.
+When you select a specific session from the **Session view** , a Details pane opens with a list panel on the left side displaying all the individual traces contained within that multi-turn session. The main panel aggregates the entire session's context, displaying the formatted input and assistant messages, alongside overall session metrics such as duration, total GenAI tokens, and continuous evaluation scores (for supported runtimes).
 
 ### Single trace view (direct trace or span context)
 
@@ -47,17 +47,17 @@ Alternatively, if you select a specific trace from the **Trace view** or a disti
 
 ## Data storage and access control
 
-To maintain security and compliance, Gemini Enterprise Agent Platform separates operational metadata from the actual conversational content:
+To maintain security and compliance, Gemini platform separates operational metadata from the actual conversational content:
 
 - **Execution Metrics & Attributes:** Standard telemetry (like latency, status codes, and structural metadata) is stored directly within the trace spans.
 - **Prompts & Responses:** Potentially sensitive data, such as user prompts and model responses, are not stored in the spans. Instead, they are routed to either Cloud Storage (recommended) or Cloud Logging, depending on your organization's configuration. Cloud Storage is recommended because it supports large and multimodal payloads without truncation and provides fine-grained lifecycle management. Cloud Logging supports basic text payloads but has size limits. This separation allows administrators to implement granular Identity and Access Management (IAM) controls over sensitive conversational data.
 
-The Gemini Enterprise Agent Platform UI automatically understands the underlying correlation between your trace spans and these securely stored prompt-and-response logs. When you open a trace detail view, the platform seamlessly pieces this data back together, presenting a unified view of the agent's behavior without compromising your data governance rules.
+The Gemini platform UI automatically understands the underlying correlation between your trace spans and these securely stored prompt-and-response logs. When you open a trace detail view, the platform seamlessly pieces this data back together, presenting a unified view of the agent's behavior without compromising your data governance rules.
 
 For more information on configuring storage destinations for conversational data, see [Collect and view multimodal prompts and responses](https://docs.cloud.google.com/stackdriver/docs/instrumentation/collect-view-multimodal-prompts-responses) .
 
 ## What's next
 
-- Learn more about [observability features](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview) in Gemini Enterprise Agent Platform.
+- Learn more about [observability features](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview) in Gemini platform.
 - [View agent relationships](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/topology) as a topology graph.
 - [Evaluate your agents](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-agents) .

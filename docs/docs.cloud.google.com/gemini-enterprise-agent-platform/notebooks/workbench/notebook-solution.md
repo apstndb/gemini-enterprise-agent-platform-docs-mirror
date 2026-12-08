@@ -2,13 +2,13 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/notebook-solution
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/notebook-solution
 title: Choose a notebook solution
-description: 'Learn about Agent Platform''s notebook environment options: Colab Enterprise and Agent Platform Workbench.'
+description: 'Learn about Gemini platform''s notebook environment options: Colab Enterprise and Agent Platform Workbench.'
 data_source: docs.cloud.google.com
 ---
 
-This page describes the differences between Gemini Enterprise Agent Platform's notebook environment options so that you can choose the best one for your project.
+This page describes the differences between Gemini platform's notebook environment options so that you can choose the best one for your project.
 
-Agent Platform provides two notebook environment solutions:
+Gemini platform provides two notebook environment solutions:
 
 - **Colab Enterprise:** A collaborative, managed notebook environment with the security and compliance capabilities of Google Cloud. If your project's priorities are to collaborate with others and to avoid spending time managing infrastructure, Colab Enterprise might be the best option for you. See the following [Colab Enterprise](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/notebook-solution#colab-enterprise) section.
 
@@ -28,7 +28,7 @@ Colab Enterprise lets you work in notebooks without having to manage infrastruct
 
 ### Integrated into the Google Cloud console
 
-Colab Enterprise's integrations with Google Cloud services make it easier to use notebooks that interact with those services. You can use Colab Enterprise from within the Google Cloud console, with features built into both Agent Platform and BigQuery.
+Colab Enterprise's integrations with Google Cloud services make it easier to use notebooks that interact with those services. You can use Colab Enterprise from within the Google Cloud console, with features built into both Gemini platform and BigQuery.
 
 ### Write code with Gemini assistance
 
@@ -36,7 +36,7 @@ Colab Enterprise's integrations with Google Cloud services make it easier to use
 >
 > This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-You can use Gemini in Agent Platform, which is a product in the [Gemini for Google Cloud](https://docs.cloud.google.com/gemini/docs/overview) portfolio, to help you write and generate code in a Gemini Enterprise Agent Platform notebook. Gemini in Agent Platform can generate code completion suggestions while you type in a code cell. You can also use the **Help me code** tool to generate code based on a description of what you want. To learn more, see [Write code with Gemini assistance](https://docs.cloud.google.com/colab/docs/use-code-completion) .
+You can use Gemini in Gemini platform, which is a product in the [Gemini for Google Cloud](https://docs.cloud.google.com/gemini/docs/overview) portfolio, to help you write and generate code in a Gemini platform notebook. Gemini in Gemini platform can generate code completion suggestions while you type in a code cell. You can also use the **Help me code** tool to generate code based on a description of what you want. To learn more, see [Write code with Gemini assistance](https://docs.cloud.google.com/colab/docs/use-code-completion) .
 
 ## Agent Platform Workbench
 

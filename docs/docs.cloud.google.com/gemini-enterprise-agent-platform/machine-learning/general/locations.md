@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations
 title: Locations for machine learning services
-description: Learn about the available locations and accelerators for Agent Platform machine learning services.
+description: Learn about the available locations and accelerators for Gemini platform machine learning services.
 data_source: docs.cloud.google.com
 ---
 
-Support for Gemini Enterprise Agent Platform machine learning features varies by region. This page lists the availability of specific features across different [regions](https://cloud.google.com/about/locations) . Google stores and processes your data only in the region that you specify for all features of Agent Platform except for any feature in [experimental or preview launch status](https://cloud.google.com/products#product-launch-stages) .
+Support for Gemini platform machine learning features varies by region. This page lists the availability of specific features across different [regions](https://cloud.google.com/about/locations) . Google stores and processes your data only in the region that you specify for all features of Gemini platform except for any feature in [experimental or preview launch status](https://cloud.google.com/products#product-launch-stages) .
 
 To see where Google and partner models and generative AI features are supported, see [Deployments and endpoints](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) .
 
@@ -14,7 +14,7 @@ To see supported locations for agents, see [Supported locations](https://docs.cl
 
 ## Choosing your location
 
-You can choose any supported location when you [create a dataset](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/datasets/overview) , [train a custom-trained model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview) that doesn't use a managed dataset, or when you [import an existing model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/import-model) . You should typically use the region closest to your physical location or the physical location of your intended users, but check that the Agent Platform feature you want to use is [supported in your region](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#feature-availability) . Agent Platform doesn't support a global location.
+You can choose any supported location when you [create a dataset](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/datasets/overview) , [train a custom-trained model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview) that doesn't use a managed dataset, or when you [import an existing model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/import-model) . You should typically use the region closest to your physical location or the physical location of your intended users, but check that the Gemini platform feature you want to use is [supported in your region](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#feature-availability) . Gemini platform doesn't support a global location.
 
 For operations other than creating a dataset or importing a model, you must use the location of the resources you are operating on. For example, when you create a training pipeline that uses a managed dataset, you must use the region where the dataset is located.
 
@@ -48,7 +48,7 @@ See the [list of supported service endpoints](https://docs.cloud.google.com/gemi
 
 ## Available locations for machine learning services
 
-Agent Platform machine learning services are available in the following regions:
+Gemini platform machine learning services are available in the following regions:
 
 ### United States
 
@@ -110,20 +110,20 @@ Agent Platform machine learning services are available in the following regions:
 - Doha, Qatar ( `me-central1` )
 - Tel Aviv ( `me-west1` )
 
-Google Cloud also provides [additional regions](https://cloud.google.com/about/locations) for products other than Agent Platform.
+Google Cloud also provides [additional regions](https://cloud.google.com/about/locations) for products other than Gemini platform.
 
 ### Feature availability
 
-Some Agent Platform features aren't available in all regions. The following table lists the features that are available in each region.
+Some Gemini platform features aren't available in all regions. The following table lists the features that are available in each region.
 
-> Locations for some Agent Platform components are listed separately. See the following:
+> Locations for some Gemini platform components are listed separately. See the following:
 >
 > - [Colab Enterprise locations](https://docs.cloud.google.com/colab/docs/locations)
 > - [Agent Platform Workbench locations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#workbench-locations)
 
-The following sortable table lets you select different options to see where Agent Platform features are available. For example, to see a list of regions where Feature Store on Gemini Enterprise Agent Platform is available in Europe, you can select **Europe** from the **Select a location** drop-down menu, and **Agent Platform Feature Store** from the **Select a feature** drop-down menu.
+The following sortable table lets you select different options to see where Gemini platform features are available. For example, to see a list of regions where Feature Store on Gemini Enterprise Agent Platform is available in Europe, you can select **Europe** from the **Select a location** drop-down menu, and **Agent Platform Feature Store** from the **Select a feature** drop-down menu.
 
-Africa Asia Pacific Europe Middle East North America South America Agent Platform Feature Store Agent Platform ML Metadata Agent Platform Pipelines Agent Platform Vizier Agent Runtime AutoML for image data AutoML for tabular data AutoML Forecasting Custom model batch inference Custom model online inference Custom model training Gemini Enterprise Agent Platform Experiments Model Monitoring Model Registry Neural Architecture Search on Agent Platform Ray on Agent Platform Vector Search Vertex AI TensorBoard Vertex Explainable AI
+Africa Asia Pacific Europe Middle East North America South America Agent Platform Feature Store Agent Platform Pipelines Agent Runtime AutoML for image data AutoML for tabular data AutoML Forecasting Custom model batch inference Custom model online inference Custom model training Gemini platform Experiments Gemini platform ML Metadata Gemini platform Vizier Model Monitoring Model Registry Neural Architecture Search on Agent Platform Ray on Agent Platform Vector Search Vertex AI TensorBoard Vertex Explainable AI
 
 <table>
 <colgroup>
@@ -144,15 +144,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 </td>
 <td>Changhua County, Taiwan, Asia Pacific</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Neural Architecture Search on Agent Platform</li>
@@ -168,12 +168,12 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Johannesburg, South Africa, Africa</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
 <li>Vertex AI TensorBoard</li>
@@ -185,14 +185,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 </td>
 <td>Hong Kong, Asia Pacific</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -207,15 +207,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Tokyo, Japan, Asia Pacific</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -230,14 +230,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Osaka, Japan, Asia Pacific</td>
 <td><ul>
 <li>Agent Platform Feature Store <sup><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#locations-footnote">1</a></sup></li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
 <li>Vertex AI TensorBoard</li>
@@ -248,14 +248,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 </td>
 <td>Seoul, South Korea, Asia Pacific</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -269,15 +269,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 </td>
 <td>Mumbai, India, Asia Pacific</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -292,15 +292,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Jurong West, Singapore, Asia Pacific</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Neural Architecture Search on Agent Platform</li>
@@ -315,14 +315,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 </td>
 <td>Jakarta, Indonesia, Asia Pacific</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -336,15 +336,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 </td>
 <td>Sydney, Australia, Asia Pacific</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -358,15 +358,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 </td>
 <td>Melbourne, Australia, Asia Pacific</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
 <li>Vertex AI TensorBoard</li>
@@ -377,14 +377,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Warsaw, Poland, Europe</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -398,14 +398,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Hamina, Finland, Europe</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
 <li>Vertex AI TensorBoard</li>
@@ -417,15 +417,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Madrid, Spain, Europe</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
 <li>Vertex AI TensorBoard</li>
@@ -437,15 +437,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>St. Ghislain, Belgium, Europe</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Neural Architecture Search on Agent Platform</li>
@@ -461,15 +461,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>London, England, Europe</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -484,15 +484,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Frankfurt, Germany, Europe</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -507,9 +507,7 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Eemshaven, Netherlands, Europe</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for image data</li>
 <li>AutoML for tabular data</li>
@@ -517,7 +515,9 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Neural Architecture Search on Agent Platform</li>
@@ -532,14 +532,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Zürich, Switzerland, Europe</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -554,14 +554,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Milan, Italy, Europe</td>
 <td><ul>
 <li>Agent Platform Feature Store <sup><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#locations-footnote">1</a></sup></li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
 <li>Vertex AI TensorBoard</li>
@@ -572,14 +572,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Paris, France, Europe</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
@@ -593,14 +593,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Turin, Italy, Europe</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
 <li>Vertex AI TensorBoard</li>
@@ -613,12 +613,12 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Doha, Qatar, Middle East</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
 <li>Vector Search</li>
@@ -632,12 +632,12 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Dammam, Saudi Arabia, Middle East</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
 <li>Vector Search</li>
@@ -650,15 +650,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 </td>
 <td>Tel Aviv, Israel, Middle East</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
 <li>Vector Search</li>
@@ -671,14 +671,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Montréal, Québec, North America</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -692,14 +692,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Toronto, Ontario, North America</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -713,14 +713,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Osasco, São Paulo, Brazil, South America</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -734,14 +734,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <img src="https://cloud.google.com/sustainability/region-carbon/gleaf.svg" alt="leaf icon" /> <a href="https://cloud.google.com/sustainability/region-carbon#region-picker">Low CO <sub>2</sub></a></td>
 <td>Santiago, Chile, South America</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Vector Search</li>
 <li>Vertex AI TensorBoard</li>
@@ -753,9 +753,7 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Council Bluffs, Iowa, North America</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for image data</li>
 <li>AutoML for tabular data</li>
@@ -763,7 +761,9 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Neural Architecture Search on Agent Platform</li>
@@ -779,14 +779,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Moncks Corner, South Carolina, North America</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Neural Architecture Search on Agent Platform</li>
@@ -802,15 +802,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Ashburn, Virginia, North America</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Neural Architecture Search on Agent Platform</li>
@@ -826,12 +826,12 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Columbus, Ohio, North America</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
 <li>Vertex AI TensorBoard</li>
@@ -844,15 +844,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Dallas, Texas, North America</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
 <li>Vector Search</li>
@@ -866,15 +866,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>The Dalles, Oregon, North America</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>Agent Runtime</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Neural Architecture Search on Agent Platform</li>
@@ -890,14 +890,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Los Angeles, California, North America</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -912,15 +912,15 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 <td>Salt Lake City, Utah, North America</td>
 <td><ul>
 <li>Agent Platform Feature Store</li>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>AutoML Forecasting</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -934,14 +934,14 @@ Africa Asia Pacific Europe Middle East North America South America Agent Platfor
 </td>
 <td>Las Vegas, Nevada, North America</td>
 <td><ul>
-<li>Agent Platform ML Metadata</li>
 <li>Agent Platform Pipelines</li>
-<li>Agent Platform Vizier</li>
 <li>AutoML for tabular data</li>
 <li>Custom model batch inference</li>
 <li>Custom model online inference</li>
 <li>Custom model training</li>
-<li>Gemini Enterprise Agent Platform Experiments</li>
+<li>Gemini platform Experiments</li>
+<li>Gemini platform ML Metadata</li>
+<li>Gemini platform Vizier</li>
 <li>Model Monitoring</li>
 <li>Model Registry</li>
 <li>Ray on Agent Platform</li>
@@ -1000,7 +1000,7 @@ Asia Pacific Europe Middle East North America South America
 
 ## Region considerations
 
-The following sections describe regional requirements and considerations for accelerators, machine types, and storage resources in Agent Platform.
+The following sections describe regional requirements and considerations for accelerators, machine types, and storage resources in Gemini platform.
 
 ### Using accelerators
 
@@ -1068,33 +1068,33 @@ When you use a BigQuery table as a source for a managed tabular dataset or tabul
 
 - BigQuery views must be regional (for example, `us-central1` ).
 
-- If the table or view is not in the same project that the Agent Platform job is running in, make sure that Agent Platform has [the correct roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#bq-roles) .
+- If the table or view is not in the same project that the Gemini platform job is running in, make sure that Gemini platform has [the correct roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#bq-roles) .
 
 ### Europe
 
 - BigQuery tables and views must be regional (for example, `europe-west4` ).
 
-- Location: The region that your Agent Platform job runs in (for example, `europe-west4` ).
+- Location: The region that your Gemini platform job runs in (for example, `europe-west4` ).
 
-- If the table or view is not in the same project that the Agent Platform job is running in, make sure that Agent Platform has [the correct roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#bq-roles) .
+- If the table or view is not in the same project that the Gemini platform job is running in, make sure that Gemini platform has [the correct roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#bq-roles) .
 
 ### Cloud Storage bucket requirements
 
-Some Agent Platform tasks, such as importing data, use a [Cloud Storage bucket](https://docs.cloud.google.com/storage/docs/creating-buckets) .
+Some Gemini platform tasks, such as importing data, use a [Cloud Storage bucket](https://docs.cloud.google.com/storage/docs/creating-buckets) .
 
-- For best performance, we recommend that you use the following settings when creating a Cloud Storage bucket to use with Agent Platform:
+- For best performance, we recommend that you use the following settings when creating a Cloud Storage bucket to use with Gemini platform:
 
   - Location type: [`Region`](https://docs.cloud.google.com/storage/docs/locations) .
-  - Location: The region where you are using Agent Platform; for example, `us-central1` , `europe-west4` , or `asia-east1` .
+  - Location: The region where you are using Gemini platform; for example, `us-central1` , `europe-west4` , or `asia-east1` .
   - Storage class: [`Standard`](https://docs.cloud.google.com/storage/docs/storage-classes) .
 
-  For Agent Platform training jobs, buckets must be regional.
+  For Gemini platform training jobs, buckets must be regional.
 
-- If the bucket is not in the same project that the Agent Platform job is running in, make sure Agent Platform has [the correct roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#storage-roles) .
+- If the bucket is not in the same project that the Gemini platform job is running in, make sure Gemini platform has [the correct roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#storage-roles) .
 
 ## Restricting resource locations
 
-Organization policy administrators can restrict the regions available where you can use Agent Platform by [creating a resource locations constraint](https://docs.cloud.google.com/resource-manager/docs/organization-policy/defining-locations) . Read about [how a resource locations constraint applies to Agent Platform](https://docs.cloud.google.com/resource-manager/docs/organization-policy/defining-locations-supported-services#ai-platform-unified)
+Organization policy administrators can restrict the regions available where you can use Gemini platform by [creating a resource locations constraint](https://docs.cloud.google.com/resource-manager/docs/organization-policy/defining-locations) . Read about [how a resource locations constraint applies to Gemini platform](https://docs.cloud.google.com/resource-manager/docs/organization-policy/defining-locations-supported-services#ai-platform-unified)
 
 ## What's next
 

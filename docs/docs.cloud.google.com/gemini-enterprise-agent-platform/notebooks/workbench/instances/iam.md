@@ -6,7 +6,7 @@ description: Grant a principal access to a Agent Platform Workbench instance and
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to use [Identity and Access Management (IAM)](https://docs.cloud.google.com/iam) and an access mode to manage access to Gemini Enterprise Agent Platform Workbench resources. To manage access to Gemini Enterprise Agent Platform resources, see the [Agent Platform page on access control](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control) .
+This page describes how to use [Identity and Access Management (IAM)](https://docs.cloud.google.com/iam) and an access mode to manage access to Gemini Enterprise Agent Platform Workbench resources. To manage access to Gemini platform resources, see the [Gemini platform page on access control](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control) .
 
 Agent Platform Workbench uses IAM to manage access to instances and an access mode to manage access to each instance's JupyterLab interface.
 

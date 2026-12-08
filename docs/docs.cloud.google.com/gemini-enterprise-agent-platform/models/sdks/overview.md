@@ -2,13 +2,13 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview
 title: Google Gen AI SDK
-description: The Google Gen AI SDK provides a unified interface to Gemini models through both the Gemini Developer API and the Gemini API on Gemini Enterprise Agent Platform.
+description: The Google Gen AI SDK provides a unified interface to Gemini models through both the Gemini Developer API and the Gemini API on Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
-The Google Gen AI SDK provides a unified interface to Gemini models through both the Gemini Developer API and the Gemini API on Gemini Enterprise Agent Platform. With a few exceptions, code that runs on one platform will run on both. This means that you can prototype an application using the Gemini Developer API and then migrate the application to Gemini Enterprise Agent Platform without rewriting your code.
+The Google Gen AI SDK provides a unified interface to Gemini models through both the Gemini Developer API and the Gemini API on Gemini platform. With a few exceptions, code that runs on one platform will run on both. This means that you can prototype an application using the Gemini Developer API and then migrate the application to Gemini platform without rewriting your code.
 
-To learn more about the differences between the Gemini Developer API and Gemini on Gemini Enterprise Agent Platform, see [Migrate from the Gemini Developer API to the Gemini API in Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate) .
+To learn more about the differences between the Gemini Developer API and Gemini on Gemini platform, see [Migrate from the Gemini Developer API to the Gemini API in Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate) .
 
 > To see an example of the Google Gen AI SDK, run the "Intro to the Google Gen AI SDK" notebook in one of the following environments:
 >
@@ -41,9 +41,9 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
 ### Quickstart
 
-Choose one of the following options, depending on whether you're using Agent Platform in [express mode](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview#workflow) or not.
+Choose one of the following options, depending on whether you're using Gemini platform in [express mode](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview#workflow) or not.
 
-- **Use Agent Platform (with all Google Cloud capabilities and services)**
+- **Use Gemini platform (with all Google Cloud capabilities and services)**
 
 ```
 from google import genai
@@ -62,7 +62,7 @@ print(response.text)
 # ...
 ```
 
-- **Use Agent Platform in express mode**
+- **Use Gemini platform in express mode**
 
 ```
 from google import genai

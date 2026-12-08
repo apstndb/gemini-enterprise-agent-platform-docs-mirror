@@ -10,7 +10,7 @@ This page demonstrates how to make direct API calls to Code Execution to run unt
 
 In this quickstart, you perform the follow tasks:
 
-- Create an Agent Platform instance to access Code Execution
+- Create an Gemini platform instance to access Code Execution
 - Create a Code Execution sandbox
 - (Optional) List and get sandboxes
 - Execute code in a sandbox
@@ -64,9 +64,9 @@ from google.colab import auth
 auth.authenticate_user()
 ```
 
-## Create an Agent Platform instance
+## Create an Gemini platform instance
 
-To use Code Execution, first create an Agent Platform instance. You don't need to deploy an agent to use Code Execution. Without deployment, creating an Agent Platform instance should take a few seconds.
+To use Code Execution, first create an Gemini platform instance. You don't need to deploy an agent to use Code Execution. Without deployment, creating an Gemini platform instance should take a few seconds.
 
 ```
 import agentplatform
@@ -82,7 +82,7 @@ Replace the following:
 
 - ` PROJECT_ID ` : Your Google Cloud project ID.
 
-- ` LOCATION ` : The Google Cloud region for your Agent Platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
+- ` LOCATION ` : The Google Cloud region for your Gemini platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
 
 ## Create a sandbox
 
@@ -122,9 +122,9 @@ Replace the following:
 
 - ` PROJECT_ID ` : Your Google Cloud project ID.
 
-- ` LOCATION ` : The Google Cloud region for your Agent Platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
+- ` LOCATION ` : The Google Cloud region for your Gemini platform instance. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
 
-- ` INSTANCE_ID ` : The ID for your Agent Platform instance.
+- ` INSTANCE_ID ` : The ID for your Gemini platform instance.
 
 Only `LANGUAGE_PYTHON` and `LANGUAGE_JAVASCRIPT` are supported. If `machine_config` is not specified, the default configuration is 2 vCPU and 1.5 GB of RAM. If you specify `MACHINE_CONFIG_VCPU4_RAM4GIB` , the sandbox has 4 vCPU and 4GB of RAM.
 
@@ -297,7 +297,7 @@ b'HelloWorld\n'
 
 ## Clean up
 
-To clean up resources created by this quickstart, delete your sandbox and Agent Platform instance.
+To clean up resources created by this quickstart, delete your sandbox and Gemini platform instance.
 
 ```
 client.sandboxes.delete(name=sandbox_name)

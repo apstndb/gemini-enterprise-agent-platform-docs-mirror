@@ -6,7 +6,7 @@ description: Learn how to run custom training jobs as components within Gemini E
 data_source: docs.cloud.google.com
 ---
 
-[Custom training jobs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/create-custom-job) let you run your custom machine learning (ML) training code in Gemini Enterprise Agent Platform.
+[Custom training jobs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/create-custom-job) let you run your custom machine learning (ML) training code in Gemini platform.
 
 ## `CustomTrainingJobOp`
 
@@ -14,7 +14,7 @@ The [`CustomTrainingJobOp`](https://google-cloud-pipeline-components.readthedocs
 
 ## `create_custom_training_job_from_component` function
 
-The [`create_custom_training_job_from_component`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.0/api/v1/custom_job.html#v1.custom_job.create_custom_training_job_from_component) utility converts a given container or Python component to a component that runs a custom job in Gemini Enterprise Agent Platform. This simplifies the creation of custom training jobs. All inputs and outputs of the supplied component will be copied over to the constructed training job operator.
+The [`create_custom_training_job_from_component`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.0/api/v1/custom_job.html#v1.custom_job.create_custom_training_job_from_component) utility converts a given container or Python component to a component that runs a custom job in Gemini platform. This simplifies the creation of custom training jobs. All inputs and outputs of the supplied component will be copied over to the constructed training job operator.
 
 Note that this utility constructs a `ClusterSpec` , where the primary and all the workers use the same specification, meaning all disk and machine specification-related parameters will apply to all replicas. This is suitable for use cases where, for example, you are training with [`MultiWorkerMirroredStrategy`](https://www.tensorflow.org/api_docs/python/tf/distribute/experimental/MultiWorkerMirroredStrategy) or [`MirroredStrategy`](https://www.tensorflow.org/api_docs/python/tf/distribute/MirroredStrategy) .
 

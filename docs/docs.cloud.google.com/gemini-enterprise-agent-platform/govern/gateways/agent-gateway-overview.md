@@ -10,11 +10,11 @@ Agent Gateway is the governance and security enforcement layer for Google Cloud 
 
 Agent Gateway gives enterprise security and platform administrators the ability to enforce consistent, least-privilege security postures for all agent interactions—whether occurring between human users and agents, agents and Model Context Protocol (MCP) tools, or among autonomous agents themselves.
 
-![Agent Gateway and Agent Platform ecosystem (click to enlarge).](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/geap-architecture.png)
+![Agent Gateway and Gemini platform ecosystem (click to enlarge).](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/geap-architecture.png)
 
 ## Core governance components
 
-The following Agent Platform components work together to provide a unified agent governance architecture:
+The following Gemini platform components work together to provide a unified agent governance architecture:
 
 - **[Agent Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview) (Who made the request?)** : Assigns a unique, secure ID (a SPIFFE ID) to each agent. This identity acts as the agent's digital signature for authentication, access control, and auditing.
 
@@ -49,7 +49,7 @@ For AI developers:
 - **Simplified innovation:** Focus on building agent logic without managing underlying VPC routing, Envoy configurations, or mTLS certificate rotation.
 - **Protocol mediation:** Seamlessly connect agents using Model Context Protocol (MCP), Agent-to-Agent (A2A), REST, or gRPC while adhering to enterprise governance standards.
 - **Framework agnostic:** Support for agents built with standard AI frameworks or custom clients across any runtime environment.
-- **Secure transport and identity:** Automatically terminates mTLS handshakes and integrates with Agent Platform's [Agent Identity Auth Manager](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview) to transparently handle OAuth 2.0 handshakes and Workload Identity Federation (WIF).
+- **Secure transport and identity:** Automatically terminates mTLS handshakes and integrates with Gemini platform's [Agent Identity Auth Manager](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview) to transparently handle OAuth 2.0 handshakes and Workload Identity Federation (WIF).
 
 For enterprise security teams and platform administrators:
 

@@ -103,6 +103,15 @@ Replace the following:
 
 If the command returns no output, the controller hasn't registered the workload yet.
 
+To map a registered resource from Agent Registry back to its Kubernetes deployment across all namespaces, list the annotated deployments:
+
+```
+kubectl get deployments --all-namespaces \
+    -o jsonpath='{range .items[?(@.metadata.annotations.agentregistry\.cloud\.google\.com/service-uri)]}{.metadata.namespace}{"\t"}{.metadata.name}{"\t"}{.metadata.annotations.agentregistry\.cloud\.google\.com/service-uri}{"\n"}{end}'
+```
+
+> **Note:** The Google-Built OpenTelemetry Collector uses the `agentregistry.cloud.google.com` annotations on the agent's `Deployment` object to populate resource attributes. **Don't edit, override, or remove these annotations.** For details about emitting agent traces, see [Configure agents to emit traces](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/observability#agent-traces) .
+
 ## Attach projected KSA OIDC tokens
 
 Your agent workloads must authenticate with Agent Gateway for cross-cloud by using a projected Kubernetes service account (KSA) OpenID Connect (OIDC) token, which is exchanged using Workload Identity Federation. The token's audience must be your workload identity pool provider.
@@ -148,7 +157,7 @@ To attach the token, do the following:
 
 ## Route agent traffic through Agent Gateway for cross-cloud
 
-The Agent Gateway for cross-cloud proxy governs outbound agent traffic, such as large language model (LLM), Model Context Protocol (MCP), and Agent-to-Agent (A2A) requests. The gateway supports the following modes:
+The Agent Gateway for cross-cloud proxy governs outbound agent traffic, including large language model (LLM), Model Context Protocol (MCP), Agent-to-Agent (A2A), and agent telemetry connections. The gateway supports the following modes:
 
 - **Forward proxy** : You configure your agent workload to send traffic to the gateway over HTTP or HTTPS `CONNECT` , and the gateway forwards the traffic to the destination. For HTTPS requests, the gateway performs [TLS inspection](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/setup#configure-tls-inspection) so that it can inspect and govern the request.
 - **Transparent proxy** : Outbound traffic is redirected to the gateway without an HTTP `CONNECT` tunnel—for example, by using `iptables` redirect rules or the `curl --connect-to` option.
@@ -181,7 +190,7 @@ Replace the following:
 - `AGENT_CONTAINER_NAME` : the name of your agent container.
 - `GATEWAY_NAME` : the name of the `GCPAgentGateway` resource that you [created during setup](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/setup#create-gateway) . The Kubernetes Service for the gateway has the same name as the `GCPAgentGateway` resource.
 - `GATEWAY_NAMESPACE` : the namespace of the `GCPAgentGateway` resource.
-- `NO_PROXY_HOSTS` : a comma-separated list of hosts that should bypass the gateway, such as the Kubernetes API server and in-cluster services—for example, `.cluster.local,.svc,10.0.0.0/8` .
+- `NO_PROXY_HOSTS` : a comma-separated list of specific hosts or IP ranges that must bypass the gateway, such as the Kubernetes API server—for example, `kubernetes.default.svc,127.0.0.1` . Don't add `gboc.geap-system.svc.cluster.local` , wildcard in-cluster suffixes such as `.cluster.local` or `.svc` , or Service CIDR ranges that cover the [in-cluster collector](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/observability#agent-traces) , so agent telemetry traverses the gateway proxy like all other governed connections.
 
 The Agent Gateway for cross-cloud service accepts proxy traffic on port `8443` . Use the `http://` scheme for `HTTP_PROXY` and the `https://` scheme for `HTTPS_PROXY` . If your HTTP client library doesn't read these environment variables, configure the proxy address directly in the client.
 

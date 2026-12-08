@@ -2,13 +2,13 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-agent
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-agent
 title: Create an agent
-description: Learn how to develop an agent for Gemini Enterprise Agent Platform using framework-specific templates or create a custom agent.
+description: Learn how to develop an agent for Gemini platform using framework-specific templates or create a custom agent.
 data_source: docs.cloud.google.com
 ---
 
 ## Overview
 
-Agent Platform supports deploying agents built with various frameworks. To get started, you must first develop an agent that can be deployed on the platform.
+Gemini platform supports deploying agents built with various frameworks. To get started, you must first develop an agent that can be deployed on the platform.
 
 You can also use Google-built prebuilt agents, such as [CodeMender](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender) for autonomous code security and [Gemini Deep Research Agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/use-deep-research) for multi-step research synthesis, or start from prebuilt samples in [Agent Garden](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/agent-garden) .
 
@@ -33,7 +33,7 @@ If you are building a multi-agent system, we highly recommend reviewing the [A2A
 
 ## Building for the platform
 
-When creating an agent to run on the Agent Platform, keep in mind that your agent is executed in a managed environment. To ensure compatibility, follow these patterns:
+When creating an agent to run on the Gemini platform, keep in mind that your agent is executed in a managed environment. To ensure compatibility, follow these patterns:
 
 - **Object serialization** : The platform serializes your agent object to deploy it. Ensure that your agent state and tools are serializable (for example, avoid keeping open file handles or network sockets in the agent state).
 - **Lifecycle separation** : Separate your agent's initialization logic (loading models, setting up tools) from its execution logic (handling queries). The provided templates handle this automatically.

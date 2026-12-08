@@ -2,13 +2,13 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/computer-use-quickstart
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/computer-use-quickstart
 title: Computer Use quickstart
-description: Learn how to create and use an Agent Platform Computer Use sandbox.
+description: Learn how to create and use an Gemini platform Computer Use sandbox.
 data_source: docs.cloud.google.com
 ---
 
-This page demonstrates how to make direct API calls to create and use an Agent Platform Computer Use sandbox environment. In this quickstart, you perform the follow tasks:
+This page demonstrates how to make direct API calls to create and use an Gemini platform Computer Use sandbox environment. In this quickstart, you perform the follow tasks:
 
-- Create an Agent Platform instance to access the sandbox.
+- Create an Gemini platform instance to access the sandbox.
 - Create a Computer Use sandbox.
 - Generate an access token for the sandbox.
 - Send a request to check status.
@@ -36,9 +36,9 @@ Install the Agent Platform SDK:
 pip install google-cloud-agentplatform>=2.0.1
 ```
 
-## Create an Agent Platform instance
+## Create an Gemini platform instance
 
-To use the sandbox, first create an Agent Platform instance.
+To use the sandbox, first create an Gemini platform instance.
 
 ```
 import agentplatform
@@ -58,7 +58,7 @@ Replace the following:
 - `PROJECT_ID` : Your Google Cloud project ID.
 - `LOCATION` : The region for your instance (such as `us-central1` ).
 
-To encrypt your sandbox data using Customer-managed encryption keys (CMEK), you must configure CMEK when you create your Agent Platform instance. For more information, see [Configure Customer-managed encryption keys (CMEK)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/configure-cmek) .
+To encrypt your sandbox data using Customer-managed encryption keys (CMEK), you must configure CMEK when you create your Gemini platform instance. For more information, see [Configure Customer-managed encryption keys (CMEK)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/configure-cmek) .
 
 ## Create a template for Computer Use
 

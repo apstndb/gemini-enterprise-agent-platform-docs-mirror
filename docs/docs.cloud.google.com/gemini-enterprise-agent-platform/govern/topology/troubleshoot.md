@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/govern/topology/troubleshoot
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/topology/troubleshoot
 title: Troubleshoot queries
-description: Gemini Enterprise Agent Platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
+description: Gemini platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
 data_source: docs.cloud.google.com
 ---
 
@@ -12,7 +12,7 @@ Use the information in this document to help you to identify and resolve issues 
 
 Review the requirements to view topologies and the underlying data.
 
-- [Requirements for the Gemini Enterprise Agent Platform **Topology** page](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/topology/view-project-topology#requirements)
+- [Requirements for the Gemini platform **Topology** page](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/topology/view-project-topology#requirements)
 - [Requirements for topologies in Agent Registry](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/topology/view-agent-registry-topology#requirements)
 
 You can also review App Topology [limitations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/topology#limitations) for additional considerations.

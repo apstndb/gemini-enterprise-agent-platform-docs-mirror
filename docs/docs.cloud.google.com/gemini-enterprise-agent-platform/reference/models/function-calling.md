@@ -653,7 +653,7 @@ func generateWithFuncCall(w io.Writer) error {
 
 ### REST (OpenAI)
 
-You can call the Function Calling API by using the OpenAI library. For more information, see [Call Agent Platform models by using the OpenAI library](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/overview) .
+You can call the Function Calling API by using the OpenAI library. For more information, see [Call Gemini platform models by using the OpenAI library](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/overview) .
 
 Before using any of the request data, make the following replacements:
 
@@ -1288,7 +1288,7 @@ func generateWithFuncCallConfig(w io.Writer) error {
 
 ### REST (OpenAI)
 
-You can call the Function Calling API by using the OpenAI library. For more information, see [Call Agent Platform models by using the OpenAI library](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/overview) .
+You can call the Function Calling API by using the OpenAI library. For more information, see [Call Gemini platform models by using the OpenAI library](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/overview) .
 
 Before using any of the request data, make the following replacements:
 

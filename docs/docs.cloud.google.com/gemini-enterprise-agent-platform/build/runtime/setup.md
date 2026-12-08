@@ -41,7 +41,7 @@ You have the following options when setting up identity and permissions:
 
 ### Agent identity
 
-To set up IAM policies before deploying the agent, you can create an agent identity without deploying your agent code. To do so, create an Agent Platform instance with just the `identity_type` field:
+To set up IAM policies before deploying the agent, you can create an agent identity without deploying your agent code. To do so, create an Gemini platform instance with just the `identity_type` field:
 
 ```
 remote_app = client.agent_engines.create(
@@ -51,7 +51,7 @@ remote_app = client.agent_engines.create(
 )
 ```
 
-Once you create the Agent Platform instance with the agent identity, you can do the following:
+Once you create the Gemini platform instance with the agent identity, you can do the following:
 
 1.  Grant the agent identity additional roles as needed for your use case.
 
@@ -131,7 +131,7 @@ If you deploy an agent [from source files](https://docs.cloud.google.com/gemini-
 
 ### Deploy from object
 
-When you deploy [from an agent object](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent) , Agent Runtime stages the artifacts of your deployed agents in a Cloud Storage bucket as part of the deployment process. Make sure the principal that is authenticated to use Gemini Enterprise Agent Platform (either yourself or a service account) has `Storage Admin` access to this bucket. This is needed because Agent Platform SDK for Python writes your code to this bucket.
+When you deploy [from an agent object](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent) , Agent Runtime stages the artifacts of your deployed agents in a Cloud Storage bucket as part of the deployment process. Make sure the principal that is authenticated to use Gemini platform (either yourself or a service account) has `Storage Admin` access to this bucket. This is needed because Agent Platform SDK for Python writes your code to this bucket.
 
 If you already have a bucket set up, you can skip this step. Otherwise, you can follow the standard instructions for creating a bucket.
 
@@ -225,7 +225,7 @@ When installing the Agent Platform SDK for Python, you can specify the dependenc
 pip install google-cloud-aiplatform[agent_engines,adk,langchain,ag2,llama_index]>=1.112.0
 ```
 
-To use [Agent2Agent (A2A)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-a2a-agent) on Agent Platform , you must also install the a2a-sdk package:
+To use [Agent2Agent (A2A)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-a2a-agent) on Gemini platform , you must also install the a2a-sdk package:
 
 ```
 pip install google-adk[a2a]

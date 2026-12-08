@@ -18,7 +18,7 @@ This quickstart guides you through the following steps:
 - Deploy the agent to Agent Runtime.
 - Test the deployed agent.
 
-For the quickstart using the Agent Development Kit (ADK), see [Develop and deploy agents on Agent Platform with ADK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart-adk) .
+For the quickstart using the Agent Development Kit (ADK), see [Develop and deploy agents on Gemini platform with ADK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart-adk) .
 
 ## Before you begin
 
@@ -89,9 +89,9 @@ You might also be able to get the required permissions through [custom roles](ht
     gcloud auth application-default login
     ```
 
-3.  Run the following code to import Agent Platform and initialize the SDK:
+3.  Run the following code to import Gemini platform and initialize the SDK:
 
-    1.  (Optional) Before testing an [agent you develop](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart#develop-agent) , you need to import Agent Platform and initialize the SDK as follows:
+    1.  (Optional) Before testing an [agent you develop](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart#develop-agent) , you need to import Gemini platform and initialize the SDK as follows:
 
         ### Google Cloud project
 
@@ -110,7 +110,7 @@ You might also be able to get the required permissions through [custom roles](ht
 
         - `LOCATION` is one of the [supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime#supported-regions) .
 
-    2.  Before [deploying an agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart#deploy-agent) , you need to import Agent Platform and initialize the SDK as follows:
+    2.  Before [deploying an agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart#deploy-agent) , you need to import Gemini platform and initialize the SDK as follows:
 
         ### Google Cloud project
 
@@ -262,7 +262,7 @@ You might also be able to get the required permissions through [custom roles](ht
 
 ## Deploy an agent
 
-Deploy the agent by creating a [`reasoningEngine`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines) resource in Agent Platform:
+Deploy the agent by creating a [`reasoningEngine`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines) resource in Gemini platform:
 
 ### LangGraph
 

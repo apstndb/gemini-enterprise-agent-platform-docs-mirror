@@ -52,7 +52,7 @@ If you're in a notebook instance (for example, Jupyter or Colab or Workbench), y
 
 Your query might fail if you don't have the required permissions.
 
-### Agent Platform extensions permissions
+### Gemini platform extensions permissions
 
 **Issue**
 
@@ -74,7 +74,7 @@ metadata {
 ]
 ```
 
-Your agent doesn't have the Agent Platform extensions permissions. To use Agent Platform extensions with Agent Runtime, grant the Agent Platform User ( `roles/aiplatform.user` ) role to your agent identity service account. For more information, see [Set up the identity and permissions for your agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#identity-and-permissions) .
+Your agent doesn't have the Gemini platform extensions permissions. To use Gemini platform extensions with Agent Runtime, grant the Agent Platform User ( `roles/aiplatform.user` ) role to your agent identity service account. For more information, see [Set up the identity and permissions for your agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#identity-and-permissions) .
 
 ### LLM permissions
 

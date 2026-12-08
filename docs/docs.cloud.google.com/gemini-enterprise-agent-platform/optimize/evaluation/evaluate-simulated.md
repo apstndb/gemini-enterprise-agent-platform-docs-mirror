@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-simulated
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-simulated
 title: Simulate agent behavior
-description: Learn how to simulate agent behavior for cold-start testing in Gemini Enterprise Agent Platform.
+description: Learn how to simulate agent behavior for cold-start testing in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 

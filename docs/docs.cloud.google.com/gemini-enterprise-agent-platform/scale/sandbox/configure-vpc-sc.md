@@ -2,17 +2,17 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/configure-vpc-sc
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/configure-vpc-sc
 title: Configure VPC Service Controls and Private Service Connect with sandboxes
-description: Learn how to configure VPC Service Controls (VPC-SC) and Private Service Connect (PSC-E / PSC-I) for Gemini Enterprise Agent Platform sandboxes.
+description: Learn how to configure VPC Service Controls (VPC-SC) and Private Service Connect (PSC-E / PSC-I) for Gemini platform sandboxes.
 data_source: docs.cloud.google.com
 ---
 
-Control an Agent Platform sandbox's private ingress and internet egress with [Private Service Connect](https://docs.cloud.google.com/vpc/docs/private-service-connect) (PSC-E / PSC-I). These controls make the sandbox compliant with [VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/overview) inside a perimeter or without a perimeter.
+Control an Gemini platform sandbox's private ingress and internet egress with [Private Service Connect](https://docs.cloud.google.com/vpc/docs/private-service-connect) (PSC-E / PSC-I). These controls make the sandbox compliant with [VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/overview) inside a perimeter or without a perimeter.
 
-> **Note:** For VPC Service Controls as it applies to the broader Agent Runtime and other Agent Platform services, see [VPC Service Controls with Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls) .
+> **Note:** For VPC Service Controls as it applies to the broader Agent Runtime and other Gemini platform services, see [VPC Service Controls with Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls) .
 
 ## Overview
 
-[VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/overview) lets you define a service perimeter that isolates Google Cloud resources to mitigate the risk of data exfiltration. The Gemini Enterprise Agent Platform sandbox gives your agents a secure, isolated compute environment to run untrusted code, drive a web browser (computer use), or execute a custom container image. The sandbox exposes an interactive data plane and makes outbound calls, so it is governed with two Private Service Connect controls: private ingress (PSC-E) and egress control (PSC-I).
+[VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/overview) lets you define a service perimeter that isolates Google Cloud resources to mitigate the risk of data exfiltration. The Gemini platform sandbox gives your agents a secure, isolated compute environment to run untrusted code, drive a web browser (computer use), or execute a custom container image. The sandbox exposes an interactive data plane and makes outbound calls, so it is governed with two Private Service Connect controls: private ingress (PSC-E) and egress control (PSC-I).
 
 When you run the sandbox inside a perimeter, the following stay protected within your boundary:
 
@@ -20,7 +20,7 @@ When you run the sandbox inside a perimeter, the following stay protected within
 - Sandbox [snapshots](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/manage-snapshots) that capture disk and in-memory state and are stored automatically in a Cloud Storage bucket.
 - Requests and responses exchanged with the sandbox data plane (for example, computer-use commands and screenshots).
 - Custom container images pulled from Artifact Registry.
-- Calls the sandbox makes to Google APIs (for example, Cloud Storage or Agent Platform).
+- Calls the sandbox makes to Google APIs (for example, Cloud Storage or Gemini platform).
 
 You can also set up ingress and egress control without a VPC Service Controls perimeter, since the PSC-E (private ingress) and PSC-I (egress) are what makes a sandbox VPC Service Controls-compliant. To set up ingress and egress without a VPC Service Controls perimeter, skip to [Control sandbox egress with a Private Service Connect interface (PSC-I)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/configure-vpc-sc#control-egress) .
 
@@ -46,9 +46,9 @@ Before configuring VPC Service Controls or Private Service Connect for your sand
   - [Access Context Manager admin](https://docs.cloud.google.com/vpc-service-controls/docs/access-control#required_roles) role for the perimeter
   - Compute Network Admin ( `roles/compute.networkAdmin` ) in the project that owns the network attachment.
 
-## Add Agent Platform to your service perimeter
+## Add Gemini platform to your service perimeter
 
-Add the Agent Platform API to the list of restricted services in your VPC Service Controls perimeter. This protects Agent Platform (including the sandbox control plane) and blocks public internet access to the API unless the caller is on an [access level](https://docs.cloud.google.com/vpc-service-controls/docs/use-access-levels) .
+Add the Agent Platform API to the list of restricted services in your VPC Service Controls perimeter. This protects Gemini platform (including the sandbox control plane) and blocks public internet access to the API unless the caller is on an [access level](https://docs.cloud.google.com/vpc-service-controls/docs/use-access-levels) .
 
 1.  Open **VPC Service Controls** in the Google Cloud console and edit your perimeter.
 2.  Under **Restricted services** , add **Agent Platform API** ( `aiplatform.googleapis.com` ).
@@ -181,10 +181,10 @@ Give the sandbox name resolution through your VPC instead of public resolvers (t
 
 ### Grant the service agent access (Shared VPC)
 
-If the network attachment lives in a separate project (Project A) from the project where the sandbox is run (Project B), grant Project B's Agent Platform service agent the Compute Network User role on Project A:
+If the network attachment lives in a separate project (Project A) from the project where the sandbox is run (Project B), grant Project B's Gemini platform service agent the Compute Network User role on Project A:
 
 ```
-# Agent Platform service agent of the project that runs the sandbox
+# Gemini platform service agent of the project that runs the sandbox
 service-PROJECT_NUMBER@gcp-sa-aiplatform.iam.gserviceaccount.com
 
 # On the project that owns the network attachment

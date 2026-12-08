@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/quickstart
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/quickstart
 title: Vector Search quickstart
-description: Get started with Gemini Enterprise Agent Platform Vector Search.
+description: Get started with Gemini platform Vector Search.
 data_source: docs.cloud.google.com
 ---
 
@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 >
 > [Open in Colab](https://colab.research.google.com/github/GoogleCloudPlatform/generative-ai/blob/main/embeddings/vector-search-quickstart.ipynb) \| [Open in Colab Enterprise](https://console.cloud.google.com/agent-platform/colab/import/https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fembeddings%2Fvector-search-quickstart.ipynb) \| [Open in Agent Platform Workbench](https://console.cloud.google.com/agent-platform/workbench/deploy-notebook?download_url=https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fembeddings%2Fvector-search-quickstart.ipynb) \| [View on GitHub](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/embeddings/vector-search-quickstart.ipynb)
 
-In the Gemini Enterprise Agent Platform Vector Search quickstart, learn how to create an index out of a sample dataset from a fictitious ecommerce clothing site. For the purpose of this quickstart, the embeddings have already been created. This quickstart is intended to be a way to get started creating and deploying an index in under 30 minutes.
+In the Gemini platform Vector Search quickstart, learn how to create an index out of a sample dataset from a fictitious ecommerce clothing site. For the purpose of this quickstart, the embeddings have already been created. This quickstart is intended to be a way to get started creating and deploying an index in under 30 minutes.
 
 ## Prerequisites
 
@@ -29,7 +29,7 @@ To view this notebook in GitHub, see [GitHub](https://github.com/GoogleCloudPlat
 
 To complete this tutorial costs roughly a few US dollars. The pricing of the Google Cloud services used in this tutorial are available in the following pages:
 
-- [Gemini Enterprise Agent Platform Vector Search](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing#vector-search)
+- [Gemini platform Vector Search](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing#vector-search)
 - [Cloud Storage](https://cloud.google.com/storage/pricing)
 - [Gemini Enterprise Agent Platform Workbench](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing#notebooks)
 
@@ -39,7 +39,7 @@ You can also use the [pricing calculator](https://cloud.google.com/gemini-enterp
 
 ## Setup
 
-Before you get started with Gemini Enterprise Agent Platform, you need to set up the following:
+Before you get started with Gemini platform, you need to set up the following:
 
 - [Install the Agent Platform SDK for Python](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/quickstart#install-sdk)
 - [Set environment variables](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/quickstart#variables)
@@ -49,7 +49,7 @@ Before you get started with Gemini Enterprise Agent Platform, you need to set up
 
 ### Install the Agent Platform SDK for Python
 
-Gemini Enterprise Agent Platform and Cloud Storage APIs can be accessed multiple ways, including REST API and Agent Platform SDK for Python. In this tutorial, the Agent Platform SDK for Python is used.
+Gemini platform and Cloud Storage APIs can be accessed multiple ways, including REST API and Agent Platform SDK for Python. In this tutorial, the Agent Platform SDK for Python is used.
 
 ```
 !pip install --upgrade --user google-cloud-aiplatform>=1.29.0 google-cloud-storage
@@ -111,7 +111,7 @@ You need to add access permissions to the default service account for using the 
 
 ### Enable APIs
 
-Run the following command to enable APIs for Compute Engine, Gemini Enterprise Agent Platform, and Cloud Storage with this Google Cloud project.
+Run the following command to enable APIs for Compute Engine, Gemini platform, and Cloud Storage with this Google Cloud project.
 
 ```
 ! gcloud services enable compute.googleapis.com aiplatform.googleapis.com storage.googleapis.com --project {PROJECT_ID}
@@ -127,15 +127,15 @@ From this table, we have prepared the `product-embs.json` file.
 
 ![Sample product embeddings](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/build/vector-search/images/product-embs-json.png)
 
-This file is in JSONL format and each row has ID for the product ID, name for the product name, and embedding for the embedding of the product name in 768 dimensions which was generated previously with Gemini Enterprise Agent Platform embeddings for text.
+This file is in JSONL format and each row has ID for the product ID, name for the product name, and embedding for the embedding of the product name in 768 dimensions which was generated previously with Gemini platform embeddings for text.
 
 The text embeddings represent the meaning of the clothing product names. In this tutorial, we use Vector Search for completing a semantic search of the items. This sample code can be used as a basis for other quick recommendation systems where you can quickly find "other products similar to this one".
 
-To learn more about how to create the embeddings from the data on a BigQuery table and store them in a JSON file, see [Getting Started with Text Embeddings + Gemini Enterprise Agent Platform Vector Search](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/embeddings/intro-textemb-vectorsearch.ipynb) .
+To learn more about how to create the embeddings from the data on a BigQuery table and store them in a JSON file, see [Getting Started with Text Embeddings + Gemini platform Vector Search](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/embeddings/intro-textemb-vectorsearch.ipynb) .
 
 ### Prepare the data on Cloud Storage
 
-For building an index with Gemini Enterprise Agent Platform, place the embedding file in a Cloud Storage bucket. The following code completes two tasks:
+For building an index with Gemini platform, place the embedding file in a Cloud Storage bucket. The following code completes two tasks:
 
 1.  Creates a Cloud Storage bucket.
 2.  Copies the example file to your Cloud Storage bucket.
@@ -216,7 +216,7 @@ my_index_endpoint.deploy_index(
 )
 ```
 
-If it is the first time deploying this index to an index endpoint, it can take around 30 minutes to automatically build and initiate the backend. To see the status of the index deployment, in the Agent Platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Indexes** .
+If it is the first time deploying this index to an index endpoint, it can take around 30 minutes to automatically build and initiate the backend. To see the status of the index deployment, in the Gemini platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Indexes** .
 
 ## Run a query with Vector Search
 
@@ -294,7 +294,7 @@ It can take some time to create or deploy indexes, and in that time you might lo
 
 ### Get an existing index
 
-To get an index object that already exists, replace the following `your-index-id` with the index ID and run the cell. You can get the index ID by checking the Vector Search Google Cloud console. In the Agent Platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Indexes** .
+To get an index object that already exists, replace the following `your-index-id` with the index ID and run the cell. You can get the index ID by checking the Vector Search Google Cloud console. In the Gemini platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Indexes** .
 
 ```
 my_index_id = "[your-index-id]"
@@ -303,7 +303,7 @@ my_index = aiplatform.MatchingEngineIndex(my_index_id)
 
 ### Get an existing index endpoint
 
-To get an index endpoint object that already exists, replace the following `your-index-endpoint-id` with the index endpoint ID and run the cell. You can get the index endpoint by checking the Vector Search Google Cloud console. In the Agent Platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Index Endpoints** .
+To get an index endpoint object that already exists, replace the following `your-index-endpoint-id` with the index endpoint ID and run the cell. You can get the index endpoint by checking the Vector Search Google Cloud console. In the Gemini platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Index Endpoints** .
 
 ```
 my_index_endpoint_id = "[your-index-endpoint-id]"
