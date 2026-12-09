@@ -23,7 +23,29 @@ my_agent/
     deploy.py     # code for deploying the agent to Google Cloud
 ```
 
-Make sure your environment is set up by following the [Get the required roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#get_the_required_roles) and [Authentication](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#authentication) steps in [Set up your environment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup) .
+Set up your environment by following the [Authentication](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#authentication) steps in [Set up the environment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup) . You also need the required Identity and Access Management (IAM) roles described in the following section.
+
+### Required roles
+
+To get the permissions that you need to create an Agent Runtime instance, manage sessions, and deploy an agent, ask your administrator to grant you the following IAM roles on your project:
+
+- Create, update, or delete an Agent Runtime instance: [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` )
+- Create and manage sessions and session events: [Agent Platform Sessions User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionUser) ( `roles/aiplatform.sessionUser` )
+- Stage agent artifacts in a Cloud Storage bucket when deploying an agent: [Storage Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.admin) ( `roles/storage.admin` )
+
+For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+
+You might also be able to get the required permissions through [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
+
+The Agent Platform User role ( `roles/aiplatform.user` ) doesn't include permissions to access sessions or session events. For narrower access, grant the [Agent Platform Sessions Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionEditor) ( `roles/aiplatform.sessionEditor` ) or [Agent Platform Sessions Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionViewer) ( `roles/aiplatform.sessionViewer` ) instead. For the permissions included in each role, see [Specialized Session IAM roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/iam-conditions#session-roles) .
+
+Agents deployed on Agent Runtime that use [Agent Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity) already have access to sessions under their own Agent Runtime instance by default. To access sessions on another Agent Runtime instance, grant the agent identity a dedicated Sessions role or a custom role with the required permissions. Agents that use the default service agent already have project-level access to sessions through the [Vertex AI Reasoning Engine Service Agent role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.reasoningEngineServiceAgent) ( `roles/aiplatform.reasoningEngineServiceAgent` ).
+
+In the following cases, grant the principal a dedicated Sessions role or a custom role that includes only the permissions that your agent needs:
+
+- Your agent uses a local runner.
+- Your agent runs on an external runtime, such as Cloud Run or Google Kubernetes Engine (GKE).
+- Your agent runs on Agent Runtime and uses a [custom service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#custom-service-account) .
 
 ## Set environment variables
 

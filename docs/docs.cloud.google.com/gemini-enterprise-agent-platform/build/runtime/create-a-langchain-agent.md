@@ -401,7 +401,7 @@ To see the full example, visit the [notebook](https://github.com/GoogleCloudPlat
 
 For more examples of tools available in LangChain, visit [Google Tools](https://python.langchain.com/v0.2/docs/integrations/platforms/google/#tools) .
 
-### Agent Platform Extension
+### Gemini platform Extension
 
 First, import the extensions package and create the tool
 

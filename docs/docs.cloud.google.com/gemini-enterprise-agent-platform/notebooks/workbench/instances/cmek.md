@@ -77,7 +77,7 @@ To create a key ring and a key, see [Create symmetric encryption keys](https://d
 
 ### Grant Agent Platform Workbench permissions
 
-To use CMEK for your Agent Platform Workbench instance, you must grant your Agent Platform Workbench instance permission to encrypt and decrypt data using your key. You grant this permission to your project's [service agent](https://docs.cloud.google.com/iam/docs/service-agents) and the Compute Engine service account.
+To use CMEK for your Agent Platform Workbench instance, you must grant your Agent Platform Workbench instance permission to encrypt and decrypt data using your key. You grant this permission to your project's Agent Platform Workbench and Compute Engine [service agents](https://docs.cloud.google.com/iam/docs/service-agents) .
 
 To find the specific accounts for your Agent Platform Workbench project, use the Google Cloud console.
 
@@ -87,19 +87,21 @@ To find the specific accounts for your Agent Platform Workbench project, use the
 
 3.  Find the members that match the following email address formats. Make note of the email addresses, and use them in the following steps.
 
-    - Your project's service agent's email address looks like the following:
+    - The email address for your project's Agent Platform Workbench service agent looks like the following:
 
       ```
       service-NOTEBOOKS_PROJECT_NUMBER@gcp-sa-notebooks.iam.gserviceaccount.com
       ```
 
-    - The Compute Engine service account's email address looks like the following:
+    - The email address for your project's Compute Engine service agent looks like the following:
 
       ```
       service-NOTEBOOKS_PROJECT_NUMBER@compute-system.iam.gserviceaccount.com
       ```
 
-    Replace `NOTEBOOKS_PROJECT_NUMBER` with the [project number](https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy#projects) for your Agent Platform Workbench project.
+    In the email addresses, `NOTEBOOKS_PROJECT_NUMBER` is the [project number](https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy#projects) for your Agent Platform Workbench project.
+
+    > **Important:** If either of the service agents doesn't appear in the IAM page, you might need to [manually create the service agent](https://docs.cloud.google.com/iam/docs/create-service-agents) .
 
     To grant these accounts permission to encrypt and decrypt data using your key, you can use the Google Cloud console or the gcloud CLI.
 

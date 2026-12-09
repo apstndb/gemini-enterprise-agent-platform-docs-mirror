@@ -6,13 +6,13 @@ description: Learn how to use model evaluation components in Gemini Enterprise A
 data_source: docs.cloud.google.com
 ---
 
-Model evaluation components take ground truth and [batch prediction](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/batchprediction-component) results as input and generate evaluation metrics. Ground truth data is "correctly labeled" data as determined by humans, and is usually provided as the target field in the test dataset you used to train the model. For more information, see [Model evaluation in Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction) .
+Model evaluation components take ground truth and [batch prediction](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/batchprediction-component) results as input and generate evaluation metrics. Ground truth data is "correctly labeled" data as determined by humans, and is usually provided as the target field in the test dataset you used to train the model. For more information, see [Model evaluation in Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction) .
 
-Agent Platform provides the following model evaluation components:
+Gemini platform provides the following model evaluation components:
 
-- [`ModelEvaluationClassificationOp`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.0/api/v1/model_evaluation.html#v1.model_evaluation.ModelEvaluationClassificationOp)
-- [`ModelEvaluationForecastingOp`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.0/api/v1/model_evaluation.html#v1.model_evaluation.ModelEvaluationForecastingOp)
-- [`ModelEvaluationRegressionOp`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.0/api/v1/model_evaluation.html#v1.model_evaluation.ModelEvaluationRegressionOp)
+- [`ModelEvaluationClassificationOp`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.1/api/v1/model_evaluation.html#v1.model_evaluation.ModelEvaluationClassificationOp)
+- [`ModelEvaluationForecastingOp`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.1/api/v1/model_evaluation.html#v1.model_evaluation.ModelEvaluationForecastingOp)
+- [`ModelEvaluationRegressionOp`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.1/api/v1/model_evaluation.html#v1.model_evaluation.ModelEvaluationRegressionOp)
 
 ## Model type support
 
@@ -275,7 +275,7 @@ The required input parameters for model evaluation components vary based on the 
 
 ### AutoML models
 
-When training AutoML models, Gemini Enterprise Agent Platform uses default schemas. Some input parameters for the model evaluation components are only required if you used a non-default schema to train your model.
+When training AutoML models, Gemini platform uses default schemas. Some input parameters for the model evaluation components are only required if you used a non-default schema to train your model.
 
 You can view and download schema files from the following Cloud Storage location:  
 [gs://google-cloud-aiplatform/schema/modelevaluation/](https://console.cloud.google.com/storage/browser/google-cloud-aiplatform/schema/modelevaluation)
@@ -447,7 +447,7 @@ This table describes the required parameters for the `ModelEvaluationForecasting
 
 ### Custom-trained models
 
-For custom-trained models, the [`BatchPredictionJob`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/batchprediction-component) component requires you to exclude the target column (ground truth) from your dataset. You can use the [`TargetFieldDataRemoverOp`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.0/google_cloud_pipeline_components.experimental.evaluation.html#google_cloud_pipeline_components.experimental.evaluation.TargetFieldDataRemoverOp) component for a more efficient workflow.
+For custom-trained models, the [`BatchPredictionJob`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/batchprediction-component) component requires you to exclude the target column (ground truth) from your dataset. You can use the [`TargetFieldDataRemoverOp`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.1/google_cloud_pipeline_components.experimental.evaluation.html#google_cloud_pipeline_components.experimental.evaluation.TargetFieldDataRemoverOp) component for a more efficient workflow.
 
 The following example shows a batch prediction output file and required input parameters for a custom-trained tabular classification model:
 
@@ -509,9 +509,9 @@ This table describes the required parameters for the `ModelEvaluationClassificat
 | `ground_truth_gcs_source`      | Yes: the Cloud Storage link to the original dataset with the target column.                        |
 | `ground_truth_format`          | Yes: the format of the original dataset. For example, `"jsonl"` , `"csv"` , or `"bigquery"` .      |
 
-## Model evaluations without Agent Platform-generated batch predictions
+## Model evaluations without Gemini platform-generated batch predictions
 
-You can use a model evaluation pipeline component with a batch prediction that you didn't generate in Agent Platform. However, note that the input for the model evaluation pipeline component must be a batch prediction directory containing files that match the following prefixes:
+You can use a model evaluation pipeline component with a batch prediction that you didn't generate in Gemini platform. However, note that the input for the model evaluation pipeline component must be a batch prediction directory containing files that match the following prefixes:
 
 - `prediction.results-`
 
@@ -521,10 +521,10 @@ You can use a model evaluation pipeline component with a batch prediction that y
 
 ## API reference
 
-- For component reference, see the [Google Cloud SDK reference page for Model evaluation components](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.0/api/v1/model_evaluation.html) .
+- For component reference, see the [Google Cloud SDK reference page for Model evaluation components](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.1/api/v1/model_evaluation.html) .
 
 - For examples of how to use the Model Evaluation on Gemini Enterprise Agent Platform components, see the notebooks listed at [Create an evaluation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/using-model-evaluation#create-evaluation) .
 
 ## Version history and release notes
 
-To learn more about the version history and changes to the Google Cloud Pipeline Components SDK, see the [Google Cloud Pipeline Components SDK Release Notes](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.0/release.html) .
+To learn more about the version history and changes to the Google Cloud Pipeline Components SDK, see the [Google Cloud Pipeline Components SDK Release Notes](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.1/release.html) .

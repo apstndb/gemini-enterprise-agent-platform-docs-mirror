@@ -94,9 +94,9 @@ When a query is processed, the following occurs:
 
 **Multimodal:** Multimodal semantic search on item images. For details, go to [What is Multimodal Search: "LLMs with vision" change businesses](https://cloud.google.com/blog/products/ai-machine-learning/multimodal-generative-ai-search) .
 
-**Text (semantic similarity):** Text semantic search on item names and descriptions based on semantic similarity. To learn more, go to [Agent Platform Embeddings for Text: Grounding LLMs made easy](https://cloud.google.com/blog/products/ai-machine-learning/how-to-use-grounding-for-your-llms-with-text-embeddings) .
+**Text (semantic similarity):** Text semantic search on item names and descriptions based on semantic similarity. To learn more, go to [Gemini platform Embeddings for Text: Grounding LLMs made easy](https://cloud.google.com/blog/products/ai-machine-learning/how-to-use-grounding-for-your-llms-with-text-embeddings) .
 
-**Text (question-answering):** Text semantic search on item names and descriptions, with improved search quality by task type QUESTION_ANSWERING. This is suited for Q&A types of applications. For information about task type embeddings, go to [Enhancing your gen AI use case with Agent Platform embeddings and task types](https://cloud.google.com/blog/products/ai-machine-learning/improve-gen-ai-search-with-vertex-ai-embeddings-and-task-types) .
+**Text (question-answering):** Text semantic search on item names and descriptions, with improved search quality by task type QUESTION_ANSWERING. This is suited for Q&A types of applications. For information about task type embeddings, go to [Enhancing your gen AI use case with Gemini platform embeddings and task types](https://cloud.google.com/blog/products/ai-machine-learning/improve-gen-ai-search-with-vertex-ai-embeddings-and-task-types) .
 
 **Sparse (Hybrid Search):** Keyword (token-based) search on item names and descriptions, generated with the TF-IDF algorithm. For more information, go to [About hybrid search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/about-hybrid-search) .
 

@@ -6,13 +6,13 @@ description: Learn about long-running operations and how to use helper methods a
 data_source: docs.cloud.google.com
 ---
 
-For some API calls, Gemini Enterprise Agent Platform returns operation names. These API calls start operations that require time to complete and are known as *long-running operations* . For example, creating a dataset, deleting an endpoint, or exporting a model are all long-running operations. You can use helper methods along with operation names to get the status of or cancel a long-running operation, as described in the following sections.
+For some API calls, Gemini platform returns operation names. These API calls start operations that require time to complete and are known as *long-running operations* . For example, creating a dataset, deleting an endpoint, or exporting a model are all long-running operations. You can use helper methods along with operation names to get the status of or cancel a long-running operation, as described in the following sections.
 
 > **Note:** If you are using the Google Cloud console, the console shows the status of the operation and automatically updates the status when an operation is complete.
 
 ## Getting the status of an operation
 
-To get the operation status, use the operation name that was in the response when you requested a long-running operation. For example, when you create a dataset, Agent Platform returns an operation name such as:  
+To get the operation status, use the operation name that was in the response when you requested a long-running operation. For example, when you create a dataset, Gemini platform returns an operation name such as:  
 `projects/ `` PROJECT_NUMBER `` /locations/ `` LOCATION `` /datasets/ `` DATASET_ID `` /operations/ `` OPERATION_ID`
 
 You can poll the operation at regular intervals so that you know when an operation completes.

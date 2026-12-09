@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories
 title: Generate memories
-description: Learn how to generate long-term memories from conversations between the user and your agent using Agent Platform Memory Bank.
+description: Learn how to generate long-term memories from conversations between the user and your agent using Gemini platform Memory Bank.
 data_source: docs.cloud.google.com
 ---
 
-Agent Platform Memory Bank lets you construct long-term memories from conversations between the user and your agent. This process happens automatically when triggered, extracting valuable information for future interactions.
+Gemini platform Memory Bank lets you construct long-term memories from conversations between the user and your agent. This process happens automatically when triggered, extracting valuable information for future interactions.
 
 This document explains how memory generation works, how to customize memory extraction with topics, and how to trigger memory generation requests.
 
@@ -28,7 +28,7 @@ When you trigger memory generation, Memory Bank performs the following operation
 
   - By default, Memory Bank will consider all existing memories for the same scope during consolidation. If you want to restrict which memories are eligible for consolidation more granularly using metadata, use the [`REQUIRE_EXACT_MATCH` metadata merge strategy](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories#metadata) .
 
-  - By default, only the most recent [revision](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/revisions) of a memory is used for comparison. To better identify long-term trends and corroborate data, you can increase [`revisions_per_candidate_count` when you create your Agent Platform instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/setup#consolidation-customization) to include more historical revisions in the consolidation logic.
+  - By default, only the most recent [revision](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/revisions) of a memory is used for comparison. To better identify long-term trends and corroborate data, you can increase [`revisions_per_candidate_count` when you create your Gemini platform instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/setup#consolidation-customization) to include more historical revisions in the consolidation logic.
 
 ![Memory generation algorithm](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/memory-bank-generation.png)
 
@@ -350,7 +350,7 @@ There are multiple way to provide source data for memory generation:
 
 - [Provide events directly in the payload](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories#direct-contents-source) .
 
-- [Provide events using Agent Platform Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories#sessions-source) .
+- [Provide events using Gemini platform Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories#sessions-source) .
 
 - [Provide pre-extracted facts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories#consolidate-pre-extracted-memories) to consolidate them with existing memories for the same scope.
 
@@ -367,7 +367,7 @@ client.memory_banks.memories.generate(
 
 ### Using events in payload as the data source
 
-Use `direct_contents_source` when you want to generate memories using events provided directly in the payload. Meaningful information is extracted from these events and consolidated with existing information for the same scope. This approach can be used if you're using a different session storage from Agent Platform Sessions.
+Use `direct_contents_source` when you want to generate memories using events provided directly in the payload. Meaningful information is extracted from these events and consolidated with existing information for the same scope. This approach can be used if you're using a different session storage from Gemini platform Sessions.
 
 ### Dictionary
 
@@ -438,7 +438,7 @@ Replace the following:
 
 - `SCOPE` : A dictionary, representing the scope of the generated memories. For example, `{"session_id": "MY_SESSION"}` . Only memories with the same scope are considered for consolidation.
 
-### Using Agent Platform Sessions as the data source
+### Using Gemini platform Sessions as the data source
 
 With Sessions, Memory Bank uses session events as the source conversation for memory generation.
 

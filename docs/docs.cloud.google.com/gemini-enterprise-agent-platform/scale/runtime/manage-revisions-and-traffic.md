@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-revisions-and-traffic
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-revisions-and-traffic
 title: Manage revisions and traffic
-description: Learn how to manage agent revisions and configure traffic splitting for deployed agents in Gemini Enterprise Agent Platform.
+description: Learn how to manage agent revisions and configure traffic splitting for deployed agents in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
@@ -12,7 +12,7 @@ data_source: docs.cloud.google.com
 >
 > When you use this feature with AI Agents, the terms applicable to AI Agents in the Agreement apply.
 
-In Gemini Enterprise Agent Platform, you can create immutable versions, or *revisions* , of an agent. You can then split traffic between the different active revisions. Traffic splitting lets you test and gradually increase traffic to new revisions and split traffic between revisions for other purposes.
+In Gemini platform, you can create immutable versions, or *revisions* , of an agent. You can then split traffic between the different active revisions. Traffic splitting lets you test and gradually increase traffic to new revisions and split traffic between revisions for other purposes.
 
 The ability to create revisions is always enabled. You don't need to turn on the feature. For information on creating revisions, see [Revisions and states](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-revisions-and-traffic#revisions_and_states) .
 
@@ -30,7 +30,7 @@ You can identify a revision using its resource name, which can be found by [list
 
 ## Revision limits
 
-> **Important:** Gemini Enterprise Agent Platform enforces a maximum of 6,000 revisions per project per region ( `aiplatform.googleapis.com/agent_engine_revisions_per_project_per_region` ) and 950 revisions per agent ( `aiplatform.googleapis.com/agent_engine_revisions_per_agent` ). These limits are not adjustable. By default, Gemini Enterprise Agent Platform automatically removes older revisions to help you stay within these limits. However, if there are not enough eligible revisions to delete (for example, if all revisions are serving traffic), attempts to create new revisions fail. You can also manually delete revisions. For more information, see [Manage revision cleanup](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-revisions-and-traffic#cleanup) .
+> **Important:** Gemini platform enforces a maximum of 6,000 revisions per project per region ( `aiplatform.googleapis.com/agent_engine_revisions_per_project_per_region` ) and 950 revisions per agent ( `aiplatform.googleapis.com/agent_engine_revisions_per_agent` ). These limits are not adjustable. By default, Gemini platform automatically removes older revisions to help you stay within these limits. However, if there are not enough eligible revisions to delete (for example, if all revisions are serving traffic), attempts to create new revisions fail. You can also manually delete revisions. For more information, see [Manage revision cleanup](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-revisions-and-traffic#cleanup) .
 
 Archived revisions stop occupying a revision slot. Changing an Agent Gateway binding archives every pre-existing revision (see [Agent Gateway and revisions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-revisions-and-traffic#agent-gateway) ), so a binding change frees quota rather than consuming it. Archived revisions remain deletable.
 
@@ -75,7 +75,7 @@ To find the resource ID for your agent, see [Get the agent resource ID](https://
 
 ### Console
 
-1.  In Agent Platform, go to **Govern \> Deployments** .
+1.  In Gemini platform, go to **Govern \> Deployments** .
 
 2.  Click the name of the agent.
 
@@ -577,17 +577,17 @@ If you update [versioned fields](https://docs.cloud.google.com/gemini-enterprise
 
 ## Manage revision cleanup
 
-Gemini Enterprise Agent Platform automatically removes old revisions to help you stay within revision limits. You can also manually delete revisions.
+Gemini platform automatically removes old revisions to help you stay within revision limits. You can also manually delete revisions.
 
 ### Automatic garbage collection
 
-By default, Gemini Enterprise Agent Platform enables automatic garbage collection for all agents. You cannot disable it. Garbage collection runs only as part of an agent update operation; it does not run as a background job.
+By default, Gemini platform enables automatic garbage collection for all agents. You cannot disable it. Garbage collection runs only as part of an agent update operation; it does not run as a background job.
 
-- **When it runs:** If an update operation attempts to exceed the configured revision limit, Gemini Enterprise Agent Platform deletes the oldest eligible revisions in the same operation before creating the new revision. If you lower the limit, Gemini Enterprise Agent Platform immediately deletes enough of the oldest eligible revisions to meet the new limit.
+- **When it runs:** If an update operation attempts to exceed the configured revision limit, Gemini platform deletes the oldest eligible revisions in the same operation before creating the new revision. If you lower the limit, Gemini platform immediately deletes enough of the oldest eligible revisions to meet the new limit.
 - **Eligible revisions:** A revision is eligible for deletion only if it meets all of the following conditions:
   - It is in the `ACTIVE` state.
   - It is not included in the traffic configuration (receives 0% traffic).
-- **Failures:** If there are not enough eligible revisions to free up space, Gemini Enterprise Agent Platform rejects the update operation with a `FAILED_PRECONDITION` error. It does not delete any revisions or create a new revision. You must remove revisions from the traffic configuration or raise the limit before retrying.
+- **Failures:** If there are not enough eligible revisions to free up space, Gemini platform rejects the update operation with a `FAILED_PRECONDITION` error. It does not delete any revisions or create a new revision. You must remove revisions from the traffic configuration or raise the limit before retrying.
 
 #### Configure the limit
 

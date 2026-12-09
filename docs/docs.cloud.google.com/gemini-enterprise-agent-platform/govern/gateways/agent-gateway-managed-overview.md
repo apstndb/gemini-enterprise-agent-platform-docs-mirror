@@ -10,18 +10,22 @@ Agent Gateway for Agent Platform provides fully managed traffic governance and s
 
 In this deployment model, Google hosts and manages all gateway infrastructure, allowing you to define access rules, mTLS termination, and safety guardrails without managing gateway hosting infrastructure.
 
-## Supported access paths
+## Governed access paths
 
-The governed access paths available in Agent Gateway on Agent Platform depends on your agent runtime platform:
+Agent Gateway facilitates two primary governed access paths:
+
+- **Client-to-Agent (Agent Gateway for governed client access):** Helps secure communications between clients (such as web applications, developer CLIs, or external systems) and hosted agents or Model Context Protocol (MCP) tools. The gateway acts as a frontend policy enforcement point, enforcing client request authorization policies and inspecting prompts and responses.
+
+- **Agent-to-Anywhere (Agent Gateway for governed agent outbound access):** Governs outbound requests initiated by agents to external tools, remote MCP servers, SaaS APIs, or downstream agents. The gateway enforces workload-bound identity, destination registry compliance, Identity and Access Management (IAM) access policies, and payload sanitization.
+
+![Agent Gateway modes of operation (click to enlarge).](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/agent-gateway-modes.png)
+
+The governed access paths available for your agent depend on your agent runtime platform:
 
 - **[Agent Runtime](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime) :** Supports both **Client-to-Agent** (ingress) and **Agent-to-Anywhere** (egress) modes.
 - **[Gemini Enterprise](https://docs.cloud.google.com/gemini/enterprise/docs/agents-overview) :** Supports **Agent-to-Anywhere** (egress) mode only.
 
-![Agent Gateway modes of operation (click to enlarge).](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/images/agent-gateway-modes.png)
-
 The following table summarizes the governance controls supported for Agent Gateway for each access path:
-
-The following table summarizes the role played by each governance component for each governed access path:
 
 | Governance layer                 | Client-to-Agent                                                                                  | Agent-to-Anywhere                                                                                                             |
 |----------------------------------|--------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|

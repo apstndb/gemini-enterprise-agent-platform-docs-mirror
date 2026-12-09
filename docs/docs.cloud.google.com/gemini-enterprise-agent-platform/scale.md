@@ -2,18 +2,18 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale
 title: Scale your agents
-description: Learn how to scale your AI agents in production with Agent Platform, featuring serverless efficiency, context management, and continuous quality improvement.
+description: Learn how to scale your AI agents in production with Gemini platform, featuring serverless efficiency, context management, and continuous quality improvement.
 data_source: docs.cloud.google.com
 ---
 
-Gemini Enterprise Agent Platform offers the following to help you seamlessly scale your agents in production.
+Gemini platform offers the following to help you seamlessly scale your agents in production.
 
-Bringing AI agents into production requires a high-performance runtime and a systematic approach to continuous improvement. As organizations build complex, dynamic applications, Agent Platform provides a fully managed environment for developers to handle testing, release management, and reliability at a global scale. This allows teams to focus entirely on application creation by providing essential services across four critical areas:
+Bringing AI agents into production requires a high-performance runtime and a systematic approach to continuous improvement. As organizations build complex, dynamic applications, Gemini platform provides a fully managed environment for developers to handle testing, release management, and reliability at a global scale. This allows teams to focus entirely on application creation by providing essential services across four critical areas:
 
 - **Serverless efficiency:** Utilizing a fully managed Agent Runtime to deploy and scale agents efficiently without the need to manage underlying infrastructure, ensuring reliable performance with built-in observability.
-- **Context management:** Utilizing Agent Platform Sessions and an Agent Platform Memory Bank to maintain the state of continuous conversations and retrieve persistent, long-term memories, enabling highly personalized and natural user interactions.
+- **Context management:** Utilizing Gemini platform Sessions and an Gemini platform Memory Bank to maintain the state of continuous conversations and retrieve persistent, long-term memories, enabling highly personalized and natural user interactions.
 - **Continuous quality improvement:** Leveraging the Example Store and Evaluation Service to test, monitor, and trace agent behavior, creating a continuous feedback loop and data flywheel to iteratively refine agent performance over time.
-- **Secure sandbox execution:** Empowering agents to safely solve complex computational problems and automate workflows through dynamic Code Execution and Agent Platform Computer Use, allowing them to run scripts or mimic human-like interactions with graphical interfaces.
+- **Secure sandbox execution:** Empowering agents to safely solve complex computational problems and automate workflows through dynamic Code Execution and Gemini platform Computer Use, allowing them to run scripts or mimic human-like interactions with graphical interfaces.
 
 ## Agent Runtime
 
@@ -189,7 +189,7 @@ Guide
 
 Learn how to view received end-user feedback next to trace events on the Traces tab of the .
 
-## Agent Platform Memory Bank
+## Gemini platform Memory Bank
 
 Store and retrieve information from sessions to personalize agent interactions
 
@@ -275,17 +275,17 @@ Get started with Code Execution.
 
 ## Enterprise security
 
-The following table shows which enterprise security features are supported for each Agent Platform service:
+The following table shows which enterprise security features are supported for each Gemini platform service:
 
-| Security feature                                                                                                                                     | Agent Runtime | Agent evaluation | Sessions | Memory Bank | Example Store | Code Execution |
-|------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|------------------|----------|-------------|---------------|----------------|
-| [VPC Service Controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls)                 | Yes           | Yes              | Yes      | Yes         | No            | Yes            |
-| [Customer-managed encryption keys (CMEK)](https://docs.cloud.google.com/kms/docs/cmek)                                                               | Yes           | Yes              | Yes      | Yes         | No            | Yes            |
-| [Data residency (DRZ)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency) at rest                              | Yes           | Yes              | Yes      | Yes         | No            | Yes            |
-| [HIPAA](https://cloud.google.com/security/compliance/hipaa)                                                                                          | Yes           | Yes              | Yes      | Yes         | Yes           | Yes            |
-| [Access Transparency in Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-transparency) | Yes           | No               | Yes      | Yes         | No            | No             |
-| Access Approval                                                                                                                                      | Yes           | No               | Yes      | Yes         | No            | No             |
+| Security feature                                                                                                                                      | Agent Runtime | Agent evaluation | Sessions | Memory Bank | Example Store | Code Execution |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|------------------|----------|-------------|---------------|----------------|
+| [VPC Service Controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls)                  | Yes           | Yes              | Yes      | Yes         | No            | Yes            |
+| [Customer-managed encryption keys (CMEK)](https://docs.cloud.google.com/kms/docs/cmek)                                                                | Yes           | Yes              | Yes      | Yes         | No            | Yes            |
+| [Data residency (DRZ)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency) at rest                               | Yes           | Yes              | Yes      | Yes         | No            | Yes            |
+| [HIPAA](https://cloud.google.com/security/compliance/hipaa)                                                                                           | Yes           | Yes              | Yes      | Yes         | Yes           | Yes            |
+| [Access Transparency in Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-transparency) | Yes           | No               | Yes      | Yes         | No            | No             |
+| Access Approval                                                                                                                                       | Yes           | No               | Yes      | Yes         | No            | No             |
 
 > **Note:** For deployed agents on Agent Runtime, CMEK is supported only on single-region endpoints and isn't supported on multi-regional endpoints ( `us` or `eu` ). For standalone parent instances created without a deployed runtime to store [Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions#cmek) or [Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank#cmek) data, CMEK is supported on both regional and multi-regional endpoints ( `us` with a `us` key, or `eu` with a `europe` key), and isn't supported on the `global` endpoint. For details, see [Supported locations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations#multi-regional-and-global-endpoints) .
 
-> **Note:** Agent Platform Memory Bank uses Generative AI models to generate memories. [Machine learning (ML) processing](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency) occurs within the specific region or multi-region of the [model endpoint used by Agent Platform Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/setup#generation-config) .
+> **Note:** Gemini platform Memory Bank uses Generative AI models to generate memories. [Machine learning (ML) processing](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency) occurs within the specific region or multi-region of the [model endpoint used by Gemini platform Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/setup#generation-config) .

@@ -1654,51 +1654,6 @@ For more information, see [View and manage quotas](https://docs.cloud.google.com
 | `europe-west12`                                        | Not available |
 | `africa-south1`                                        | Not available |
 
-> **Caution:** NVIDIA P100 GPUs reach end of support on September 15, 2026. For more information, see [NVIDIA P100 end of support](https://docs.cloud.google.com/compute/docs/eol/p100-eos) .
-
-| Number of P100 GPUs for serving, per region |               |
-|---------------------------------------------|---------------|
-| Region                                      | Value         |
-| `us-west1`                                  | 30            |
-| `us-west2`                                  | Not available |
-| `us-west3`                                  | Not available |
-| `us-west4`                                  | Not available |
-| `us-central1`                               | 56            |
-| `us-east1`                                  | 30            |
-| `us-east4`                                  | Not available |
-| `us-east5`                                  | Not available |
-| `us-south1`                                 | Not available |
-| `northamerica-northeast1`                   | Not available |
-| `northamerica-northeast2`                   | Not available |
-| `southamerica-east1`                        | Not available |
-| `southamerica-west1`                        | Not available |
-| `europe-west2`                              | Not available |
-| `europe-west1`                              | 30            |
-| `europe-west4`                              | Not available |
-| `europe-west6`                              | Not available |
-| `europe-west3`                              | Not available |
-| `europe-north1`                             | Not available |
-| `europe-central2`                           | Not available |
-| `europe-west8`                              | Not available |
-| `europe-west9`                              | Not available |
-| `europe-southwest1`                         | Not available |
-| `asia-south1`                               | Not available |
-| `asia-south2`                               | Not available |
-| `asia-southeast1`                           | Not available |
-| `asia-southeast2`                           | Not available |
-| `asia-east2`                                | Not available |
-| `asia-east1`                                | 30            |
-| `asia-northeast1`                           | Not available |
-| `asia-northeast2`                           | Not available |
-| `australia-southeast1`                      | Not available |
-| `australia-southeast2`                      | Not available |
-| `asia-northeast3`                           | Not available |
-| `me-west1`                                  | Not available |
-| `me-central1`                               | Not available |
-| `me-central2`                               | Not available |
-| `europe-west12`                             | Not available |
-| `africa-south1`                             | Not available |
-
 | Number of P4 GPUs for serving, per region |               |
 |-------------------------------------------|---------------|
 | Region                                    | Value         |

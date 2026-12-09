@@ -1,22 +1,22 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/framework-support-policy
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/framework-support-policy
-title: Gemini Enterprise Agent Platform framework support policy
-description: Learn about the framework support policy for Gemini Enterprise Agent Platform services.
+title: Gemini platform framework support policy
+description: Learn about the framework support policy for Gemini platform services.
 data_source: docs.cloud.google.com
 ---
 
-Gemini Enterprise Agent Platform publishes containers and virtual machine images to simplify the configuration of your machine learning (ML) workloads. These images contain the operating system, the ML frameworks, drivers, and other libraries. We publish new versions of images regularly to include new patches, security updates, and features. Each image provided by Gemini Enterprise Agent Platform provides support for a specific minor version of an ML framework.
+Gemini platform publishes containers and virtual machine images to simplify the configuration of your machine learning (ML) workloads. These images contain the operating system, the ML frameworks, drivers, and other libraries. We publish new versions of images regularly to include new patches, security updates, and features. Each image provided by Gemini platform provides support for a specific minor version of an ML framework.
 
 This allows you time to update and test your code when moving from one framework version to another. You should always test your jobs and models thoroughly when switching to a new framework version, regardless of whether it's a major or minor update.
 
-For all services, subscribe to the [Gemini Enterprise Agent Platform release notes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes) page for announcements about new version releases for your containers, images, and frameworks.
+For all services, subscribe to the [Gemini platform release notes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes) page for announcements about new version releases for your containers, images, and frameworks.
 
 For the list of supported framework versions, see the [Supported frameworks list](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks) .
 
 ## Shared responsibility
 
-Securing your workloads on Gemini Enterprise Agent Platform is a shared responsibility. While Gemini Enterprise Agent Platform regularly publishes new versions of images to address security vulnerabilities, you are responsible for tasks such as the following:
+Securing your workloads on Gemini platform is a shared responsibility. While Gemini platform regularly publishes new versions of images to address security vulnerabilities, you are responsible for tasks such as the following:
 
 - Manually upgrading to the latest version.
 
@@ -42,11 +42,11 @@ Once published, an image version is immutable and doesn't change. You should alw
 
 Support periods for each framework version follows this schedule:
 
-- **End-of-patch and support date:** After this date, Gemini Enterprise Agent Platform no longer publishes new image versions for that framework version. Existing resources that have been deployed to Gemini Enterprise Agent Platform continue to function. After this date, we recommend you plan to switch to a more recent framework version.
+- **End-of-patch and support date:** After this date, Gemini platform no longer publishes new image versions for that framework version. Existing resources that have been deployed to Gemini platform continue to function. After this date, we recommend you plan to switch to a more recent framework version.
 
-  To receive troubleshooting support from Gemini Enterprise Agent Platform, you might be asked to upgrade to a framework version that is within the supported time period.
+  To receive troubleshooting support from Gemini platform, you might be asked to upgrade to a framework version that is within the supported time period.
 
-  - For online predictions using prebuilt containers, in the event of security vulnerabilities, Gemini Enterprise Agent Platform might delete existing endpoints using out-of-support framework versions.
+  - For online predictions using prebuilt containers, in the event of security vulnerabilities, Gemini platform might delete existing endpoints using out-of-support framework versions.
 
 - **End-of-availability (EOA) date:** After this date, you can no longer use images for this framework version. Services might block the creation of new resources using these images, and the images are no longer available for download.
 
@@ -56,7 +56,7 @@ Support periods for each framework version follows this schedule:
     - **Maintenance & vulnerabilities:** No patches, bug fixes, or runtime security updates (including updates to the base operating system or Python environment) are applied to training images after their EOA date.
     - **Successor releases:** An EOA date does not guarantee that a newer prebuilt training image will be published for that framework. If an image reaches EOA without an active or planned successor version (such as scikit-learn and XGBoost prebuilt training images), you must migrate your workloads to a [custom container](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/create-custom-container) using [`container_spec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/create-python-pre-built-container#migrate-to-custom-container) .
 
-  - **Online prediction endpoints:** You can no longer create new endpoints using this version after this date, and Agent Platform might delete existing endpoints that use this version.
+  - **Online prediction endpoints:** You can no longer create new endpoints using this version after this date, and Gemini platform might delete existing endpoints that use this version.
 
   End-of-availability dates don't exist for pipeline frameworks that are open source PyPI packages, such as the Kubeflow Pipelines SDK and TensorFlow Extended SDK.
 
@@ -68,13 +68,13 @@ If you use the following services, you should be aware of new version releases t
 
 - [Prebuilt containers for predictions and explanations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/pre-built-containers)
 
-- [Prebuilt containers for Ray on Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks#ray)
+- [Prebuilt containers for Ray on Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks#ray)
 
 - [Gemini Enterprise Agent Platform Pipelines](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/build-pipeline#version-pipeline)
 
   - For the version support schedule for pipeline SDKs, see [Supported frameworks for pipelines](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/supported-frameworks#pipelines) in "Supported frameworks list."
 
-For all services, subscribe to the [Gemini Enterprise Agent Platform release notes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes) page for announcements about new version releases for your containers, images, and frameworks.
+For all services, subscribe to the [Gemini platform release notes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes) page for announcements about new version releases for your containers, images, and frameworks.
 
 ## What's next
 

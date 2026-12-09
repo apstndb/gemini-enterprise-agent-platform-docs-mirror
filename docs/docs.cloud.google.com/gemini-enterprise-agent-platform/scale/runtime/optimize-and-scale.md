@@ -39,13 +39,13 @@ A stable, continuous load keeps the service *warm* and results in optimal perfor
 
 ## Underutilized asynchronous workers
 
-By default, `container_concurrency` is configured for synchronous code, where each Agent Platform instance handles only one request at a time. Asynchronous agents, such as those based on the [ADK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk) , can handle multiple I/O-bound requests (like LLM or tool calls) simultaneously.
+By default, `container_concurrency` is configured for synchronous code, where each Gemini platform instance handles only one request at a time. Asynchronous agents, such as those based on the [ADK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk) , can handle multiple I/O-bound requests (like LLM or tool calls) simultaneously.
 
 For example, sending 300 concurrent requests to an ADK-based agent with `min_instances=10` and the default `container_concurrency=9` can yield the following result:
 
 - While the median latency is approximately 4 seconds, the maximum latency spikes to 60 seconds. This indicates that requests are heavily queued while the service slowly scales out.
 
-To mitigate underutilized asynchronous workers, increase `container_concurrency` to allow each Agent Platform instance to handle multiple requests. The number of concurrent requests that each agent process can handle is `container_concurrency / 9` . The value 9 represents the number of agent processes running in parallel within each container.
+To mitigate underutilized asynchronous workers, increase `container_concurrency` to allow each Gemini platform instance to handle multiple requests. The number of concurrent requests that each agent process can handle is `container_concurrency / 9` . The value 9 represents the number of agent processes running in parallel within each container.
 
 For example, sending 300 concurrent requests to the same ADK-based agent with `min_instances=10` and `container_concurrency=36` can yield the following result:
 

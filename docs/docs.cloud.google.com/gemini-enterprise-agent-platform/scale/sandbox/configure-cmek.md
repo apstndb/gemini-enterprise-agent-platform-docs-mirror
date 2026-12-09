@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/configure-cmek
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/configure-cmek
 title: Configure Customer-managed encryption keys (CMEK) for sandboxes
-description: Learn how to configure Customer-managed encryption keys (CMEK) to protect data at rest in Gemini Enterprise Agent Platform sandboxes.
+description: Learn how to configure Customer-managed encryption keys (CMEK) to protect data at rest in Gemini platform sandboxes.
 data_source: docs.cloud.google.com
 ---
 
@@ -12,13 +12,13 @@ Encrypt a sandbox's data at rest with a Cloud Key Management Service key that yo
 
 By default, Google Cloud encrypts your data at rest with Google-owned and Google-managed encryption keys. [Customer-managed encryption keys (CMEK)](https://docs.cloud.google.com/kms/docs/cmek) let you create and manage a [Cloud KMS](https://docs.cloud.google.com/kms/docs) encryption key so you can audit its use, rotate it, and disable or destroy it to make the protected data unreadable.
 
-The Gemini Enterprise Agent Platform sandbox runs your agent's code, browser, or custom container in an isolated environment. That environment writes customer content to disk and can be checkpointed to snapshots, which CMEK protects when you enable it on the sandbox's parent Gemini Enterprise Agent Platform instance.
+The Gemini platform sandbox runs your agent's code, browser, or custom container in an isolated environment. That environment writes customer content to disk and can be checkpointed to snapshots, which CMEK protects when you enable it on the sandbox's parent Gemini platform instance.
 
-You can only configure CMEK for Gemini Enterprise Agent Platform sandboxes when you create the Gemini Enterprise Agent Platform instance. The CMEK key secures the Gemini Enterprise Agent Platform instance and its sub-resources, including the sandbox environments, templates, and snapshots.
+You can only configure CMEK for Gemini platform sandboxes when you create the Gemini platform instance. The CMEK key secures the Gemini platform instance and its sub-resources, including the sandbox environments, templates, and snapshots.
 
 ## What CMEK encrypts for the sandbox
 
-Enabling CMEK on the parent Gemini Enterprise Agent Platform instance encrypts the sandbox's at-rest surfaces with your key:
+Enabling CMEK on the parent Gemini platform instance encrypts the sandbox's at-rest surfaces with your key:
 
 - **GKE node boot disk / root filesystem:** Files the session writes at runtime and in-memory state paged to disk (node boot-disk CMEK).
 - **Snapshot Cloud Storage bucket:** Disk and memory checkpoints of a sandbox (snapshots) (bucket default encryption).
@@ -29,15 +29,15 @@ To encrypt [custom container images](https://docs.cloud.google.com/gemini-enterp
 
 ## Limitations and considerations
 
-- Only single-region keys are supported for CMEK on Gemini Enterprise Agent Platform. Multi-region, dual-region, and global keys are not supported.
-- The key is immutable when you create the Gemini Enterprise Agent Platform instance. To use a different key, you need to create a new Gemini Enterprise Agent Platform instance. Rotating to new versions of the same key is supported and applied automatically.
+- Only single-region keys are supported for CMEK on Gemini platform. Multi-region, dual-region, and global keys are not supported.
+- The key is immutable when you create the Gemini platform instance. To use a different key, you need to create a new Gemini platform instance. Rotating to new versions of the same key is supported and applied automatically.
 - If you disable or destroy the key version, or revoke the Encrypter/Decrypter role, sandboxes can't be provisioned or resumed, and snapshot writes fail. Restore key access to recover the sandbox resources.
 
 ## Before you begin
 
-- Have or create a Cloud KMS [key ring and key](https://docs.cloud.google.com/kms/docs/resource-hierarchy) . As a best practice, keep keys in a separate project from your Gemini Enterprise Agent Platform workloads, managed by a different administrator.
+- Have or create a Cloud KMS [key ring and key](https://docs.cloud.google.com/kms/docs/resource-hierarchy) . As a best practice, keep keys in a separate project from your Gemini platform workloads, managed by a different administrator.
 
-- Confirm you hold the roles to create and manage keys ( `roles/cloudkms.admin` ) and to create the Gemini Enterprise Agent Platform instance.
+- Confirm you hold the roles to create and manage keys ( `roles/cloudkms.admin` ) and to create the Gemini platform instance.
 
 - Create an Agent Runtime service agent, if you haven't already:
 
@@ -50,7 +50,7 @@ To encrypt [custom container images](https://docs.cloud.google.com/gemini-enterp
 
 ## Create a Cloud KMS key
 
-Create a single-region key in the same region as your Gemini Enterprise Agent Platform instance:
+Create a single-region key in the same region as your Gemini platform instance:
 
 ```
 # Key ring (once per region)
@@ -66,9 +66,9 @@ gcloud kms keys create sandbox-key \
 
 Replace the following:
 
-- `REGION` : The Google Cloud region of your Gemini Enterprise Agent Platform instance (for example, `us-central1` ).
+- `REGION` : The Google Cloud region of your Gemini platform instance (for example, `us-central1` ).
 
-## Grant the Agent Platform service agent access to your key
+## Grant the Gemini platform service agent access to your key
 
 Grant the Agent Runtime service agent the Cloud KMS CryptoKey Encrypter/Decrypter role ( `roles/cloudkms.cryptoKeyEncrypterDecrypter` ) on the key:
 
@@ -87,9 +87,9 @@ Replace the following:
 
 > **Caution:** Because `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform-re.iam.gserviceaccount.com` is shared across default-identity agents in the project, grant `roles/cloudkms.cryptoKeyEncrypterDecrypter` on the specific CMEK key rather than at the project level.
 
-## Enable CMEK on the Agent Platform instance
+## Enable CMEK on the Gemini platform instance
 
-Set `encryption_spec.kms_key_name` when you create the Gemini Enterprise Agent Platform instance. Every sandbox template and sandbox you create under it inherits this key.
+Set `encryption_spec.kms_key_name` when you create the Gemini platform instance. Every sandbox template and sandbox you create under it inherits this key.
 
 ### Python SDK
 
@@ -127,13 +127,13 @@ curl -X POST \
 
 ## Create a sandbox and verify CMEK configuration
 
-1.  [Create your sandbox template and sandbox](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/custom-containers) under the CMEK-protected Gemini Enterprise Agent Platform instance.
-2.  Confirm the Gemini Enterprise Agent Platform instance reports your key in `encryption_spec.kms_key_name` by [getting the instance details](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-deployed-agents#get) .
+1.  [Create your sandbox template and sandbox](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/custom-containers) under the CMEK-protected Gemini platform instance.
+2.  Confirm the Gemini platform instance reports your key in `encryption_spec.kms_key_name` by [getting the instance details](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-deployed-agents#get) .
 3.  Optionally, check [Cloud KMS audit logs](https://docs.cloud.google.com/kms/docs/audit-logging) to confirm encrypt and decrypt operations occur as sandboxes start and snapshots are written.
 
 ## What's next
 
-- Read [CMEK for Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) .
+- Read [CMEK for Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) .
 - See [Deploy agents](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent) for enabling CMEK on the Agent Runtime.
 - Review [CMEK integrations](https://docs.cloud.google.com/kms/docs/cmek) and [key rotation](https://docs.cloud.google.com/kms/docs/key-rotation) in Cloud KMS.
 - Read the [Sandbox overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox) and [Manage snapshots](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/manage-snapshots) .

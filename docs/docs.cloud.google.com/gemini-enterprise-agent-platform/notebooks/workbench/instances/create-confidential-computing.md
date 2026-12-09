@@ -190,7 +190,7 @@ When you create or use a Agent Platform Workbench instance with Confidential Com
 
 When using Agent Platform Workbench instances with Confidential Computing you are charged for the following:
 
-- Agent Platform Workbench instances usage. See [Agent Platform pricing](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#notebooks) .
+- Agent Platform Workbench instances usage. See [Gemini platform pricing](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#notebooks) .
 
 - Confidential Computing usage. See [Confidential VM pricing](https://cloud.google.com/confidential-computing/confidential-vm/pricing) .
 

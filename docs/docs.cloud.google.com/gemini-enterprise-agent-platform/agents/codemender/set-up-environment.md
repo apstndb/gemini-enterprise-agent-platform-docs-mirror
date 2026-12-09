@@ -16,8 +16,8 @@ CodeMender is an autonomous AI code security agent that scans, verifies, and pat
 
 CodeMender uses a **local-first execution model** :
 
-- **Hosted reasoning engine** : Agentic reasoning, threat modeling, and orchestration logic run securely in Google Cloud on Gemini Enterprise Agent Platform.
-- **Local execution CLI** : Source code never leaves your workstation or CI/CD container in bulk. Local `cm` CLI tool executes file reads, local build checks, and proof-of-concept (PoC) exploit verifications in your local sandbox, sending only surgical code snippets and tool execution results to the cloud backend over the Interactions API on Gemini Enterprise Agent Platform.
+- **Hosted reasoning engine** : Agentic reasoning, threat modeling, and orchestration logic run securely in Google Cloud on Gemini platform.
+- **Local execution CLI** : Source code never leaves your workstation or CI/CD container in bulk. Local `cm` CLI tool executes file reads, local build checks, and proof-of-concept (PoC) exploit verifications in your local sandbox, sending only surgical code snippets and tool execution results to the cloud backend over the Interactions API on Gemini platform.
 
 ## Environment setup
 

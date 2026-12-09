@@ -8,17 +8,29 @@ data_source: docs.cloud.google.com
 
 You can define, apply, and manage policies that govern agent interactions.
 
-By using the **Policies** page, you can do the following:
+You can use the following policy types to manage agent interactions:
 
 - [Use Identity and Access Management (IAM) policies to govern agentic communication](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/iam-overview-uap) .
 
-- [Use Semantic governance policies to govern traffic between agents and MCP servers and other tools](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview) .
+- [Use token management policies to monitor and enforce shared large language model (LLM) token budgets across agentic traffic](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/token-management-overview) ( [Preview](https://cloud.google.com/products#product-launch-stages) ).
+
+- [Use semantic governance policies to govern traffic between agents, Model Context Protocol (MCP) servers, and other tools](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview) ( [Preview](https://cloud.google.com/products#product-launch-stages) ).
 
 ## Use IAM policies to govern agentic communication
 
 You can create IAM Unified Access Policies (UAPs) that Agent Gateway uses to more securely govern agentic communication between your agents and destination resources, including other agents, MCP servers, and endpoints. Agent Gateway uses Identity-Aware Proxy (IAP) to enforce the policies.
 
 For detailed information about IAM policies for Agent Gateway, see [IAM UAPs overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/iam-overview-uap) . To create an IAM UAP, see [Create IAM UAPs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-iam-policies-uap) .
+
+## Use token management policies
+
+> **Preview**
+>
+> This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
+
+Token management policies let you monitor and attribute LLM token usage and enforce shared token budgets across your AI agents. By configuring token aggregation policies and token budget policies on a regional self-managed Agent Gateway, you can help prevent single agents or tenants from exhausting shared model quotas. Set hourly or daily reset windows across model providers, track usage and estimated spend in Cloud Monitoring, and view threshold alerts in Cloud Logging.
+
+To learn more about token management policies, see [Token management policies overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/token-management-overview) . To configure token management policies, see [Configure token management policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-token-management) .
 
 ## Use semantic governance policies
 

@@ -30,7 +30,7 @@ To create a Colab Enterprise notebook by using the Google Cloud console:
 
 3.  Click **New notebook** .
 
-    Agent Platform creates and opens your notebook.
+    Gemini platform creates and opens your notebook.
 
 When you finish the tasks that are described in this document, you can avoid continued billing by deleting the resources that you created. For more information, see [Clean up](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/colab/create-console-quickstart#clean-up) .
 

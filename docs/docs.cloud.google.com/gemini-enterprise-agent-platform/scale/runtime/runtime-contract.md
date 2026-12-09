@@ -1,7 +1,7 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/runtime-contract
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/runtime-contract
-title: Gemini Enterprise Agent Platform runtime contract
+title: Gemini platform runtime contract
 description: Learn about the HTTP runtime contract for deploying custom containers on Agent Runtime.
 data_source: docs.cloud.google.com
 ---
@@ -37,7 +37,7 @@ Your container can expose any custom HTTP endpoints. You can invoke these custom
 
 While these endpoints are optional at the API level, implementing them enables the following integration features:
 
-- **Python SDK support** : Implementing both `/api/reasoning_engine` and `/api/stream_reasoning_engine` lets you use your deployed agent through the [Gemini Enterprise Agent Platform Python SDK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-an-agent#sdk) .
+- **Python SDK support** : Implementing both `/api/reasoning_engine` and `/api/stream_reasoning_engine` lets you use your deployed agent through the [Gemini platform Python SDK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-an-agent#sdk) .
 - **Playground support** : Implementing `/api/stream_reasoning_engine` is required if you want to interact with your agent through the Google Cloud console playground. For more information, see [Playground support](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-an-agent#playground_support) .
 - **Health probes** : Ensuring your container binds to `0.0.0.0:8080` and responds with HTTP `200 OK` on health check requests (for example, `GET /` ) enables liveness and readiness probing by the control plane.
 
@@ -102,7 +102,7 @@ If you configure [`keep_alive_probe`](https://docs.cloud.google.com/gemini-enter
 
 ## Example API server (Python)
 
-The following is an example of a FastAPI server in Python that implements the Agent Platform runtime contract. This server wraps an example agent ( `SimpleAgent` ) and handles routing and encoding. You can replace `SimpleAgent` with your own agent implementation.
+The following is an example of a FastAPI server in Python that implements the Gemini platform runtime contract. This server wraps an example agent ( `SimpleAgent` ) and handles routing and encoding. You can replace `SimpleAgent` with your own agent implementation.
 
 To run this example, ensure you have `fastapi` , `uvicorn` , and `pydantic` installed.
 

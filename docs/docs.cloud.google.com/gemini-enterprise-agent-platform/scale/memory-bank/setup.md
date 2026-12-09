@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/setup
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/setup
 title: Set up Memory Bank
-description: Learn how to set up your environment, create an instance, and configure options for Agent Platform Memory Bank.
+description: Learn how to set up your environment, create an instance, and configure options for Gemini platform Memory Bank.
 data_source: docs.cloud.google.com
 ---
 
-To use Agent Platform Memory Bank, you must first create and configure a Memory Bank instance. This instance manages your memories and can be integrated with your agents across various runtimes.
+To use Gemini platform Memory Bank, you must first create and configure a Memory Bank instance. This instance manages your memories and can be integrated with your agents across various runtimes.
 
 This document explains how to set up your Google Cloud project, install the required libraries, and create or configure a Memory Bank instance in the Google Cloud console or with the Agent Platform SDK.
 
@@ -31,7 +31,9 @@ For more information about granting roles, see [Manage access to projects, folde
 
 You might also be able to get the required permissions through [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
-If you're making requests to Memory Bank from an agent deployed on Google Kubernetes Engine (GKE) or Cloud Run, make sure that your service account has the necessary permissions to read, write or generate memories. The [Reasoning Engine Service Agent](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.reasoningEngineServiceAgent) already has the necessary permissions to read, write, and generate memories, so outbound requests from Agent Runtime should already have permission to access Memory Bank.
+Broad predefined roles such as the Agent Platform User role ( `roles/aiplatform.user` ) don't include permissions to read, write, or generate memories. For narrower access, you can grant the [Agent Platform Memory Bank Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryEditor) ( `roles/aiplatform.memoryEditor` ) or [Agent Platform Memory Bank Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryViewer) ( `roles/aiplatform.memoryViewer` ) instead.
+
+If your agent runs on Google Kubernetes Engine (GKE) or Cloud Run, grant the service account a dedicated Memory Bank role or a custom role with the required permissions. Agents deployed on Agent Runtime that use [Agent Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity) automatically have access only to their own built-in Memory Bank instance. To access a separate or standalone instance, grant the agent identity a dedicated Memory Bank role or a custom role with the required permissions. Agents that use the default service agent already have project-level access to Memory Bank instances for outbound memory requests. The default service agent has the [Vertex AI Reasoning Engine Service Agent role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.reasoningEngineServiceAgent) ( `roles/aiplatform.reasoningEngineServiceAgent` ), which includes permissions for memory operations.
 
 ### Install libraries
 
@@ -45,7 +47,7 @@ pip install google-cloud-agentplatform>=2.0.1
 
 ### Authentication
 
-Follow the instructions at [Authenticate to Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/authentication) .
+Follow the instructions at [Authenticate to Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/authentication) .
 
 ## Set up a Agent Platform SDK client
 
@@ -88,7 +90,7 @@ To get started with Memory Bank, you first need a Memory Bank instance. If you d
 
 Standalone Memory Bank instances appear on the **Memory Bank** page in the Google Cloud console (deployed agents appear on the **Deployments** page).
 
-1.  In the Google Cloud console, go to the Agent Platform **Memory Bank** page.
+1.  In the Google Cloud console, go to the Gemini platform **Memory Bank** page.
 
 2.  Click **Create memory bank** .
 
@@ -96,7 +98,7 @@ Standalone Memory Bank instances appear on the **Memory Bank** page in the Googl
 
 4.  Select an encryption option (a Google-owned and Google-managed encryption key or a Cloud Key Management Service key). You can't change the region or encryption settings after you create the instance.
 
-5.  Click **Create** . Agent Platform creates your Memory Bank instance with default memory settings and opens the **Configuration** tab.
+5.  Click **Create** . Gemini platform creates your Memory Bank instance with default memory settings and opens the **Configuration** tab.
 
 6.  Optional: Click **Link to an agent** in the action bar to view installation commands and Python code prefilled with your project, region, and Memory Bank ID on the **Use with ADK** (for Agent Development Kit (ADK)) and **Retrieve** tabs.
 
@@ -140,7 +142,7 @@ To deploy an agent on Agent Runtime with built-in Memory Bank, first [set up you
 
 ### AdkApp
 
-If you're using the [Agent Platform ADK template](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk) , the agent uses the `VertexAiMemoryBankService` by default when deployed to Agent Runtime. This means that the ADK Memory tools read memories from Memory Bank.
+If you're using the [Gemini platform ADK template](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk) , the agent uses the `VertexAiMemoryBankService` by default when deployed to Agent Runtime. This means that the ADK Memory tools read memories from Memory Bank.
 
 ```
 from google.adk.agents import Agent
@@ -198,13 +200,21 @@ agent_engine_id = os.environ.get("GOOGLE_CLOUD_AGENT_ENGINE_ID")
 agent_engine_name = f"projects/{project}/locations/{location}/reasoningEngines/{agent_engine_id}"
 ```
 
-If you're using the [default service agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#default-service-agent) for your agent on Agent Runtime, your agent already has permission to read and write memories. If you're using a [customer service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#custom-service-account) , you need to grant permissions to your service account to read and write memories. The required permissions depend on what operations your agent should be able to perform. If you only want your agent to retrieve and generate memories, [`aiplatform.memories.generate`](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memories.generate) and [`aiplatform.memories.retrieve`](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memories.retrieve) are sufficient.
+If your agent on Agent Runtime uses [Agent Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity) , it already has permission to read, write, and generate memories in its own built-in Memory Bank instance. To access a standalone or different Memory Bank instance, grant the agent identity a dedicated Memory Bank role. If your agent uses the [default service agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#default-service-agent) , it already has project-level permission to read, write, and generate memories.
+
+If you're using a [custom service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#custom-service-account) , the [Agent Platform User role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` ) isn't sufficient for memory operations. Instead, grant the service account the dedicated Memory Bank role that matches the operations that your agent performs:
+
+- **Read, write, and generate memories** : [Agent Platform Memory Bank User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryUser) ( `roles/aiplatform.memoryUser` )
+- **Write, generate, or delete memories only (no read or retrieve access)** : [Agent Platform Memory Bank Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryEditor) ( `roles/aiplatform.memoryEditor` )
+- **Read or retrieve memories only (no write or generate access)** : [Agent Platform Memory Bank Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryViewer) ( `roles/aiplatform.memoryViewer` )
+
+Alternatively, grant a custom role that includes only the permissions that your agent needs. For example, if your agent generates memories from direct content and retrieves them, grant a custom role with the `aiplatform.memories.generate` , `aiplatform.memories.retrieve` , and `aiplatform.memories.get` permissions. The `aiplatform.memories.get` permission lets the Agent Platform SDK poll the `GenerateMemories` long-running operation by default. If your agent generates memories from Sessions, also include the `aiplatform.sessionEvents.list` permission.
 
 In the Google Cloud console, you can view and edit Memory Bank settings for a deployed agent on the **Deployments** page by opening the agent and clicking **Service configuration** \> **Memory bank** .
 
 ### Use in all other runtimes
 
-> To see an example of using Memory Bank with Cloud Run, run the "Get started with Agent Platform Sessions and Memory Bank for ADK agents in Cloud Run" notebook in one of the following environments:
+> To see an example of using Memory Bank with Cloud Run, run the "Get started with Gemini platform Sessions and Memory Bank for ADK agents in Cloud Run" notebook in one of the following environments:
 >
 > [Open in Colab](https://colab.research.google.com/github/GoogleCloudPlatform/generative-ai/blob/main/agents/cloud_run/agents_with_memory/get_started_with_memory_for_adk_in_cloud_run.ipynb) \| [Open in Colab Enterprise](https://console.cloud.google.com/agent-platform/colab/import/https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fagents%2Fcloud_run%2Fagents_with_memory%2Fget_started_with_memory_for_adk_in_cloud_run.ipynb) \| [Open in Agent Platform Workbench](https://console.cloud.google.com/agent-platform/workbench/deploy-notebook?download_url=https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fagents%2Fcloud_run%2Fagents_with_memory%2Fget_started_with_memory_for_adk_in_cloud_run.ipynb) \| [View on GitHub](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/agents/cloud_run/agents_with_memory/get_started_with_memory_for_adk_in_cloud_run.ipynb)
 
@@ -264,7 +274,13 @@ Replace the following:
 
 - ` MEMORY_BANK_NAME ` : The name of the Memory Bank. It should be in the format `projects/.../locations/.../reasoningEngines/...` . See the [supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) for Memory Bank.
 
-You can use Memory Bank in any environment that has permission to read and write memories. For example, to use Memory Bank with Cloud Run, grant permissions to the [Cloud Run service identity](https://docs.cloud.google.com/run/docs/configuring/services/service-identity) to read and write memories. The required permissions depend on what operations your agent should be able to perform. If you only want your agent to retrieve and generate memories, [`aiplatform.memories.generate`](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memories.generate) and [`aiplatform.memories.retrieve`](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memories.retrieve) are sufficient.
+You can use Memory Bank in any environment where the calling principal has the required memory permissions. Broad roles such as the [Agent Platform User role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` ) don't include permissions to read, write, or generate memories. For example, to use Memory Bank with Cloud Run, grant the [Cloud Run service identity](https://docs.cloud.google.com/run/docs/configuring/services/service-identity) the dedicated Memory Bank role that matches the operations that your agent performs:
+
+- **Read, write, and generate memories** : [Agent Platform Memory Bank User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryUser) ( `roles/aiplatform.memoryUser` )
+- **Write, generate, or delete memories only (no read or retrieve access)** : [Agent Platform Memory Bank Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryEditor) ( `roles/aiplatform.memoryEditor` )
+- **Read or retrieve memories only (no write or generate access)** : [Agent Platform Memory Bank Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryViewer) ( `roles/aiplatform.memoryViewer` )
+
+Alternatively, grant a custom role that includes only the permissions that your agent needs. For example, if your agent generates memories from direct content and retrieves them, grant a custom role with the `aiplatform.memories.generate` , `aiplatform.memories.retrieve` , and `aiplatform.memories.get` permissions. The `aiplatform.memories.get` permission lets the Agent Platform SDK poll the `GenerateMemories` long-running operation by default. If your agent generates memories from Sessions, also include the `aiplatform.sessionEvents.list` permission.
 
 ## Configure your Memory Bank instance
 

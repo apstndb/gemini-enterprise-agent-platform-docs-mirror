@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 > **Preview**
 >
-> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini Enterprise Agent Platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
+> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
 
 > To see an example of using RAG Engine on Gemini Enterprise Agent Platform with Feature Store on Gemini Enterprise Agent Platform, run the "RAG Engine with Agent Platform Feature Store" notebook in one of the following environments:
 >
@@ -24,7 +24,7 @@ By integrating Agent Platform Feature Store as an additional vector database, RA
 
 ## Set up Agent Platform Feature Store
 
-Agent Platform Feature Store, a managed cloud-native service, is an essential component of Gemini Enterprise Agent Platform. It simplifies machine learning (ML) feature management and online serving by letting you manage feature data within a BigQuery table or view. This enables low-latency online feature serving.
+Agent Platform Feature Store, a managed cloud-native service, is an essential component of Gemini platform. It simplifies machine learning (ML) feature management and online serving by letting you manage feature data within a BigQuery table or view. This enables low-latency online feature serving.
 
 For `FeatureOnlineStore` instances created with optimized online serving, you can take advantage of a vector similarity search to retrieve a list of semantically similar or related entities, which are known as *approximate nearest neighbors* .
 
@@ -537,9 +537,9 @@ print(response)
 #   ....
 ```
 
-### Generate content using Agent Platform Gemini API
+### Generate content using Gemini platform Gemini API
 
-Call the Agent Platform `GenerateContent` API to use Gemini models to generate content, and specify `RAG_CORPUS_RESOURCE` in the request to retrieve data from the `FeatureOnlineStore` index.
+Call the Gemini platform `GenerateContent` API to use Gemini models to generate content, and specify `RAG_CORPUS_RESOURCE` in the request to retrieve data from the `FeatureOnlineStore` index.
 
 ### REST
 

@@ -1,18 +1,18 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions
-title: Agent Platform Sessions overview
-description: Manage agent interaction history, conversation context, and long-term memory with Agent Platform Sessions via Agent Development Kit (ADK) or API.
+title: Gemini platform Sessions overview
+description: Manage agent interaction history, conversation context, and long-term memory with Gemini platform Sessions via Agent Development Kit (ADK) or API.
 data_source: docs.cloud.google.com
 ---
 
-Agent Platform Sessions maintains the history of interactions between a user and agents. Sessions provides definitive sources for long-term memory and conversation context.
+Gemini platform Sessions maintains the history of interactions between a user and agents. Sessions provides definitive sources for long-term memory and conversation context.
 
-You have several options to use Agent Platform Sessions:
+You have several options to use Gemini platform Sessions:
 
-- [Agent Development Kit (ADK)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-adk) : Once you deploy your ADK agent to Gemini Enterprise Agent Platform, session management is handled automatically.
+- [Agent Development Kit (ADK)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-adk) : Once you deploy your ADK agent to Gemini platform, session management is handled automatically.
 
-- [API calls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api) : You can make direct API calls to Agent Platform Sessions if you don't want to manage sessions using an ADK agent.
+- [API calls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api) : You can make direct API calls to Gemini platform Sessions if you don't want to manage sessions using an ADK agent.
 
 ## Core concepts
 
@@ -26,7 +26,7 @@ You have several options to use Agent Platform Sessions:
 
 ## Core functionalities
 
-The core functionalities of Agent Platform Sessions include the following:
+The core functionalities of Gemini platform Sessions include the following:
 
 - **Starting new conversations** : Create new sessions when a user begins an interaction with an agent.
 
@@ -40,11 +40,23 @@ The core functionalities of Agent Platform Sessions include the following:
 
 ## Enterprise security and governance
 
-Agent Platform Sessions supports enterprise security controls to help you protect conversation history, session state, and events from unauthorized access or data exfiltration.
+Gemini platform Sessions supports enterprise security controls to help you protect conversation history, session state, and events from unauthorized access or data exfiltration.
+
+### Access control with IAM
+
+Broad predefined Identity and Access Management (IAM) roles such as the [Agent Platform User role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` ) don't include permissions to access sessions or session events. To give principals access to sessions and session events, grant one of the following dedicated predefined Sessions roles (or a custom role with only the permissions that they need):
+
+- [Agent Platform Sessions User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionUser) ( `roles/aiplatform.sessionUser` ): gives full read and write access to sessions and session events.
+- [Agent Platform Sessions Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionEditor) ( `roles/aiplatform.sessionEditor` ): gives access to create, update, and delete sessions, and to append session events.
+- [Agent Platform Sessions Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionViewer) ( `roles/aiplatform.sessionViewer` ): gives read-only access to sessions and session events.
+
+The [Agent Platform Administrator role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.admin) ( `roles/aiplatform.admin` ) also gives full access to sessions. Agents deployed on Agent Runtime that use [Agent Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity) already have access to sessions under their own Agent Runtime instance. To access sessions on a different instance, grant the agent identity a dedicated Sessions role on that instance or project. Agents that use the default service agent already have project-level access to sessions through the [Vertex AI Reasoning Engine Service Agent role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.reasoningEngineServiceAgent) ( `roles/aiplatform.reasoningEngineServiceAgent` ).
+
+For the full list of permissions included in each role, see [Specialized Session IAM roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/iam-conditions#session-roles) . To restrict access by user ID, see [Control access to Sessions with IAM Conditions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/iam-conditions) .
 
 ### VPC Service Controls (VPC Service Controls)
 
-Agent Platform Sessions supports [VPC Service Controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls) to mitigate the risk of data exfiltration for your session data and conversation events. Because `sessions` and `events` are child resources of an Agent Runtime ( `reasoningEngines` ) instance served through the Agent Platform API ( `aiplatform.googleapis.com` ), adding Agent Platform API to a VPC Service Controls service perimeter protects all session operations ( `CreateSession` , `GetSession` , `ListSessions` , `UpdateSession` , `DeleteSession` , `AppendEvent` , and `ListEvents` ).
+Gemini platform Sessions supports [VPC Service Controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls) to mitigate the risk of data exfiltration for your session data and conversation events. Because `sessions` and `events` are child resources of an Agent Runtime ( `reasoningEngines` ) instance served through the Agent Platform API ( `aiplatform.googleapis.com` ), adding Agent Platform API to a VPC Service Controls service perimeter protects all session operations ( `CreateSession` , `GetSession` , `ListSessions` , `UpdateSession` , `DeleteSession` , `AppendEvent` , and `ListEvents` ).
 
 When configuring VPC Service Controls for Sessions, follow these guidelines:
 
@@ -56,7 +68,7 @@ When configuring VPC Service Controls for Sessions, follow these guidelines:
 
 ### Customer-managed encryption keys (CMEK)
 
-By default, Google Cloud encrypts session state and conversation events at rest using Google-owned and Google-managed encryption keys. To protect your session data using keys that you manage in Cloud Key Management Service (Cloud KMS), specify the `encryption_spec` ( `kms_key_name` ) when you create the parent Agent Runtime instance. All sessions and events stored under that instance inherit its CMEK configuration. For general project and key setup steps, see [CMEK for Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) .
+By default, Google Cloud encrypts session state and conversation events at rest using Google-owned and Google-managed encryption keys. To protect your session data using keys that you manage in Cloud Key Management Service (Cloud KMS), specify the `encryption_spec` ( `kms_key_name` ) when you create the parent Agent Runtime instance. All sessions and events stored under that instance inherit its CMEK configuration. For general project and key setup steps, see [CMEK for Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) .
 
 The following limitations apply when using CMEK with Sessions:
 
@@ -67,4 +79,4 @@ The following limitations apply when using CMEK with Sessions:
 
 - [Manage sessions using ADK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-adk) .
 - [Manage sessions using API calls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api) .
-- [Control access to Agent Platform Sessions with IAM Conditions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/iam-conditions) .
+- [Control access to Gemini platform Sessions with IAM Conditions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/iam-conditions) .

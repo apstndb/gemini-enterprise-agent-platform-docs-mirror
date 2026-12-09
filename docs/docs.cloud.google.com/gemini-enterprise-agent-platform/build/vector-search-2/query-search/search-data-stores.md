@@ -71,7 +71,7 @@ The following codecs are supported:
 - XAVC
 - XDCAM
 
-> **Note:** To ingest a video file, the video format must be supported and have the corresponding file extension, and the video codec must be supported. For an up-to-date list of supported video formats and video codecs, see [Supported input formats](https://docs.cloud.google.com/transcoder/docs/concepts/supported-input-and-output-formats) .
+> **Note:** To ingest a video file, the video format must be supported and have the corresponding file extension, and the video codec must be supported.
 
 ## Prerequisites
 
@@ -81,7 +81,7 @@ Before you begin, you need:
 
 - A Cloud Storage [bucket](https://docs.cloud.google.com/storage/docs/buckets) containing the [document or video files](https://docs.cloud.google.com/storage/docs/objects) you want to search.
 
-- The [`roles/vectorsearch.serviceAgent`](https://docs.cloud.google.com/iam/docs/roles-permissions/vectorsearch#vectorsearch.serviceAgent) permission granted to the service agent `service-<var>PROJECT_NUMBER</var>@gcp-sa-vectorsearch.iam.gserviceaccount.com` on the bucket's project.
+- The [`roles/vectorsearch.serviceAgent`](https://docs.cloud.google.com/iam/docs/roles-permissions/vectorsearch#vectorsearch.serviceAgent) permission granted to the service agent `service- `` PROJECT_NUMBER `` @gcp-sa-vectorsearch.iam.gserviceaccount.com` on the bucket's project.
 
 ## Examples
 

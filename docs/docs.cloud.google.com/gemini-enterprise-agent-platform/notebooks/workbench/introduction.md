@@ -6,7 +6,7 @@ description: Learn about Agent Platform Workbench, a Jupyter notebook-based deve
 data_source: docs.cloud.google.com
 ---
 
-Gemini Enterprise Agent Platform Workbench instances are Jupyter notebook-based development environments for the entire data science workflow. You can interact with Gemini Enterprise Agent Platform and other Google Cloud services from within a Agent Platform Workbench instance's Jupyter notebook.
+Gemini Enterprise Agent Platform Workbench instances are Jupyter notebook-based development environments for the entire data science workflow. You can interact with Gemini platform and other Google Cloud services from within a Agent Platform Workbench instance's Jupyter notebook.
 
 Agent Platform Workbench integrations and features can make it easier to access your data, process data faster, schedule notebook runs, and more.
 
@@ -26,7 +26,7 @@ You can also use the BigQuery integration to browse tables that you have access 
 
 ## Execute notebook runs
 
-Use the executor to run a notebook file as a one-time execution or on a schedule. Choose the specific environment and hardware that you want your execution to run on. Your notebook's code will run on Agent Platform custom training, which can make it easier to do distributed training, optimize hyperparameters, or schedule continuous training jobs.
+Use the executor to run a notebook file as a one-time execution or on a schedule. Choose the specific environment and hardware that you want your execution to run on. Your notebook's code will run on Gemini platform custom training, which can make it easier to do distributed training, optimize hyperparameters, or schedule continuous training jobs.
 
 You can use parameters in your execution to make specific changes to each run. For example, you might specify a different dataset to use, change the learning rate on your model, or change the version of the model.
 
@@ -122,4 +122,4 @@ Consider the following limitations of Agent Platform Workbench instances when pl
 
 - [Create a Agent Platform Workbench instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create) .
 
-- [Compare Gemini Enterprise Agent Platform's notebook solutions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/notebook-solution) .
+- [Compare Gemini platform's notebook solutions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/notebook-solution) .

@@ -39,9 +39,9 @@ gcloud services enable \
     --project=PROJECT_ID
 ```
 
-#### Grant IAM permissions to the Gemini Enterprise Agent Platform service account (Google-managed binding only)
+#### Grant IAM permissions to the Gemini platform service account (Google-managed binding only)
 
-If you use the [Google-managed binding](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#google-managed) option during provisioning, grant the Gemini Enterprise Agent Platform service account (P4SA) the roles it needs to create the Private Service Connect (PSC) endpoint ( `roles/compute.networkAdmin` ) and DNS record set ( `roles/dns.admin` ) in your project. If you use the [Self-managed binding](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#self-managed) option, you can skip this step because you create those network resources yourself.
+If you use the [Google-managed binding](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#google-managed) option during provisioning, grant the Gemini platform service account (P4SA) the roles it needs to create the Private Service Connect (PSC) endpoint ( `roles/compute.networkAdmin` ) and DNS record set ( `roles/dns.admin` ) in your project. If you use the [Self-managed binding](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#self-managed) option, you can skip this step because you create those network resources yourself.
 
 Create the service identity (idempotent) and grant the roles:
 
@@ -490,7 +490,7 @@ Once the policy engine is active, you can define the technical and behavioral gu
 1.  **Define the scope** : Determine if the policy applies to all actions taken by an agent or targets a specific tool.
 2.  **Author the constraints** : Provide your business rules in plain English.
 
-> **Note:** Semantic governance policy is a protection service for Gemini Enterprise Agent Platform. It provides a smart security and compliance layer designed to ensure that an AI agent's tool calls and skill invocations align with user intent and organizational business rules. Policies are Service Data. Because the policy engine may cite constraints or parameters in the rationale shown to the end user, don't include sensitive or confidential information in your constraints that you don't want to appear to end users.
+> **Note:** Semantic governance policy is a protection service for Gemini platform. It provides a smart security and compliance layer designed to ensure that an AI agent's tool calls and skill invocations align with user intent and organizational business rules. Policies are Service Data. Because the policy engine may cite constraints or parameters in the rationale shown to the end user, don't include sensitive or confidential information in your constraints that you don't want to appear to end users.
 
 > Tip: Before creating your first policy, ensure you've completed the network configuration described in \[Configure Semantic governance policies\](#configure-sgp). Otherwise, you can't apply policies to your agent gateway traffic.
 
@@ -710,7 +710,7 @@ Key fields:
 
 ### Enable request tracing
 
-The policy engine exports a trace for each request it evaluates to Cloud Trace in your project, so you can inspect per-request latency and policy enforcement. To receive these traces, enable the Cloud Trace API and grant the Gemini Enterprise Agent Platform service account (P4SA) permission to write traces.
+The policy engine exports a trace for each request it evaluates to Cloud Trace in your project, so you can inspect per-request latency and policy enforcement. To receive these traces, enable the Cloud Trace API and grant the Gemini platform service account (P4SA) permission to write traces.
 
 1.  Enable the Cloud Trace API:
 
@@ -719,7 +719,7 @@ The policy engine exports a trace for each request it evaluates to Cloud Trace i
         --project=PROJECT_ID
     ```
 
-2.  Grant the Cloud Trace Agent role ( `roles/cloudtrace.agent` ) to the Gemini Enterprise Agent Platform service account. This role grants only the trace-write permission ( `cloudtrace.traces.patch` ):
+2.  Grant the Cloud Trace Agent role ( `roles/cloudtrace.agent` ) to the Gemini platform service account. This role grants only the trace-write permission ( `cloudtrace.traces.patch` ):
 
     ```
     export PROJECT_NUM=$(gcloud projects describe PROJECT_ID --format="value(projectNumber)")
@@ -824,7 +824,7 @@ gcloud compute networks delete NETWORK_NAME \
 
 ##### (Optional) Remove the IAM bindings
 
-If you granted permissions to the Gemini Enterprise Agent Platform service account (P4SA), you can remove them:
+If you granted permissions to the Gemini platform service account (P4SA), you can remove them:
 
 ```
 export PROJECT_NUM=$(gcloud projects describe PROJECT_ID --format="value(projectNumber)")
@@ -848,7 +848,7 @@ gcloud projects remove-iam-policy-binding PROJECT_ID \
 gcloud services disable cloudtrace.googleapis.com --project=PROJECT_ID
 ```
 
-##### (Optional) Disable the Agent Platform API
+##### (Optional) Disable the Gemini platform API
 
 ```
 gcloud services disable aiplatform.googleapis.com --project=PROJECT_ID
@@ -893,5 +893,5 @@ The following table lists errors that you might encounter when managing Semantic
 
 ## What's next
 
-- Learn more about [Gemini Enterprise Agent Platform gcloud CLI commands](https://docs.cloud.google.com/sdk/gcloud/reference/beta/ai) .
+- Learn more about [Gemini platform gcloud CLI commands](https://docs.cloud.google.com/sdk/gcloud/reference/beta/ai) .
 - Monitor policy verdicts in [Log Explorer](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#view-logs) .

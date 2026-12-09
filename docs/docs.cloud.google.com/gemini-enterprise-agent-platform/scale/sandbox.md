@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox
 title: Sandboxes overview
-description: Overview of Sandboxes in Gemini Enterprise Agent Platform.
+description: Overview of Sandboxes in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
-Many agent tasks involve executing untrusted code, running commands, using a web browser, or interacting with external environments in ways that could pose security risks. The Gemini Enterprise Agent Platform provides isolated **sandboxes** to handle these workloads securely.
+Many agent tasks involve executing untrusted code, running commands, using a web browser, or interacting with external environments in ways that could pose security risks. The Gemini platform provides isolated **sandboxes** to handle these workloads securely.
 
 Sandboxes provide secure, isolated execution environments that are spawned to perform specific tasks on behalf of an agent. By running these operations in a sandbox, you can protect your infrastructure and data from potentially malicious or erroneous actions performed by the agent. Sandboxes mitigate these risks by:
 
@@ -42,7 +42,7 @@ Sandboxes offer several features such as predefined sandboxes, custom containers
 
 ## Security, identity, and observability boundaries
 
-When you design agents that execute untrusted code or commands in a sandbox, account for how Agent Platform separates execution identity, network egress filtering, and audit logging between Agent Runtime and the sandbox container.
+When you design agents that execute untrusted code or commands in a sandbox, account for how Gemini platform separates execution identity, network egress filtering, and audit logging between Agent Runtime and the sandbox container.
 
 ### Execution identity and credential boundaries
 
@@ -80,7 +80,7 @@ Observability and security monitoring for sandboxes span the Agent Platform API 
 
 #### Cloud Audit Logs coverage
 
-Agent Platform writes [Cloud Audit Logs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/audit-logging) entries under the `aiplatform.googleapis.com` service name and the `audited_resource` monitored resource type for API calls made to sandbox resources, but doesn't generate audit log entries for internal processes spawned inside a container. The following table summarizes what is logged at each boundary:
+Gemini platform writes [Cloud Audit Logs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/audit-logging) entries under the `aiplatform.googleapis.com` service name and the `audited_resource` monitored resource type for API calls made to sandbox resources, but doesn't generate audit log entries for internal processes spawned inside a container. The following table summarizes what is logged at each boundary:
 
 | Activity type                                                                | API methods or operations                                                                                                                                                                                                                                                                           | Log category                           | Notes                                                                                                                                                                                                                                                                                                                                                                                               |
 |------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

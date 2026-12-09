@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-agent-access
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-agent-access
 title: Managing access for deployed agents
-description: Learn about managing access for deployed agents in Gemini Enterprise Agent Platform, including authentication methods like Agent Identity, Service Accounts, API keys, and OAuth clients.
+description: Learn about managing access for deployed agents in Gemini platform, including authentication methods like Agent Identity, Service Accounts, API keys, and OAuth clients.
 data_source: docs.cloud.google.com
 ---
 
-Managing access for deployed agents in Gemini Enterprise Agent Platform involves configuring authentication and authorization for both the agent accessing external resources and external clients accessing the agent. This document describes the available authentication methods, including agent identity, service accounts, API keys, and OAuth clients.
+Managing access for deployed agents in Gemini platform involves configuring authentication and authorization for both the agent accessing external resources and external clients accessing the agent. This document describes the available authentication methods, including agent identity, service accounts, API keys, and OAuth clients.
 
 There are different types of authentication methods available for different modes of access:
 
@@ -604,21 +604,21 @@ client.add_secret_version(request={
 
 By default, Google Cloud automatically encrypts data when it is at rest using encryption keys managed by Google. If you have specific compliance or regulatory requirements related to the keys that protect your data, you can use [Customer-managed encryption keys (CMEK)](https://docs.cloud.google.com/kms/docs/cmek) for your deployed agents.
 
-Refer to the [CMEK for Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) documentation for general requirements and guidance on using CMEK with Gemini Enterprise Agent Platform, including:
+Refer to the [CMEK for Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) documentation for general requirements and guidance on using CMEK with Gemini platform, including:
 
 - Project setup (billing and enabled APIs)
 - Creation of key rings and keys
 - Required permission grants
 
-To enable CMEK for your agent, you need to specify the `encryption_spec` with your Cloud Key Management Service key when creating an Agent Platform instance. Refer to [Configure Customer-managed encryption keys](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#cmek) for code samples.
+To enable CMEK for your agent, you need to specify the `encryption_spec` with your Cloud Key Management Service key when creating an Gemini platform instance. Refer to [Configure Customer-managed encryption keys](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#cmek) for code samples.
 
 ### Limitations
 
 The following limitations apply when using CMEK with Agent Runtime:
 
-- **Multi-regional and global endpoint restrictions:** Deployed agents on Agent Runtime support only single-region keys in Cloud Key Management Service, where the key ring and key region match the region of your Agent Platform instance. Deploying an agent runtime with CMEK isn't supported on multi-regional endpoints ( `us` or `eu` ). However, if you create a standalone parent Agent Platform instance without deploying agent runtime code (to store [Agent Platform Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions#cmek) or [Agent Platform Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank#cmek) data), you can configure CMEK in both regional and multi-regional locations ( `us` with a `us` key, or `eu` with a `europe` key). The `global` endpoint doesn't support CMEK for any resource.
+- **Multi-regional and global endpoint restrictions:** Deployed agents on Agent Runtime support only single-region keys in Cloud Key Management Service, where the key ring and key region match the region of your Gemini platform instance. Deploying an agent runtime with CMEK isn't supported on multi-regional endpoints ( `us` or `eu` ). However, if you create a standalone parent Gemini platform instance without deploying agent runtime code (to store [Gemini platform Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions#cmek) or [Gemini platform Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank#cmek) data), you can configure CMEK in both regional and multi-regional locations ( `us` with a `us` key, or `eu` with a `europe` key). The `global` endpoint doesn't support CMEK for any resource.
 
-- **Encryption key cannot be updated for CMEK instances:** Once an agent is deployed with a CMEK key, the encryption key cannot be changed for that deployment. To use a new key, you must deploy a new Agent Platform instance.
+- **Encryption key cannot be updated for CMEK instances:** Once an agent is deployed with a CMEK key, the encryption key cannot be changed for that deployment. To use a new key, you must deploy a new Gemini platform instance.
 
 - **Certain metadata and operational data not encrypted with your key:** CMEK encrypts the agent's core data at rest. However, certain metadata and runtime operational data are **not** encrypted with your key. Instead, they are encrypted using Google's default encryption. This includes:
 

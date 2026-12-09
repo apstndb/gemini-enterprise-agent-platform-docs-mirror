@@ -1,4 +1,6 @@
 https://docs.cloud.google.com/gemini-enterprise-agent-platform https://docs.cloud.google.com/gemini/platform
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/design-agents https://docs.cloud.google.com/gemini/platform/studio/design-agents
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/datasets https://docs.cloud.google.com/gemini/platform/models/capabilities/datasets
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/get-token-count https://docs.cloud.google.com/gemini/platform/models/capabilities/get-token-count
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/list-token https://docs.cloud.google.com/gemini/platform/models/capabilities/list-token
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview https://docs.cloud.google.com/gemini/platform/overview

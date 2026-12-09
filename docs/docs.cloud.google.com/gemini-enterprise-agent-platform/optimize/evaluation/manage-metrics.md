@@ -17,7 +17,7 @@ The **Metric Registry** allows you to define, store, and manage reusable configu
 
 ## Metric types
 
-Agent Platform supports three types of metrics in the registry:
+Gemini platform supports three types of metrics in the registry:
 
 - **Predefined Metrics:** Managed metrics provided by Google, including multi-turn raters for task success, tool use quality, and trajectory compliance.
 - **Custom LLM Metrics:** Natural language rubrics where a "Judge LLM" evaluates an agent's response based on your specific criteria and rating scales.
@@ -27,7 +27,7 @@ In addition to managed metrics provided by Google, you can use customized regist
 
 ## Predefined metrics
 
-Agent Platform provides a set of predefined metrics for evaluating agents. These metrics are managed by Google and cover common evaluation dimensions for both single-turn and multi-turn agent interactions.
+Gemini platform provides a set of predefined metrics for evaluating agents. These metrics are managed by Google and cover common evaluation dimensions for both single-turn and multi-turn agent interactions.
 
 You can access predefined metrics in the SDK using `types.RubricMetric.METRIC_NAME` . For the full details of all managed rubric-based metrics, including input requirements and output formats, see [Details for managed rubric-based metrics](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details#managed-metrics-details) .
 
@@ -55,7 +55,7 @@ The following metrics evaluate multi-turn agent conversations. They analyze the 
 ### Use predefined metrics in the SDK
 
 ```
-from vertexai import evals, types
+from agentplatform import types
 
 # Run an evaluation with predefined metrics
 result = client.evals.evaluate(
@@ -91,7 +91,7 @@ You can programmatically register and use metrics using the **Agent Platform SDK
 ### Register a Custom LLM Metric
 
 ```
-from vertexai import evals, types
+from agentplatform import types
 
 # Define a metric with a specific rubric
 tone_check_metric = types.LLMMetric(
@@ -115,7 +115,7 @@ tone_check_metric_path = client.evals.create_evaluation_metric(
 ### Register a Custom Code Metric
 
 ```
-from vertexai import evals, types
+from agentplatform import types
 
 # Define a metric with custom python code
 accuracy_metric_code = """

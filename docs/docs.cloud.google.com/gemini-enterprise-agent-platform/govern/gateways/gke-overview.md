@@ -32,7 +32,7 @@ Understanding the following concepts and products is fundamental to working with
 
 - **[GKE ambient proxy](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/prepare-ambient-networking) :** a sidecar-less service mesh data plane that simplifies GKE networking. You use it to automate mutual TLS (mTLS) and intercept outbound agent traffic.
 - **[Secure Web Proxy (SWP)](https://docs.cloud.google.com/secure-web-proxy/docs/overview) :** a transparent forward proxy used to enforce security policies and perform TLS inspection on your agents' outbound traffic.
-- **[GKE Gateway](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gateway-api) :** the GKE implementation of the Kubernetes Gateway API, used to provision Application Load Balancers for inbound client-to-agent traffic.
+- **[GKE Gateway](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gateway-api) :** the GKE implementation of the Kubernetes Gateway API, used to provision Application Load Balancers for governed client access.
 - **[Model Armor](https://docs.cloud.google.com/security-command-center/docs/model-armor-overview) :** an AI security service used to sanitize incoming prompts and outgoing responses to protect against prompt injection and data exfiltration.
 - **[Identity-Aware Proxy (IAP)](https://docs.cloud.google.com/iap/docs/concepts-overview) :** a service that establishes a central authorization layer, used here to enforce access policies for traffic egressing through the Secure Web Proxy.
 - **[Agent Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview) :** the secure, workload-bound SPIFFE ID assigned to your agents, used for authentication and access control.
@@ -41,10 +41,11 @@ Understanding the following concepts and products is fundamental to working with
 
 ## How it works
 
-You compose Agent Gateway with Google Cloud networking services to secure agentic interaction flows in two directions:
+You compose Agent Gateway with Google Cloud networking services to secure agentic interaction flows in the following directions:
 
-- **Agent Gateway for governed agent outbound access (Agent-to-Anywhere):** securely route your agents' outbound requests to external services, tools, and other agents. You configure the GKE ambient proxy to intercept and redirect traffic through a Google Cloud Secure Web Proxy (SWP). SWP enforces your security policies, performs TLS inspection, and lets you delegate access decisions to Google Cloud Identity-Aware Proxy (IAP) (IAP) or custom extensions.
-- **Agent Gateway for governed client access (Client-to-Agent or MCP Server):** manage how external clients and Google-hosted services interact with your agents in a GKE cluster. You provision standard Google Cloud Application Load Balancers (GKE Gateway) and use Kubernetes custom resources to apply comprehensive guardrails. You use `GCPAuthzPolicy` to enforce identity, metadata, and MCP tool RBAC controls, and `GCPExtensionBinding` for payload evaluation and delegated guardrails (like Model Armor).
+- **Agent Gateway for governed client access:** manage how external clients and Google-hosted services interact with your agents or MCP servers in a GKE cluster. You provision standard Google Cloud Application Load Balancers (GKE Gateway) and use Kubernetes custom resources to apply comprehensive guardrails. You use `GCPAuthzPolicy` to enforce identity, metadata, and MCP tool RBAC controls, and `GCPExtensionBinding` for payload evaluation and delegated guardrails (like Model Armor).
+- **Agent Gateway for governed agent outbound access (external):** securely route your agents' outbound requests to external services, tools, and other agents. You configure the GKE ambient proxy to intercept and redirect traffic through a Google Cloud Secure Web Proxy (SWP). SWP enforces your security policies, performs TLS inspection, and lets you delegate access decisions to Google Cloud Identity-Aware Proxy (IAP) (IAP) or custom extensions.
+- **Agent Gateway for governed agent outbound access (in-cluster):** control how agents collaborate with peer agents, shared internal tools, or MCP servers within the same cluster. You deploy proxy-per-namespace Layer 7 ambient proxies to enforce mutual TLS (mTLS) and granular access policies without injecting sidecar proxies into your agent Pods. To learn how to configure this, see [Configure ambient Agent Gateway](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/ambient-agent-gateway) .
 
 ## Supported versions and regions
 

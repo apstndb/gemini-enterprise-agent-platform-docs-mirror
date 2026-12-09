@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/overview
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/overview
 title: Notebooks
-description: Gemini Enterprise Agent Platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
+description: Gemini platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
 data_source: docs.cloud.google.com
 ---
 
-Use Notebooks in Gemini Enterprise Agent Platform to build, experiment, and develop generative AI workflows. Choose between Colab Enterprise for a collaborative, managed environment or Agent Platform Workbench for a customizable development experience.
+Use Notebooks in Gemini platform to build, experiment, and develop generative AI workflows. Choose between Colab Enterprise for a collaborative, managed environment or Agent Platform Workbench for a customizable development experience.
 
 ## Solutions
 

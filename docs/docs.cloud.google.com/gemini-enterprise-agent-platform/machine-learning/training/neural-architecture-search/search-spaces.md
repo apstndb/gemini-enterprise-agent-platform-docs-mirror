@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/neural-architecture-search/search-spaces
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/neural-architecture-search/search-spaces
 title: Prebuilt search spaces
-description: Learn about default search spaces provided by Agent Platform Neural Architecture Search.
+description: Learn about default search spaces provided by Gemini platform Neural Architecture Search.
 data_source: docs.cloud.google.com
 ---
 
-An Agent Platform Neural Architecture Search search space is key to achieving a good performance. It defines all the potential architectures or parameters to explore and search. Agent Platform Neural Architecture Search provides a set of default search spaces in the [`search_spaces.py`](https://github.com/google/vertex-ai-nas/blob/main/search_spaces.py) file:
+An Gemini platform Neural Architecture Search search space is key to achieving a good performance. It defines all the potential architectures or parameters to explore and search. Gemini platform Neural Architecture Search provides a set of default search spaces in the [`search_spaces.py`](https://github.com/google/vertex-ai-nas/blob/main/search_spaces.py) file:
 
 - `Mnasnet`
 - `Efficientnet_v2`
@@ -75,7 +75,7 @@ The SpineNet search space enables searching for a backbone with scale-permuted i
 
 After the best architecture has been searched already, you can also search for a best data augmentation policy. Data augmentation can further improve the accuracy of the previously searched architecture.
 
-Agent Platform Neural Architecture Search provides RandAugment and AutoAugment augmentation search spaces for two tasks: (a) randaugment_detection for object detection and (b) randaugment_segmentation for segmentation. It internally chooses between a list of augmentation operations such as auto-contrast, shear, or rotation to be applied to the training data.
+Gemini platform Neural Architecture Search provides RandAugment and AutoAugment augmentation search spaces for two tasks: (a) randaugment_detection for object detection and (b) randaugment_segmentation for segmentation. It internally chooses between a list of augmentation operations such as auto-contrast, shear, or rotation to be applied to the training data.
 
 ### RandAugment search space
 

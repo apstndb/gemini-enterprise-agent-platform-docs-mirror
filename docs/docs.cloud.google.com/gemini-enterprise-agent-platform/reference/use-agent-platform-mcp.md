@@ -1,12 +1,12 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/reference/use-agent-platform-mcp
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/use-agent-platform-mcp
-title: Use the Agent Platform remote MCP server
-description: Learn how to use the Gemini Enterprise Agent Platform remote MCP server to manage Agent Platform resources.
+title: Use the Gemini platform remote MCP server
+description: Learn how to use the Gemini platform remote MCP server to manage Gemini platform resources.
 data_source: docs.cloud.google.com
 ---
 
-This document shows you how to use the Gemini Enterprise Agent Platform remote Model Context Protocol (MCP) server to connect with AI applications including Antigravity, ChatGPT, Claude, and custom applications you are developing. The Agent Platform remote MCP server lets you manage Agent Platform resources from your AI application. The Gemini Enterprise Agent Platform remote MCP server is enabled when you enable the Gemini Enterprise Agent Platform API.
+This document shows you how to use the Gemini platform remote Model Context Protocol (MCP) server to connect with AI applications including Antigravity, ChatGPT, Claude, and custom applications you are developing. The Gemini platform remote MCP server lets you manage Gemini platform resources from your AI application. The Gemini platform remote MCP server is enabled when you enable the Gemini platform API.
 
 [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) (MCP) standardizes how large language models (LLMs) and AI applications or agents connect to external data sources. MCP servers let you use their tools, resources, and prompts to take actions and get updated data from their backend service.
 
@@ -41,49 +41,51 @@ Google and Google Cloud remote MCP servers have the following features and benef
 
 For information about other MCP servers and information about security and governance controls available for Google Cloud MCP servers, see [Google Cloud MCP servers overview](https://docs.cloud.google.com/mcp/overview) .
 
+> **Note:** Google also offers the [Developer Knowledge MCP server](https://developers.google.com/knowledge/mcp) , which lets your AI application search official Google developer documentation, including `docs.cloud.google.com` , alongside the Google and Google Cloud remote MCP servers.
+
 ## Before you begin
 
 ### Required roles
 
-To get the permissions that you need to use the Gemini Enterprise Agent Platform MCP server, ask your administrator to grant you the following IAM roles on the project where you want to use the Gemini Enterprise Agent Platform MCP server:
+To get the permissions that you need to use the Gemini platform MCP server, ask your administrator to grant you the following IAM roles on the project where you want to use the Gemini platform MCP server:
 
 - Make MCP tool calls: [MCP Tool User](https://docs.cloud.google.com/iam/docs/roles-permissions/mcp#mcp.toolUser) ( `roles/mcp.toolUser` )
-- Manage Agent Platform resources: [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` )
+- Manage Gemini platform resources: [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` )
 
 For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
 You might also be able to get the required permissions through [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
-> **Note:** Specific tasks in Agent Platform require that you use additional Google Cloud products in addition to Agent Platform. For example, when you create a custom training pipeline, often you must use Cloud Storage and Artifact Registry. You might need to perform additional setup tasks to use other Google Cloud products.
+> **Note:** Specific tasks in Gemini platform require that you use additional Google Cloud products in addition to Gemini platform. For example, when you create a custom training pipeline, often you must use Cloud Storage and Artifact Registry. You might need to perform additional setup tasks to use other Google Cloud products.
 
 ## Authentication and authorization
 
-The Gemini Enterprise Agent Platform remote MCP server uses the [OAuth 2.0](https://developers.google.com/identity/protocols/oauth2) protocol with [Identity and Access Management (IAM)](https://docs.cloud.google.com/iam/docs/overview) for authentication and authorization. All [Google Cloud identities](https://docs.cloud.google.com/docs/authentication/identity-products) are supported for authentication to MCP servers.
+The Gemini platform remote MCP server uses the [OAuth 2.0](https://developers.google.com/identity/protocols/oauth2) protocol with [Identity and Access Management (IAM)](https://docs.cloud.google.com/iam/docs/overview) for authentication and authorization. All [Google Cloud identities](https://docs.cloud.google.com/docs/authentication/identity-products) are supported for authentication to MCP servers.
 
-Agent Platform accepts API keys for authentication. You can use an API key with Agent Platform in [express mode](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview) for rapid prototyping, or use an [API key bound to a service account](https://docs.cloud.google.com/docs/authentication/api-keys#bound-keys) in a standard project. Standard API keys that are not bound to a service account aren't supported because they don't provide a principal for Identity and Access Management (IAM) control.
+Gemini platform accepts API keys for authentication. You can use an API key with Gemini platform in [express mode](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview) for rapid prototyping, or use an [API key bound to a service account](https://docs.cloud.google.com/docs/authentication/api-keys#bound-keys) in a standard project. Standard API keys that are not bound to a service account aren't supported because they don't provide a principal for Identity and Access Management (IAM) control.
 
 We recommend that you create a separate identity for agents that are using MCP tools so that access to resources can be controlled and monitored. For more information about authentication, see [Authenticate to MCP servers](https://docs.cloud.google.com/mcp/authenticate-mcp) .
 
-## Agent Platform MCP OAuth scopes
+## Gemini platform MCP OAuth scopes
 
 OAuth 2.0 uses scopes and credentials to determine if an authenticated principal is authorized to take a specific action on a resource. For more information about OAuth 2.0 scopes at Google, read [Using OAuth 2.0 to access Google APIs](https://developers.google.com/identity/protocols/oauth2) .
 
-Agent Platform requires OAuth scopes for authorized access to its resources. Use the following scopes depending on the level of access required:
+Gemini platform requires OAuth scopes for authorized access to its resources. Use the following scopes depending on the level of access required:
 
-| Scope URI                                        | Description                                                                                             |
-|--------------------------------------------------|---------------------------------------------------------------------------------------------------------|
-| `https://www.googleapis.com/auth/aiplatform`     | Grants full control plane access to see, edit, configure, and delete Agent Platform resources and data. |
-| `https://www.googleapis.com/auth/cloud-platform` | Grants broad access to all Google Cloud services, including all Agent Platform features.                |
+| Scope URI                                        | Description                                                                                              |
+|--------------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| `https://www.googleapis.com/auth/aiplatform`     | Grants full control plane access to see, edit, configure, and delete Gemini platform resources and data. |
+| `https://www.googleapis.com/auth/cloud-platform` | Grants broad access to all Google Cloud services, including all Gemini platform features.                |
 
-Additional scopes might be required on the resources accessed during a tool call. To view a list of scopes required for Agent Platform, see [Gemini Enterprise Agent Platform API, v1](https://developers.google.com/identity/protocols/oauth2/scopes#aiplatform) .
+Additional scopes might be required on the resources accessed during a tool call. To view a list of scopes required for Gemini platform, see [Gemini platform API, v1](https://developers.google.com/identity/protocols/oauth2/scopes#aiplatform) .
 
-## Configure an MCP client to use the Gemini Enterprise Agent Platform MCP server
+## Configure an MCP client to use the Gemini platform MCP server
 
 AI applications and agents, such as Claude or Antigravity, can instantiate an MCP client that connects to a single MCP server. An AI application can have multiple clients that connect to different MCP servers. If your application isn't listed in the [client-specific guidance](https://docs.cloud.google.com/mcp/configure-mcp-ai-application#client-specific-guidance) , then you can use the following information to connect from most applications.
 
-In your AI application, look for a way to add or connect to a remote MCP server. For the Gemini Enterprise Agent Platform MCP server, enter the following information as required:
+In your AI application, look for a way to add or connect to a remote MCP server. For the Gemini platform MCP server, enter the following information as required:
 
-- **Server name** : Gemini Enterprise Agent Platform MCP server
+- **Server name** : Gemini platform MCP server
 
 - **Server URL** or **Endpoint** : `https://aiplatform.googleapis.com/ `` TOOLSET_ENDPOINT`
 
@@ -93,7 +95,7 @@ In your AI application, look for a way to add or connect to a remote MCP server.
 
 - **Authentication details** : depending on how you want to authenticate, you can enter your Google Cloud credentials, your OAuth Client ID and secret, or an agent identity and credentials. For more information about authentication, see [Authenticate to MCP servers](https://docs.cloud.google.com/mcp/authenticate-mcp) .
 
-- **OAuth scope** : the [OAuth 2.0 scope](https://developers.google.com/identity/protocols/oauth2/scopes) that you want to use when connecting to the Gemini Enterprise Agent Platform MCP server.
+- **OAuth scope** : the [OAuth 2.0 scope](https://developers.google.com/identity/protocols/oauth2/scopes) that you want to use when connecting to the Gemini platform MCP server.
 
 For application-specific guidance about setting up and connecting to MCP server, see [Client-specific guidance](https://docs.cloud.google.com/mcp/configure-mcp-ai-application#client-specific-guidance) .
 
@@ -104,11 +106,11 @@ For more general guidance, see the following resources:
 
 ## Available tools
 
-To view details of available MCP tools and their descriptions for the Gemini Enterprise Agent Platform MCP server, see the [Gemini Enterprise Agent Platform MCP reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/mcp) .
+To view details of available MCP tools and their descriptions for the Gemini platform MCP server, see the [Gemini platform MCP reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/mcp) .
 
 ### List tools
 
-Use the [MCP inspector](https://modelcontextprotocol.io/docs/tools/inspector) to list tools, or send a `tools/list` HTTP request directly to the Gemini Enterprise Agent Platform remote MCP server. The `tools/list` method doesn't require authentication.
+Use the [MCP inspector](https://modelcontextprotocol.io/docs/tools/inspector) to list tools, or send a `tools/list` HTTP request directly to the Gemini platform remote MCP server. The `tools/list` method doesn't require authentication.
 
 ```
 curl -X POST https://aiplatform.googleapis.com/TOOLSET_ENDPOINT \
@@ -137,7 +139,7 @@ curl -X POST https://aiplatform.googleapis.com/TOOLSET_ENDPOINT \
 
 Replace the following:
 
-- ` ``TOOLSET_ENDPOINT`` ` : the remainder of the MCP endpoint after the service name. For example, for Gemini Enterprise Agent Platform, this might be `mcp/toolset-name` .
+- ` ``TOOLSET_ENDPOINT`` ` : the remainder of the MCP endpoint after the service name. For example, for Gemini platform, this might be `mcp/toolset-name` .
 - ` ``MCP_PROTOCOL_VERSION`` ` : the MCP protocol version. For example, `2026-07-28` .
 
 ## Optional security and safety configurations
@@ -154,17 +156,17 @@ When Model Armor is enabled with [logging enabled](https://docs.cloud.google.com
 
 #### MCP request routing to Model Armor
 
-The Gemini Enterprise Agent Platform MCP server has different routing behavior depending on the type of endpoint you use. The routing behavior to Model Armor is as follows:
+The Gemini platform MCP server has different routing behavior depending on the type of endpoint you use. The routing behavior to Model Armor is as follows:
 
-- **Global endpoint** : The Gemini Enterprise Agent Platform MCP server uses [jurisdictional routing](https://docs.cloud.google.com/mcp/model-armor-supported-products#jurisdictional-routing) . When you enable Model Armor, and the MCP server sends a request in a jurisdiction where Model Armor is available, the MCP server sends the request to Model Armor for screening. When the MCP server sends a request in a jurisdiction where Model Armor isn't available, the MCP server doesn't send the request to Model Armor for screening. The MCP server doesn't write any logs or errors when Model Armor screening is skipped.
+- **Global endpoint** : The Gemini platform MCP server uses [jurisdictional routing](https://docs.cloud.google.com/mcp/model-armor-supported-products#jurisdictional-routing) . When you enable Model Armor, and the MCP server sends a request in a jurisdiction where Model Armor is available, the MCP server sends the request to Model Armor for screening. When the MCP server sends a request in a jurisdiction where Model Armor isn't available, the MCP server doesn't send the request to Model Armor for screening. The MCP server doesn't write any logs or errors when Model Armor screening is skipped.
 
-- **Multi-regional endpoints** : The Gemini Enterprise Agent Platform MCP server uses multi-regional endpoints with [data residency-compliant routing](https://docs.cloud.google.com/mcp/model-armor-supported-products#drz-compliant) . When you enable Model Armor, the MCP server sends all requests to Model Armor because the Gemini Enterprise Agent Platform MCP server is only available in jurisdictions where Model Armor is available.
+- **Multi-regional endpoints** : The Gemini platform MCP server uses multi-regional endpoints with [data residency-compliant routing](https://docs.cloud.google.com/mcp/model-armor-supported-products#drz-compliant) . When you enable Model Armor, the MCP server sends all requests to Model Armor because the Gemini platform MCP server is only available in jurisdictions where Model Armor is available.
 
-- **Regional endpoints** : The Gemini Enterprise Agent Platform MCP server uses regional endpoints with [data residency-compliant routing](https://docs.cloud.google.com/mcp/model-armor-supported-products#drz-compliant) . When you enable Model Armor for an MCP server in jurisdictions where Model Armor is available, then the MCP server sends all requests to Model Armor for screening.
+- **Regional endpoints** : The Gemini platform MCP server uses regional endpoints with [data residency-compliant routing](https://docs.cloud.google.com/mcp/model-armor-supported-products#drz-compliant) . When you enable Model Armor for an MCP server in jurisdictions where Model Armor is available, then the MCP server sends all requests to Model Armor for screening.
 
   When you enable Model Armor in jurisdictions where Model Armor isn't available, then the MCP server doesn't send requests to Model Armor for screening. The MCP server doesn't write any logs or errors when Model Armor screening is skipped.
 
-- **Locational endpoints** : The Gemini Enterprise Agent Platform MCP server uses [jurisdictional routing](https://docs.cloud.google.com/mcp/model-armor-supported-products#jurisdictional-routing) . When you enable Model Armor, and the MCP server sends a request in a jurisdiction where Model Armor is available, the MCP server sends the request to Model Armor for screening. When the MCP server sends a request in a jurisdiction where Model Armor isn't available, the MCP server doesn't send the request to Model Armor for screening. The MCP server doesn't write any logs or errors when Model Armor screening is skipped.
+- **Locational endpoints** : The Gemini platform MCP server uses [jurisdictional routing](https://docs.cloud.google.com/mcp/model-armor-supported-products#jurisdictional-routing) . When you enable Model Armor, and the MCP server sends a request in a jurisdiction where Model Armor is available, the MCP server sends the request to Model Armor for screening. When the MCP server sends a request in a jurisdiction where Model Armor isn't available, the MCP server doesn't send the request to Model Armor for screening. The MCP server doesn't write any logs or errors when Model Armor screening is skipped.
 
 For more information about the behavior of other MCP servers, see [Model Armor supported products](https://docs.cloud.google.com/mcp/model-armor-supported-products) .
 
@@ -258,5 +260,5 @@ For more information, see [Control MCP use with Identity and Access Management](
 
 ## What's next
 
-- Read the [Gemini Enterprise Agent Platform MCP reference documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/mcp) .
+- Read the [Gemini platform MCP reference documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/mcp) .
 - Learn more about [Google Cloud MCP servers](https://docs.cloud.google.com/mcp/overview) .

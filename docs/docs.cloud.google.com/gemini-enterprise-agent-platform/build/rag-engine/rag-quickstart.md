@@ -2,13 +2,13 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-quickstart
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-quickstart
 title: RAG quickstart
-description: Run Retrieval Augmented Generation (RAG) tasks on Gemini Enterprise Agent Platform. Configure Identity and Access Management, install Vertex AI SDK, and run RAG Engine on Gemini Enterprise Agent Platform code.
+description: Run Retrieval Augmented Generation (RAG) tasks on Gemini platform. Configure Identity and Access Management, install Vertex AI SDK, and run RAG Engine on Gemini Enterprise Agent Platform code.
 data_source: docs.cloud.google.com
 ---
 
 > The [VPC-SC security controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls) and CMEK are supported by RAG Engine on Gemini Enterprise Agent Platform. Data residency and AXT security controls aren't supported.
 
-> To see an example of using RAG Engine on Gemini Enterprise Agent Platform, run the "Intro to RAG Engine in Gemini Enterprise Agent Platform" notebook in one of the following environments:
+> To see an example of using RAG Engine on Gemini Enterprise Agent Platform, run the "Intro to RAG Engine in Gemini platform" notebook in one of the following environments:
 >
 > [Open in Colab](https://colab.research.google.com/github/GoogleCloudPlatform/generative-ai/blob/main/gemini/rag-engine/intro_rag_engine.ipynb) \| [Open in Colab Enterprise](https://console.cloud.google.com/agent-platform/colab/import/https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fgemini%2Frag-engine%2Fintro_rag_engine.ipynb) \| [Open in Agent Platform Workbench](https://console.cloud.google.com/agent-platform/workbench/deploy-notebook?download_url=https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fgemini%2Frag-engine%2Fintro_rag_engine.ipynb) \| [View on GitHub](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/rag-engine/intro_rag_engine.ipynb)
 

@@ -173,71 +173,108 @@ To route Gemini Enterprise traffic through Agent Gateway, perform the following 
 
 Platform teams often host a central Agent Gateway and Agent Registry in a governance project while application teams run Gemini Enterprise apps in separate consumer projects.
 
-Use this procedure to bind a Gemini Enterprise app in one project ( `GE_PROJECT_ID` ) to an Agent Gateway in another project ( `AGENT_GATEWAY_PROJECT_ID` ). Before you begin, deploy the Agent Gateway in the region matching your app's location ( `us-central1` for `global` or `us` apps; `europe-west1` for `eu` apps), as described in [Plan your location and Agent Registry mappings](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-ge-deploy#plan-ge-agw) and [Set up Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway) .
+Use this procedure to bind a Gemini Enterprise app in a consumer project ( `GE_PROJECT_ID` ) to an Agent Gateway in a central governance project ( `GOVERNANCE_PROJECT_ID` ). Before you begin, deploy the Agent Gateway in the region matching your app's location ( `us-central1` for `global` or `us` apps; `europe-west1` for `eu` apps), as described in [Plan your location and Agent Registry mappings](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-ge-deploy#plan-ge-agw) and [Set up Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway) .
 
 ### Configure cross-project binding
 
-1.  **Grant cross-project Identity and Access Management (IAM) roles on the gateway project**
+1.  **Grant cross-project Identity and Access Management (IAM) roles on the governance project**
 
-    Grant the Gemini Enterprise project's Discovery Engine service agent permissions to read and bind to the gateway and its Agent Registry ( `roles/networkservices.viewer` , `roles/agentregistry.viewer` , and `networkservices.agentGateways.use` , which is included in `roles/compute.networkUser` or a custom role):
+    Grant the Gemini Enterprise consumer project's Discovery Engine service agent permissions to read and bind to the gateway and its Agent Registry in the governance project.
+
+    The service agent requires `roles/networkservices.viewer` , `roles/agentregistry.viewer` , and the `networkservices.agentGateways.use` permission. Create a custom IAM role for the `networkservices.agentGateways.use` permission on the governance project:
 
     ```
-    gcloud projects add-iam-policy-binding "AGENT_GATEWAY_PROJECT_ID" \
+    gcloud iam roles create ROLE_ID \
+     --project="GOVERNANCE_PROJECT_ID" \
+     --title="Agent Gateway User" \
+     --description="Allows binding an engine to an Agent Gateway" \
+     --permissions="networkservices.agentGateways.use" \
+     --stage="GA"
+    ```
+
+    Grant the viewer roles and your custom role to the Discovery Engine service agent:
+
+    ```
+    gcloud projects add-iam-policy-binding "GOVERNANCE_PROJECT_ID" \
      --member="serviceAccount:service-GE_PROJECT_NUMBER@gcp-sa-discoveryengine.iam.gserviceaccount.com" \
      --role="roles/networkservices.viewer"
 
-    gcloud projects add-iam-policy-binding "AGENT_GATEWAY_PROJECT_ID" \
+    gcloud projects add-iam-policy-binding "GOVERNANCE_PROJECT_ID" \
      --member="serviceAccount:service-GE_PROJECT_NUMBER@gcp-sa-discoveryengine.iam.gserviceaccount.com" \
-     --role="roles/compute.networkUser"
+     --role="projects/GOVERNANCE_PROJECT_ID/roles/ROLE_ID"
 
-    gcloud projects add-iam-policy-binding "AGENT_GATEWAY_PROJECT_ID" \
+    gcloud projects add-iam-policy-binding "GOVERNANCE_PROJECT_ID" \
      --member="serviceAccount:service-GE_PROJECT_NUMBER@gcp-sa-discoveryengine.iam.gserviceaccount.com" \
      --role="roles/agentregistry.viewer"
     ```
 
-    Grant the Gemini Enterprise workload identity principal set access to the gateway project's Agent Registry (and, if your gateway uses Model Armor or Sensitive Data Protection, grant `roles/modelarmor.user` and `roles/dlp.user` ):
+    > **Note:** If your organization does not use custom roles, you can grant `roles/compute.networkUser` , which includes the `networkservices.agentGateways.use` permission.
+
+    Grant the Gemini Enterprise workload identity principal set access to the governance project's Agent Registry (and, if your gateway uses Model Armor or Sensitive Data Protection, grant `roles/modelarmor.user` and `roles/dlp.user` ):
 
     ```
-    gcloud projects add-iam-policy-binding "AGENT_GATEWAY_PROJECT_ID" \
+    gcloud projects add-iam-policy-binding "GOVERNANCE_PROJECT_ID" \
      --member="principalSet://agents.global.org-ORGANIZATION_ID.system.id.goog/attribute.platformContainer/discoveryengine/projects/GE_PROJECT_NUMBER" \
      --role="roles/agentregistry.viewer"
 
     # Optional: required only if your gateway uses Model Armor or Sensitive Data Protection
-    gcloud projects add-iam-policy-binding "AGENT_GATEWAY_PROJECT_ID" \
+    gcloud projects add-iam-policy-binding "GOVERNANCE_PROJECT_ID" \
      --member="principalSet://agents.global.org-ORGANIZATION_ID.system.id.goog/attribute.platformContainer/discoveryengine/projects/GE_PROJECT_NUMBER" \
      --role="roles/modelarmor.user"
 
-    gcloud projects add-iam-policy-binding "AGENT_GATEWAY_PROJECT_ID" \
+    gcloud projects add-iam-policy-binding "GOVERNANCE_PROJECT_ID" \
      --member="principalSet://agents.global.org-ORGANIZATION_ID.system.id.goog/attribute.platformContainer/discoveryengine/projects/GE_PROJECT_NUMBER" \
      --role="roles/dlp.user"
     ```
 
     Replace the following:
 
-    - `AGENT_GATEWAY_PROJECT_ID` : the project ID hosting the Agent Gateway.
-    - `GE_PROJECT_NUMBER` : the project number hosting your Gemini Enterprise app.
+    - `ROLE_ID` : an ID for the custom role, such as `agentGatewayUser` .
+    - `GOVERNANCE_PROJECT_ID` : the project ID of the central governance project hosting the Agent Gateway.
+    - `GE_PROJECT_NUMBER` : the project number of the consumer project hosting your Gemini Enterprise app.
     - `ORGANIZATION_ID` : your organization ID.
 
     If your gateway delegates authorization to an Identity-Aware Proxy (IAP) authorization extension, also authorize this principal set with `iap.googleapis.com/resources.egressViaIAP` in an IAM Unified Access Policy (UAP) (or grant `roles/iap.egressor` for legacy V1 policies). See [Create IAM agent policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-iam-policies-uap) and [Delegate authorization using Service Extensions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/delegate-authorization) .
 
+    If Model Armor is configured directly on your central Agent Gateway, the gateway's tenant service account ( `agentGatewayCard.serviceExtensionsServiceAccount` ) also requires Model Armor roles and, if applicable, an exemption from the Domain Restricted Sharing (DRS) organization policy. For details, see [Delegate authorization to Model Armor](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/delegate-authorization#configure-authz-ma) .
+
     Wait about 60 seconds for IAM changes to propagate before continuing.
 
-2.  **Bind the Gemini Enterprise app to the cross-project gateway**
+2.  **Look up the Gemini Enterprise app engine ID**
+
+    To bind your app to the gateway, you need its engine ID ( `GE_ENGINE_ID` ). List the engines in your consumer project:
+
+    ```
+    curl -sS -X GET \
+     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+     -H "X-Goog-User-Project: GE_PROJECT_ID" \
+     "https://ENDPOINT_LOCATION-discoveryengine.googleapis.com/v1/projects/GE_PROJECT_ID/locations/GE_APP_LOCATION/collections/default_collection/engines"
+    ```
+
+    Replace the following:
+
+    - `GE_PROJECT_ID` : the project ID of the consumer project hosting your Gemini Enterprise app.
+    - `ENDPOINT_LOCATION` : the multi-region prefix for the API endpoint matching your app's location ( `GE_APP_LOCATION` ). Specify `global` , `us` , or `eu` . For example, `us` apps use `us-discoveryengine.googleapis.com` , and `eu` apps use `eu-discoveryengine.googleapis.com` . For `global` apps, `discoveryengine.googleapis.com` without a prefix is also supported.
+    - `GE_APP_LOCATION` : the location of your Gemini Enterprise app ( `global` , `us` , or `eu` ).
+
+    In the JSON response, locate your app in the `engines` list and note the engine ID (the last segment of the `name` field, after `engines/` ).
+
+3.  **Bind the Gemini Enterprise app to the cross-project gateway**
 
     When binding a Gemini Enterprise app to a gateway in another project, `UpdateEngine` rejects gateways that already list registries from another project. Temporarily clear `registries` on the gateway, bind the app, and then restore `registries` :
 
     > **Caution:** Temporarily clearing `registries` pauses registry-based governance for other workloads sharing this gateway until you restore `registries` in the final command below. If you manage this gateway with Terraform or another automation tool, pause automated reconciliation during this window.
 
     ```
-    # 1. Clear registries on the central gateway (skip if the gateway has no registries yet)
+    # 1. Clear registries on the central gateway in the governance project (skip if the gateway has no registries yet)
     curl -sS -X PATCH \
      -H "Authorization: Bearer $(gcloud auth print-access-token)" \
      -H "Content-Type: application/json" \
-     -H "X-Goog-User-Project: AGENT_GATEWAY_PROJECT_ID" \
+     -H "X-Goog-User-Project: GOVERNANCE_PROJECT_ID" \
      -d '{"registries": []}' \
-     "https://networkservices.googleapis.com/v1/projects/AGENT_GATEWAY_PROJECT_ID/locations/AGENT_GATEWAY_REGION/agentGateways/AGENT_GATEWAY_NAME?updateMask=registries"
+     "https://networkservices.googleapis.com/v1/projects/GOVERNANCE_PROJECT_ID/locations/AGENT_GATEWAY_REGION/agentGateways/AGENT_GATEWAY_NAME?updateMask=registries"
 
-    # 2. Bind the Gemini Enterprise app cross-project to the gateway
+    # 2. Bind the Gemini Enterprise app in the consumer project to the gateway
     curl -sS -X PATCH \
      -H "Authorization: Bearer $(gcloud auth print-access-token)" \
      -H "Content-Type: application/json" \
@@ -245,37 +282,43 @@ Use this procedure to bind a Gemini Enterprise app in one project ( `GE_PROJECT_
      -d '{
        "agentGatewaySetting": {
          "defaultEgressAgentGateway": {
-           "name": "projects/AGENT_GATEWAY_PROJECT_NUMBER/locations/AGENT_GATEWAY_REGION/agentGateways/AGENT_GATEWAY_NAME"
+           "name": "projects/GOVERNANCE_PROJECT_NUMBER/locations/AGENT_GATEWAY_REGION/agentGateways/AGENT_GATEWAY_NAME"
          }
        }
      }' \
-     "https://ENDPOINT_LOCATION-discoveryengine.googleapis.com/v1/projects/GE_PROJECT_NUMBER/locations/GE_APP_LOCATION/collections/default_collection/engines/GE_APP_ID?updateMask=agentGatewaySetting.defaultEgressAgentGateway.name"
+     "https://ENDPOINT_LOCATION-discoveryengine.googleapis.com/v1/projects/GE_PROJECT_NUMBER/locations/GE_APP_LOCATION/collections/default_collection/engines/GE_ENGINE_ID?updateMask=agentGatewaySetting.defaultEgressAgentGateway.name"
 
-    # 3. Restore registries on the central gateway
+    # 3. Restore registries on the central gateway in the governance project
     curl -sS -X PATCH \
      -H "Authorization: Bearer $(gcloud auth print-access-token)" \
      -H "Content-Type: application/json" \
-     -H "X-Goog-User-Project: AGENT_GATEWAY_PROJECT_ID" \
+     -H "X-Goog-User-Project: GOVERNANCE_PROJECT_ID" \
      -d '{
        "registries": [
-         "//agentregistry.googleapis.com/projects/AGENT_GATEWAY_PROJECT_NUMBER/locations/AGENT_GATEWAY_REGION"
+         "//agentregistry.googleapis.com/projects/GOVERNANCE_PROJECT_NUMBER/locations/REGISTRY_LOCATION"
        ]
      }' \
-     "https://networkservices.googleapis.com/v1/projects/AGENT_GATEWAY_PROJECT_ID/locations/AGENT_GATEWAY_REGION/agentGateways/AGENT_GATEWAY_NAME?updateMask=registries"
+     "https://networkservices.googleapis.com/v1/projects/GOVERNANCE_PROJECT_ID/locations/AGENT_GATEWAY_REGION/agentGateways/AGENT_GATEWAY_NAME?updateMask=registries"
     ```
 
     Replace the following:
 
-    - `AGENT_GATEWAY_PROJECT_NUMBER` : the gateway project number.
-    - `AGENT_GATEWAY_REGION` : the region for both the gateway and its single regional Agent Registry instance ( `us-central1` for `global` or `us` apps; `europe-west1` for `eu` apps, as listed in [Plan your location and Agent Registry mappings](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-ge-deploy#plan-ge-agw) ). Keep only one registry configured on the gateway. If an `eu` app imports `REGISTRY_MCP` connectors, use `locations/global` instead of `locations/europe-west1` as that single registry, because `global` is accepted by both Agent Gateway and Discovery Engine connector validation.
+    - `GOVERNANCE_PROJECT_ID` and `GOVERNANCE_PROJECT_NUMBER` : the project ID and project number of the central governance project hosting the Agent Gateway.
+    - `REGISTRY_LOCATION` : the location matching the gateway's single registry ( `us-central1` for `global` and `us` apps; `global` for `eu` apps to satisfy both Agent Gateway and Discovery Engine connector validation). Keep only one registry configured on the gateway.
+    - `AGENT_GATEWAY_REGION` : the region of the Agent Gateway ( `us-central1` for `global` or `us` apps; `europe-west1` for `eu` apps, as listed in [Plan your location and Agent Registry mappings](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-ge-deploy#plan-ge-agw) ).
     - `AGENT_GATEWAY_NAME` : the gateway name.
-    - `GE_PROJECT_ID` , `ENDPOINT_LOCATION` , `GE_APP_LOCATION` , and `GE_APP_ID` : your Gemini Enterprise project ID, API endpoint prefix ( `global` , `us` , or `eu` ), app location, and app ID.
+    - `GE_PROJECT_ID` and `GE_PROJECT_NUMBER` : the project ID and project number of the consumer project hosting your Gemini Enterprise app.
+    - `ENDPOINT_LOCATION` : the multi-region prefix for the API endpoint that matches `GE_APP_LOCATION` ( `global` , `us` , or `eu` ).
+    - `GE_APP_LOCATION` : the location of your Gemini Enterprise app ( `global` , `us` , or `eu` ).
+    - `GE_ENGINE_ID` : the engine ID of your Gemini Enterprise app, discovered in the previous step.
 
     > **Warning:** If you unlink and re-link the gateway later while `registries` is populated on the gateway, `UpdateEngine` fails with HTTP `400 FAILED_PRECONDITION` . Clear `registries` on the gateway first, re-link the app, and then restore `registries` .
 
-3.  **Opt custom connectors into cross-project gateway egress**
+4.  **Optional: Opt custom MCP data connectors into cross-project gateway egress**
 
-    When creating a custom MCP data connector with `:setUpDataConnector` for a resource in the gateway project's Agent Registry, set `use_agent_gateway_egress` to `true` in `actionConfig.actionParams` :
+    This step is required only if your Gemini Enterprise app uses custom Model Context Protocol (MCP) data connectors ( `DataConnector` ). Cross-project binding for Agent-to-Agent (A2A) agents does not require this step.
+
+    When creating a custom MCP data connector with `:setUpDataConnector` for a resource in the governance project's Agent Registry, set `use_agent_gateway_egress` to `true` in `actionConfig.actionParams` :
 
     ```
     "actionConfig": {
@@ -285,49 +328,59 @@ Use this procedure to bind a Gemini Enterprise app in one project ( `GE_PROJECT_
        "auth_type": "NO_AUTH",
        "instance_uri": "MCP_SERVER_URL",
        "mcp_server_source": "REGISTRY_MCP",
-       "registry_mcp_server_name": "projects/AGENT_GATEWAY_PROJECT_ID/locations/REGISTRY_LOCATION/mcpServers/MCP_SERVER_ID",
+       "registry_mcp_server_name": "projects/GOVERNANCE_PROJECT_ID/locations/REGISTRY_LOCATION/mcpServers/MCP_SERVER_ID",
        "use_agent_gateway_egress": true,
-       "agent_gateway_engine": "projects/GE_PROJECT_ID/locations/GE_APP_LOCATION/collections/default_collection/engines/GE_APP_ID"
+       "agent_gateway_engine": "projects/GE_PROJECT_ID/locations/GE_APP_LOCATION/collections/default_collection/engines/GE_ENGINE_ID"
      }
     }
     ```
 
-    Replace `MCP_SERVER_URL` , `REGISTRY_LOCATION` (matching the gateway's single registry: `us-central1` for `global` and `us` apps; `global` for `eu` apps to satisfy both Agent Gateway and Discovery Engine connector validation), and `MCP_SERVER_ID` with the values for the target resource in the gateway project's Agent Registry. Setting `agent_gateway_engine` during `:setUpDataConnector` automatically links the created data store to that Gemini Enterprise app. To enable gateway egress on an already-linked connector, call `PATCH .../dataConnector?updateMask=actionConfig.actionParams` with `use_agent_gateway_egress` set to `true` ; updates preserve the existing `mcp_server_source` and `registry_mcp_server_name` and don't re-link the connector to a different app. For full import instructions, see [Import MCP servers from Agent Registry](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/import-govern-mcp-server-agent-registry) and [Import A2A agents from Agent Registry](https://docs.cloud.google.com/gemini/enterprise/docs/import-govern-agent-registry) .
+    Replace the following:
+
+    - `GOVERNANCE_PROJECT_ID` : the project ID of the central governance project hosting the Agent Gateway and Agent Registry.
+    - `MCP_SERVER_URL` : the URL of the target MCP server.
+    - `REGISTRY_LOCATION` : the location matching the gateway's single registry ( `us-central1` for `global` and `us` apps; `global` for `eu` apps to satisfy both Agent Gateway and Discovery Engine connector validation).
+    - `MCP_SERVER_ID` : the ID of the MCP server resource in the governance project's Agent Registry.
+    - `GE_PROJECT_ID` : the project ID of the consumer project hosting your Gemini Enterprise app.
+    - `GE_APP_LOCATION` : the location of your Gemini Enterprise app ( `global` , `us` , or `eu` ).
+    - `GE_ENGINE_ID` : the engine ID of your Gemini Enterprise app.
+
+    Setting `agent_gateway_engine` during `:setUpDataConnector` automatically links the created data store to that Gemini Enterprise app. To enable gateway egress on an already-linked connector, call `PATCH .../dataConnector?updateMask=actionConfig.actionParams` with `use_agent_gateway_egress` set to `true` ; updates preserve the existing `mcp_server_source` and `registry_mcp_server_name` and do not re-link the connector to a different app. For full import instructions, see [Import MCP servers from Agent Registry](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/import-govern-mcp-server-agent-registry) and [Import A2A agents from Agent Registry](https://docs.cloud.google.com/gemini/enterprise/docs/import-govern-agent-registry) .
 
 ### Validate cross-project binding and traffic
 
 1.  **Verify the cross-project app binding**
 
-    Inspect the Gemini Enterprise app and confirm that `agentGatewaySetting.defaultEgressAgentGateway.name` references the gateway in the gateway project:
+    Inspect the Gemini Enterprise app and confirm that `agentGatewaySetting.defaultEgressAgentGateway.name` references the gateway in the governance project:
 
     ```
     curl -sS -X GET \
      -H "Authorization: Bearer $(gcloud auth print-access-token)" \
      -H "X-Goog-User-Project: GE_PROJECT_ID" \
-     "https://ENDPOINT_LOCATION-discoveryengine.googleapis.com/v1/projects/GE_PROJECT_NUMBER/locations/GE_APP_LOCATION/collections/default_collection/engines/GE_APP_ID" \
+     "https://ENDPOINT_LOCATION-discoveryengine.googleapis.com/v1/projects/GE_PROJECT_NUMBER/locations/GE_APP_LOCATION/collections/default_collection/engines/GE_ENGINE_ID" \
      | jq '{name: .name, displayName: .displayName, agentGatewaySetting: .agentGatewaySetting}'
     ```
 
 2.  **Verify restored gateway registries**
 
-    Confirm that `registries` is populated on the central gateway:
+    Confirm that `registries` is populated on the central gateway in the governance project:
 
     ```
     curl -sS -X GET \
      -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-     -H "X-Goog-User-Project: AGENT_GATEWAY_PROJECT_ID" \
-     "https://networkservices.googleapis.com/v1/projects/AGENT_GATEWAY_PROJECT_ID/locations/AGENT_GATEWAY_REGION/agentGateways/AGENT_GATEWAY_NAME" \
+     -H "X-Goog-User-Project: GOVERNANCE_PROJECT_ID" \
+     "https://networkservices.googleapis.com/v1/projects/GOVERNANCE_PROJECT_ID/locations/AGENT_GATEWAY_REGION/agentGateways/AGENT_GATEWAY_NAME" \
      | jq '{name: .name, registries: .registries}'
     ```
 
 3.  **Verify cross-project egress traffic**
 
-    Open the Gemini Enterprise web application, send a query that invokes an imported tool or agent, and check Agent Gateway request logs in the gateway project:
+    Open the Gemini Enterprise web application, send a query that invokes an imported tool or agent, and check Agent Gateway request logs in the governance project:
 
     ```
     gcloud logging read \
      'logName:"networkservices.googleapis.com%2Fgateway_requests"' \
-     --project="AGENT_GATEWAY_PROJECT_ID" \
+     --project="GOVERNANCE_PROJECT_ID" \
      --freshness="30m" \
      --limit=10 \
      --format="table(timestamp,httpRequest.status,jsonPayload.agentGatewayInfo.mcpInfo.method,jsonPayload.authzPolicyInfo.result)"
@@ -337,11 +390,11 @@ Use this procedure to bind a Gemini Enterprise app in one project ( `GE_PROJECT_
 
 ### Troubleshoot cross-project binding
 
-| Symptom                                                       | Cause                                                                                                                                                                   | Resolution                                                                                                                                                                                    |
-|---------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `UpdateEngine` fails with HTTP `400 FAILED_PRECONDITION` .    | The gateway already lists a cross-project registry at link time.                                                                                                        | Clear `registries` on the gateway, call `UpdateEngine` to bind the app, and then restore `registries` .                                                                                       |
-| Gateway binding or registry discovery fails with HTTP `403` . | The Discovery Engine service agent lacks `roles/networkservices.viewer` , `roles/agentregistry.viewer` , or `networkservices.agentGateways.use` on the gateway project. | Grant the roles in Step 1 to `service- `` GE_PROJECT_NUMBER `` @gcp-sa-discoveryengine.iam.gserviceaccount.com` on the gateway project and wait 60 seconds.                                   |
-| Gateway logs show HTTP `403` at query time.                   | The gateway's authorization policy or IAP UAP doesn't authorize the cross-project Gemini Enterprise workload identity principal set.                                    | Authorize `principalSet://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/attribute.platformContainer/discoveryengine/projects/ `` GE_PROJECT_NUMBER` in your gateway policy or UAP. |
+| Symptom                                                       | Cause                                                                                                                                                                                           | Resolution                                                                                                                                                                                    |
+|---------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `UpdateEngine` fails with HTTP `400 FAILED_PRECONDITION` .    | The gateway already lists a cross-project registry at link time.                                                                                                                                | Clear `registries` on the gateway, call `UpdateEngine` to bind the app, and then restore `registries` .                                                                                       |
+| Gateway binding or registry discovery fails with HTTP `403` . | The Discovery Engine service agent lacks `roles/networkservices.viewer` , `roles/agentregistry.viewer` , or the custom role with `networkservices.agentGateways.use` on the governance project. | Grant the roles in Step 1 to `service- `` GE_PROJECT_NUMBER `` @gcp-sa-discoveryengine.iam.gserviceaccount.com` on the governance project and wait 60 seconds.                                |
+| Gateway logs show HTTP `403` at query time.                   | The gateway's authorization policy or IAP UAP doesn't authorize the cross-project Gemini Enterprise workload identity principal set.                                                            | Authorize `principalSet://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/attribute.platformContainer/discoveryengine/projects/ `` GE_PROJECT_NUMBER` in your gateway policy or UAP. |
 
 **Table:** Common cross-project Gemini Enterprise binding issues
 

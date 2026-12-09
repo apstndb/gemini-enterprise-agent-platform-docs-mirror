@@ -36,6 +36,25 @@ memory_bank = client.memory_banks.create()
 sessions = client.runtimes.create()
 ```
 
+### Required roles
+
+To get the permissions that you need to use Memory Bank and Sessions, ask your administrator to grant you the following IAM roles on your project:
+
+- Create or update a Memory Bank or Agent Runtime instance: [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` )
+- Read, write, or generate memories: [Agent Platform Memory Bank User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryUser) ( `roles/aiplatform.memoryUser` )
+- Create and manage sessions and session events: [Agent Platform Sessions User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionUser) ( `roles/aiplatform.sessionUser` )
+
+For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+
+You might also be able to get the required permissions through [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
+
+The Agent Platform User role ( `roles/aiplatform.user` ) doesn't include permissions to access memories, memory revisions, sessions, or session events. If you need narrower access than the `roles/aiplatform.memoryUser` and `roles/aiplatform.sessionUser` roles provide, grant one or more of the following roles instead:
+
+- [Agent Platform Memory Bank Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryEditor) ( `roles/aiplatform.memoryEditor` )
+- [Agent Platform Memory Bank Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryViewer) ( `roles/aiplatform.memoryViewer` )
+- [Agent Platform Sessions Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionEditor) ( `roles/aiplatform.sessionEditor` )
+- [Agent Platform Sessions Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionViewer) ( `roles/aiplatform.sessionViewer` )
+
 ## Generate memories with Gemini platform Sessions
 
 After setting up Gemini platform Sessions, you can create sessions and append events to them. Then, you can use Memory Bank to generate memories from the user's conversation with the agent so that the memories are available for future user interactions. For more information, see [Generate memories](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories) and [Fetch memories](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/fetch-memories) .

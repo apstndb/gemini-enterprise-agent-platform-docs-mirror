@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-support
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-support
 title: Getting help for agents
-description: Learn how to get support for agents deployed on Gemini Enterprise Agent Platform.
+description: Learn how to get support for agents deployed on Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
-Learn how to get help for agents in Agent Platform, including Google support packages, community discussions, bug reporting, and direct team support.
+Learn how to get help for agents in Gemini platform, including Google support packages, community discussions, bug reporting, and direct team support.
 
 ## Get a Google support package
 
@@ -22,11 +22,11 @@ For community-based support, discussions, and to connect with other users and Go
 
 ## File bugs or feature requests
 
-[Send feedback](https://issuetracker.google.com/issues/new?component=1130925&template=0) about our products to the Agent Platform team.
+[Send feedback](https://issuetracker.google.com/issues/new?component=1130925&template=0) about our products to the Gemini platform team.
 
-## Get support from the Gemini Enterprise Agent Platform team
+## Get support from the Gemini platform team
 
-To get support from the Gemini Enterprise Agent Platform team, you can do the following:
+To get support from the Gemini platform team, you can do the following:
 
 - Find the list of all open issues from the [Agent Platform SDK GitHub issues page](https://github.com/googleapis/python-aiplatform/issues) , and search for "reasoning engine" or "langchain". See [GitHub documentation for filtering and searching issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests) for more information.
 

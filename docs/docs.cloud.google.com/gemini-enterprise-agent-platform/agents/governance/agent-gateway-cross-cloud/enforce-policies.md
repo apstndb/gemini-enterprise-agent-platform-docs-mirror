@@ -153,6 +153,8 @@ To screen agent traffic to large language models (LLMs) with Model Armor, do the
         --timeout=300s
     ```
 
+After the binding is reconciled, you can review Model Armor screening outcomes and blocked requests in the [gateway access logs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/observability#access-logs) .
+
 ### Configure IAP
 
 IAP acts as a centralized policy decision point that authorizes agent requests to tools based on IAM access policies. Before you begin, make sure that the destination MCP server is registered in [Agent Registry](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry) .
@@ -267,7 +269,7 @@ To authorize agent access to an MCP server with IAP, do the following:
         iamEnforcementMode: "DRY_RUN"
     ```
 
-    After you verify the logged decisions, remove `iamEnforcementMode` or set it to `ENFORCE` , and then reapply the manifest to enforce your policies.
+    After you verify the logged decisions in the [gateway access logs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/observability#access-logs) , remove `iamEnforcementMode` or set it to `ENFORCE` , and then reapply the manifest to enforce your policies.
 
 4.  Apply the manifest:
 

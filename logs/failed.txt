@@ -1,3 +1,2 @@
 200 https://cloud.google.com/gemini-enterprise/agents
 200 https://cloud.google.com/gemini-enterprise/faq
-200 https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/tool-retrieval

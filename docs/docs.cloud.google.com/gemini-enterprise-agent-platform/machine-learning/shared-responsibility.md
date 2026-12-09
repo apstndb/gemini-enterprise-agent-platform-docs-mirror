@@ -1,14 +1,14 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/shared-responsibility
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/shared-responsibility
-title: Gemini Enterprise Agent Platform shared responsibility
-description: Learn about what's involved in Google's security and compliance responsibilities when providing Gemini Enterprise Agent Platform services.
+title: Gemini platform shared responsibility
+description: Learn about what's involved in Google's security and compliance responsibilities when providing Gemini platform services.
 data_source: docs.cloud.google.com
 ---
 
-Security is a shared responsibility. Gemini Enterprise Agent Platform secures the scalable infrastructure that you use to build, train, and deploy your own models and provides you tools and security controls to protect your data, code, and models.
+Security is a shared responsibility. Gemini platform secures the scalable infrastructure that you use to build, train, and deploy your own models and provides you tools and security controls to protect your data, code, and models.
 
-Google's security and compliance responsibilities in providing Gemini Enterprise Agent Platform include the following:
+Google's security and compliance responsibilities in providing Gemini platform include the following:
 
 - **Protect the infrastructure** : Google is responsible for providing secure infrastructure for its services, including physical security of data centers, network security, and application security. This includes compliance with applicable industry standards and regulations.
 
@@ -20,15 +20,15 @@ Google's security and compliance responsibilities in providing Gemini Enterprise
 
 The customer's security responsibilities include the following:
 
-- **Use the latest versions of Gemini Enterprise Agent Platform Containers and VM Images** : Gemini Enterprise Agent Platform provides prebuilt containers and VM images to simplify the use of its services. Google is responsible for creating new versions of these images as vulnerabilities are identified. You are responsible for ensuring that you properly configured your services to use the latest version, or to manually upgrade to the latest version.
+- **Use the latest versions of Gemini platform Containers and VM Images** : Gemini platform provides prebuilt containers and VM images to simplify the use of its services. Google is responsible for creating new versions of these images as vulnerabilities are identified. You are responsible for ensuring that you properly configured your services to use the latest version, or to manually upgrade to the latest version.
 
-  - Learn more about the [Gemini Enterprise Agent Platform framework support policy](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/framework-support-policy) .
+  - Learn more about the [Gemini platform framework support policy](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/framework-support-policy) .
 
 - **Manage access controls** : You are responsible for managing access controls to your own data and services. This includes managing user access, authentication, and authorization controls, and securing your own applications and data.
 
-  - Learn more about [Gemini Enterprise Agent Platform access control with IAM](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control) .
+  - Learn more about [Gemini platform access control with IAM](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control) .
 
-- **Secure applications** : You are responsible for securing your own applications running on Gemini Enterprise Agent Platform, including implementing secure coding practices and regularly testing for vulnerabilities.
+- **Secure applications** : You are responsible for securing your own applications running on Gemini platform, including implementing secure coding practices and regularly testing for vulnerabilities.
 
   - Learn more about [Customer-managed encryption keys](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) .
 
@@ -38,7 +38,7 @@ The customer's security responsibilities include the following:
 
   - Learn more about [Cloud Monitoring](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/monitoring-metrics) and [Audit logging](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/audit-logging) .
 
-- **Comply with applicable laws and regulations for your use cases** : You're the expert in the security and regulatory requirements for your business and how they apply to your use of Gemini Enterprise Agent Platform.
+- **Comply with applicable laws and regulations for your use cases** : You're the expert in the security and regulatory requirements for your business and how they apply to your use of Gemini platform.
 
 ## What's next
 

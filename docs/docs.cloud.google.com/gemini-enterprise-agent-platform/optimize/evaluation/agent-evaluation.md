@@ -73,9 +73,9 @@ To install, run the following command:
 npx skills add https://github.com/google/agents-cli --skill google-agents-cli-eval
 ```
 
-### Agent Platform Gen AI evaluation service flywheel skill
+### Gemini platform Gen AI evaluation service flywheel skill
 
-An SDK-driven playbook to evaluate and improve models and agents through the Gemini Enterprise Agent Platform Gen AI evaluation service, using the Agent Platform GenAI Evaluation SDK ( `client.evals.evaluate()` ). This skill covers:
+An SDK-driven playbook to evaluate and improve models and agents through the Gemini platform Gen AI evaluation service, using the Gemini platform GenAI Evaluation SDK ( `client.evals.evaluate()` ). This skill covers:
 
 - Building eval datasets from session traces, DataFrames, or synthetic generation
 - Selecting, configuring, and writing custom metrics with LLM-as-judge scoring

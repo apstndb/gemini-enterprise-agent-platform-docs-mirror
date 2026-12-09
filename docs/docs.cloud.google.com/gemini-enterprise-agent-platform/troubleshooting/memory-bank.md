@@ -1,12 +1,12 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/memory-bank
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/troubleshooting/memory-bank
-title: Troubleshooting Agent Platform Memory Bank
-description: Learn how to resolve common issues when using Agent Platform Memory Bank, such as empty responses when generating memories or handling long-running operations.
+title: Troubleshooting Gemini platform Memory Bank
+description: Learn how to resolve common issues when using Gemini platform Memory Bank, such as empty responses when generating memories or handling long-running operations.
 data_source: docs.cloud.google.com
 ---
 
-This document describes how to resolve common issues when using Agent Platform Memory Bank on Agent Platform. It provides troubleshooting steps for cases where no memories are generated and explains how to verify operation completion.
+This document describes how to resolve common issues when using Gemini platform Memory Bank on Gemini platform. It provides troubleshooting steps for cases where no memories are generated and explains how to verify operation completion.
 
 ## No memories were generated
 

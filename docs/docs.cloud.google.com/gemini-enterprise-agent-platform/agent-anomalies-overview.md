@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/agent-anomalies-overview
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-anomalies-overview
 title: Agent Anomaly Detection overview
-description: Gemini Enterprise Agent Platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
+description: Gemini platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
 data_source: docs.cloud.google.com
 ---
 
@@ -16,7 +16,7 @@ data_source: docs.cloud.google.com
 
 > **Caution:** This product is available to approved users that are signed in to their browser with an allowlisted email address. To request access to use this product, read this page to understand the prerequisites and complete the form at the bottom of this page.
 
-Agent Anomaly Detection provides a dynamic, reasoning-based oversight and audit layer designed specifically for autonomous enterprise AI agents. Unlike conventional application security tools that only scan static code for vulnerabilities or inspect network traffic at the perimeter, Agent Anomaly Detection evaluates the live reasoning traces, tool interactions, and execution flows of agents using built-in detectors to detect suspicious intent, policy violations, and behavioral anomalies.
+Agent Anomaly Detection provides a dynamic, reasoning-based oversight and audit layer designed specifically for autonomous enterprise AI agents. Unlike conventional application security tools that only scan static code for vulnerabilities or inspect network traffic at the perimeter, Agent Anomaly Detection evaluates the live reasoning traces, tool interactions, and execution flows of agents using built-in and custom detectors to detect suspicious intent, policy violations, and behavioral anomalies.
 
 The core of Agent Anomaly Detection is a multi-layered anomaly analysis framework that analyzes agent session activity asynchronously. By ingesting OpenTelemetry logs and execution traces, the service determines whether an agent is operating outside of its intended boundaries without introducing execution latency into your live agent workflows.
 
@@ -29,10 +29,13 @@ Agent Anomaly Detection includes these features:
 | **Asynchronous near real-time security**     | Telemetry (logs and traces) is processed out-of-band, maintaining fast agent response times. A multi-layered analysis model allows for maintaining cost efficiency with near real-time assessments.                                                                                                                                                                                                                                                                                                                                               |
 | **Reasoning-based intent analysis**          | Anomaly analysis reasons over flagged traces to differentiate complex business logic from unauthorized action.                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | **Comprehensive threat detection**           | Audits agent-specific security risks out of the box with default detectors that capture [threat patterns outlined in the OWASP Top 10 for Agentic Security Threats](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-anomalies-overview#threat-categories) , including tool misuse, privilege abuse, cascading agent failures, rogue behaviors, and resource exhaustion.                                                                                                                                                      |
+| **Extensible custom detectors**              | Author detectors for custom business definitions of anomalies, tailored to your organization's rules and constraints. Specify deterministic session filters and anomaly analysis instructions to define anomalous patterns for your enterprise.                                                                                                                                                                                                                                                                                                   |
 | **Integration with Security Command Center** | Anomaly findings for agents on Google Cloud are surfaced directly in Security Command Center for centralized security management, search, and incident tracking. For information on Security Command Center, see [Overview of Security Command Center](https://docs.cloud.google.com/security-command-center/docs/activate-scc-overview) . **Note:** This integration requires one of the [Security Command Center-supported tiers](https://docs.cloud.google.com/security-command-center/docs/service-tiers) : Standard, Premium, or Enterprise. |
 | **Integration with Cloud Monitoring**        | Detection and coverage metrics are written to Cloud Monitoring, where you can chart them, add them to dashboards, and use them in alerting policies. For details, see [Monitor anomaly metrics in Cloud Monitoring](https://docs.cloud.google.com/gemini-enterprise-agent-platform/audit/agent-anomalies#cloud-monitoring) .                                                                                                                                                                                                                      |
 
 ## What's new
+
+On **December 8, 2026** , we added support for [custom detectors](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-anomalies-overview#detectors) , which allow you to author and manage organization-specific detectors tailored to your enterprise context and business rules.
 
 The following feature was added to Agent Anomaly Detection (Preview) on **November 12, 2026** : support for agents built with ADK for Python 2.12.0 or later that run outside Google Cloud, such as on Amazon Web Services (AWS) or Microsoft Azure. The agent exports its traces and logs to your Google Cloud project and authenticates with Workload Identity Federation. For details, see [Agent Anomaly Detection: Safeguarding agents across other clouds](https://docs.cloud.google.com/gemini-enterprise-agent-platform/audit/agent-anomalies-other-clouds) .
 
@@ -50,6 +53,15 @@ To balance assessment coverage and cost, Agent Anomaly Detection uses a multi-la
 - **Layer 1 (Lightweight ML detectors)** : High-speed statistical and lightweight machine learning models identify initial outliers and downstream telemetry trends to down-sample baseline traffic.
 - **Layer 2 (Anomaly analysis)** : Anomaly analysis evaluates flagged sessions asynchronously to render threat verdicts and natural language explanation reasoning.
 - **Layer 3 (Invocation-level analysis)** : Performs a deep-dive analysis of individual tool executions, execution states, and parameter histories within the conversation trace.
+
+## Built-in and custom detectors
+
+Agent Anomaly Detection monitors agent behavior using two complementary types of detectors:
+
+- **Built-in detectors** : Pre-configured, Google-managed detectors that monitor enabled agents out of the box for foundational security risks based on the [OWASP Top 10 for Agentic Security Threats](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-anomalies-overview#threat-categories) (such as tool misuse, privilege abuse, and rogue agents).
+- **Custom detectors** : User-defined detectors tailored to your organization's specific operational requirements, business policies, and compliance boundaries (such as financial transaction thresholds, unrequested actions, or sensitive tool usage). Custom detectors feature:
+  - **Deterministic session filters** : Rapid, cost-effective conditional checks evaluated over session telemetry (such as prompt lengths, tool calls, and turn counts) without calling an LLM.
+  - **Anomaly analysis instructions** : Natural language prompt instructions to evaluate conversational context, user intent, and subtle policy infractions. Anomaly analysis by LLM is performed only on sessions triggered by detectors.
 
 ## Availability
 

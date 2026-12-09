@@ -12,6 +12,113 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/gemini-enterprise-agent-platform-release-notes.xml) directly.
 
+## December 08, 2026
+
+Feature
+
+**Agent Gateway supports token management policies**
+
+Token management policies are available in [Preview](https://cloud.google.com/products#product-launch-stages) for Agent Gateway deployments to monitor large language model token usage and enforce shared token budgets. For more information, see [Token management policies overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/token-management-overview) .
+
+Feature
+
+Static file slicing, content-layer selection, and expanded multimodal function responses are [generally available](https://cloud.google.com/products#product-launch-stages) in the GenerateContent API ( `v1` and `v1beta1` ). This release applies to [eligible Gemini 4 models](https://docs.cloud.google.com/gemini/platform/models/capabilities/document-understanding#supported-models) and includes native Microsoft Office and OpenDocument support for documents, presentations, and spreadsheets.
+
+For more information, see [Slice documents, presentations, and spreadsheets](https://docs.cloud.google.com/gemini/platform/models/capabilities/document-understanding#slice-documents) , [Select video content layers](https://docs.cloud.google.com/gemini/platform/models/capabilities/video-understanding#select-content-layers) , [Clip audio intervals](https://docs.cloud.google.com/gemini/platform/models/capabilities/audio-understanding#clip-audio) , and [Multimodal function responses](https://docs.cloud.google.com/gemini/platform/models/tools/function-calling#mm-fr) .
+
+Feature
+
+**Muse Ember 1.1 from Meta in Preview**
+
+[Muse Ember 1.1 from Meta](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta/muse-ember-1-1) ( `meta/muse-ember-1.1` ) is available in [Preview](https://cloud.google.com/products#product-launch-stages) on the global endpoint through the OpenAI-compatible Responses API. Muse Ember 1.1 is an efficient multilingual reasoning model that accepts text and image inputs. It supports a 1M-token context window, up to 524,288 output tokens, function calling, structured output, and reasoning (with `max` effort as the default).
+
+For more information, see [Muse models from Meta](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta) .
+
+Feature
+
+**[Preview](https://cloud.google.com/products#product-launch-stages)** : Static file slicing, content-layer selection, and multimodal function results are available in the Interactions API ( `v1beta1` ). This release applies to [eligible Gemini 4 models](https://docs.cloud.google.com/gemini/platform/models/capabilities/document-understanding#supported-models) and includes native Microsoft Office and OpenDocument support for documents, presentations, and spreadsheets.
+
+For more information, see [Inspect and slice multimodal files](https://docs.cloud.google.com/gemini/platform/models/capabilities/interactions/developer-guide#inspect-slice-files) .
+
+Feature
+
+**Gemini Robotics ER 2 Streaming (Preview)**
+
+[Gemini Robotics ER 2 Streaming](https://docs.cloud.google.com/gemini/platform/models/gemini/gemini-robotics-er/live) ( [`gemini-robotics-er-2-streaming-preview`](https://docs.cloud.google.com/gemini/platform/models/gemini/robotics-er-2-streaming) ) brings Gemini Robotics ER 2 to the [Gemini Live API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api) in [Preview](https://cloud.google.com/products#product-launch-stages) , in the `global` location. Robot applications can stream camera frames, audio, and text over a persistent session and get text answers and function calls for real-time control.
+
+Feature
+
+**[Gemini Nano Banana 3](https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3)** ( `gemini-nano-banana-3` ) is available in [General Availability (GA)](https://cloud.google.com/products#product-launch-stages) on the Gemini platform on the `global` endpoint ( `locations/global` ). Gemini Nano Banana 3 supports up to 8K resolution and custom pixel dimensions ( `WxH` ), [direct upsampling](https://docs.cloud.google.com/gemini/platform/models/capabilities/upscale-images) , [precise binary mask editing](https://docs.cloud.google.com/gemini/platform/models/capabilities/mask-edit-images) , [built-in RGBA transparent backgrounds and layer decomposition](https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images) , [editable layered SVGs](https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering) , direct Cloud Storage output, and stateful workflows through the [Interactions API](https://docs.cloud.google.com/gemini/platform/models/capabilities/interactions) . Binary mask editing supports output up to 2K. Custom `WxH` pixel dimensions require the API or SDK and aren't available in the studio. For more information, see [Develop with Gemini Nano Banana 3](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-nano-banana-3) .
+
+## December 07, 2026
+
+Feature
+
+**Application Load Balancer as an Agent Gateway (Preview)**
+
+Using a regional external Application Load Balancer or a regional internal Application Load Balancer as an Agent Gateway is available in [Preview](https://cloud.google.com/products#product-launch-stages) in `europe-west1` and `us-central1` .
+
+As part of the Gemini platform governance solution, [Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview) defines customizable authentication and authorization, extensible policies, credential management, AI security guardrails, and observability. With a regional Application Load Balancer, you can apply these capabilities to govern client interactions with AI agents and Model Context Protocol (MCP) servers.
+
+You can route traffic to AI agents and MCP servers on Cloud Run by using serverless network endpoint groups (NEGs), or to AI agents in Agent Runtime by using regional Private Service Connect NEGs.
+
+For more information, see the following pages in the Cloud Load Balancing documentation:
+
+- [Application Load Balancer as an Agent Gateway](https://docs.cloud.google.com/load-balancing/docs/agent-gateway)
+- [Govern internet client access with a regional external Application Load Balancer](https://docs.cloud.google.com/load-balancing/docs/set-up-ext-alb-agent-gateway)
+- [Govern private VPC client access with a regional internal Application Load Balancer](https://docs.cloud.google.com/load-balancing/docs/set-up-int-alb-agent-gateway)
+
+Feature
+
+**Mid-conversation system instructions and tool updates on the Interactions API in Preview**
+
+The [Interactions API](https://docs.cloud.google.com/gemini/platform/models/capabilities/interactions) supports mid-conversation system instructions and dynamic function tool updates ( `added_tools` and `removed_tools` ) in [Preview](https://cloud.google.com/products#product-launch-stages) using the `system_input` step for all Gemini 4 models, including [Gemini 4 Neon](https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon) ( `gemini-4-neon` ), [Gemini 4 Carbon](https://docs.cloud.google.com/gemini/platform/models/gemini/4-carbon) ( `gemini-4-carbon` ), [Gemini 4 Hydrogen](https://docs.cloud.google.com/gemini/platform/models/gemini/4-hydrogen) ( `gemini-4-hydrogen` ), and [Gemini 4 Argon](https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon) ( `gemini-4-argon` ). You can append a `system_input` step mid-conversation to update system instructions and add or remove function tools without invalidating the cached prompt prefix.
+
+For more information, see [Update system instructions and tools mid-conversation](https://docs.cloud.google.com/gemini/platform/models/capabilities/interactions/developer-guide#mid-conversation-instructions) .
+
+Breaking
+
+**Memory Bank and Sessions permissions removed from broad Agent Platform IAM roles**
+
+To help protect end-user conversational data and enforce the principle of least privilege, the following broad predefined Identity and Access Management (IAM) roles no longer include permissions to access memories, memory revisions, sessions, and session events:
+
+- [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` )
+- [Aiplatform Editor](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.editor) ( `roles/aiplatform.editor` )
+- [Agent Platform Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.viewer) ( `roles/aiplatform.viewer` )
+- [Agent Platform Express User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.expressUser) ( `roles/aiplatform.expressUser` )
+- [Agent Platform Express Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.expressAdmin) ( `roles/aiplatform.expressAdmin` )
+
+The [Agent Platform Administrator role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.admin) ( `roles/aiplatform.admin` ) retains these permissions. Agents deployed on Agent Runtime that use Agent Identity or the default service agent aren't affected. The default service agent has the [Vertex AI Reasoning Engine Service Agent role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.reasoningEngineServiceAgent) ( `roles/aiplatform.reasoningEngineServiceAgent` ).
+
+This change removes the following 17 permissions from the affected roles (where previously included):
+
+- Memory Bank (10): `aiplatform.memories.create` , `aiplatform.memories.delete` , `aiplatform.memories.generate` , `aiplatform.memories.get` , `aiplatform.memories.list` , `aiplatform.memories.retrieve` , `aiplatform.memories.update` , `aiplatform.memoryRevisions.get` , `aiplatform.memoryRevisions.list` , and `aiplatform.memoryRevisions.rollback`
+- Sessions (7): `aiplatform.sessions.create` , `aiplatform.sessions.delete` , `aiplatform.sessions.get` , `aiplatform.sessions.list` , `aiplatform.sessions.update` , `aiplatform.sessionEvents.append` , and `aiplatform.sessionEvents.list`
+
+Affected principals include user accounts and custom service accounts for Agent Runtime, Cloud Run, Google Kubernetes Engine (GKE), or local workflows. To retain access for these principals, grant a custom IAM role containing only the required permissions or one of the following dedicated predefined roles:
+
+- Memory Bank: [Agent Platform Memory Bank User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryUser) ( `roles/aiplatform.memoryUser` ), [Agent Platform Memory Bank Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryEditor) ( `roles/aiplatform.memoryEditor` ), or [Agent Platform Memory Bank Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryViewer) ( `roles/aiplatform.memoryViewer` )
+- Sessions: [Agent Platform Sessions User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionUser) ( `roles/aiplatform.sessionUser` ), [Agent Platform Sessions Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionEditor) ( `roles/aiplatform.sessionEditor` ), or [Agent Platform Sessions Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionViewer) ( `roles/aiplatform.sessionViewer` )
+
+For more information, see the following documentation:
+
+- [Set up Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/setup)
+- [Manage sessions using Google Cloud console or API calls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api)
+- [Specialized Memory Bank IAM roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/iam-conditions#memory-roles)
+- [Specialized Session IAM roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/iam-conditions#session-roles)
+- [Custom service account for Agent Runtime](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#custom-service-account)
+- [IAM roles in Gemini platform access control with IAM](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#roles)
+
+Fixed
+
+**CodeMender updates (v0.27.0)**
+
+This release introduces updates to CodeMender:
+
+- **Security** : Hardened execution sandbox protections during workspace analysis. We recommend upgrading to v0.27.0.
+
+For more information, see the [CodeMender documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender) .
+
 ## December 03, 2026
 
 Fixed

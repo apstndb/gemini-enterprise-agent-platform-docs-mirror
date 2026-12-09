@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/models/resources/faq
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/resources/faq
 title: Frequently asked questions
-description: Gemini Enterprise Agent Platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
+description: Gemini platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
 data_source: docs.cloud.google.com
 ---
 
@@ -27,11 +27,11 @@ To learn more about available Gemini models, see [Google models](https://docs.cl
 
 ### How do I migrate Gemini on Google AI Studio to Agent Studio on Gemini Enterprise Agent Platform?
 
-Migrating to Gemini Enterprise Agent Platform offers a suite of MLOps tools that streamline the usage, deployment, and monitoring of AI models for efficiency and reliability. To migrate your work to Agent Platform, import and upload your existing data to Agent Studio on Gemini Enterprise Agent Platform and use the Gemini API with Gemini Enterprise Agent Platform.
+Migrating to Gemini platform offers a suite of MLOps tools that streamline the usage, deployment, and monitoring of AI models for efficiency and reliability. To migrate your work to Gemini platform, import and upload your existing data to Agent Studio on Gemini Enterprise Agent Platform and use the Gemini API with Gemini platform.
 
-For more information, see [Migrate from Gemini on Google AI to Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/migrate-google-ai) .
+For more information, see [Migrate from Gemini on Google AI to Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/migrate-google-ai) .
 
-### Does Gemini in Gemini Enterprise Agent Platform support compositional function calling?
+### Does Gemini in Gemini platform support compositional function calling?
 
 [Compositional function calling](https://ai.google.dev/gemini-api/docs/function-calling#compositional-function-calling) is only available in [Google AI Studio](https://aistudio.google.com) .
 
@@ -47,9 +47,9 @@ For the full list of locations that are supported for Gemini models, see [Locati
 
 ### Why does my quota usage show as 0% percent on API dashboard when I'm sending requests?
 
-For Gemini models on Agent Platform, we use a [Standard pay-as-you-go](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/standard-paygo) . This innovative approach automatically manages capacity across all users in a region, ensuring optimal performance without the need for manual quota adjustments or requests. As a result, you won't see traditional quota usage displayed in the **Quotas & System Limits** tab. Your project will automatically receive the necessary resources based on real-time availability.
+For Gemini models on Gemini platform, we use a [Standard pay-as-you-go](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/standard-paygo) . This innovative approach automatically manages capacity across all users in a region, ensuring optimal performance without the need for manual quota adjustments or requests. As a result, you won't see traditional quota usage displayed in the **Quotas & System Limits** tab. Your project will automatically receive the necessary resources based on real-time availability.
 
-Use the [**Agent Platform Model Garden (Monitoring)** dashboard](https://console.cloud.google.com/monitoring/dashboards/integration/vertex_ai.vertex-ai-model-garden) to monitor usage.
+Use the [**Gemini platform Model Garden (Monitoring)** dashboard](https://console.cloud.google.com/monitoring/dashboards/integration/vertex_ai.vertex-ai-model-garden) to monitor usage.
 
 ## Provisioned Throughput
 

@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/manage-snapshots
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/manage-snapshots
 title: Manage snapshots
-description: Guide on how to use sandbox snapshots in Gemini Enterprise Agent Platform.
+description: Guide on how to use sandbox snapshots in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
-Sandbox snapshots in Gemini Enterprise Agent Platform let you save the current state of a sandbox and restore it later. This is useful for lifecycle management tasks such as restoring a known good state or exploring variation branches.
+Sandbox snapshots in Gemini platform let you save the current state of a sandbox and restore it later. This is useful for lifecycle management tasks such as restoring a known good state or exploring variation branches.
 
 Snapshots provide several benefits for managing your agent workflows:
 
@@ -51,7 +51,7 @@ Replace the following:
 
 - `PROJECT_ID` : Your Google Cloud project ID.
 - `LOCATION` : The Google Cloud region of your resource. See [Supported regions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations) .
-- `INSTANCE_ID` : The Agent Platform instance ID.
+- `INSTANCE_ID` : The Gemini platform instance ID.
 - `SANDBOX_ID` : The existing sandbox ID to create a snapshot for.
 - `DISPLAY_NAME` : A descriptive display name for your snapshot.
 
@@ -75,7 +75,7 @@ new_sandbox_operation = client.sandboxes.create(
 
 ## List snapshots
 
-To list all sandbox snapshots associated with an Agent Platform instance:
+To list all sandbox snapshots associated with an Gemini platform instance:
 
 ```
 snapshots_response = client.sandboxes.snapshots.list(name=agent_instance_name)

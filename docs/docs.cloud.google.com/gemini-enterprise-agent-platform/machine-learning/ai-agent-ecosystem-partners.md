@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 This page lists the AI agent solutions from our partners that have been validated by Google through the Google Cloud AI Agent Ecosystem Program. Google teams work closely with partners to achieve the following goals:
 
-- **Enable** partners with the latest generative AI solutions from Google and its partners on Gemini Enterprise Agent Platform.
+- **Enable** partners with the latest generative AI solutions from Google and its partners on Gemini platform.
 - **Evaluate** the solutions to ensure that they meet our agentic criteria.
 - **Enhance** the solutions as new capabilities become available.
 

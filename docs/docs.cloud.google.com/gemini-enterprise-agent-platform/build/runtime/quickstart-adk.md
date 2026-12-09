@@ -21,7 +21,7 @@ This quickstart guides you through the following steps:
 You can also use the following alternative quickstarts for ADK:
 
 - [ADK quickstart](https://google.github.io/adk-docs/get-started/quickstart/) : The ADK quickstart runs entirely on your machine and assumes you're using a local IDE and terminal access.
-- [Agent Starter Pack](https://github.com/GoogleCloudPlatform/agent-starter-pack) : A collection of production-ready generative AI agent templates built for Agent Platform.
+- [Agent Starter Pack](https://github.com/GoogleCloudPlatform/agent-starter-pack) : A collection of production-ready generative AI agent templates built for Gemini platform.
 
 For the quickstart using supported frameworks other than ADK, see [Develop and deploy agents on Agent Runtime](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart) .
 
@@ -70,7 +70,7 @@ You might also be able to get the required permissions through [custom roles](ht
 
     No action required.
 
-3.  Run the following code to import Agent Platform and initialize the SDK:
+3.  Run the following code to import Gemini platform and initialize the SDK:
 
     ### Google Cloud project
 
@@ -140,9 +140,9 @@ You might also be able to get the required permissions through [custom roles](ht
 
 ## Deploy an agent
 
-Deploy the agent by creating a [`reasoningEngine`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines) resource in Agent Platform:
+Deploy the agent by creating a [`reasoningEngine`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines) resource in Gemini platform:
 
-> **Note:** Deploying an ADK agent to Agent Platform automatically generates a managed session resource. You can delete the managed session resource along with the agent in the [Clean-up section](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart-adk#clean-up) .
+> **Note:** Deploying an ADK agent to Gemini platform automatically generates a managed session resource. You can delete the managed session resource along with the agent in the [Clean-up section](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart-adk#clean-up) .
 
 ```
 from vertexai import types

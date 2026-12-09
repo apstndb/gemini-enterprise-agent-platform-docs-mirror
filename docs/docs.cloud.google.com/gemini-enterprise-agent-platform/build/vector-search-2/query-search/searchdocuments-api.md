@@ -12,7 +12,11 @@ data_source: docs.cloud.google.com
 
 The SearchDocuments API provides an entry point to search unstructured and video data imported with the managed ingestion pipeline. You can use it without the need to configure embedding field names, output field configurations, or handling underlying Agent Retrieval primitives such as Collections, Data Objects, and Indexes.
 
-The SearchDocuments API takes a query and a data store, and returns text (for unstructured data) and offsets (for video data), a URI, and other location information. The SearchDocuments API also lets you filter by document IDs, custom metadata, and page or time ranges.
+The SearchDocuments API takes a query and a data store, and returns text (for unstructured data) and offsets (for video data), a URI, and other location information. The SearchDocuments API also lets you filter by document IDs, custom metadata, and page or time ranges. For the full request and response schema, see the [`documents.search` reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/reference/rest/v1beta/projects.locations.dataStores.documents/search) .
+
+> To see an example of searching documents with the SearchDocuments API, run the "Search Your Documents with SearchDocuments in Agent Retrieval" notebook in one of the following environments:
+>
+> [Open in Colab](https://colab.research.google.com/github/GoogleCloudPlatform/generative-ai/blob/main/embeddings/agent-retrieval-search-documents.ipynb) \| [Open in Colab Enterprise](https://console.cloud.google.com/agent-platform/colab/import/https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fembeddings%2Fagent-retrieval-search-documents.ipynb) \| [Open in Agent Platform Workbench](https://console.cloud.google.com/agent-platform/workbench/deploy-notebook?download_url=https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fembeddings%2Fagent-retrieval-search-documents.ipynb) \| [View on GitHub](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/embeddings/agent-retrieval-search-documents.ipynb)
 
 The following table shows the differences between Agent Retrieval APIs and the SearchDocuments API.
 
@@ -53,6 +57,7 @@ The following examples show how to call SearchDocuments to perform a basic text 
 PROJECT=acme-prod
 LOCATION=us-east4
 DATA_STORE=acme-financials
+INGEST="https://vectorsearch.googleapis.com/v1beta/projects/${PROJECT}/locations/${LOCATION}"
 AUTH="Authorization: Bearer $(gcloud auth print-access-token)"
 
 curl -X POST -H "${AUTH}" -H "Content-Type: application/json" \
@@ -79,6 +84,9 @@ credentials, _ = google.auth.default(
     scopes=["https://www.googleapis.com/auth/cloud-platform"]
 )
 session = AuthorizedSession(credentials)
+
+INGEST = f"https://vectorsearch.googleapis.com/v1beta/projects/{PROJECT}/locations/{LOCATION}"
+PARENT = f"{INGEST}/dataStores/{DATA_STORE}"
 
 response = session.post(
     PARENT + "/documents:search",
@@ -357,7 +365,7 @@ This matches a document carrying either `credit` or `debt` . If the `$all` opera
 
 Be aware of the following:
 
-- **Page ranges need page segmentation** . Page ranges depend on the file type. PDF, PowerPoint, and Excel results always carry a page range. For HTML, plain-text, Markdown, JSON, XML, and Word files, page ranges are set only when the data store uses `page_segmentation_config` with digital parsing; otherwise a page-range filter matches none of those files and no error is returned.
+- **Page ranges depend on the file type** . PDF, PowerPoint, and Excel results always carry a page range. For HTML, plain-text, Markdown, JSON, XML, and Word files, page ranges are set only when the data store uses `page_segmentation_config` with digital parsing; otherwise a page-range filter matches none of those files and no error is returned.
 
 - **Matches can be made on missing properties** : `$ne` and `$not` also match documents that don't have the property. Add `{"metadata.<property>": {"$exists": true}}` to exclude them.
 

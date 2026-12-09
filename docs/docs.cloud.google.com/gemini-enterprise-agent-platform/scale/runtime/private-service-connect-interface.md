@@ -48,7 +48,7 @@ See [Set up a Private Service Connect interface](https://docs.cloud.google.com/g
 
 You can use the Private Service Connect interface with a [Shared VPC](https://docs.cloud.google.com/vpc/docs/shared-vpc) architecture, which lets you create your Agent Runtime in a service project while using a network from a central host project.
 
-For the service project to use the host project's network, the Agent Platform Service Agent from your service project needs the Compute Network User ( `roles/compute.networkUser` ) role on the host project.
+For the service project to use the host project's network, the Gemini platform Service Agent from your service project needs the Compute Network User ( `roles/compute.networkUser` ) role on the host project.
 
 Complete the following steps:
 
@@ -56,7 +56,7 @@ Complete the following steps:
 
 2.  [Create the network attachment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-psc-i-setup#create-network-attachment) in either the service project or the host project. The network attachment can be created in any project connected to the shared VPC, but we recommend placing the network attachment in the service project to simplify permissions:
 
-    - **Network attachment in service project (Recommended)** : Grant the Compute Network Admin ( `roles/compute.networkAdmin` ) role to the Agent Platform Service Agent of the service project. This role is required so the service agent can update the network attachment to accept traffic from Google's internal project. If you don't want to use the Compute Network Admin role, you can instead create a [custom role](https://docs.cloud.google.com/iam/docs/creating-custom-roles) with the following permissions and grant that role to the Agent Platform Service Agent of the service project:
+    - **Network attachment in service project (Recommended)** : Grant the Compute Network Admin ( `roles/compute.networkAdmin` ) role to the Gemini platform Service Agent of the service project. This role is required so the service agent can update the network attachment to accept traffic from Google's internal project. If you don't want to use the Compute Network Admin role, you can instead create a [custom role](https://docs.cloud.google.com/iam/docs/creating-custom-roles) with the following permissions and grant that role to the Gemini platform Service Agent of the service project:
 
       - `compute.networkAttachments.get`
       - `compute.networkAttachments.update`
@@ -66,7 +66,7 @@ Complete the following steps:
 
       1.  Enable the Agent Platform API in the host project. See [Set up a Private Service Connect interface](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-psc-i-setup#before-you-begin) for more information.
 
-      2.  If the Agent Platform Service Agent doesn't exist in the host project, create it using the following command:
+      2.  If the Gemini platform Service Agent doesn't exist in the host project, create it using the following command:
 
           ```
           gcloud beta services identity create --service=aiplatform.googleapis.com --project=PROJECT_ID
@@ -74,13 +74,13 @@ Complete the following steps:
 
           where ` PROJECT_ID ` is your project ID.
 
-      3.  Grant the Compute Network Admin ( `roles/compute.networkAdmin` ) role to the host project's Agent Platform Service Agent. See [Set up a Private Service Connect interface](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-psc-i-setup#before-you-begin) for more information. If you don't want to use the Compute Network Admin role, you can instead create a [custom role](https://docs.cloud.google.com/iam/docs/creating-custom-roles) with the following permissions and grant that role to the Agent Platform Service Agent of the host project:
+      3.  Grant the Compute Network Admin ( `roles/compute.networkAdmin` ) role to the host project's Gemini platform Service Agent. See [Set up a Private Service Connect interface](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-psc-i-setup#before-you-begin) for more information. If you don't want to use the Compute Network Admin role, you can instead create a [custom role](https://docs.cloud.google.com/iam/docs/creating-custom-roles) with the following permissions and grant that role to the Gemini platform Service Agent of the host project:
 
           - `compute.networkAttachments.get`
           - `compute.networkAttachments.update`
           - `compute.regionOperations.get`
 
-      4.  Grant the Compute Network User ( `roles/compute.networkUser` ) role on the host project to the Agent Platform Service Agent of the service project where you deploy your agent. If you don't want to use the Compute Network User role, you can instead create a [custom role](https://docs.cloud.google.com/iam/docs/creating-custom-roles) with the `compute.networkAttachments.get` permission and grant that role on the host project to the service project's Agent Platform Service Agent. This requirement applies whenever the network attachment is in a different project from the project where you deploy your agent.
+      4.  Grant the Compute Network User ( `roles/compute.networkUser` ) role on the host project to the Gemini platform Service Agent of the service project where you deploy your agent. If you don't want to use the Compute Network User role, you can instead create a [custom role](https://docs.cloud.google.com/iam/docs/creating-custom-roles) with the `compute.networkAttachments.get` permission and grant that role on the host project to the service project's Gemini platform Service Agent. This requirement applies whenever the network attachment is in a different project from the project where you deploy your agent.
 
 ### DNS peering
 

@@ -55,6 +55,8 @@ Replace `PROJECT_ID` with your Google Cloud project ID.
 
 If you use Model Armor for content sanitization, those logs are emitted separately. For instructions on querying Model Armor logs, see [View raw content security logs in Logs Explorer](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/monitor-content-security#view-raw-logs) .
 
+If you use token management policies for large language models, the policies export usage metrics, estimated cost metrics, and threshold alert logs to Cloud Monitoring and Logging. For more information, see [Monitor token management policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/monitor-token-management) ( [Preview](https://cloud.google.com/products#product-launch-stages) ).
+
 > **Important:** When querying logs, a narrow freshness window (for example, `--freshness=6h` in command line queries) can sometimes return zero rows even if logs were recently generated. If your query returns empty results, try widening the search window (for example, to `--freshness=1d` ) to check if logging is disabled.
 
 ### What is logged

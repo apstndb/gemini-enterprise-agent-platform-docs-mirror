@@ -47,7 +47,7 @@ This table explains how billing works when you use the RAG components.
 <tr class="even">
 <td><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-embedding-models">Embedding generation</a></td>
 <td><p>RAG Engine orchestrates the embedding generation using the embedding model that you specified, and your project is billed for the costs associated with that model.</p>
-<p>For more pricing information, see <a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing">Cost of building and deploying AI models in Gemini Enterprise Agent Platform</a> .</p></td>
+<p>For more pricing information, see <a href="https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing">Cost of building and deploying AI models in Gemini platform</a> .</p></td>
 </tr>
 <tr class="odd">
 <td>Data indexing and retrieval</td>
@@ -104,6 +104,6 @@ The following code samples demonstrate how to delete a RAG Engine for the Google
 
 - To learn about the RAG architecture:
 
-  - [Infrastructure for a RAG-capable generative AI application using Agent Platform and Vector Search](https://docs.cloud.google.com/architecture/gen-ai-rag-vertex-ai-vector-search)
+  - [Infrastructure for a RAG-capable generative AI application using Gemini platform and Vector Search](https://docs.cloud.google.com/architecture/gen-ai-rag-vertex-ai-vector-search)
 
-  - [Infrastructure for a RAG-capable generative AI application using Agent Platform and AlloyDB for PostgreSQL](https://docs.cloud.google.com/architecture/rag-capable-gen-ai-app-using-vertex-ai) .
+  - [Infrastructure for a RAG-capable generative AI application using Gemini platform and AlloyDB for PostgreSQL](https://docs.cloud.google.com/architecture/rag-capable-gen-ai-app-using-vertex-ai) .

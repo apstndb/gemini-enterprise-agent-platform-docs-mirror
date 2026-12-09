@@ -38,7 +38,7 @@ You can programmatically access evaluation results using the **Agent Platform SD
 After running an evaluation, call `.show()` on the result object to render an interactive report directly in your notebook:
 
 ```
-from vertexai import evals, types
+from agentplatform import types
 
 # Run an evaluation
 result = client.evals.evaluate(

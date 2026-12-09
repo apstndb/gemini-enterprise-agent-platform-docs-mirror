@@ -48,7 +48,7 @@ To get started, use the following steps:
 
 1.  [Complete prerequisites](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#prerequisites)
 2.  Optional: [Configure your agent for deployment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#configure-agent)
-3.  [Create a Gemini Enterprise Agent Platform instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#create-agent-platform-instance)
+3.  [Create a Gemini platform instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#create-agent-platform-instance)
 4.  Optional: [Get the agent resource ID](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#resource-identifier)
 5.  Optional: [List the supported operations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#supported-operations)
 6.  Optional: [Grant the deployed agent permissions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#agent-permissions)
@@ -66,7 +66,7 @@ You can make optional configurations for your agent. The examples in this sectio
 
 #### Define the package requirements
 
-> **Note:** For deployments from source files, you don't need to use the `requirements` parameter. Instead, include a `requirements.txt` file directly within your source code package. The path to this file can be specified in the `requirements_file` parameter when you [create the Agent Platform instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#create-agent-platform-instance) .
+> **Note:** For deployments from source files, you don't need to use the `requirements` parameter. Instead, include a `requirements.txt` file directly within your source code package. The path to this file can be specified in the `requirements_file` parameter when you [create the Gemini platform instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#create-agent-platform-instance) .
 
 Provide the set of packages required by the agent for deployment. The set of packages can either be a list of items to be installed by pip, or the path to a file that follows the [Requirements File Format](https://pip.pypa.io/en/stable/reference/requirements-file-format) . Use the following best practices:
 
@@ -248,7 +248,7 @@ env_vars = {
   "VARIABLE_1": "VALUE_1",
   "VARIABLE_2": "VALUE_2",
 }
-# These environment variables will become available in Agent Platform
+# These environment variables will become available in Gemini platform
 # through `os.environ`, e.g.
 #
 #   import os
@@ -304,7 +304,7 @@ env_vars = ["VARIABLE_1", "VARIABLE_2"]
 
 Follow [Manage access to secrets](https://docs.cloud.google.com/secret-manager/docs/manage-access-to-secrets) to grant the Secret Manager Secret Accessor role ( `roles/secretmanager.secretAccessor` ) on the specific secret to your agent's [agent identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity) or dedicated [custom service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#custom-service-account) rather than the shared default service agent.
 
-> **Caution:** Avoid granting `roles/secretmanager.secretAccessor` to the shared default AI Platform Reasoning Engine Service Agent ( `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform-re.iam.gserviceaccount.com` ) or the Agent Platform Service Agent ( `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform.iam.gserviceaccount.com` ). The default AI Platform Reasoning Engine Service Agent is shared across all agents in the project that don't configure an agent identity or custom service account, so any principal with permission to deploy or update agents in the project can access secrets granted to it (even without using `secret_env` , by calling Secret Manager directly from agent code).
+> **Caution:** Avoid granting `roles/secretmanager.secretAccessor` to the shared default AI Platform Reasoning Engine Service Agent ( `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform-re.iam.gserviceaccount.com` ) or the Gemini platform Service Agent ( `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform.iam.gserviceaccount.com` ). The default AI Platform Reasoning Engine Service Agent is shared across all agents in the project that don't configure an agent identity or custom service account, so any principal with permission to deploy or update agents in the project can access secrets granted to it (even without using `secret_env` , by calling Secret Manager directly from agent code).
 
 #### Define customized resource controls
 
@@ -318,7 +318,7 @@ You can specify runtime resource controls for the agent, such as the minimum and
 
   > **Note:** While this feature is in Preview, even if you configure a higher number of minimum instances, you won't be billed for time when an agent is idle. This billing behavior is subject to change in the future.
 
-- `max_instances` : The maximum number of application instances that can be launched to handle increased traffic, with a range of `[1, 1000]` . The default value is 100. If VPC-SC or PSC-I is enabled, the acceptable range is `[1, 100]` per Agent Platform resource.
+- `max_instances` : The maximum number of application instances that can be launched to handle increased traffic, with a range of `[1, 1000]` . The default value is 100. If VPC-SC or PSC-I is enabled, the acceptable range is `[1, 100]` per Gemini platform resource.
 
 - `resource_limits` : Resource limits for each container. Only `cpu` and `memory` keys are supported. The default value is `{"cpu": "4", "memory": "4Gi"}` .
 
@@ -568,7 +568,7 @@ labels = {"author": "username", "version": "latest"}
 
 #### Configure a default agent identity
 
-You can provision agents you deploy to Agent Platform with a unique identity upon creating your agent. The identity is tied to the Agent Platform's agent resource ID and is independent of the agent framework you used to develop the agent:
+You can provision agents you deploy to Gemini platform with a unique identity upon creating your agent. The identity is tied to the Gemini platform's agent resource ID and is independent of the agent framework you used to develop the agent:
 
 ```
 identity_type=AGENT_IDENTITY
@@ -580,7 +580,7 @@ For more information, see [Create an agent with agent identity](https://docs.clo
 
 You can configure a custom service account as the identity of your deployed agent, instead of the [agent identity or default identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#identity-and-permissions) .
 
-To do so, specify the email of your custom service account as the `service_account` when creating or updating the Agent Platform instance, for example:
+To do so, specify the email of your custom service account as the `service_account` when creating or updating the Gemini platform instance, for example:
 
 ```
 # Create a new instance
@@ -630,7 +630,7 @@ remote_agent = client.runtimes.create(
 
 where
 
-- `NETWORK_ATTACHMENT` is the name or full path of your network attachment. If the network attachment is created in a project (such as the Shared VPC host project) different from where you use Agent Platform, you need to pass the full path of your network attachment.
+- `NETWORK_ATTACHMENT` is the name or full path of your network attachment. If the network attachment is created in a project (such as the Shared VPC host project) different from where you use Gemini platform, you need to pass the full path of your network attachment.
 - `DOMAIN_SUFFIX` is the DNS name of the private Cloud DNS zone.
 - `TARGET_PROJECT` is the project that hosts the VPC network. It can be different from the Network Attachment project.
 - `TARGET_NETWORK` is the VPC network name in the \`TARGET_PROJECT\` to which the DNS peering is established.
@@ -641,7 +641,7 @@ You can configure multiple agents to use either a single, shared network attachm
 
 You can use a custom key to encrypt your agent's data at rest. See Agent Engine [Customer-managed encryption keys (CMEK)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-agent-access#cmek) for more details.
 
-To configure the custom key (CMEK) for your agent, you need to provide the key resource name to the `encryption_spec` parameter when creating the Agent Platform instance.
+To configure the custom key (CMEK) for your agent, you need to provide the key resource name to the `encryption_spec` parameter when creating the Gemini platform instance.
 
 ```
 # The fully qualified key name
@@ -660,13 +660,13 @@ remote_agent = client.runtimes.create(
 
 To deploy from a Git repository using Developer Connect, follow the [Developer Connect documentation](https://docs.cloud.google.com/developer-connect/docs/connect-repo) to create a connection and link to the specific repository. The resource name of the link is used as the `git_repository_link` during [deployment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#developer-connect-deployment) , and follows the format: `projects/ `` PROJECT_ID `` /locations/ `` LOCATION `` /connections/ `` CONNECTION_ID `` /gitRepositoryLinks/ `` REPO_ID` .
 
-## Create an Agent Platform instance
+## Create an Gemini platform instance
 
-This section describes how to create an Agent Platform instance for deploying an agent. You can choose between the following methods:
+This section describes how to create an Gemini platform instance for deploying an agent. You can choose between the following methods:
 
 ### Developer Connect
 
-To deploy from Developer Connect on Agent Platform, use `client.runtimes.create` by providing `developer_connect_source` , `entrypoint_module` , and `entrypoint_object` in the config dictionary, along with other [optional configurations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#configure-agent) . This method lets you deploy code directly from a connected Git repository.
+To deploy from Developer Connect on Gemini platform, use `client.runtimes.create` by providing `developer_connect_source` , `entrypoint_module` , and `entrypoint_object` in the config dictionary, along with other [optional configurations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#configure-agent) . This method lets you deploy code directly from a connected Git repository.
 
 You can use this deployment method with Python only.
 
@@ -704,7 +704,7 @@ Deployment takes a few minutes, during which the following steps happen in the b
 2.  The service installs dependencies from `requirements_file` (if provided).
 3.  The service starts the agent application using the specified `entrypoint_module` and `entrypoint_object` .
 
-Deployment latency depends on the total time it takes to install required packages. Once deployed, `remote_agent` corresponds to an instance of `local_agent` that is running on Agent Platform and can be queried or deleted.
+Deployment latency depends on the total time it takes to install required packages. Once deployed, `remote_agent` corresponds to an instance of `local_agent` that is running on Gemini platform and can be queried or deleted.
 
 The `remote_agent` object corresponds to an [`AgentRuntime`](https://docs.cloud.google.com/python/docs/reference/agentplatform/latest/agentplatform.types.AgentRuntime) class that contains the following:
 
@@ -714,7 +714,7 @@ The `remote_agent` object corresponds to an [`AgentRuntime`](https://docs.cloud.
 
 ### Public Git repository
 
-To deploy from a public Git repository on Agent Platform, use `client.runtimes.create` by providing `git_source` , `entrypoint_module` , `entrypoint_object` , and `class_methods` in the config dictionary, along with other [optional configurations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#configure-agent) . To deploy from a private repository, use [Developer Connect](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#developer-connect-deployment) .
+To deploy from a public Git repository on Gemini platform, use `client.runtimes.create` by providing `git_source` , `entrypoint_module` , `entrypoint_object` , and `class_methods` in the config dictionary, along with other [optional configurations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#configure-agent) . To deploy from a private repository, use [Developer Connect](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#developer-connect-deployment) .
 
 You can use this deployment method with Python only.
 
@@ -754,7 +754,7 @@ Deployment takes a few minutes, during which the following steps happen in the b
 2.  The service installs dependencies from `requirements_file` (if the file exists).
 3.  The service starts the agent application using the specified `entrypoint_module` and `entrypoint_object` .
 
-Deployment latency depends on the total time it takes to install required packages. Once deployed, `remote_agent` corresponds to your agent running on Agent Platform and can be queried or deleted.
+Deployment latency depends on the total time it takes to install required packages. Once deployed, `remote_agent` corresponds to your agent running on Gemini platform and can be queried or deleted.
 
 The `remote_agent` object corresponds to an [`AgentRuntime`](https://docs.cloud.google.com/python/docs/reference/agentplatform/latest/agentplatform.types.AgentRuntime) class that contains the following:
 
@@ -764,7 +764,7 @@ The `remote_agent` object corresponds to an [`AgentRuntime`](https://docs.cloud.
 
 ### Source files
 
-To deploy from source files on Agent Platform, use `client.runtimes.create` by providing `source_packages` , `entrypoint_module` , `entrypoint_object` , and `class_methods` in the config dictionary, along with other [optional configurations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#configure-agent) . With this method, you don't need to pass an agent object or Cloud Storage bucket.
+To deploy from source files on Gemini platform, use `client.runtimes.create` by providing `source_packages` , `entrypoint_module` , `entrypoint_object` , and `class_methods` in the config dictionary, along with other [optional configurations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#configure-agent) . With this method, you don't need to pass an agent object or Cloud Storage bucket.
 
 You can use this deployment method with Python only.
 
@@ -841,7 +841,7 @@ Deployment takes a few minutes, during which the following steps happen in the b
 2.  This archive is encoded and sent directly to the Agent Platform API.
 3.  The Agent Runtime service receives the archive, extracts it, installs dependencies from `requirements_file` (if provided), and starts the agent application using the specified `entrypoint_module` and `entrypoint_object` .
 
-Deployment latency depends on the total time it takes to install required packages. Once deployed, `remote_agent` corresponds to an instance of `local_agent` that is running on Agent Platform and can be queried or deleted.
+Deployment latency depends on the total time it takes to install required packages. Once deployed, `remote_agent` corresponds to an instance of `local_agent` that is running on Gemini platform and can be queried or deleted.
 
 The `remote_agent` object corresponds to an [`AgentRuntime`](https://docs.cloud.google.com/python/docs/reference/agentplatform/latest/agentplatform.types.AgentRuntime) class that contains the following:
 
@@ -851,7 +851,7 @@ The `remote_agent` object corresponds to an [`AgentRuntime`](https://docs.cloud.
 
 ### Dockerfile
 
-Deploying from Dockerfile on Agent Platform follows a similar approach to deploying from source files, except that you include a `Dockerfile` in your source files and specify `image_spec` in the configuration instead of `entrypoint_module` , `entrypoint_object` , and `requirements_file` . The container built from the Dockerfile must listen for HTTP requests on `0.0.0.0` on port `8080` and adhere to the [runtime contract](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/runtime-contract) .
+Deploying from Dockerfile on Gemini platform follows a similar approach to deploying from source files, except that you include a `Dockerfile` in your source files and specify `image_spec` in the configuration instead of `entrypoint_module` , `entrypoint_object` , and `requirements_file` . The container built from the Dockerfile must listen for HTTP requests on `0.0.0.0` on port `8080` and adhere to the [runtime contract](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/runtime-contract) .
 
 You can use this deployment method with any language.
 
@@ -972,7 +972,7 @@ remote_agent = client.runtimes.create(
 )
 ```
 
-Deployment latency depends on the total time it takes to build the container image and install required packages. Once deployed, `remote_agent` corresponds to your agent running on Agent Platform and can be queried or deleted.
+Deployment latency depends on the total time it takes to build the container image and install required packages. Once deployed, `remote_agent` corresponds to your agent running on Gemini platform and can be queried or deleted.
 
 The `remote_agent` object corresponds to an [`AgentRuntime`](https://docs.cloud.google.com/python/docs/reference/agentplatform/latest/agentplatform.types.AgentRuntime) class that contains the following:
 
@@ -1010,7 +1010,7 @@ The request returns a [long-running `Operation`](https://docs.cloud.google.com/g
 
 ### Container image
 
-To deploy from a container image, first follow the setup instructions for [Bring your own container](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#byoc) to build and push your image to Artifact Registry. If you use the Agent Platform SDK to create the Agent Platform instance, make sure to install a version of `google-cloud-aiplatform` satisfying `>=1.144` . The container image must listen for HTTP requests on `0.0.0.0` on port `8080` and adhere to the [runtime contract](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/runtime-contract) .
+To deploy from a container image, first follow the setup instructions for [Bring your own container](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#byoc) to build and push your image to Artifact Registry. If you use the Agent Platform SDK to create the Gemini platform instance, make sure to install a version of `google-cloud-aiplatform` satisfying `>=1.144` . The container image must listen for HTTP requests on `0.0.0.0` on port `8080` and adhere to the [runtime contract](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/runtime-contract) .
 
 You can use this deployment method with any language.
 
@@ -1117,7 +1117,7 @@ remote_agent = client.runtimes.create(
 
 Where `CONTAINER_IMAGE_URI` corresponds to the URI of the container image in Artifact Registry (such as `us-central1-docker.pkg.dev/my-project/my-repo/my-image:tag` ).
 
-Once deployed, `remote_agent` corresponds to your agent running on Agent Platform and can be queried or deleted.
+Once deployed, `remote_agent` corresponds to your agent running on Gemini platform and can be queried or deleted.
 
 The `remote_agent` object corresponds to an [`AgentRuntime`](https://docs.cloud.google.com/python/docs/reference/agentplatform/latest/agentplatform.types.AgentRuntime) class that contains the following:
 
@@ -1148,7 +1148,7 @@ Where `CONTAINER_IMAGE_URI` corresponds to the URI of the container image in Art
 
 ### Agent Platform SDK
 
-To deploy the agent on Agent Platform, use `client.runtimes.create` to pass in the `local_agent` object along with any [optional configurations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#configure-agent) :
+To deploy the agent on Gemini platform, use `client.runtimes.create` to pass in the `local_agent` object along with any [optional configurations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#configure-agent) :
 
 ```
 remote_agent = client.runtimes.create(
@@ -1184,7 +1184,7 @@ Deployment takes a few minutes, during which the following steps happen in the b
 3.  The Cloud Storage URIs for the respective artifacts are specified in the [PackageSpec](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#PackageSpec) .
 4.  The Agent Runtime service receives the request and builds containers and starts HTTP servers on the backend.
 
-Deployment latency depends on the total time it takes to install required packages. Once deployed, `remote_agent` corresponds to an instance of `local_agent` that is running on Agent Platform and can be queried or deleted.
+Deployment latency depends on the total time it takes to install required packages. Once deployed, `remote_agent` corresponds to an instance of `local_agent` that is running on Gemini platform and can be queried or deleted.
 
 The `remote_agent` object corresponds to an [`AgentRuntime`](https://docs.cloud.google.com/python/docs/reference/agentplatform/latest/agentplatform.types.AgentRuntime) class that contains the following:
 
@@ -1240,8 +1240,8 @@ If the deployed agent needs to be granted any additional permissions, follow the
 
 To deploy your agent with a complete environment that includes security and governance layers, copy and customize the following Application Design Center templates:
 
-- [Simple Agent Platform](https://docs.cloud.google.com/application-design-center/docs/simple-agent-platform) .
-- [Agent Platform with governance](https://docs.cloud.google.com/application-design-center/docs/agent-platform-with-governance) .
+- [Simple Gemini platform](https://docs.cloud.google.com/application-design-center/docs/simple-agent-platform) .
+- [Gemini platform with governance](https://docs.cloud.google.com/application-design-center/docs/agent-platform-with-governance) .
 
 ## What's next
 

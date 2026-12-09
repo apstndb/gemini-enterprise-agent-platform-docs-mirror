@@ -42,14 +42,13 @@ The agent improvement workflow is built on the **Quality Flywheel** , a continuo
 1.  Install the **Agent Platform SDK** with the required extensions:
 
     ```
-    pip install google-cloud-aiplatform[adk,evaluation]
+    pip install --upgrade google-cloud-aiplatform[adk,evaluation]
     ```
 
 2.  Initialize the **Agent Platform SDK** client:
 
     ```
-    import vertexai
-    from vertexai import Client
+    from agentplatform import Client
 
     client = Client(project="YOUR_PROJECT_ID", location="YOUR_LOCATION")
     ```
@@ -74,7 +73,7 @@ eval_dataset = client.evals.generate_conversation_scenarios(
 )
 ```
 
-For more information, see the [**Agent Platform SDK** reference](https://docs.cloud.google.com/python/docs/reference/vertexai/latest/vertexai._genai.evals.Evals#vertexai__genai_evals_Evals_generate_conversation_scenarios) .
+For more information, see the [**Agent Platform SDK** reference](https://docs.cloud.google.com/python/docs/reference/agentplatform/latest/vertexai._genai.evals.Evals#vertexai__genai_evals_Evals_generate_conversation_scenarios) .
 
 #### 2. Run inferences
 

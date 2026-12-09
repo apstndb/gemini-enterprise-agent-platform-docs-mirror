@@ -66,7 +66,7 @@ The profiles that Memory Bank generates align with the schemas defined on your [
 
 To add or edit profile schemas on a standalone Memory Bank instance in the Google Cloud console (requires `aiplatform.reasoningEngines.update` to save changes):
 
-1.  In the Google Cloud console, go to the Agent Platform **Memory Bank** page and click your Memory Bank instance.
+1.  In the Google Cloud console, go to the Gemini platform **Memory Bank** page and click your Memory Bank instance.
 
 2.  Click **Schemas** in the action bar (or in the **Generation** section on the **Configuration** tab).
 

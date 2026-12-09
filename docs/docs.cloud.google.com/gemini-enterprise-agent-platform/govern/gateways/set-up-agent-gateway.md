@@ -38,14 +38,14 @@ The following permissions are required to create and manage Agent Gateways. You 
 - `networkservices.agentConnectivityTemplates.list`
 - `networkservices.agentConnectivityTemplates.update`
 - `networkservices.agentGateways.create`
-- `networkservices.agentGateways.createPolicyBinding`
+- `networkservices.googleapis.com/agentGateways.createPolicyBinding`
 - `networkservices.agentGateways.delete`
-- `networkservices.agentGateways.deletePolicyBinding`
+- `networkservices.googleapis.com/agentGateways.deletePolicyBinding`
 - `networkservices.agentGateways.get`
 - `networkservices.agentGateways.list`
-- `networkservices.agentGateways.searchPolicyBindings`
+- `networkservices.googleapis.com/agentGateways.searchPolicyBindings`
 - `networkservices.agentGateways.update`
-- `networkservices.agentGateways.updatePolicyBinding`
+- `networkservices.googleapis.com/agentGateways.updatePolicyBinding`
 - `networkservices.agentGateways.use`
 - `networkservices.authzExtensions.create`
 - `networkservices.authzExtensions.delete`
@@ -246,7 +246,7 @@ When setting up Agent Gateway for governed agent outbound access (Agent-to-Anywh
 
   > **Note:** Setting up VPC egress is required if you want to enable VPC Service Controls perimeter enforcement for Agent Gateway deployments. VPC Service Controls are only supported for Agent Gateway deployments created after September 8, 2026 that use the agent connectivity template to configure VPC connectivity.
 
-Use the following steps to create an Agent Gateway resource for [Agent-to-Anywhere](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview#governed-access-paths) communications.
+Use the following steps to create an Agent Gateway resource for [Agent-to-Anywhere](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-managed-overview#supported-access-paths) communications.
 
 ### Google Cloud console
 
@@ -468,7 +468,7 @@ Next, learn how to [deploy agents and route traffic through Agent Gateway](https
 
 ## Configure Agent Gateway for governed client access (Client-to-Agent)
 
-This section shows you how to set up an Agent Gateway for [Client-to-Agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview#governed-access-paths) communications.
+This section shows you how to set up an Agent Gateway for [Client-to-Agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-managed-overview#supported-access-paths) communications.
 
 Use the following steps to create an Agent Gateway resource.
 
@@ -557,7 +557,7 @@ To deploy a Gemini Enterprise agent that routes traffic through Agent Gateway, s
 
 For end-to-end demonstrations on how to set up and use Agent Gateway, see the following codelabs:
 
-- **[Govern agentic workloads with Agent Platform](https://codelabs.developers.google.com/cloudnet-agent-gateway)** : Learn how to deploy a governed ADK agent on Agent Runtime.
+- **[Govern agentic workloads with Gemini platform](https://codelabs.developers.google.com/cloudnet-agent-gateway)** : Learn how to deploy a governed ADK agent on Agent Runtime.
 - **[Agent Gateway egress from Agent Runtime to Google Cloud MCP servers](https://codelabs.developers.google.com/agw-cuj-arun-egress-gmcp)** : Learn how to configure Agent Gateway in Agent-to-Anywhere mode to govern ADK agent calls to a Google Cloud MCP servers.
 - **[Agent Gateway egress from Agent Runtime to external MCP servers](https://codelabs.developers.google.com/agw-cuj-arun-egress-emcp)** : Learn how to configure Agent Gateway in Agent-to-Anywhere mode to govern ADK agent calls to external MCP servers.
 - **[Agent Gateway egress from Agent Runtime to VPC network](https://codelabs.developers.google.com/agw-cuj-arun-egress-vpc)** : Learn how to configure Agent Gateway in Agent-to-Anywhere mode to govern ADK agent calls to destinations in a VPC network.

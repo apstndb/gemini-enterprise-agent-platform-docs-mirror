@@ -1,8 +1,8 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-vertexai-vector-search
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-vertexai-vector-search
-title: Use Agent Platform Vector Search with RAG Engine
-description: Gemini Enterprise Agent Platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
+title: Use Gemini platform Vector Search with RAG Engine
+description: Gemini platform is a central console designed for platform and security administrators to build, scale, monitor, optimize, and govern the entire lifecycle of AI agents.
 data_source: docs.cloud.google.com
 ---
 
@@ -12,13 +12,13 @@ data_source: docs.cloud.google.com
 >
 > [Open in Colab](https://colab.research.google.com/github/GoogleCloudPlatform/generative-ai/blob/main/gemini/rag-engine/rag_engine_vector_search.ipynb) \| [Open in Colab Enterprise](https://console.cloud.google.com/agent-platform/colab/import/https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fgemini%2Frag-engine%2Frag_engine_vector_search.ipynb) \| [Open in Agent Platform Workbench](https://console.cloud.google.com/agent-platform/workbench/deploy-notebook?download_url=https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fgenerative-ai%2Fmain%2Fgemini%2Frag-engine%2Frag_engine_vector_search.ipynb) \| [View on GitHub](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/rag-engine/rag_engine_vector_search.ipynb)
 
-This page shows you how to connect your RAG Engine to [Gemini Enterprise Agent Platform Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview) .
+This page shows you how to connect your RAG Engine to [Gemini platform Vector Search](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview) .
 
-You can also follow along using the [RAG Engine with Agent Platform Vector Search](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/rag-engine/rag_engine_vector_search.ipynb) notebook.
+You can also follow along using the [RAG Engine with Gemini platform Vector Search](https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/rag-engine/rag_engine_vector_search.ipynb) notebook.
 
-## Agent Platform Vector Search setup
+## Gemini platform Vector Search setup
 
-Agent Platform Vector Search is based on Vector Search technology developed by Google research. With Vector Search you can use the same infrastructure that provides a foundation for Google products such as Google Search, YouTube, and Google Play.
+Gemini platform Vector Search is based on Vector Search technology developed by Google research. With Vector Search you can use the same infrastructure that provides a foundation for Google products such as Google Search, YouTube, and Google Play.
 
 To integrate with RAG Engine, an empty Vector Search index is required.
 
@@ -165,7 +165,7 @@ Identify the resource name of your index and index endpoint, which have the foll
 - `projects/${PROJECT_NUMBER}/locations/${LOCATION_ID}/indexes/${INDEX_ID}`
 - `projects/${PROJECT_NUMBER}/locations/${LOCATION_ID}/indexEndpoints/${INDEX_ENDPOINT_ID}` .
 
-## Use Agent Platform Vector Search in RAG Engine
+## Use Gemini platform Vector Search in RAG Engine
 
 After the Vector Search instance is set up, follow the steps in this section to set the Vector Search instance as the vector database for the RAG application.
 
@@ -175,9 +175,9 @@ When you create the RAG corpus, specify only the full `INDEX_ENDPOINT_NAME` and 
 
 ### Python
 
-Before trying this sample, follow the Python setup instructions in the [Agent Platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
+Before trying this sample, follow the Python setup instructions in the [Gemini platform quickstart using client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries) .
 
-To authenticate to Agent Platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
 
 ```python
 import agentplatform
@@ -407,9 +407,9 @@ print(response)
 #   ....
 ```
 
-### Generate content using Agent Platform Gemini API
+### Generate content using Gemini platform Gemini API
 
-To generate content using Gemini models, make a call to the Agent Platform `GenerateContent` API. By specifying the `RAG_CORPUS_RESOURCE` in the request, the API automatically retrieves data from the Vector Search index.
+To generate content using Gemini models, make a call to the Gemini platform `GenerateContent` API. By specifying the `RAG_CORPUS_RESOURCE` in the request, the API automatically retrieves data from the Vector Search index.
 
 ### REST
 

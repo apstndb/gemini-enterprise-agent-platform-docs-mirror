@@ -26,6 +26,8 @@ To get the permissions that you need to use Agent Runtime, ask your administrato
 
 You might also be able to get the required permissions through [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
+The Agent Platform User role ( `roles/aiplatform.user` ) doesn't include permissions to access Gemini platform Sessions or to read, write, or generate memories in Gemini platform Memory Bank. If you directly access sessions or memories, also ask your administrator to grant you the dedicated roles or a custom role with the required permissions. For example, ask for the [Agent Platform Sessions User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionUser) ( `roles/aiplatform.sessionUser` ) or the [Agent Platform Memory Bank User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryUser) ( `roles/aiplatform.memoryUser` ).
+
 ## Set up the identity and permissions for your agent
 
 You have the following options when setting up identity and permissions:
@@ -95,17 +97,24 @@ Here are the steps to manually generate a Reasoning Engine Service Agent:
 
 ### Custom service account
 
-To use your own service account, you need to grant it the necessary permissions to run the agent. Your custom service account likely needs the *Agent Platform User* role ( `roles/aiplatform.user` ).
+To use your own service account, grant it the roles that your agent needs to run. Your custom service account typically needs the [Agent Platform User role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` ).
+
+Unlike [Agent Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity) and the default service agent, a custom service account doesn't have default access to Sessions or Memory Bank. The default service agent has the [Vertex AI Reasoning Engine Service Agent role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.reasoningEngineServiceAgent) ( `roles/aiplatform.reasoningEngineServiceAgent` ). However, the `roles/aiplatform.user` role doesn't include permissions to access sessions or memories. If your agent uses Sessions or Memory Bank, also grant the service account the dedicated roles or a custom role with the required permissions.
 
 1.  If you don't have a service account, create one. See [Create service accounts](https://docs.cloud.google.com/iam/docs/service-accounts-create) .
 
-2.  Grant the service account the [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` ) role.
+2.  Grant the service account the Agent Platform User role ( `roles/aiplatform.user` ).
 
-3.  Grant any other roles required by your agent code to the service account.
+3.  If your agent accesses Sessions or Memory Bank, grant the service account the appropriate dedicated roles (or a custom role with the required permissions):
 
-4.  To deploy your agent with this service account, grant yourself the *Service Account User* role ( `roles/iam.serviceAccountUser` ) on this custom service account.
+    - For Sessions: [Agent Platform Sessions User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionUser) ( `roles/aiplatform.sessionUser` ), [Agent Platform Sessions Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionEditor) ( `roles/aiplatform.sessionEditor` ), or [Agent Platform Sessions Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionViewer) ( `roles/aiplatform.sessionViewer` )
+    - For Memory Bank: [Agent Platform Memory Bank User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryUser) ( `roles/aiplatform.memoryUser` ), [Agent Platform Memory Bank Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryEditor) ( `roles/aiplatform.memoryEditor` ), or [Agent Platform Memory Bank Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.memoryViewer) ( `roles/aiplatform.memoryViewer` )
 
-5.  When deploying your agent, specify the email address of your custom service account. See [Configure a custom service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#service-account) for details.
+4.  Grant any other roles required by your agent code to the service account.
+
+5.  To deploy your agent with this service account, grant yourself the *Service Account User* role ( `roles/iam.serviceAccountUser` ) on this custom service account.
+
+6.  When deploying your agent, specify the email address of your custom service account. See [Configure a custom service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#service-account) for details.
 
 ### Cross-project custom service account
 
@@ -115,7 +124,9 @@ If your custom service account is from a different project, you need additional 
 
 2.  **Grant permissions to the Agent Platform Service Agent:** In the project where the service account is located, grant the *Service Account Token Creator* ( `roles/iam.serviceAccountTokenCreator` ) role to the Agent Platform Service Agent ( `service- `` RESOURCE_PROJECT_NUMBER `` @gcp-sa-aiplatform.iam.gserviceaccount.com` ) of the project where you plan to deploy the agent.
 
-3.  **Grant permissions to the custom service account:** In the project where you plan to deploy the agent, grant the necessary roles to the custom service account. This typically includes the *Agent Platform User* role ( `roles/aiplatform.user` ) and any other roles required by your agent code.
+3.  **Grant roles to the custom service account:** In the project where you plan to deploy the agent, grant the necessary roles to the custom service account. These roles typically include the Agent Platform User role ( `roles/aiplatform.user` ) and any other roles that your agent code requires.
+
+    The `roles/aiplatform.user` role doesn't include permissions to access sessions or memories. If your agent uses Sessions or Memory Bank, also grant the dedicated roles or a custom role with the required permissions. For example, grant the `roles/aiplatform.sessionUser` or `roles/aiplatform.memoryUser` role, or the corresponding Editor or Viewer roles.
 
 ## (Optional) Create a Cloud Storage bucket
 

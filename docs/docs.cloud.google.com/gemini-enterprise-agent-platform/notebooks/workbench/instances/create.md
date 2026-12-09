@@ -316,7 +316,7 @@ If your environment uses VPC Service Controls, you must include the project host
 
 Without this configuration, VPC Service Controls blocks connections to the required domains, such as `*.kernels.googleusercontent.com` , from the JupyterLab UI. This block occurs because the JupyterLab UI uses the Kernels Mixer reverse proxy, which triggers a `NETWORK_NOT_IN_SAME_SERVICE_PERIMETER` violation.
 
-> **Note:** When using Agent Platform with Private Google Access to access Google Cloud APIs, the instances must be configured to bypass any web proxies or other network traffic inspection or filtering devices (for example next generation firewalls) for any hostnames in the domains listed in the [Private Google Access](https://docs.cloud.google.com/vpc/docs/configure-private-google-access) documentation.
+> **Note:** When using Gemini platform with Private Google Access to access Google Cloud APIs, the instances must be configured to bypass any web proxies or other network traffic inspection or filtering devices (for example next generation firewalls) for any hostnames in the domains listed in the [Private Google Access](https://docs.cloud.google.com/vpc/docs/configure-private-google-access) documentation.
 
 ## Network tags
 
@@ -343,7 +343,7 @@ If you encounter a problem when you create an instance, see [Troubleshooting Age
 - To use a notebook to help you get started using Gemini Enterprise Agent Platform and other Google Cloud services, see [Agent Platform notebook tutorials](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tutorials/jupyter-notebooks) .
 - [Create an instance with Confidential Computing enabled](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-confidential-computing) .
 - To check on the health status of your Agent Platform Workbench instance, see [Monitor health status](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/monitor-health) .
-- For a Terraform solution for simplified Agent Platform networking setup, see [Simplified Cloud Networking Configuration Solutions](https://github.com/GoogleCloudPlatform/cloudnetworking-config-solutions) .
+- For a Terraform solution for simplified Gemini platform networking setup, see [Simplified Cloud Networking Configuration Solutions](https://github.com/GoogleCloudPlatform/cloudnetworking-config-solutions) .
 - You can create a Agent Platform Workbench instance using a private IP. For a Terraform solution, see [Workbench](https://github.com/GoogleCloudPlatform/cloudnetworking-config-solutions/tree/main/execution/06-consumer/Workbench) .
 - To learn more about granting access, see [Manage access](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-access) .
 - To use CMEK, see [CMEK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/cmek) .

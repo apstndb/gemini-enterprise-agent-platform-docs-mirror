@@ -94,7 +94,7 @@ To route Agent Runtime traffic through Agent Gateway, perform the following step
 
 3.  **Configure your agent to route traffic through Agent Gateway**
 
-    > **Caution:** Binding your agent to an enforcing gateway immediately routes its outbound traffic, including platform calls (such as the Agent Platform Sessions API), through the gateway. If you have not yet allowlisted the required endpoints (see [Allowlist essential APIs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy#allowlist-essential-apis) ), all agent invocations will fail with a `498` error. To avoid this, either allowlist the essential APIs *before* performing this binding step, or ensure that the associated IAP policies are in `DRY_RUN` mode until allowlisting is complete.
+    > **Caution:** Binding your agent to an enforcing gateway immediately routes its outbound traffic, including platform calls (such as the Gemini platform Sessions API), through the gateway. If you have not yet allowlisted the required endpoints (see [Allowlist essential APIs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy#allowlist-essential-apis) ), all agent invocations will fail with a `498` error. To avoid this, either allowlist the essential APIs *before* performing this binding step, or ensure that the associated IAP policies are in `DRY_RUN` mode until allowlisting is complete.
 
     Depending on whether you are deploying a new agent or configuring an existing agent, choose one of the following options:
 
@@ -524,7 +524,7 @@ To route Agent Runtime traffic through Agent Gateway, perform the following step
 
     ### Feature-specific endpoints
 
-    Additionally, if your agents use features such as [Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions) or [Agent Platform Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank) , you must ensure that the agents can communicate with the specific endpoints used by these services:
+    Additionally, if your agents use features such as [Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions) or [Gemini platform Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank) , you must ensure that the agents can communicate with the specific endpoints used by these services:
 
     - **For Sessions** : `https:// `` REGION `` -aiplatform.googleapis.com/ `` API_VERSION `` /projects/ `` PROJECT_ID `` /locations/ `` REGION `` /reasoningEngines/ `` RESOURCE_ID `` /sessions`
     - **For Memory Bank** : `https:// `` REGION `` -aiplatform.googleapis.com/ `` API_VERSION `` /projects/ `` PROJECT_ID `` /locations/ `` REGION `` /reasoningEngines/ `` RESOURCE_ID `` /memories`
@@ -555,7 +555,7 @@ To route Agent Runtime traffic through Agent Gateway, perform the following step
 
     ### Console
 
-    1.  In the Google Cloud console, go to the Agent Platform **Deployments** page.  
+    1.  In the Google Cloud console, go to the Gemini platform **Deployments** page.  
 
     2.  Click the name of the agent you deployed.
 

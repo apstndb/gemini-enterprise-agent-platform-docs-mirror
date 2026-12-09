@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 > The [VPC-SC security controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls) and CMEK are supported by RAG Engine on Gemini Enterprise Agent Platform. Data residency and AXT security controls aren't supported.
 
-This page lists Gemini models, self-deployed models, and models with managed APIs on Agent Platform that support RAG Engine on Gemini Enterprise Agent Platform.
+This page lists Gemini models, self-deployed models, and models with managed APIs on Gemini platform that support RAG Engine on Gemini Enterprise Agent Platform.
 
 ## Gemini models
 
@@ -56,11 +56,11 @@ Replace the variables used in the code sample:
     )
   ```
 
-## Models with managed APIs on Agent Platform
+## Models with managed APIs on Gemini platform
 
-The models with managed APIs on Agent Platform that support RAG Engine include the following:
+The models with managed APIs on Gemini platform that support RAG Engine include the following:
 
-- [Mistral on Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/mistral)
+- [Mistral on Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/mistral)
 - [Llama 3.1 and 3.2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/llama)
 
 The following code sample demonstrates how to use the Gemini `GenerateContent` API to create a generative model instance. The model ID, `/publisher/meta/models/llama-3.1-405B-instruct-maas` , is found in the [model card](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models) .

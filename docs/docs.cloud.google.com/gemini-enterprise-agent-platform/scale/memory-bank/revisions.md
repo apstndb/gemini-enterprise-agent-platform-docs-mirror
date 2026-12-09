@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/revisions
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/revisions
 title: Memory revisions
-description: Learn how to inspect memory revisions and roll back memories to previous states in Agent Platform Memory Bank.
+description: Learn how to inspect memory revisions and roll back memories to previous states in Gemini platform Memory Bank.
 data_source: docs.cloud.google.com
 ---
 
-Agent Platform Memory Bank automatically maintains a version history of your memories through memory revision resources. Each time a memory is created or modified, a new immutable revision is saved, providing transparency into how information evolves and what was extracted at each step.
+Gemini platform Memory Bank automatically maintains a version history of your memories through memory revision resources. Each time a memory is created or modified, a new immutable revision is saved, providing transparency into how information evolves and what was extracted at each step.
 
 This document explains the lifecycle of memories and their revisions, and describes operations such as listing, getting, and rolling back revisions.
 
@@ -192,9 +192,9 @@ Viewing memory revisions in the Google Cloud console requires the `aiplatform.me
 
 1.  Open your instance in the Google Cloud console:
 
-    - **Standalone Memory Bank instance** : Go to the Agent Platform **Memory Bank** page and click your instance.
+    - **Standalone Memory Bank instance** : Go to the Gemini platform **Memory Bank** page and click your instance.
 
-    - **Deployed agent on Agent Runtime** : Go to the Agent Platform **Deployments** page and click your agent.
+    - **Deployed agent on Agent Runtime** : Go to the Gemini platform **Deployments** page and click your agent.
 
 2.  Open the **Memories** tab:
 

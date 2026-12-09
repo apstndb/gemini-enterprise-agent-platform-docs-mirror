@@ -1,12 +1,12 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations
-title: Supported locations for agents in Agent Platform
-description: Review the locations where agents deployed to Gemini Enterprise Agent Platform are available.
+title: Supported locations for agents in Gemini platform
+description: Review the locations where agents deployed to Gemini platform are available.
 data_source: docs.cloud.google.com
 ---
 
-This page lists the supported locations for Google agents and agent infrastructure features in Gemini Enterprise Agent Platform.
+This page lists the supported locations for Google agents and agent infrastructure features in Gemini platform.
 
 Supported locations for agent infrastructure features provide [data-at-rest residency](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency#data-at-rest) for your data (including agent source code, deployment packages, session history, memory bank entries, and metadata) in the selected location. When an agent invokes foundation models or generative AI services, ML processing support is governed by the [location and endpoint](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) configured for that model.
 
@@ -16,8 +16,8 @@ The following agent infrastructure features are supported in the zones, regions,
 
 - [Runtime](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime)
 - [Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions)
-- [Agent Platform Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank)
-- [Sandboxes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox) ( [Code Execution](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/code-execution-overview) , [shell execution](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/shell-sandbox-quickstart) , [Agent Platform Computer Use](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/computer-use) , and [custom container images](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/custom-containers) )
+- [Gemini platform Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank)
+- [Sandboxes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox) ( [Code Execution](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/code-execution-overview) , [shell execution](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/shell-sandbox-quickstart) , [Gemini platform Computer Use](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/computer-use) , and [custom container images](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/custom-containers) )
 - [Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy)
 
 | Region                                   | Location          | Supported versions                                                              |

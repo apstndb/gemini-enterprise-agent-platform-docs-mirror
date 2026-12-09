@@ -2,13 +2,13 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview
 title: Observability overview
-description: Overview of observability features in Gemini Enterprise Agent Platform.
+description: Overview of observability features in Gemini platform.
 data_source: docs.cloud.google.com
 ---
 
-Agent observability in Gemini Enterprise Agent Platform provides comprehensive visibility into the performance, behavior, and health of your deployed agents and Model Context Protocol (MCP) servers. By monitoring key metrics, tracing execution paths, and observing your multi-agent system as a whole, you can diagnose issues, optimize resource consumption, and improve the reliability of your agents.
+Agent observability in Gemini platform provides comprehensive visibility into the performance, behavior, and health of your deployed agents and Model Context Protocol (MCP) servers. By monitoring key metrics, tracing execution paths, and observing your multi-agent system as a whole, you can diagnose issues, optimize resource consumption, and improve the reliability of your agents.
 
-This document provides an overview of the observability tools available within Gemini Enterprise Agent Platform, including system-wide topology, individual agent monitoring, and MCP server metrics.
+This document provides an overview of the observability tools available within Gemini platform, including system-wide topology, individual agent monitoring, and MCP server metrics.
 
 ## Telemetry setup
 
@@ -20,14 +20,15 @@ For agent telemetry setup instructions and requirements, see the following resou
 
 - To instrument agents built with the ADK, see [Instrument ADK applications with OpenTelemetry](https://docs.cloud.google.com/stackdriver/docs/instrumentation/ai-agent-adk) .
 - To instrument agents on Agent Runtime on Gemini Enterprise Agent Platform that were not built with ADK, see [Observability for AI agent developers](https://docs.cloud.google.com/stackdriver/docs/opentelemetry/ai-agent-developers) .
+- To configure access logs and traces for agents on Kubernetes clusters outside Google Cloud, see [Configure cross-cloud agent observability](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/observability) .
 - For MCP server telemetry, see [Use Cloud Trace to monitor MCP tool use](https://docs.cloud.google.com/mcp/monitor-mcp-tool-use-with-cloud-trace) .
 - For Model Armor telemetry, see [Configure Model Armor logging](https://docs.cloud.google.com/model-armor/configure-logging) .
 
 ## Observability signals
 
-Gemini Enterprise Agent Platform provides observability through metrics, traces, and logs.
+Gemini platform provides observability through metrics, traces, and logs.
 
-When you select a specific agent from the Registry, the **Observability** tab provides a suite of targeted dashboards to monitor its operational health, performance, and infrastructure utilization. Use the left-hand navigation within the **Observability** tab to switch between the following views:
+When you select a specific agent from the Registry, the **Observability** tab provides a suite of targeted dashboards to monitor its operational health, performance, and infrastructure utilization. Available subsections depend on where your agent runs—for example, cross-cloud agents omit **Evaluation** and Google Cloud container CPU and memory charts. Use the navigation within the **Observability** tab to switch between the following views:
 
 - **Overview:** Tracks high-level usage over your selected timeframe, including total sessions, average turns per session, and total agent invocations. Time-series charts display token usage (input versus output), overall agent traffic volume, latency percentiles (p50, p95, p99), and error rates.
 - **Evaluation:** Displays online monitors for continuous quality assessment. This includes time-series widgets tracking average response quality, safety metrics, hallucination rates, and tool use quality.
@@ -42,13 +43,13 @@ For MCP servers, you can monitor request count and p95 request duration to track
 
 ## Auditing agent actions
 
-To support enterprise security and compliance audits, Gemini Enterprise Agent Platform uses *dual-attribution logging* to record agent activity in Cloud Logging. When an agent performs an action or calls a tool on behalf of a person (user-delegated authority), audit and execution logs record both the SPIFFE-based [agent identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview#spiffe-identity) ( `principal://...` in audit logs, or `spiffe://...` in execution logs) and the identity of the initiating human user. When an agent acts autonomously on its own authority, logs attribute the action directly to the unique agent identity.
+To support enterprise security and compliance audits, Gemini platform uses *dual-attribution logging* to record agent activity in Cloud Logging. When an agent performs an action or calls a tool on behalf of a person (user-delegated authority), audit and execution logs record both the SPIFFE-based [agent identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview#spiffe-identity) ( `principal://...` in audit logs, or `spiffe://...` in execution logs) and the identity of the initiating human user. When an agent acts autonomously on its own authority, logs attribute the action directly to the unique agent identity.
 
 Auditors and security administrators can isolate and review agent-initiated events in Cloud Logging by filtering for the `is_agentic=true` flag in log queries. Combining `is_agentic=true` with the agent identity or user principal lets you trace end-to-end execution paths and verify policy enforcement across all agent interactions.
 
 ### Emergency stop and policy propagation expectations
 
-When responding to a security incident or anomalous agent behavior, Agent Platform provides two complementary layers for stopping agent activity:
+When responding to a security incident or anomalous agent behavior, Gemini platform provides two complementary layers for stopping agent activity:
 
 - **Immediate runtime termination or traffic rerouting** : Deleting a deployed agent on Agent Runtime ( `runtimes.delete` or `reasoningEngines.delete` ) immediately terminates its container instances, stops active sessions and streaming invocations, and permanently invalidates its SPIFFE agent identity once the delete operation completes. Alternatively, you can reroute 100% of root traffic to a known-good revision using `trafficSplitManual` or archive pre-existing revisions by updating `spec.deployment_spec.agent_gateway_config` .
 - **Policy-based access revocation** : Adding a `DENY` rule to Unified Access Policies (UAPs) (UAPs) enforced by Agent Gateway ( `iamEnforcementMode: "ENFORCE"` ), or applying an Identity and Access Management (IAM) (IAM) deny policy or role revocation, blocks outbound tool and API calls while preserving the runtime container for forensic analysis. However, UAPs and IAM policy updates are eventually consistent: direct policy changes typically take effect within 2 minutes, but can take up to 7 minutes or longer to propagate globally (see [Access change propagation](https://docs.cloud.google.com/iam/docs/access-change-propagation) ), and `principalSet` or group membership updates can take several minutes to hours to synchronize. Policy updates evaluate on new authorization checks and don't forcibly close already-established streaming connections unless re-authorized.
@@ -59,7 +60,7 @@ For an immediate kill switch during an active incident, delete the agent runtime
 
 Different observability and security controls operate on different ingestion and evaluation schedules. Understanding these latency expectations helps incident responders distinguish between inline enforcement and asynchronous threat detection.
 
-The following table summarizes the evaluation model and expected latency for each telemetry and security signal in Agent Platform:
+The following table summarizes the evaluation model and expected latency for each telemetry and security signal in Gemini platform:
 
 | Signal or control                                                                                                                                                                                                 | Evaluation and ingestion model                                                                                                                                          | Typical latency                                                                                                                                                                                                                                                                                                                                           |
 |-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

@@ -108,7 +108,7 @@ https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/loc
 
 > **Preview**
 >
-> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini Enterprise Agent Platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
+> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
 
 ### Create a RAG corpus with ANN `RagManagedDb`
 
@@ -183,7 +183,7 @@ https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/loc
 
 > **Preview**
 >
-> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini Enterprise Agent Platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
+> Some of the RAG features are Preview offerings, subject to the "Pre-GA Offerings Terms" of the [Google Cloud Service Specific Terms](https://cloud.google.com/terms/service-terms) . Pre-GA products and features are available "as-is" and may have limited support, and changes to Pre-GA products and features may not be compatible with other Pre-GA versions. For more information, see the [launch stage descriptions](https://cloud.google.com/products#product-launch-stages) . By using the Gemini API on Gemini platform, you agree to the Generative AI Preview [terms and conditions](https://cloud.google.com/trustedtester/aitos) (Preview Terms).
 
 ### Importing your data into ANN `RagManagedDb`
 
@@ -403,7 +403,7 @@ https://${LOCATION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/location
 
 ### Quotas
 
-When you use CMEK with Gemini Enterprise Agent Platform services, such as the RAG Engine on Gemini Enterprise Agent Platform, there's a quota on the number of unique Cloud KMS keys that can be in use per project per region. This quota is tracked by the metric `aiplatform.googleapis.com/in_use_customer_managed_encryption_keys` .
+When you use CMEK with Gemini platform services, such as the RAG Engine on Gemini Enterprise Agent Platform, there's a quota on the number of unique Cloud KMS keys that can be in use per project per region. This quota is tracked by the metric `aiplatform.googleapis.com/in_use_customer_managed_encryption_keys` .
 
 Each time you use a new, unique Cloud KMS key to create a resource like a RAG corpus within a project and region, the Cloud KMS key consumes one unit of this quota. This quota unit isn't released even if the resources using that specific key are deleted.
 

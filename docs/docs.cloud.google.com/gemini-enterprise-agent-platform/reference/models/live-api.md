@@ -29,6 +29,7 @@ For web and mobile apps, we recommend using the integration from our partners at
 
 #### Click to expand supported models
 
+- [Gemini Robotics ER 2 Streaming](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/robotics-er-2-streaming) preview
 - [Gemini 3.8 Live](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-live)
 - [Gemini 3.5 Transcribe](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-transcribe)
 - [Gemini 3.5 Live Translate](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-live-translate) preview

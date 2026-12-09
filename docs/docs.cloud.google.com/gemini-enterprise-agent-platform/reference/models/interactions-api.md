@@ -1156,6 +1156,26 @@ content array ( [Content](https://docs.cloud.google.com/gemini-enterprise-agent-
 
 No description provided.
 
+SystemInputStep
+
+**Preview** : A step representing mid-conversation system instructions and dynamic function tool updates. Supported on all Gemini 4 models, including Gemini 4 Neon ( `gemini-4-neon` ), Gemini 4 Carbon ( `gemini-4-carbon` ), Gemini 4 Hydrogen ( `gemini-4-hydrogen` ), and Gemini 4 Argon ( `gemini-4-argon` ). This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://cloud.google.com/terms/service-terms#1) , and the [Additional Terms for Generative AI Preview Products](https://cloud.google.com/trustedtester/aitos) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
+
+type object (required)
+
+Always set to `"system_input"` .
+
+content array ( [Content](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api#Resource:Content) ) (optional)
+
+The text content of the mid-conversation system instruction.
+
+added_tools array ( [Tool](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api#Resource:Tool) ) (optional)
+
+Function tools ( `type: "function"` ) dynamically added at this point in the conversation.
+
+removed_tools array ( [Tool](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api#Resource:Tool) ) (optional)
+
+Active function tools ( `type: "function"` ) dynamically removed at this point in the conversation. Steers model generation and does not enforce access control; the removed tool's earlier declaration remains in context.
+
 ThoughtStep
 
 A thought step.
@@ -2331,6 +2351,26 @@ content array ( [Content](https://docs.cloud.google.com/gemini-enterprise-agent-
 
 No description provided.
 
+SystemInputStep
+
+**Preview** : A step representing mid-conversation system instructions and dynamic function tool updates. Supported on all Gemini 4 models, including Gemini 4 Neon ( `gemini-4-neon` ), Gemini 4 Carbon ( `gemini-4-carbon` ), Gemini 4 Hydrogen ( `gemini-4-hydrogen` ), and Gemini 4 Argon ( `gemini-4-argon` ). This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://cloud.google.com/terms/service-terms#1) , and the [Additional Terms for Generative AI Preview Products](https://cloud.google.com/trustedtester/aitos) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
+
+type object (required)
+
+Always set to `"system_input"` .
+
+content array ( [Content](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api#Resource:Content) ) (optional)
+
+The text content of the mid-conversation system instruction.
+
+added_tools array ( [Tool](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api#Resource:Tool) ) (optional)
+
+Function tools ( `type: "function"` ) dynamically added at this point in the conversation.
+
+removed_tools array ( [Tool](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api#Resource:Tool) ) (optional)
+
+Active function tools ( `type: "function"` ) dynamically removed at this point in the conversation. Steers model generation and does not enforce access control; the removed tool's earlier declaration remains in context.
+
 ThoughtStep
 
 A thought step.
@@ -3032,6 +3072,45 @@ A signature hash for backend validation.
 }
 ```
 
+### SystemInputStep
+
+```
+{
+  "type": "system_input",
+  "content": [
+    {
+      "type": "text",
+      "text": "Order #A-1042 is verified as eligible for a $49.99 refund. Use issue_refund when requested."
+    }
+  ],
+  "added_tools": [
+    {
+      "type": "function",
+      "name": "issue_refund",
+      "description": "Issues a refund for a verified order ID.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The order ID"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    }
+  ],
+  "removed_tools": [
+    {
+      "type": "function",
+      "name": "lookup_order"
+    }
+  ]
+}
+```
+
 ### ThoughtStep
 
 ```
@@ -3601,6 +3680,26 @@ Always set to `"model_output"` .
 content array ( [Content](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api#Resource:Content) ) (optional)
 
 No description provided.
+
+SystemInputStep
+
+**Preview** : A step representing mid-conversation system instructions and dynamic function tool updates. Supported on all Gemini 4 models, including Gemini 4 Neon ( `gemini-4-neon` ), Gemini 4 Carbon ( `gemini-4-carbon` ), Gemini 4 Hydrogen ( `gemini-4-hydrogen` ), and Gemini 4 Argon ( `gemini-4-argon` ). This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://cloud.google.com/terms/service-terms#1) , and the [Additional Terms for Generative AI Preview Products](https://cloud.google.com/trustedtester/aitos) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
+
+type object (required)
+
+Always set to `"system_input"` .
+
+content array ( [Content](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api#Resource:Content) ) (optional)
+
+The text content of the mid-conversation system instruction.
+
+added_tools array ( [Tool](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api#Resource:Tool) ) (optional)
+
+Function tools ( `type: "function"` ) dynamically added at this point in the conversation.
+
+removed_tools array ( [Tool](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api#Resource:Tool) ) (optional)
+
+Active function tools ( `type: "function"` ) dynamically removed at this point in the conversation. Steers model generation and does not enforce access control; the removed tool's earlier declaration remains in context.
 
 ThoughtStep
 

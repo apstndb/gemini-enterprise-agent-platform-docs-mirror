@@ -244,7 +244,7 @@ If you're running into issues with the Cloud Storage staging bucket that's used 
 
 **Recommended solution** :
 
-If you want to use a pre-existing bucket: make sure the principal that's authenticated to use Agent Platform (either yourself or a service account) has `Storage Admin` access to the bucket, and grant permissions to the [service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#identity-and-permissions) .
+If you want to use a pre-existing bucket: make sure the principal that's authenticated to use Gemini platform (either yourself or a service account) has `Storage Admin` access to the bucket, and grant permissions to the [service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#identity-and-permissions) .
 
 Alternatively, you can specify a new bucket when [deploying the agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent) and the SDK will create the bucket with the necessary permissions.
 
@@ -312,7 +312,7 @@ This is likely caused by missing required ingress rules in the VPC-SC perimeter.
 
 **Recommended solution** :
 
-If you use Agent Platform in a VPC-SC environment, you must create an ingress rule in your perimeter to allow ingress from the Reasoning Engine Service Agent ( `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform-re.iam.gserviceaccount.com` ) into the `storage.googleapis.com` service and `artifactregistry.googleapis.com` service.
+If you use Gemini platform in a VPC-SC environment, you must create an ingress rule in your perimeter to allow ingress from the Reasoning Engine Service Agent ( `service- `` PROJECT_NUMBER `` @gcp-sa-aiplatform-re.iam.gserviceaccount.com` ) into the `storage.googleapis.com` service and `artifactregistry.googleapis.com` service.
 
 ## Custom service account errors
 
@@ -634,7 +634,7 @@ After the update succeeds, retry the deployment or update that failed.
 - Retrying the deployment or update without clearing one of the configurations fails the same way.
 - Checking container logs or Agent Gateway traffic logs doesn't show an error for this failure, because the failure occurs before Agent Runtime deploys your agent.
 
-## Network attachment project missing Agent Platform Service Agent
+## Network attachment project missing Gemini platform Service Agent
 
 **Issue** :
 
@@ -646,7 +646,7 @@ The Reasoning Engine could not configure Private Service Connect interface netwo
 
 **Possible cause** :
 
-When `spec.deployment_spec.psc_interface_config.network_attachment` references a network attachment, Agent Runtime updates that network attachment's [accept list](https://docs.cloud.google.com/vpc/docs/about-network-attachments#connection-policies) to accept connections from Agent Runtime, by using the Agent Platform Service Agent of the project that owns the network attachment. When the network attachment is in a different project (for example, a Shared VPC host project), deploying an agent in your service project doesn't create the Agent Platform Service Agent in the network attachment's project. If the Agent Platform API was never enabled in the network attachment's project or its service agent wasn't created, Agent Runtime can't update the network attachment.
+When `spec.deployment_spec.psc_interface_config.network_attachment` references a network attachment, Agent Runtime updates that network attachment's [accept list](https://docs.cloud.google.com/vpc/docs/about-network-attachments#connection-policies) to accept connections from Agent Runtime, by using the Gemini platform Service Agent of the project that owns the network attachment. When the network attachment is in a different project (for example, a Shared VPC host project), deploying an agent in your service project doesn't create the Gemini platform Service Agent in the network attachment's project. If the Agent Platform API was never enabled in the network attachment's project or its service agent wasn't created, Agent Runtime can't update the network attachment.
 
 **Recommended solution** :
 
@@ -658,15 +658,15 @@ Complete the following steps in the project that owns the network attachment ( `
     gcloud services enable aiplatform.googleapis.com --project=ATTACHMENT_PROJECT_ID
     ```
 
-2.  Create the Agent Platform Service Agent:
+2.  Create the Gemini platform Service Agent:
 
     ```
     gcloud beta services identity create --service=aiplatform.googleapis.com --project=ATTACHMENT_PROJECT_ID
     ```
 
-3.  Grant the Compute Network Admin role ( `roles/compute.networkAdmin` ) on ` ATTACHMENT_PROJECT_ID ` to the Agent Platform Service Agent ( `service- `` ATTACHMENT_PROJECT_NUMBER `` @gcp-sa-aiplatform.iam.gserviceaccount.com` ).
+3.  Grant the Compute Network Admin role ( `roles/compute.networkAdmin` ) on ` ATTACHMENT_PROJECT_ID ` to the Gemini platform Service Agent ( `service- `` ATTACHMENT_PROJECT_NUMBER `` @gcp-sa-aiplatform.iam.gserviceaccount.com` ).
 
-4.  If the network attachment is in a Shared VPC host project, grant the Compute Network User role ( `roles/compute.networkUser` ) on the host project to the Agent Platform Service Agent of the service project where you deploy the agent.
+4.  If the network attachment is in a Shared VPC host project, grant the Compute Network User role ( `roles/compute.networkUser` ) on the host project to the Gemini platform Service Agent of the service project where you deploy the agent.
 
 5.  Retry deploying or updating your agent with the same network attachment.
 
@@ -674,7 +674,7 @@ Alternatively, create the network attachment in the service project where you de
 
 **Solutions that don't apply** :
 
-- Creating a new network attachment under a different name in the same project without creating the Agent Platform Service Agent fails the same way.
+- Creating a new network attachment under a different name in the same project without creating the Gemini platform Service Agent fails the same way.
 - Checking container logs doesn't show an error for this failure, because the failure occurs before Agent Runtime starts your agent's container.
 
 ## Support resources

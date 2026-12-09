@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-offline
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-offline
 title: Run offline evaluations
-description: How to run offline agent evaluations Gemini Enterprise Agent Platform.
+description: How to run offline agent evaluations Gemini platform.
 data_source: docs.cloud.google.com
 ---
 

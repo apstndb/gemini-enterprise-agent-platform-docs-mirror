@@ -2,11 +2,11 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/use-with-adk
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/use-with-adk
 title: Use Memory Bank with ADK
-description: Configure memory generation callbacks, retrieval tools, and runtimes so your ADK agent reads and writes Agent Platform Memory Bank memories.
+description: Configure memory generation callbacks, retrieval tools, and runtimes so your ADK agent reads and writes Gemini platform Memory Bank memories.
 data_source: docs.cloud.google.com
 ---
 
-The Agent Development Kit (ADK) connects agents to Agent Platform Memory Bank through [`VertexAiMemoryBankService`](https://github.com/google/adk-python/blob/main/src/google/adk/memory/vertex_ai_memory_bank_service.py) , an implementation of the ADK [`BaseMemoryService`](https://github.com/google/adk-python/blob/main/src/google/adk/memory/base_memory_service.py) interface. This document explains how to choose a memory callback and retrieval tool, and how to connect the memory service in each ADK runtime.
+The Agent Development Kit (ADK) connects agents to Gemini platform Memory Bank through [`VertexAiMemoryBankService`](https://github.com/google/adk-python/blob/main/src/google/adk/memory/vertex_ai_memory_bank_service.py) , an implementation of the ADK [`BaseMemoryService`](https://github.com/google/adk-python/blob/main/src/google/adk/memory/base_memory_service.py) interface. This document explains how to choose a memory callback and retrieval tool, and how to connect the memory service in each ADK runtime.
 
 To run a complete example first, see the [Memory Bank quickstart with ADK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/adk-quickstart) .
 

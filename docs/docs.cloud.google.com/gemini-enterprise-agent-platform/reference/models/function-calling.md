@@ -18,6 +18,7 @@ For more conceptual documentation on function calling, see [Introduction to func
 
 #### Click to expand supported models
 
+- [Gemini Robotics ER 2 Streaming](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/robotics-er-2-streaming) preview
 - [Gemini Robotics ER 2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/robotics-er-2) preview
 - [Gemini 4 Neon for cyber](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon#cyber)
 - [Gemini 4 Neon](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon)

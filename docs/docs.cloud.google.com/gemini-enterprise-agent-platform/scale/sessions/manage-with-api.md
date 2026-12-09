@@ -10,9 +10,33 @@ This section describes how to use Gemini platform Sessions to manage sessions us
 
 To manage sessions using the ADK agent, see [Manage sessions with Agent Development Kit (ADK)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-adk) .
 
+## Before you begin
+
+To manage sessions by using the Google Cloud console or direct API calls, you need the required Identity and Access Management (IAM) roles.
+
+### Required roles
+
+To get the permissions that you need to create an Agent Runtime instance and manage sessions, ask your administrator to grant you the following IAM roles on your project:
+
+- Create, view, or delete an Agent Runtime instance: [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` )
+- Create and manage sessions and session events: [Agent Platform Sessions User Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionUser) ( `roles/aiplatform.sessionUser` )
+
+For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
+
+You might also be able to get the required permissions through [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
+
+The Agent Platform User role ( `roles/aiplatform.user` ) doesn't include permissions to access sessions or session events. For narrower access, grant the [Agent Platform Sessions Editor Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionEditor) ( `roles/aiplatform.sessionEditor` ) or [Agent Platform Sessions Viewer Role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.sessionViewer) ( `roles/aiplatform.sessionViewer` ) instead. For the permissions included in each role, see [Specialized Session IAM roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/iam-conditions#session-roles) .
+
+In the following cases, grant the principal a dedicated Sessions role or a custom role with the required permissions:
+
+- Your agent runs outside Agent Runtime, such as locally, on Cloud Run, or on Google Kubernetes Engine (GKE).
+- Your agent runs on Agent Runtime and uses a [custom service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup#custom-service-account) .
+
+Agents deployed on Agent Runtime that use [Agent Identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity) already have access to sessions under their own Agent Runtime instance. To access sessions on a different Agent Runtime instance, grant the agent identity a dedicated Sessions role or a custom role with the required permissions. Agents that use the default service agent already have project-level access to sessions through the [Vertex AI Reasoning Engine Service Agent role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.reasoningEngineServiceAgent) ( `roles/aiplatform.reasoningEngineServiceAgent` ).
+
 ## Create an Agent Runtime instance
 
-To access Gemini platform Sessions, you first need use an Agent Runtime instance. You don't need to deploy any code to start using Sessions. If you've used Agent Runtime before, creating an Agent Runtime instance only takes a few seconds without code deployment. It may take longer if this is the first time you're using Agent Runtime.
+To access Sessions, you first need to use an Agent Runtime instance. You don't need to deploy any code to start using Sessions. If you've used Agent Runtime before, creating an Agent Runtime instance only takes a few seconds without code deployment. If this is the first time you're using Agent Runtime, creating an instance might take longer.
 
 If you don't have an existing Agent Runtime instance, create one using the following code:
 

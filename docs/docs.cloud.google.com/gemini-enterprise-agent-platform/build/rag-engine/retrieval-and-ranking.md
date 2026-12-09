@@ -2,26 +2,26 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking
 title: Reranking for RAG Engine on Gemini Enterprise Agent Platform
-description: Learn about reranking and types of rankers in RAG Engine on Gemini Enterprise Agent Platform, and how to use the Gemini Enterprise Agent Platform ranking API to rerank your retrieved responses.
+description: Learn about reranking and types of rankers in RAG Engine on Gemini Enterprise Agent Platform, and how to use the Gemini platform ranking API to rerank your retrieved responses.
 data_source: docs.cloud.google.com
 ---
 
 > The [VPC-SC security controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls) and CMEK are supported by RAG Engine on Gemini Enterprise Agent Platform. Data residency and AXT security controls aren't supported.
 
-The page explains reranking and types of rankers. The page also demonstrates how to use the Gemini Enterprise Agent Platform ranking API to rerank your retrieved responses.
+The page explains reranking and types of rankers. The page also demonstrates how to use the Gemini platform ranking API to rerank your retrieved responses.
 
 ## Available rerankers
 
-| **Ranker options**         | **Description**                                                                                                                                                                                                                                                                                                      | **Latency**                           | **Accuracy**                 | **Pricing**            |
-|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|------------------------------|------------------------|
-| Agent Platform ranking API | The Agent Platform ranking API is a standalone semantic reranker designed for highly-precise relevance scoring and low latency. For more information about Agent Platform ranking API, see [Improve search and RAG quality with ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking) . | Very low (less than 100 milliseconds) | State-of-the-art performance | Per RAG Engine request |
-| LLM reranker               | LLM reranker uses a separate call to Gemini to assess relevance of chunks to a query.                                                                                                                                                                                                                                | High (1 to 2 seconds)                 | Model dependent              | LLM token pricing      |
+| **Ranker options**          | **Description**                                                                                                                                                                                                                                                                                                        | **Latency**                           | **Accuracy**                 | **Pricing**            |
+|-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|------------------------------|------------------------|
+| Gemini platform ranking API | The Gemini platform ranking API is a standalone semantic reranker designed for highly-precise relevance scoring and low latency. For more information about Gemini platform ranking API, see [Improve search and RAG quality with ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking) . | Very low (less than 100 milliseconds) | State-of-the-art performance | Per RAG Engine request |
+| LLM reranker                | LLM reranker uses a separate call to Gemini to assess relevance of chunks to a query.                                                                                                                                                                                                                                  | High (1 to 2 seconds)                 | Model dependent              | LLM token pricing      |
 
-## Use the Agent Platform ranking API
+## Use the Gemini platform ranking API
 
-To use the Agent Platform ranking API, you must enable the Discovery Engine API. All supported models can be found in the [Improve search and RAG quality with ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking#models) .
+To use the Gemini platform ranking API, you must enable the Discovery Engine API. All supported models can be found in the [Improve search and RAG quality with ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking#models) .
 
-These code samples demonstrate how to enable reranking with the Agent Platform ranking API in the tool configuration.
+These code samples demonstrate how to enable reranking with the Gemini platform ranking API in the tool configuration.
 
 ### Python
 
@@ -85,7 +85,7 @@ print(response.text)
 
 ### REST
 
-To generate content using Gemini models, make a call to the Agent Platform `GenerateContent` API. By specifying the `RAG_CORPUS_RESOURCE` when you make the request, the model automatically retrieves data from the RAG Engine.
+To generate content using Gemini models, make a call to the Gemini platform `GenerateContent` API. By specifying the `RAG_CORPUS_RESOURCE` when you make the request, the model automatically retrieves data from the RAG Engine.
 
 Replace the following variables used in the sample code:
 

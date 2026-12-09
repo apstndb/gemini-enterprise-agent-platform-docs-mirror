@@ -14,7 +14,7 @@ To work with [Cloud Logging](https://docs.cloud.google.com/logging/docs) in agen
 - **Python logging** : The built-in Python logger can be integrated with Cloud Logging. Compared to writing to stdout or stderr, this supports structured logs and requires minimal set up.
 - **Cloud Logging client** : Users can write structured log, and has full control over the logger (such as, setting the `logName` and resource type).
 
-> **Note:** Cloud Logging is not supported for child resources of Agent Runtime, such as [Agent Platform Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions) , [Agent Platform Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank) , [Code Execution](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/code-execution-overview) , and [Example Store](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/overview) .
+> **Note:** Cloud Logging is not supported for child resources of Agent Runtime, such as [Gemini platform Sessions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions) , [Gemini platform Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank) , [Code Execution](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sandbox/code-execution-overview) , and [Example Store](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/example-store/overview) .
 
 ## Write logs for an agent
 
@@ -215,7 +215,7 @@ You can view your log entries using the [Logs Explorer](https://docs.cloud.googl
 
 3.  Select your Google Cloud project (corresponding to `PROJECT_ID` ) at the top of the page.
 
-4.  In **Resource Type** , select **Gemini Enterprise Agent Platform Reasoning Engine** .
+4.  In **Resource Type** , select **Gemini platform Reasoning Engine** .
 
 For Agent Development Kit-based agents, you can also view logs for your agent in the Google Cloud console using the [Agent Runtime dashboard](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-deployed-agents#view-metrics) .
 
@@ -236,7 +236,7 @@ You can use the Logs Explorer to [build queries](https://docs.cloud.google.com/l
 - **timeline** : to search for relevant log entries based on time
 - **scope** : to search for relevant log entries based on canonical attributes
   - **resource** : separate it from other types of resources in your project.
-    - `type` : shows up as "Gemini Enterprise Agent Platform Reasoning Engine" in Logs Explorer and `"aiplatform.googleapis.com/ReasoningEngine"` in the log entry.
+    - `type` : shows up as "Gemini platform Reasoning Engine" in Logs Explorer and `"aiplatform.googleapis.com/ReasoningEngine"` in the log entry.
     - `labels` : for the location ( `LOCATION` ), project `PROJECT_ID` and resource `RESOURCE_ID` .
   - **logName** : The log to which the log entry belongs:
     - The log entries at build-time have log ID `reasoning_engine_build` .
