@@ -12,6 +12,20 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/gemini-enterprise-agent-platform-release-notes.xml) directly.
 
+## December 15, 2026
+
+Feature
+
+**[Preview](https://cloud.google.com/products#product-launch-stages)** : Use environment-based agent evaluation in Harbor sandboxes to test agents on multi-step tasks (such as shell, file, skill, and coding tasks) inside isolated containers in your Google Cloud project. Evaluation runs grade both deterministic verifier outcomes and execution trajectories, and you can optionally score coding tasks with the [`coding_quality_v1`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details#coding-quality) metric. Environment-based evaluation is available through the `v1beta1` REST API and Google Cloud console, with dataset import in the `agentplatform` module of `google-cloud-aiplatform` 2.11.0 and later. Preview runs use the `antigravity-cli` harness, a regional endpoint ( `global` isn't supported), and a run-as service account that you manage. End-to-end customer-managed encryption keys (CMEK) and VPC Service Controls aren't supported. For more information, see [Evaluate agents in Harbor sandboxes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor) .
+
+## December 09, 2026
+
+Feature
+
+Verify AI is generally available ( [GA](https://cloud.google.com/products#product-launch-stages) ) in the Gemini platform by allowlist on the `global` endpoint. Verify AI evaluates JPEG, PNG, and WebP images using the `:detectContent` REST API and the Python SDK, returning categorical AI-generated likelihood levels and Coalition for Content Provenance and Authenticity (C2PA) Content Credentials verification in a single response.
+
+For more information, see [Detect AI-generated content with Verify AI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ai-content-detection) .
+
 ## December 08, 2026
 
 Feature

@@ -46,7 +46,7 @@ To route Agent Runtime traffic through Agent Gateway, perform the following step
         --project=AGENT_GATEWAY_PROJECT_ID \
         --title="Runtime Agent Gateway Cross-Project SA" \
         --description="Custom role for the cross-project service agent to access Agent Gateway" \
-        --permissions="networkservices.agentGateways.get,networkservices.operations.get"
+        --permissions="networkservices.agentGateways.get,networkservices.agentGateways.use,networkservices.operations.get"
     ```
 
     Replace `AGENT_GATEWAY_PROJECT_ID` with the project ID where the Agent Gateway is deployed.
@@ -79,6 +79,7 @@ To route Agent Runtime traffic through Agent Gateway, perform the following step
       description = "Custom role for cross-project service agents to access Agent Gateway"
       permissions = [
         "networkservices.agentGateways.get",
+        "networkservices.agentGateways.use",
         "networkservices.operations.get",
       ]
     }

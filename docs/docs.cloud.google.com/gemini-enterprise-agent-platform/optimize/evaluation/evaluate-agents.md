@@ -10,11 +10,12 @@ This feature lets you evaluate AI agents. You can use the [Gen AI evaluation ser
 
 ## Evaluation types
 
-| Evaluation Type          | Use Case                                           | Frequency               |
-|--------------------------|----------------------------------------------------|-------------------------|
-| **Rapid Evaluation**     | Testing new agent logic or model changes.          | Frequent (Development)  |
-| **Test Case Evaluation** | Regression testing against a specific dataset.     | Scheduled (CI/CD)       |
-| **Online Monitoring**    | Tracking quality of a production agent deployment. | Continuous (Production) |
+| Evaluation type                                                                                                                                           | Use case                                                                                                                                                                                           | Frequency                |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------|
+| **Rapid Evaluation**                                                                                                                                      | Testing new agent logic or model changes.                                                                                                                                                          | Frequent (Development)   |
+| **Test Case Evaluation**                                                                                                                                  | Regression testing against a specific dataset.                                                                                                                                                     | Scheduled (CI/CD)        |
+| **Online Monitoring**                                                                                                                                     | Tracking quality of a production agent deployment.                                                                                                                                                 | Continuous (Production)  |
+| **[Environment-based (Harbor) evaluation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor)** (Preview) | Evaluating agents on multi-step stateful tasks (such as shell, file, skill, and coding tasks) in isolated Harbor sandboxes with deterministic verifier scripts and optional trajectory autoraters. | On demand (Benchmarking) |
 
 ## Evaluation workflow
 

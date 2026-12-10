@@ -33,8 +33,8 @@ The following quotas apply to agents deployed on Gemini platform for a given pro
 
 | Description                                                                                                  | Quota | Metric                                                                           |
 |--------------------------------------------------------------------------------------------------------------|-------|----------------------------------------------------------------------------------|
-| Create, delete, or update Gemini platform resources per minute                                               | 10    | `aiplatform.googleapis.com/reasoning_engine_service_write_requests`              |
-| Create, delete, or update Gemini platform non-regional (global or multiregional) resources per minute        | 10    | `aiplatform.googleapis.com/non_regional_reasoning_engine_service_write_requests` |
+| Create, delete, or update Gemini platform resources per minute                                               | 20    | `aiplatform.googleapis.com/reasoning_engine_service_write_requests`              |
+| Create, delete, or update Gemini platform non-regional (global or multiregional) resources per minute        | 20    | `aiplatform.googleapis.com/non_regional_reasoning_engine_service_write_requests` |
 | Create, delete, or update Gemini platform sessions per minute                                                | 500   | `aiplatform.googleapis.com/session_write_requests`                               |
 | `Query` or `StreamQuery` Gemini platform per minute                                                          | 90    | `aiplatform.googleapis.com/reasoning_engine_service_query_requests`              |
 | Append event to Gemini platform sessions per minute                                                          | 1000  | `aiplatform.googleapis.com/session_event_append_requests`                        |

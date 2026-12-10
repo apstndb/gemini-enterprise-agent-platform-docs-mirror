@@ -107,20 +107,20 @@ To configure Model Armor on a gateway, follow these steps:
 
       ```
       gcloud projects add-iam-policy-binding GATEWAY_PROJECT_ID \
-          --member=serviceAccount:service-GATEWAY_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
+          --member=serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
           --role=roles/modelarmor.calloutUser
       gcloud projects add-iam-policy-binding GATEWAY_PROJECT_ID \
-          --member=serviceAccount:service-GATEWAY_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
+          --member=serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
           --role=roles/serviceusage.serviceUsageConsumer
       gcloud projects add-iam-policy-binding MODEL_ARMOR_PROJECT_ID \
-          --member=serviceAccount:service-GATEWAY_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
+          --member=serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
           --role=roles/modelarmor.user
       ```
 
       Replace the following:
 
       - `GATEWAY_PROJECT_ID` : The project ID of the project where you created the gateway.
-      - `GATEWAY_PROJECT_NUMBER` : The project number of the project where you created the gateway.
+      - `TENANT_PROJECT_NUMBER` : The project number of the Google-managed tenant project created for the gateway (not the project number of your project where you created the gateway), retrieved by running the `gcloud network-services agent-gateways describe` command.
       - `MODEL_ARMOR_PROJECT_ID` : The project ID of the project that contains the Model Armor template.
 
       For instructions, see [Delegate authorization to Model Armor](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/delegate-authorization#configure-authz-ma) .

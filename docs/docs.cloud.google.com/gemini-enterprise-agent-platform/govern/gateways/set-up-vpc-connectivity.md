@@ -586,12 +586,18 @@ To avoid updating the host project's IAM policy for every new service project, y
 
     > **Note:** To add [service agents](https://docs.cloud.google.com/iam/docs/service-account-types#service-agents) to a Google group, you must turn on the [external members](https://support.google.com/a/answer/167097#zippy=%2Ccan-external-users-participate-in-groups) option for the group.
 
-2.  **Grant the group access to the Agent Gateway host project** : Bind the group to the Network Services Viewer role ( `roles/networkservices.viewer` ) on `AGENT_GATEWAY_PROJECT_ID` :
+2.  **Grant the group access to the Agent Gateway host project** : Create a custom IAM role on `AGENT_GATEWAY_PROJECT_ID` that grants `networkservices.agentGateways.get` , `networkservices.agentGateways.use` , and `networkservices.operations.get` , and bind the group to it:
 
     ```
+    gcloud iam roles create ar_agw_cross_project_sa \
+        --project=AGENT_GATEWAY_PROJECT_ID \
+        --title="Runtime Agent Gateway Cross-Project SA" \
+        --description="Custom role for the cross-project service agent to access Agent Gateway" \
+        --permissions="networkservices.agentGateways.get,networkservices.agentGateways.use,networkservices.operations.get"
+
     gcloud projects add-iam-policy-binding AGENT_GATEWAY_PROJECT_ID \
         --member="group:GROUP_EMAIL" \
-        --role="roles/networkservices.viewer"
+        --role="projects/AGENT_GATEWAY_PROJECT_ID/roles/ar_agw_cross_project_sa"
     ```
 
     Replace the following:

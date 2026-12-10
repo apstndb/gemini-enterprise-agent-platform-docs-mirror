@@ -53,6 +53,8 @@ Agent evaluation helps you build an initial evaluation suite, even without exist
 
 - **Prompt optimization** : Programmatically generate and validate refined system instructions by using prompt optimization. The optimization framework identifies points of failure and iteratively proposes targeted updates.
 
+- **Environment-based evaluation ( [Preview](https://cloud.google.com/products#product-launch-stages) )** : Evaluate agents on multi-step stateful tasks (such as shell, file, skill, and coding tasks) inside isolated Harbor execution sandboxes in your project using deterministic verifier scripts and built-in or custom trajectory autoraters, including the `coding_quality_v1` metric for coding tasks. This approach lets you compare models and instruction changes with reproducible scores. Preview includes the `antigravity-cli` harness. For setup and usage steps, see [Evaluate agents in Harbor sandboxes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor) .
+
 ## Evaluate with AI coding assistants
 
 If you use Gemini CLI or another AI coding assistant, you can install Agent [skills](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/skill-registry) that teach your assistant the agent evaluation methodology described on this page. Each skill provides the eval workflow, dataset schema, metric selection guidance, and failure analysis steps directly in your coding session, so your assistant can build, grade, and improve evaluations without leaving your editor.
@@ -91,5 +93,6 @@ npx skills add https://github.com/google/skills --skill agent-platform-eval-flyw
 
 - [Simulate agent behavior](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-simulated)
 - [Run evaluation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-agents)
+- [Evaluate agents in Harbor sandboxes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor)
 - [Manage evaluation metrics](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/manage-metrics)
 - [View evaluation results](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/view-results)

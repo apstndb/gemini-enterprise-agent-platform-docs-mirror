@@ -84,6 +84,7 @@ When you run CodeMender in a [GitHub Actions workflow](https://docs.cloud.google
 - **Sandbox and policy boundaries** : The CI pipelines turn off the CodeMender sandbox with `--sandbox=false` . Commands that the agent runs, such as builds and tests when it fixes a finding, have the same access as the job, including its Google Cloud credentials and network access. The Linux sandbox uses user namespaces, which some CI environments, such as unprivileged containers, don't support. Even when `--sandbox=false` is set, CodeMender still enforces the workspace path boundary and `command_policy.yaml` blocklist unless you explicitly pass `--allow-all-paths` or `--allow-all-commands` . Turn off the sandbox only in isolated, disposable environments. If your CI environment supports the sandbox, remove `--sandbox=false` .
 - **Runners** : Run the GitHub Actions workflow on GitHub-hosted runners, such as `ubuntu-24.04` , which run each job in a new virtual machine. Don't use self-hosted runners that are reused between jobs.
 - **Untrusted code** : Code in a pull request can contain text that tries to steer the agent. The GitHub Actions workflow scans only pull requests from branches in the same repository, which only users with write access can create. For Cloud Build, use comment control so that an owner or collaborator must approve builds for pull requests from other contributors.
+- **Trusted repository instructions** : By default, CodeMender treats repository documentation and agent instruction files (such as `AGENTS.md` ) as untrusted data to help protect against prompt injection. Repository-scoped `.codemender/config.yaml` files can't enable `security.trust_repo_instructions` . Pass `--trust-repo-instructions` (or set `trust_repo_instructions` to `true` in the [Wiz remediation workflow](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#wiz-github-actions) ) only for trusted first-party repositories where `AGENTS.md` is protected by branch protection and code review. Don't enable this option on untrusted third-party repositories, pull requests from forks, or shared runners that also process untrusted code.
 - **Access** : Grant each service account only the [required Identity and Access Management (IAM) roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#required-roles) for its pipeline.
 - **Worst case** : For what can happen when the agent runs without confirmation, see [Confirmation prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#confirmation-prompts) .
 
@@ -446,6 +447,7 @@ You can import third-party Wiz Static Application Security Testing (SAST) or Wiz
 - Preserves Wiz Green Agent triage metadata ( `source_id` , `scanner` , `severity` , `labels` , `triage_status` , `remediation` , and `suppression_guidance` ) and forwards it to `cm fix` .
 - Correlates every input finding to its generated CodeMender `finding_id` using `cm report import --format json` .
 - Respects non-patching triage outcomes (such as `RECOMMEND_SUPPRESS` , `FALSE_POSITIVE` , or `SECURITY_CHALLENGE` ) by writing suppression guidance to the workflow summary instead of forcing an unwanted patch.
+- Keeps strict prompt-injection isolation active by default and lets first-party teams opt in to repo-root `AGENTS.md` instructions with the `trust_repo_instructions` workflow input.
 - Validates each patch against the repository's configured build and test command ( `build.command` and `cm build --force` ), discarding patches that fail validation.
 - Keeps CodeMender state outside the repository ( `CM_HOME` ) and excludes `.cm_project` and credential files through `.git/info/exclude` so pull requests contain only the validated code patch.
 
@@ -484,6 +486,14 @@ on:
         required: false
         default: CRITICAL,HIGH,MEDIUM
         type: string
+      trust_repo_instructions:
+        description: >-
+          Opt in to load repo-root AGENTS.md into cm fix. Enable only for
+          trusted first-party repositories where AGENTS.md is protected by
+          code review.
+        required: false
+        default: false
+        type: boolean
 
 permissions: {}
 
@@ -538,6 +548,7 @@ jobs:
           FINDINGS_PATH: ${{ inputs.findings_path }}
           BUILD_COMMAND: ${{ inputs.build_command }}
           PATCH_SEVERITIES: ${{ inputs.patch_severities }}
+          TRUST_REPO_INSTRUCTIONS: ${{ inputs.trust_repo_instructions }}
         run: |
           set -euo pipefail
 
@@ -798,25 +809,56 @@ jobs:
               continue
             fi
 
+            fix_args=(--sandbox=false --yes --bypass-warning)
+            if [ "${TRUST_REPO_INSTRUCTIONS:-false}" = "true" ]; then
+              fix_args+=(--trust-repo-instructions)
+            else
+              # Prevent an ambient runner environment variable from enabling
+              # repo-root AGENTS.md when the workflow input is false.
+              unset CM_TRUST_REPO_INSTRUCTIONS
+            fi
+
             fix_ok=true
-            if ! cm fix "$finding_id" --sandbox=false --yes --bypass-warning < /dev/null; then
+            if ! cm fix "$finding_id" "${fix_args[@]}" < /dev/null; then
               fix_ok=false
             fi
 
-            post_report=$(cm report "$finding_id" --format=json 2>/dev/null || true)
-            {
-              IFS= read -r post_status
-              IFS= read -r dismiss_reason
-            } < <(jq -r '
-              (.[0].status // "OPEN"),
-              ((.[0].dismiss_reason // "") | gsub("[\r\n]+"; " "))
-            ' <<< "${post_report:-[]}" 2>/dev/null || printf 'OPEN\n\n')
+            # Inspect updated finding state in case cm fix recorded a
+            # non-patching pre-fix triage outcome (whether status stays OPEN
+            # with triage_outcome set, or transitions to DISMISSED).
+            post_status="OPEN"
+            post_triage_outcome=""
+            post_triage_rationale=""
+            if [ "$fix_ok" = "true" ]; then
+              post_report=$(cm report "$finding_id" --format=json 2>/dev/null || true)
+              {
+                IFS= read -r post_status || true
+                IFS= read -r post_triage_outcome || true
+                IFS= read -r post_triage_rationale || true
+              } < <(jq -r --arg id "$finding_id" '
+                (if type == "array" then
+                   ([.[] | select(.finding_id == $id)][0] // .[0] // {})
+                 else {} end) as $f
+                | (($f.status // "") | tostring | ascii_upcase | gsub("^[ \t\r\n]+|[ \t\r\n]+$"; "") | if length > 0 then . else "OPEN" end),
+                  (($f.triage_outcome // "") | tostring | ascii_upcase | gsub("^[ \t\r\n]+|[ \t\r\n]+$"; "") | gsub("[\r\n]+"; " ")),
+                  (([$f.triage_rationale, $f.dismiss_reason]
+                    | map(select(type == "string") | gsub("^[ \t\r\n]+|[ \t\r\n]+$"; "") | select(length > 0))
+                    | .[0] // "") | gsub("[\r\n]+"; " "))
+              ' <<< "${post_report:-[]}" 2>/dev/null || printf 'OPEN\n\n\n')
+            fi
 
-            if [ "$post_status" = "DISMISSED" ]; then
-              note=${dismiss_reason:-"CodeMender recommended suppression instead of patching."}
+            if [ "$fix_ok" = "true" ] && { [[ "$post_triage_outcome" =~ ^(RECOMMEND_SUPPRESS|FALSE_POSITIVE)$ ]] || [ "$post_status" = "DISMISSED" ]; }; then
+              if [ "$post_triage_outcome" = "FALSE_POSITIVE" ]; then
+                outcome_label="False positive"
+                default_note="CodeMender triaged this finding as a false positive instead of patching."
+              else
+                outcome_label="Recommend suppress"
+                default_note="CodeMender recommended suppression instead of patching."
+              fi
+              note=${post_triage_rationale:-"$default_note"}
               note=$(md_cell "$note")
-              printf '| `%s` | `%s` | %s | Recommend suppress | %s |\n' \
-                "$safe_source_id" "$safe_finding_id" "$safe_severity" "$note" >> "$SUMMARY_FILE"
+              printf '| `%s` | `%s` | %s | %s | %s |\n' \
+                "$safe_source_id" "$safe_finding_id" "$safe_severity" "$outcome_label" "$note" >> "$SUMMARY_FILE"
               suppressed_count=$((suppressed_count + 1))
               git reset -q --hard
               git clean -q -fd
@@ -895,6 +937,27 @@ jobs:
 ```
 
 For details about the supported JSON and SARIF input metadata fields and the `cm report import --format json` output schema, see [Import third-party security findings](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/import-findings) .
+
+### Opt in to trusted repository instructions
+
+For trusted first-party enterprise repositories, you can set the `trust_repo_instructions` workflow input to `true` when you dispatch the workflow. When enabled, the workflow passes `--trust-repo-instructions` to `cm fix` so CodeMender loads repo-root `AGENTS.md` (or `agents.md` on case-sensitive filesystems) into the fix prompt.
+
+Trusted repository instructions can specify the following first-party conventions:
+
+- Build tools, package managers (for example, `uv` instead of `pip` ), and test commands.
+- Repository coding conventions and formatting constraints.
+- Maintainer-approval or do-not-modify policies (for example, leaving intentional security training code untouched instead of patching it).
+
+If a repository doesn't contain a repo-root `AGENTS.md` file, `cm fix` continues without error. Files larger than 32 KiB are truncated on a UTF-8 boundary. If `AGENTS.md` is a symlink escaping the repository root, a non-regular file, or a binary file, `cm fix` fails closed before starting the fix session and exits non-zero.
+
+> **Caution:** Leave `trust_repo_instructions` set to `false` (the default) for untrusted third-party repositories, public repositories that accept external pull requests, and runners shared with untrusted workloads. Enable it only for internal first-party repositories where `AGENTS.md` changes require maintainer review on protected branches.
+
+CodeMender and the reference workflow enforce the following security boundaries:
+
+- Strict prompt-injection isolation remains active for `cm find` , `cm verify` , and default `cm fix` runs.
+- When `trust_repo_instructions` is `false` , the workflow unsets any ambient `CM_TRUST_REPO_INSTRUCTIONS` environment variable before running `cm fix` .
+- Repository-scoped `.codemender/config.yaml` files can't enable `security.trust_repo_instructions` .
+- Even when `trust_repo_instructions` is `true` , repository instructions can't override host-credential protections, outbound network-exfiltration restrictions, `command_policy.yaml` blocklists, workspace path boundaries, or OS sandbox mandates when the OS sandbox is enabled (the reference workflow turns off the OS sandbox with `--sandbox=false` ).
 
 ## Scan pull requests with Cloud Build
 

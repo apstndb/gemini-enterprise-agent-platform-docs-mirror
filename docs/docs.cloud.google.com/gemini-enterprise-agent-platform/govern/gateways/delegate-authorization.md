@@ -135,7 +135,7 @@ The following steps show you how to configure an authorization extension with an
 
         Replace `PROJECT_ID` with your [project ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects) .
 
-    2.  Import the authorization policy to the project. Use the [`gcloud network-security authz-policies import` command](https://docs.cloud.google.com/sdk/gcloud/reference/network-security/authorization-policies/import) with the following sample values.
+    2.  Import the authorization policy to the project. Use the [`gcloud network-security authz-policies import` command](https://docs.cloud.google.com/sdk/gcloud/reference/network-security/authz-policies/import) with the following sample values.
 
         ```
         gcloud network-security authz-policies import my-iap-request-authz-policy \
@@ -159,7 +159,18 @@ To use the Google Cloud console to enable Model Armor for Agent Gateway, perform
 
 2.  See [Configure Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway) to enable Model Armor while creating the Agent Gateway (by using the **Enable Model Armor** checkbox). Model Armor templates are supported in both Client-to-Agent and Agent-to-Anywhere modes.
 
-3.  When you're using Model Armor, you must grant the Agent Gateway service account the permissions required to be able to use the Model Armor templates. The service account is of the format: `service- `` PROJECT_NUMBER `` @gcp-sa-dep.iam.gserviceaccount.com` , where ` PROJECT_NUMBER ` is the project number of the project where you created the gateway.
+3.  When you use Model Armor with an Agent-to-Anywhere (egress) gateway, you must grant the Agent Gateway service account the permissions required to use the Model Armor templates. This service account applies to Agent-to-Anywhere (egress) gateways only; Client-to-Agent (ingress) gateways have no `serviceExtensionsServiceAccount` field. The service account uses the format `service- `` TENANT_PROJECT_NUMBER `` @gcp-sa-dep.iam.gserviceaccount.com` , where ` TENANT_PROJECT_NUMBER ` is the project number of the Google-managed tenant project created for the gateway (not the project number of your project where you created the gateway).
+
+    To retrieve the service account email, describe the gateway by running the following command:
+
+    ```
+    gcloud network-services agent-gateways describe AGENT_GATEWAY_NAME \
+     --location=LOCATION \
+     --project=PROJECT_ID \
+     --format="value(agentGatewayCard.serviceExtensionsServiceAccount)"
+    ```
+
+    If your organization enforces domain-restricted sharing, see [Domain-restricted sharing for the gateway service agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/delegate-authorization#domain-restricted-sharing) before you grant roles.
 
     You must complete this step even if both the gateway and the templates are in the same project. Grant the following roles:
 
@@ -170,20 +181,20 @@ To use the Google Cloud console to enable Model Armor for Agent Gateway, perform
 
     ```
     gcloud projects add-iam-policy-binding GATEWAY_PROJECT_ID \
-        --member=serviceAccount:service-GATEWAY_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
+        --member=serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
         --role=roles/modelarmor.calloutUser
     gcloud projects add-iam-policy-binding GATEWAY_PROJECT_ID \
-        --member=serviceAccount:service-GATEWAY_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
+        --member=serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
         --role=roles/serviceusage.serviceUsageConsumer
     gcloud projects add-iam-policy-binding MODEL_ARMOR_PROJECT_ID \
-        --member=serviceAccount:service-GATEWAY_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
+        --member=serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
         --role=roles/modelarmor.user
     ```
 
     Replace the following:
 
     - `GATEWAY_PROJECT_ID` : The project ID of the project where you created the gateway.
-    - `GATEWAY_PROJECT_NUMBER` : The project number of the project where you created the gateway.
+    - `TENANT_PROJECT_NUMBER` : The project number of the Google-managed tenant project created for the gateway (not the project number of your project where you created the gateway), retrieved by running the `gcloud network-services agent-gateways describe` command.
     - `MODEL_ARMOR_PROJECT_ID` : The project ID of the project that contains the Model Armor template.
 
     If you're using the gateway for Agent Runtime, the Agent Runtime service agent also requires these permissions as documented in [Route Agent Runtime traffic through Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy#route-traffic) .
@@ -192,7 +203,18 @@ To use the Google Cloud console to enable Model Armor for Agent Gateway, perform
 
 1.  Create the required [Model Armor templates](https://docs.cloud.google.com/model-armor/manage-templates#create-ma-template) .
 
-2.  When you're using Model Armor, you must grant the Agent Gateway service account the permissions required to be able to use the Model Armor templates. The service account is of the format: `service- `` PROJECT_NUMBER `` @gcp-sa-dep.iam.gserviceaccount.com` , where ` PROJECT_NUMBER ` is the project number of the project where you created the gateway.
+2.  When you use Model Armor with an Agent-to-Anywhere (egress) gateway, you must grant the Agent Gateway service account the permissions required to use the Model Armor templates. This service account applies to Agent-to-Anywhere (egress) gateways only; Client-to-Agent (ingress) gateways have no `serviceExtensionsServiceAccount` field. The service account uses the format `service- `` TENANT_PROJECT_NUMBER `` @gcp-sa-dep.iam.gserviceaccount.com` , where ` TENANT_PROJECT_NUMBER ` is the project number of the Google-managed tenant project created for the gateway (not the project number of your project where you created the gateway).
+
+    To retrieve the service account email, describe the gateway by running the following command:
+
+    ```
+    gcloud network-services agent-gateways describe AGENT_GATEWAY_NAME \
+     --location=LOCATION \
+     --project=PROJECT_ID \
+     --format="value(agentGatewayCard.serviceExtensionsServiceAccount)"
+    ```
+
+    If your organization enforces domain-restricted sharing, see [Domain-restricted sharing for the gateway service agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/delegate-authorization#domain-restricted-sharing) before you grant roles.
 
     You must complete this step even if both the gateway and the templates are in the same project. Grant the following roles:
 
@@ -201,20 +223,20 @@ To use the Google Cloud console to enable Model Armor for Agent Gateway, perform
 
     ```
     gcloud projects add-iam-policy-binding GATEWAY_PROJECT_ID \
-        --member=serviceAccount:service-GATEWAY_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
+        --member=serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
         --role=roles/modelarmor.calloutUser
     gcloud projects add-iam-policy-binding GATEWAY_PROJECT_ID \
-        --member=serviceAccount:service-GATEWAY_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
+        --member=serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
         --role=roles/serviceusage.serviceUsageConsumer
     gcloud projects add-iam-policy-binding MODEL_ARMOR_PROJECT_ID \
-        --member=serviceAccount:service-GATEWAY_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
+        --member=serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com \
         --role=roles/modelarmor.user
     ```
 
     Replace the following:
 
     - `GATEWAY_PROJECT_ID` : The project ID of the project where you created the gateway.
-    - `GATEWAY_PROJECT_NUMBER` : The project number of the project where you created the gateway.
+    - `TENANT_PROJECT_NUMBER` : The project number of the Google-managed tenant project created for the gateway (not the project number of your project where you created the gateway), retrieved by running the `gcloud network-services agent-gateways describe` command.
     - `MODEL_ARMOR_PROJECT_ID` : The project ID of the project that contains the Model Armor template.
 
 3.  Configure the authorization extension to point to Model Armor.
@@ -297,7 +319,7 @@ To use the Google Cloud console to enable Model Armor for Agent Gateway, perform
 
         The value of `policyProfile` is set to `CONTENT_AUTHZ` . This indicates that the custom policy provider processes request and response traffic including the request body.
 
-    2.  Import the authorization policy to the project. Use the [`gcloud network-security authz-policies import` command](https://docs.cloud.google.com/sdk/gcloud/reference/network-security/authorization-policies/import) with the following sample values.
+    2.  Import the authorization policy to the project. Use the [`gcloud network-security authz-policies import` command](https://docs.cloud.google.com/sdk/gcloud/reference/network-security/authz-policies/import) with the following sample values.
 
         ```
         gcloud network-security authz-policies import my-ma-content-authz-policy \
@@ -309,25 +331,27 @@ To use the Google Cloud console to enable Model Armor for Agent Gateway, perform
 
 To configure Model Armor authorization extensions and `CONTENT_AUTHZ` policies declaratively using the `google` provider, define the required service agent IAM bindings, authorization extension, and authorization policy. This configuration applies whether your Model Armor templates are in the same project as the Agent Gateway and agent or in a separate project. If your Model Armor templates are in a different project from the project that contains the agent or Agent Gateway and you use VPC Service Controls, both projects must be in the same [VPC Service Controls service perimeter](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity#vpc-sc-compliance) .
 
-1.  Grant the Service Extensions service agent the required roles in the project that contains the Agent Gateway and in the project that contains your Model Armor templates. You must complete this step even if both the gateway and the templates are in the same project:
+1.  Grant the Service Extensions service agent the required roles in the project that contains the Agent Gateway and in the project that contains your Model Armor templates. You must complete this step even if both the gateway and the templates are in the same project.
+
+    If your organization enforces domain-restricted sharing, see [Domain-restricted sharing for the gateway service agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/delegate-authorization#domain-restricted-sharing) before you configure IAM bindings.
 
     ```
     resource "google_project_iam_member" "dep_ma_callout_user" {
       project = "PROJECT_ID"
       role    = "roles/modelarmor.calloutUser"
-      member  = "serviceAccount:service-PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com"
+      member  = "serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com"
     }
 
     resource "google_project_iam_member" "dep_service_usage_consumer" {
       project = "PROJECT_ID"
       role    = "roles/serviceusage.serviceUsageConsumer"
-      member  = "serviceAccount:service-PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com"
+      member  = "serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com"
     }
 
     resource "google_project_iam_member" "dep_ma_template_user" {
       project = "MODEL_ARMOR_PROJECT_ID"
       role    = "roles/modelarmor.user"
-      member  = "serviceAccount:service-PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com"
+      member  = "serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com"
     }
     ```
 
@@ -430,7 +454,7 @@ Replace the following:
 
 - `PROJECT_ID` : the project ID of the project where you created the Agent Gateway.
 
-- `PROJECT_NUMBER` : the project number of the project where you created the Agent Gateway.
+- `TENANT_PROJECT_NUMBER` : the tenant project number from the `service_extensions_service_account` output field of the Agent Gateway (or retrieve the service account email directly from `agent_gateway_card[0].service_extensions_service_account` ).
 
 - `MODEL_ARMOR_PROJECT_ID` : the project ID of the project that contains the Model Armor template. This can be the same project as `PROJECT_ID` or a separate project. If the template is in a different project from the agent or Agent Gateway project and you use VPC Service Controls, both projects must be in the same service perimeter.
 
@@ -439,6 +463,85 @@ Replace the following:
 - `TEMPLATE_ID` : the ID of the Model Armor template.
 
 - `AGENT_GATEWAY_NAME` : the name of the Agent Gateway resource.
+
+#### Domain-restricted sharing for the gateway service agent
+
+If your organization enforces the domain-restricted sharing organization policy constraint ( `constraints/iam.allowedPolicyMemberDomains` ), granting IAM roles to the Agent Gateway service account for an Agent-to-Anywhere (egress) gateway fails with a `FAILED_PRECONDITION` error.
+
+The gateway service account resides in a Google-managed tenant project outside your Google Cloud organization. When evaluating domain-restricted sharing, IAM maps the service account to the Google customer ID ( `is:C02h8e9nw` ), which is not permitted by default in customer organizations.
+
+To grant roles in an organization that enforces domain-restricted sharing, use one of the following methods:
+
+- **Temporary project-level exception (recommended for setup)** : Temporarily add a project-level override to allow the Google customer ID, grant the roles, and then remove the override.
+
+  To grant roles by using a temporary project-level organization policy override, complete the following steps:
+
+  1.  Create an organization policy file named `drs-override.yaml` that inherits from the parent policy and adds the Google customer ID ( `is:C02h8e9nw` ):
+
+      ```
+      name: projects/PROJECT_ID/policies/iam.allowedPolicyMemberDomains
+      spec:
+        inheritFromParent: true
+        rules:
+        - values:
+            allowedValues:
+            - is:C02h8e9nw
+      ```
+
+      Replace `PROJECT_ID` with the project ID of the project where you created the gateway. If your Model Armor templates reside in a separate project, repeat these steps for `MODEL_ARMOR_PROJECT_ID` .
+
+  2.  Apply the policy override by using the [`gcloud org-policies set-policy` command](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-policy) :
+
+      ```
+      gcloud org-policies set-policy drs-override.yaml
+      ```
+
+  3.  Wait approximately 2 minutes for IAM to apply the policy override.
+
+  4.  Grant the required Model Armor roles to the gateway service account.
+
+  5.  Delete the project-level organization policy override by using the [`gcloud org-policies delete` command](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/delete) :
+
+      ```
+      gcloud org-policies delete iam.allowedPolicyMemberDomains \
+          --project=PROJECT_ID
+      ```
+
+      After you delete the override, the project returns to inherited organization policy enforcement. Existing role bindings remain active because organization policy constraints are not retroactive.
+
+      > **Caution:** While the project-level override is active, the project admits all `google.com` identities for IAM role bindings. Remove the override immediately after you grant the required roles.
+
+- **Managed constraint policy (production)** : Replace the legacy constraint with `constraints/iam.managed.allowedPolicyMembers` and allow the specific service account.
+
+  If your organization uses the managed constraint `constraints/iam.managed.allowedPolicyMembers` , you can allow the specific service account without admitting all `google.com` identities:
+
+  1.  Create a policy file named `managed-drs.yaml` :
+
+      ```
+      name: projects/PROJECT_ID/policies/iam.managed.allowedPolicyMembers
+      spec:
+        rules:
+        - enforce: true
+          parameters:
+            allowedPrincipalSets:
+            - //cloudresourcemanager.googleapis.com/organizations/ORGANIZATION_ID
+            allowedMemberSubjects:
+            - serviceAccount:service-TENANT_PROJECT_NUMBER@gcp-sa-dep.iam.gserviceaccount.com
+      ```
+
+      Replace the following:
+
+      - `PROJECT_ID` : your Google Cloud project ID where you created the gateway. If your Model Armor templates reside in a separate project, repeat these steps for `MODEL_ARMOR_PROJECT_ID` .
+      - `ORGANIZATION_ID` : your organization resource ID.
+      - `TENANT_PROJECT_NUMBER` : the tenant project number from the `agentGatewayCard.serviceExtensionsServiceAccount` field of the gateway.
+
+  2.  Apply the managed policy by using the [`gcloud org-policies set-policy` command](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-policy) :
+
+      ```
+      gcloud org-policies set-policy managed-drs.yaml
+      ```
+
+  > **Note:** Google Cloud evaluates `iam.allowedPolicyMemberDomains` and `iam.managed.allowedPolicyMembers` independently. If the parent folder or organization enforces the legacy `iam.allowedPolicyMemberDomains` constraint, role grants to the service account are still blocked until the legacy constraint is replaced or relaxed on the project.
 
 ### Delegate authorization to custom authorization extensions
 
@@ -450,7 +553,7 @@ When you use FQDN targets, the extension uses the HTTP2 protocol with TLS encryp
 
     ```
     cat >custom-authz-extension.yaml <<EOF
-    name: my-custom-authz-ext
+    name: custom-authz-extension
     service: mycustomauthz.internal.net
     failOpen: false
     timeout: 1s
@@ -460,7 +563,7 @@ When you use FQDN targets, the extension uses the HTTP2 protocol with TLS encryp
 2.  Create the authorization extension to point to the custom service.
 
     ```
-    gcloud beta service-extensions authz-extensions import custom-authz-extension \
+    gcloud service-extensions authz-extensions import custom-authz-extension \
       --source=custom-authz-extension.yaml \
       --location=LOCATION
     ```
@@ -469,7 +572,7 @@ When you use FQDN targets, the extension uses the HTTP2 protocol with TLS encryp
 
     ```
       cat >authz-policy.yaml <<EOF
-      name: authz-with-extension
+      name: authz-policy-with-extension
       target:
         resources:
           - "projects/PROJECT_ID/locations/LOCATION/agentGateways/AGENT_GATEWAY_NAME"
@@ -497,6 +600,8 @@ Note that when an authorization extension is associated with an authorization po
 For comprehensive security, we recommend that you set up a CUSTOM authorization policy with a `REQUEST_AUTHZ` policy profile and another CUSTOM authorization policy with a `CONTENT_AUTHZ` policy profile.
 
 The following example uses IAP as a centralized request authorization system and Model Armor for AI guardrails. As shown in previous examples, you can swap each of these with service extensions to use your own custom solutions.
+
+> **Note:** When you configure multiple authorization policies that target the same Agent Gateway, import the policies sequentially. Running concurrent import commands causes tenant configuration update conflicts. If you manage authorization policies by using Terraform, chain the policy resources sequentially by using the `depends_on` meta-argument.
 
 1.  Configure a `REQUEST_AUTHZ` authorization extension that delegates to IAP and an authorization policy that points to the extension.
 
@@ -593,7 +698,7 @@ The following example uses IAP as a centralized request authorization system and
 
         ```
         cat >authz-policy-content-authz.yaml <<EOF
-        name: authz-ma
+        name: ma-authz-policy
         target:
           resources:
           - "projects/PROJECT_ID/locations/LOCATION/agentGateways/AGENT_GATEWAY_NAME"

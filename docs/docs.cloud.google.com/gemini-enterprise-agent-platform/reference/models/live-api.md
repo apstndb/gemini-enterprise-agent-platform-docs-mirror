@@ -72,7 +72,7 @@ See the following example configuration:
 }
 ```
 
-For more information, see [BidiGenerateContentSetup](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/live-api#bidigeneratecontentsetup) .
+For more information, see [BidiGenerateContentSetup](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/live-api#google.cloud.aiplatform.v1.BidiGenerateContentSetup) .
 
 ### Send messages
 
@@ -232,7 +232,7 @@ To learn more, see [Introduction to function calling](https://docs.cloud.google.
 
 ### Audio formats
 
-See the list of [supported audio formats](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api#supported-audio-formats) .
+See the list of [supported audio formats](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/send-audio-video-streams#send-audio-streams) .
 
 ### System instructions
 

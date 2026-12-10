@@ -10,9 +10,11 @@ data_source: docs.cloud.google.com
 >
 > These Pre-GA products are in various stages of internal testing and review. As such, **do not use proprietary, sensitive, or other confidential data with these products** . These products are available to Customers solely for limited testing and evaluation, and you may not use them for commercial or production purposes.
 
-Managed Agents API on Agent Platform lets you build managed, autonomous agents with a single API call. Powered by the **Antigravity** harness, each agent runs with a sandbox environment where it reasons, plans, uses agent skills, executes code, searches the web, and reads and writes files.
+> **Note:** To request early access to Managed Agents API on Agent Platform capabilities and collaborate directly with the product team, complete the [early access enrollment form](https://forms.gle/sZ4azhWwaYxV5mZ27) .
 
-> **Note:** Model usage during the preview is billed at standard rates. For more information, see the [pricing page](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing) .
+> **Note:** Model usage during the preview is billed at standard rates. For more information, see the [pricing page](https://cloud.google.com/model-garden/pricing) .
+
+Managed Agents API on Agent Platform lets you build managed, autonomous agents with a single API call. Powered by the **Antigravity** harness, each agent runs with a sandbox environment where it reasons, plans, uses agent skills, executes code, searches the web, and reads and writes files.
 
 ## System architecture
 

@@ -14,6 +14,8 @@ Sandboxes provide secure, isolated execution environments that are spawned to pe
 - **Security** : Operations within the sandbox are restricted, preventing unauthorized access to your resources. All sandbox environments use secure container sandboxing, providing a strong security boundary. Malicious code can't access sensitive data or credentials within the runtime.
 - **Safety** : If an agent executes a harmful command or infinite loop, the impact is contained within the sandbox. For example, poorly written or malicious code could consume all available CPU or memory.
 
+This document covers runtime sandboxes for deployed agents. To evaluate agents on multi-step tasks in Harbor evaluation sandboxes, see [Evaluate agents in Harbor sandboxes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor) .
+
 ## Sandbox compared to runtime
 
 The agent runtime and a sandbox differ in their purpose and usage:
