@@ -143,7 +143,9 @@ You can manually upgrade Agent Platform Workbench instances that meet the [requi
 
 ### Check for a newer version of your instance's environment
 
-To check whether a newer version of your instance's environment is available, access your instance from the Google Cloud console.
+To check whether a newer version of your instance's environment is available, access your instance from the Google Cloud console or use the Notebooks API.
+
+### Console
 
 1.  In the Google Cloud console, go to the **Instances** page.
 
@@ -153,11 +155,61 @@ To check whether a newer version of your instance's environment is available, ac
 
     If a newer version of the environment is available, a "This instance needs to be upgraded" message appears.
 
+### Python
+
+To check whether a Agent Platform Workbench instance is upgradable, use the following code sample:
+
+To learn how to install and use the client library for Agent Platform Workbench, see [Agent Platform Workbench client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/libraries#install) . For more information, see the [Agent Platform Workbench Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/notebooks/latest) .
+
+To authenticate to Agent Platform Workbench, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+
+```python
+import sys
+
+from google.api_core import exceptions
+from google.cloud import notebooks_v2
+
+
+def check_instance_upgradability(
+    project_id: str,
+    location_id: str = "us-central1-a",
+    instance_id: str = "example-instance",
+) -> None:
+    """Checks whether a Workbench instance can be upgraded.
+
+    Args:
+        project_id: The Google Cloud project ID.
+        location_id: The Compute Engine zone where the instance resides.
+        instance_id: The ID of the Workbench instance to check.
+    """
+    client = notebooks_v2.NotebookServiceClient()
+    name = f"projects/{project_id}/locations/{location_id}/instances/{instance_id}"
+    request = notebooks_v2.CheckInstanceUpgradabilityRequest(
+        notebook_instance=name,
+    )
+
+    try:
+        response = client.check_instance_upgradability(request=request)
+        print(f"Resource ID: {name}")
+        print(f"Upgrade Image: {response.upgrade_image}")
+        print(f"Upgrade Info: {response.upgrade_info}")
+        print(f"Upgrade Version: {response.upgrade_version}")
+        print(f"Upgradeable: {response.upgradeable}")
+    except exceptions.NotFound as err:
+        print(
+            f"error: Instance '{instance_id}' not found in location "
+            f"'{location_id}' for project '{project_id}': {err.message}",
+            file=sys.stderr,
+        )
+```
+
 ### Upgrade your instance's environment to a newer version
 
-You can manually upgrade a Agent Platform Workbench instance in the Google Cloud console.
+You can manually upgrade a Agent Platform Workbench instance in the Google Cloud console or by using the Notebooks API.
 
 > **Note:** Upgrades can affect user operations that are running.
+
+### Console
 
 1.  In the Google Cloud console, go to the **Instances** page.
 
@@ -171,9 +223,56 @@ You can manually upgrade a Agent Platform Workbench instance in the Google Cloud
 
 6.  After your data is backed up, click **Upgrade** . Agent Platform Workbench upgrades and starts your instance.
 
+### Python
+
+To upgrade a Agent Platform Workbench instance, use the following code sample:
+
+To learn how to install and use the client library for Agent Platform Workbench, see [Agent Platform Workbench client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/libraries#install) . For more information, see the [Agent Platform Workbench Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/notebooks/latest) .
+
+To authenticate to Agent Platform Workbench, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+
+```python
+import sys
+
+from google.api_core import exceptions
+from google.cloud import notebooks_v2
+
+
+def upgrade_instance(
+    project_id: str,
+    location_id: str = "us-central1-a",
+    instance_id: str = "example-instance",
+) -> None:
+    """Upgrades a Workbench instance.
+
+    Args:
+        project_id: The Google Cloud project ID.
+        location_id: The Compute Engine zone where the instance resides.
+        instance_id: The ID of the Workbench instance to upgrade.
+    """
+    client = notebooks_v2.NotebookServiceClient()
+    name = f"projects/{project_id}/locations/{location_id}/instances/{instance_id}"
+    request = notebooks_v2.UpgradeInstanceRequest(name=name)
+
+    try:
+        operation = client.upgrade_instance(request=request)
+        print(f"Waiting for operation to complete: {operation.operation.name}")
+        response = operation.result(timeout=600)
+        print(f"Resource ID: {response.name}")
+        print(f"State: {response.state.name}")
+    except exceptions.NotFound as err:
+        print(
+            f"error: Instance '{instance_id}' not found in location "
+            f"'{location_id}' for project '{project_id}': {err.message}",
+            file=sys.stderr,
+        )
+```
+
 ## Roll back an upgrade
 
-To roll back an upgrade, complete the following steps:
+To roll back an upgrade, use the Google Cloud console or the Notebooks API.
+
+### Console
 
 1.  In the Google Cloud console, go to the **Instances** page.
 
@@ -182,3 +281,57 @@ To roll back an upgrade, complete the following steps:
 3.  On the **Instance details** page, under **Upgrade history** , click **Rollback** .
 
 4.  Agent Platform Workbench rolls your instance back to the previous version.
+
+### Python
+
+To roll back an upgrade of a Agent Platform Workbench instance, use the following code sample:
+
+To learn how to install and use the client library for Agent Platform Workbench, see [Agent Platform Workbench client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/libraries#install) . For more information, see the [Agent Platform Workbench Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/notebooks/latest) .
+
+To authenticate to Agent Platform Workbench, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+
+```python
+import sys
+
+from google.api_core import exceptions
+from google.cloud import notebooks_v2
+
+
+def rollback_instance(
+    project_id: str,
+    location_id: str = "us-central1-a",
+    instance_id: str = "example-instance",
+    snapshot_id: str = "example-snapshot",
+    revision_id: str = "1",
+) -> None:
+    """Rolls back a Workbench instance to a snapshot.
+
+    Args:
+        project_id: The Google Cloud project ID.
+        location_id: The Compute Engine zone where the instance resides.
+        instance_id: The ID of the Workbench instance to roll back.
+        snapshot_id: The ID of the Compute Engine snapshot in the project.
+        revision_id: The revision ID to roll back to.
+    """
+    client = notebooks_v2.NotebookServiceClient()
+    name = f"projects/{project_id}/locations/{location_id}/instances/{instance_id}"
+    target_snapshot = f"projects/{project_id}/global/snapshots/{snapshot_id}"
+    request = notebooks_v2.RollbackInstanceRequest(
+        name=name,
+        target_snapshot=target_snapshot,
+        revision_id=revision_id,
+    )
+
+    try:
+        operation = client.rollback_instance(request=request)
+        print(f"Waiting for operation to complete: {operation.operation.name}")
+        response = operation.result(timeout=600)
+        print(f"Resource ID: {response.name}")
+        print(f"State: {response.state.name}")
+    except exceptions.NotFound as err:
+        print(
+            f"error: Instance '{instance_id}' not found in location "
+            f"'{location_id}' for project '{project_id}': {err.message}",
+            file=sys.stderr,
+        )
+```

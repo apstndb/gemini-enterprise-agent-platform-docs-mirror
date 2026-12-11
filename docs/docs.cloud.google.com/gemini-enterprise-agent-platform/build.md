@@ -94,9 +94,9 @@ Use the Agent Development Kit (ADK) to create, deploy, and orchestrate agentic a
 
 Guide
 
-### [Create an Agent2Agent agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-a2a-agent)
+### [Create, deploy, and use an Agent2Agent (A2A) agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-a2a-agent)
 
-Create an Agent2Agent agent using Agent Platform Runtime.
+Build, deploy, and invoke an Agent2Agent (A2A) agent end-to-end on Agent Runtime.
 
 Guide
 

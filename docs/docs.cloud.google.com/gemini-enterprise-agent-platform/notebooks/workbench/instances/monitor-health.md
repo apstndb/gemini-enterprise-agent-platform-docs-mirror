@@ -334,7 +334,9 @@ The diagnostic tool performs the following tasks:
 
 If your instance uses a custom container, see [Run the diagnostic tool](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-custom-container#run-diagnostic-tool) in the Agent Platform Workbench custom container documentation.
 
-To run the diagnostic tool in an instance that doesn't use a custom container, complete the following steps:
+To run the diagnostic tool in an instance that doesn't use a custom container, you can use SSH or the Notebooks API.
+
+### SSH
 
 1.  [Use ssh to connect to your Agent Platform Workbench instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/ssh-access) .
 
@@ -366,6 +368,62 @@ You can use the following options with the diagnostic tool.
 | -c     | Captures 30 seconds of packet traffic into your Agent Platform Workbench instance, filtering SSH |
 | -d     | A destination folder in which to save the logs                                                   |
 | -h     | Help                                                                                             |
+
+### Python
+
+To diagnose a Agent Platform Workbench instance by using the Notebooks API, use the following code sample:
+
+To learn how to install and use the client library for Agent Platform Workbench, see [Agent Platform Workbench client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/libraries#install) . For more information, see the [Agent Platform Workbench Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/notebooks/latest) .
+
+To authenticate to Agent Platform Workbench, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+
+```python
+import sys
+
+from google.api_core import exceptions
+from google.cloud import notebooks_v2
+
+
+def diagnose_instance(
+    project_id: str,
+    location_id: str = "us-central1-a",
+    instance_id: str = "example-instance",
+    gcs_bucket: str = "gs://example-bucket",
+) -> None:
+    """Runs diagnostics on a Workbench instance.
+
+    Args:
+        project_id: The Google Cloud project ID.
+        location_id: The Compute Engine zone where the instance resides.
+        instance_id: The ID of the Workbench instance to diagnose.
+        gcs_bucket: The Cloud Storage bucket URI to store diagnostic logs.
+    """
+    client = notebooks_v2.NotebookServiceClient()
+    name = f"projects/{project_id}/locations/{location_id}/instances/{instance_id}"
+    diagnostic_config = notebooks_v2.DiagnosticConfig(
+        gcs_bucket=gcs_bucket,
+        relative_path="example-diagnostics",
+        enable_repair_flag=False,
+    )
+    request = notebooks_v2.DiagnoseInstanceRequest(
+        name=name,
+        diagnostic_config=diagnostic_config,
+    )
+
+    try:
+        operation = client.diagnose_instance(request=request)
+        print(f"Waiting for operation to complete: {operation.operation.name}")
+        response = operation.result(timeout=600)
+        print(f"Resource ID: {response.name}")
+        print(f"Health State: {response.health_state.name}")
+        print(f"State: {response.state.name}")
+    except exceptions.NotFound as err:
+        print(
+            f"error: Instance '{instance_id}' not found in location "
+            f"'{location_id}' for project '{project_id}': {err.message}",
+            file=sys.stderr,
+        )
+```
 
 ## What's next
 

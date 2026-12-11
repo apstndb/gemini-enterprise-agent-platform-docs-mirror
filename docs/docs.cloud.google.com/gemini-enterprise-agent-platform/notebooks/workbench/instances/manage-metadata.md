@@ -353,6 +353,65 @@ resource "google_workbench_instance" "default" {
 }
 ```
 
+### Python
+
+To update the metadata of a Agent Platform Workbench instance, use the following code sample:
+
+To learn how to install and use the client library for Agent Platform Workbench, see [Agent Platform Workbench client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/libraries#install) . For more information, see the [Agent Platform Workbench Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/notebooks/latest) .
+
+To authenticate to Agent Platform Workbench, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+
+```python
+import sys
+
+from google.api_core import exceptions
+from google.cloud import notebooks_v2
+from google.protobuf import field_mask_pb2
+
+
+def update_instance_metadata(
+    project_id: str,
+    location_id: str = "us-central1-a",
+    instance_id: str = "example-instance",
+) -> None:
+    """Updates custom metadata on a Workbench instance.
+
+    Args:
+        project_id: The Google Cloud project ID.
+        location_id: The Compute Engine zone where the instance resides.
+        instance_id: The ID of the Workbench instance to update.
+    """
+    client = notebooks_v2.NotebookServiceClient()
+    name = f"projects/{project_id}/locations/{location_id}/instances/{instance_id}"
+    gce_setup = notebooks_v2.GceSetup(
+        metadata={"idle-timeout-seconds": "3600"},
+    )
+    instance = notebooks_v2.Instance(name=name, gce_setup=gce_setup)
+    update_mask = field_mask_pb2.FieldMask(paths=["gce_setup.metadata"])
+    request = notebooks_v2.UpdateInstanceRequest(
+        instance=instance,
+        update_mask=update_mask,
+    )
+
+    try:
+        operation = client.update_instance(request=request)
+        print(f"Waiting for operation to complete: {operation.operation.name}")
+        response = operation.result(timeout=300)
+        # The service merges the update into metadata it manages itself, such
+        # as the image version, so only the updated key changes.
+        metadata = response.gce_setup.metadata
+        print(f"Resource ID: {response.name}")
+        print(f"Idle Timeout Seconds: {metadata.get('idle-timeout-seconds')}")
+        print(f"Image Version: {metadata.get('version')}")
+        print(f"Metadata Key Count: {len(metadata)}")
+    except exceptions.NotFound as err:
+        print(
+            f"error: Instance '{instance_id}' not found in location "
+            f"'{location_id}' for project '{project_id}': {err.message}",
+            file=sys.stderr,
+        )
+```
+
 ### Notebooks API
 
 Use the [`instances.patch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/rest/v2/projects.locations.instances/patch) method with metadata values and `gce_setup.metadata` in the `updateMask` to manage the corresponding features.

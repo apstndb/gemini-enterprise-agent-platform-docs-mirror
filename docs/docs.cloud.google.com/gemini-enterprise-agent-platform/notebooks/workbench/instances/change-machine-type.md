@@ -40,6 +40,8 @@ It's good practice to make regular backups of your instance's persistent disk da
 
 To change the machine type or configure the GPUs on an Agent Platform Workbench instance, complete the following steps.
 
+### Console
+
 1.  In the Google Cloud console, go to the **Instances** page.
 
 2.  In the **Notebook name** column, click the name of the instance that you want to modify.
@@ -55,6 +57,128 @@ To change the machine type or configure the GPUs on an Agent Platform Workbench 
 6.  If you haven't already installed the required GPU drivers on your instance, select **Install NVIDIA GPU driver automatically for me** to install the drivers automatically on next startup.
 
 7.  After Agent Platform Workbench has finished updating the machine type and GPU configuration, you can start your Agent Platform Workbench instance.
+
+### Python
+
+To change the machine type of a Agent Platform Workbench instance, use the following code sample:
+
+To learn how to install and use the client library for Agent Platform Workbench, see [Agent Platform Workbench client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/libraries#install) . For more information, see the [Agent Platform Workbench Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/notebooks/latest) .
+
+To authenticate to Agent Platform Workbench, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+
+```python
+import sys
+
+from google.api_core import exceptions
+from google.cloud import notebooks_v2
+from google.protobuf import field_mask_pb2
+
+
+def update_instance_machine_type(
+    project_id: str,
+    location_id: str = "us-central1-a",
+    instance_id: str = "example-instance",
+    machine_type: str = "n1-standard-8",
+) -> None:
+    """Updates the machine type of a stopped Workbench instance.
+
+    Args:
+        project_id: The Google Cloud project ID.
+        location_id: The Compute Engine zone where the instance resides.
+        instance_id: The ID of the stopped Workbench instance to update.
+        machine_type: The target Compute Engine machine type.
+    """
+    client = notebooks_v2.NotebookServiceClient()
+    name = f"projects/{project_id}/locations/{location_id}/instances/{instance_id}"
+    gce_setup = notebooks_v2.GceSetup(machine_type=machine_type)
+    instance = notebooks_v2.Instance(name=name, gce_setup=gce_setup)
+    update_mask = field_mask_pb2.FieldMask(paths=["gce_setup.machine_type"])
+    request = notebooks_v2.UpdateInstanceRequest(
+        instance=instance,
+        update_mask=update_mask,
+    )
+
+    try:
+        operation = client.update_instance(request=request)
+        print(f"Waiting for operation to complete: {operation.operation.name}")
+        response = operation.result(timeout=300)
+        print(f"Resource ID: {response.name}")
+        print(f"Machine Type: {response.gce_setup.machine_type}")
+        print(f"State: {response.state.name}")
+    except exceptions.NotFound as err:
+        print(
+            f"error: Instance '{instance_id}' not found in location "
+            f"'{location_id}' for project '{project_id}': {err.message}",
+            file=sys.stderr,
+        )
+```
+
+## Update Shielded VM configuration
+
+> **Note:** To update the Shielded VM configuration for a Agent Platform Workbench instance, you must [shut down the Agent Platform Workbench instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/shut-down) .
+
+To update the Shielded VM configuration of a Agent Platform Workbench instance, use the Notebooks API.
+
+To learn how to install and use the client library for Agent Platform Workbench, see [Agent Platform Workbench client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/libraries#install) . For more information, see the [Agent Platform Workbench Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/notebooks/latest) .
+
+To authenticate to Agent Platform Workbench, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+
+```python
+import sys
+
+from google.api_core import exceptions
+from google.cloud import notebooks_v2
+from google.protobuf import field_mask_pb2
+
+
+def update_instance_shielded_config(
+    project_id: str,
+    location_id: str = "us-central1-a",
+    instance_id: str = "example-instance",
+) -> None:
+    """Updates the Shielded VM configuration on a stopped Workbench instance.
+
+    Args:
+        project_id: The Google Cloud project ID.
+        location_id: The Compute Engine zone where the instance resides.
+        instance_id: The ID of the stopped Workbench instance to update.
+    """
+    client = notebooks_v2.NotebookServiceClient()
+    name = f"projects/{project_id}/locations/{location_id}/instances/{instance_id}"
+    shielded_config = notebooks_v2.ShieldedInstanceConfig(
+        enable_secure_boot=True,
+        enable_vtpm=True,
+        enable_integrity_monitoring=True,
+    )
+    gce_setup = notebooks_v2.GceSetup(shielded_instance_config=shielded_config)
+    instance = notebooks_v2.Instance(name=name, gce_setup=gce_setup)
+    update_mask = field_mask_pb2.FieldMask(
+        paths=[
+            "gce_setup.shielded_instance_config.enable_secure_boot",
+            "gce_setup.shielded_instance_config.enable_vtpm",
+            "gce_setup.shielded_instance_config.enable_integrity_monitoring",
+        ]
+    )
+    request = notebooks_v2.UpdateInstanceRequest(
+        instance=instance,
+        update_mask=update_mask,
+    )
+
+    try:
+        operation = client.update_instance(request=request)
+        print(f"Waiting for operation to complete: {operation.operation.name}")
+        response = operation.result(timeout=300)
+        secure_boot = response.gce_setup.shielded_instance_config.enable_secure_boot
+        print(f"Resource ID: {response.name}")
+        print(f"Secure Boot Enabled: {secure_boot}")
+        print(f"State: {response.state.name}")
+    except exceptions.NotFound as err:
+        print(
+            f"error: Instance '{instance_id}' not found in location "
+            f"'{location_id}' for project '{project_id}': {err.message}",
+            file=sys.stderr,
+        )
+```
 
 ## What's next
 

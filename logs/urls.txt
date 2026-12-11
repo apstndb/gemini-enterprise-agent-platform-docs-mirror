@@ -18,7 +18,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/quickstart
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/use-deep-research	2026-11-12T17:42:33Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/apis	2026-12-07T16:51:21Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/blog	2026-06-09T17:57:29Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/build	2026-12-08T15:28:57Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/build	2026-12-10T17:13:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk	2026-12-07T16:51:52Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/agent-garden	2026-12-07T16:51:29Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/managed-agents	2026-12-10T00:03:02Z
@@ -59,7 +59,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/cre
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-langchain-agent	2026-12-08T15:28:52Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-langgraph-agent	2026-12-08T15:28:52Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-llamaindex-agent	2026-12-07T16:51:29Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-a2a-agent	2026-11-13T22:15:13Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-a2a-agent	2026-12-10T17:14:03Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-adk-agent	2026-12-08T15:28:57Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-ag2-agent	2026-10-01T19:22:57Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-agent	2026-12-07T16:51:29Z
@@ -202,7 +202,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-sear
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/use-agent-retrieval-mcp	2026-12-08T15:28:45Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/about-hybrid-search	2026-11-12T17:42:21Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/configuring-indexes	2026-10-01T19:22:34Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/create-manage-index	2026-11-12T17:42:21Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/create-manage-index	2026-12-11T00:34:25Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/custom-constraints	2026-11-12T17:42:21Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/deploy-index-public	2026-11-17T00:01:36Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/deploy-index-vpc	2026-11-12T17:42:15Z
@@ -211,7 +211,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-sear
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/import-index-data-from-big-query	2026-10-01T19:22:24Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/jwt-auth	2026-11-11T07:15:51Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/monitor	2026-10-01T19:22:43Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/notebooks	2026-11-03T20:55:56Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/notebooks	2026-12-10T20:18:42Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview	2026-11-03T20:55:56Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/private-service-connect	2026-11-17T00:01:26Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/query-index-public-endpoint	2026-10-01T19:22:57Z
@@ -221,7 +221,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-sear
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/storage-optimized-vector-search	2026-10-01T19:22:51Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/support	2026-10-01T19:22:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/try-it	2026-12-08T15:28:38Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/update-rebuild-index	2026-10-01T19:22:24Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/update-rebuild-index	2026-12-11T00:34:25Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/using-metadata	2026-10-01T19:22:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/vpc	2026-10-26T23:17:36Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern	2026-12-09T03:16:55Z
@@ -264,6 +264,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/o
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/overview-uap	2026-12-09T03:16:41Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview	2026-11-10T20:35:53Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/token-management-overview	2026-12-09T03:16:41Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/reference-topology	2026-12-11T02:37:41Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/safety	2026-12-08T15:28:45Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/share-agent	2026-12-04T17:53:49Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/topology	2026-12-08T15:29:08Z
@@ -316,12 +317,12 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/overvie
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/add-environment	2026-10-01T19:22:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/antigravity-cli	2026-11-30T19:20:21Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/bigquery	2026-11-17T00:02:09Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/change-machine-type	2026-10-01T19:22:57Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/change-machine-type	2026-12-10T22:28:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/cloud-storage	2026-11-12T17:42:27Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/cmek	2026-12-07T17:05:46Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create	2026-12-08T15:29:03Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-confidential-computing	2026-12-08T15:29:03Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-console-quickstart	2026-11-17T22:19:54Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-console-quickstart	2026-12-10T22:28:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-custom-container	2026-11-12T17:42:38Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-dataproc-enabled	2026-11-12T17:42:44Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-euc-instance	2026-11-12T17:42:27Z
@@ -336,9 +337,9 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workben
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-access-jupyterlab	2026-10-01T19:22:34Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-environment	2026-10-01T19:23:03Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-image-versions	2026-10-19T16:52:28Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-metadata	2026-11-12T17:42:33Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-metadata	2026-12-10T22:28:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/migrate	2026-10-01T19:22:57Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/monitor-health	2026-11-17T00:01:26Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/monitor-health	2026-12-10T22:28:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/release-notes-image	2026-10-01T19:23:03Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/release-notes-image/workbench-container	2026-12-04T06:09:19Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/release-notes-image/workbench-container-2606	2026-12-04T06:09:19Z
@@ -352,11 +353,11 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workben
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/save-to-github	2026-11-12T17:42:33Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/schedule-notebook-run-quickstart	2026-11-11T07:16:12Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/service-perimeter	2026-10-01T19:23:10Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/shut-down	2026-11-11T07:16:12Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/shut-down	2026-12-10T22:28:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/ssh-access	2026-11-12T17:42:21Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/support-policy	2026-10-01T19:22:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/terraform	2026-10-01T19:23:10Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/upgrade	2026-11-12T17:42:38Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/upgrade	2026-12-10T22:28:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/visualize-data-bigquery	2026-11-12T17:42:15Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction	2026-12-08T15:28:57Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/notebook-solution	2026-12-07T16:51:38Z
@@ -575,7 +576,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/grounding	2026-12-08T21:32:21Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference	2026-12-01T06:33:31Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/interactions-api	2026-12-08T15:28:57Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/live-api	2026-12-10T00:02:52Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/live-api	2026-12-10T20:41:42Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/lyria-music-generation	2026-12-08T15:28:45Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/multimodal-embeddings-api	2026-12-08T15:28:38Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/rag-api	2026-11-02T17:12:09Z
@@ -692,6 +693,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Sh
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TaskType	2026-06-09T17:57:15Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TestIamPermissionsRequest	2026-06-09T17:56:58Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TestIamPermissionsResponse	2026-06-09T17:56:26Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TextClassificationAnnotation	2026-06-09T17:56:17Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TextClassificationPredictionInstance	2026-06-09T17:57:15Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TextDataItem	2026-06-09T17:57:07Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TextDatasetMetadata	2026-06-09T17:56:22Z
@@ -1068,6 +1070,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores.entityTypes/readFeatureValues	2026-10-22T16:02:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores.entityTypes/setIamPolicy	2026-06-09T17:56:58Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores.entityTypes/streamingReadFeatureValues	2026-10-22T16:02:47Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores.entityTypes/testIamPermissions	2026-06-09T17:57:24Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores.entityTypes/writeFeatureValues	2026-10-22T16:02:37Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores/batchReadFeatureValues	2026-10-22T16:02:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores/create	2026-10-22T16:02:37Z
@@ -1400,6 +1403,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/corroborateContent	2026-11-03T20:07:38Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/deploy	2026-10-22T16:02:47Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/evaluateInstances	2026-11-03T20:07:38Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/generateSyntheticData	2026-11-03T20:07:38Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/getRagEngineConfig	2026-10-22T16:02:47Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/getSemanticGovernancePolicyEngine	2026-10-22T16:02:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/retrieveContexts	2026-10-22T16:02:32Z
@@ -2315,7 +2319,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes	202
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources	2026-09-25T21:40:11Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-gateway-regulatory-compliance	2026-11-12T16:47:35Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations	2026-12-08T15:28:57Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-quotas	2026-12-10T07:56:49Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-quotas	2026-12-10T17:13:58Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-support	2026-12-08T15:28:45Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/glossary	2026-12-08T15:28:52Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale	2026-12-08T15:28:45Z
@@ -2337,7 +2341,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy	2026-12-10T00:03:20Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity	2026-12-07T16:51:45Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/bidirectional-streaming	2026-12-07T16:51:21Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent	2026-12-08T15:28:45Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent	2026-12-10T17:13:43Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/logging	2026-12-08T15:29:03Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-agent-access	2026-12-08T15:28:57Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-deployed-agents	2026-12-07T16:51:11Z
@@ -2351,7 +2355,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-a-langchain-agent	2026-11-17T17:39:36Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-a-langgraph-agent	2026-12-07T16:51:45Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-a-llamaindex-agent	2026-12-08T15:28:38Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-an-a2a-agent	2026-10-28T05:30:44Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-an-a2a-agent	2026-12-10T17:13:53Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-an-adk-agent	2026-12-07T16:51:38Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-an-ag2-agent	2026-11-17T17:39:36Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/use-an-agent	2026-12-07T16:51:51Z

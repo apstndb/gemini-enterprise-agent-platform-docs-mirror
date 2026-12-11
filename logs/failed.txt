@@ -1,5 +1,2 @@
 200 https://cloud.google.com/gemini-enterprise/agents
 200 https://cloud.google.com/gemini-enterprise/faq
-200 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TextClassificationAnnotation
-200 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores.entityTypes/testIamPermissions
-200 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/generateSyntheticData

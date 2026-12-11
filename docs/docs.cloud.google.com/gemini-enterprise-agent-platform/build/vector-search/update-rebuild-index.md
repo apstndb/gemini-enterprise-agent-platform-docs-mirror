@@ -9,7 +9,7 @@ data_source: docs.cloud.google.com
 With large search queries, updating your indexes is important to always have the most accurate information. You can update your Vector Search indexes in a few different ways:
 
 - [Replace an entire index](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/update-rebuild-index#replace-index)
-- [Partially update a batch index](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/update-rebuild-index#update-batch)
+- [Partially update an index using batch updates](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/update-rebuild-index#update-batch)
 - [Partially update a streaming index](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/update-rebuild-index#update-streaming)
 - [Update index metadata](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/update-rebuild-index#update-metadata)
 
@@ -193,9 +193,9 @@ Use these instructions to update a batch index content.
 6.  Click **Update**
 7.  Click **Done** to close out the panel.
 
-## Partially update a batch index
+## Partially update an index using batch updates
 
-To update the embeddings of an existing batch `Index` , use the `IndexService.UpdateIndex` method.
+To batch update the embeddings of an existing `Index` , use the `IndexService.UpdateIndex` method.
 
 - Set `Index.metadata.contentsDeltaUri` to the Cloud Storage URI that includes the vectors you want to update.
 - Set `Index.metadata.isCompleteOverwrite` to false.
@@ -365,7 +365,7 @@ def vector_search_update_index_embeddings(
 
 ### Console
 
-Use these instructions to update a batch index content.
+Use these instructions to update batch index content. To perform a batch update on a streaming index, use the gcloud CLI, REST, or the Agent Platform SDK for Python.
 
 1.  In the Agent Platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Vector Search**
 2.  Select the index you want to update. The **Index info** page opens.
@@ -383,11 +383,11 @@ To check whether the change has been propagated, compare the update index operat
 
 ## Partially update a streaming index
 
-With streaming updates, you can update and query your index within a few seconds. At this time, you can't use streaming updates on an existing batch update index, you must create a new index. See [Create an index for streaming update](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/create-manage-index) to learn more.
+With streaming updates, you can update and query your index within a few seconds. At this time, you can't use streaming updates on an existing batch update index, you must create a new index. For more information, see [Create an index for streaming updates](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/create-manage-index#create-stream-index) .
 
 You are charged \$0.45 per GB used for streaming updates. To learn more about pricing, see the [Agent Platform pricing page](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing) . Streaming updates are directly applied to the deployed indexes in memory, which are then reflected in query results after a short delay.
 
-> **Note:** After you've created an index for streaming updates, you can't perform a batch update on this index. You can perform a complete overwrite to use the index or you can create a new index prepared for batch updates. See [Create an index](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/create-manage-index#create-index) to learn more.
+> **Note:** You can also perform incremental batch updates ( `isCompleteOverwrite=false` ) and complete overwrites ( `isCompleteOverwrite=true` ) on a streaming index using the `IndexService.UpdateIndex` method. To perform these updates, use the gcloud CLI, REST, or the Agent Platform SDK for Python. For more information, see [Partially update an index using batch updates](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/update-rebuild-index#update-batch) and [Replace an entire index](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/update-rebuild-index#replace-index) .
 
 ### Upsert data points
 
