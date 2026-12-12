@@ -36,11 +36,11 @@ Customer-managed encryption key spec for a metadata Store. If set, this metadata
 
 description of the MetadataStore.
 
-`state` `object ( `[`MetadataStoreState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.metadataStores#MetadataStoreState)` )`
+`state` `object ( `[`MetadataStore.MetadataStoreState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.metadataStores#MetadataStore.MetadataStoreState)` )`
 
 Output only. state information of the MetadataStore.
 
-`dataplexConfig` `object ( `[`DataplexConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.metadataStores#DataplexConfig)` )`
+`dataplexConfig` `object ( `[`MetadataStore.DataplexConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.metadataStores#MetadataStore.DataplexConfig)` )`
 
 Optional. Dataplex integration settings.
 
@@ -56,15 +56,15 @@ Optional. Dataplex integration settings.
   },
   "description": string,
   "state": {
-    object (MetadataStoreState)
+    object (MetadataStore.MetadataStoreState)
   },
   "dataplexConfig": {
-    object (DataplexConfig)
+    object (MetadataStore.DataplexConfig)
   }
 }
 ```
 
-## MetadataStoreState
+## MetadataStore.MetadataStoreState
 
 Represents state information for a MetadataStore.
 
@@ -82,7 +82,7 @@ The disk utilization of the MetadataStore in bytes.
 }
 ```
 
-## DataplexConfig
+## MetadataStore.DataplexConfig
 
 Represents Dataplex integration settings.
 

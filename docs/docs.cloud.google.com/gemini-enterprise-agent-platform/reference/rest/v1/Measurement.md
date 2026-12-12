@@ -20,7 +20,7 @@ A duration in seconds with up to nine fractional digits, ending with ' `s` '. Ex
 
 Output only. The number of steps the machine learning model has been trained for. Must be non-negative.
 
-`metrics[]` `object ( `[`Metric`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Measurement#Metric)` )`
+`metrics[]` `object ( `[`Measurement.Metric`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Measurement#Measurement.Metric)` )`
 
 Output only. A list of metrics got by evaluating the objective functions using suggested Parameter values.
 
@@ -32,13 +32,13 @@ Output only. A list of metrics got by evaluating the objective functions using s
   "stepCount": string,
   "metrics": [
     {
-      object (Metric)
+      object (Measurement.Metric)
     }
   ]
 }
 ```
 
-## Metric
+## Measurement.Metric
 
 A message representing a metric in the measurement.
 

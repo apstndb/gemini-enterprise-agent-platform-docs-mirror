@@ -294,7 +294,7 @@ Optional. If set to true, disable intermediate checkpoints for SFT and only the 
 
 Optional. Evaluation Config for Tuning Job.
 
-`tuningMode` `enum ( `[`TuningMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#TuningMode)` )`
+`tuningMode` `enum ( `[`SupervisedTuningSpec.TuningMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#SupervisedTuningSpec.TuningMode)` )`
 
 Tuning mode.
 
@@ -311,7 +311,7 @@ Tuning mode.
   "evaluationConfig": {
     object (EvaluationConfig)
   },
-  "tuningMode": enum (TuningMode)
+  "tuningMode": enum (SupervisedTuningSpec.TuningMode)
 }
 ```
 
@@ -333,7 +333,7 @@ Optional. Multiplier for adjusting the default learning rate. Mutually exclusive
 
 Optional. Learning rate for tuning. Mutually exclusive with `learningRateMultiplier` . This feature is only available for open source models.
 
-`adapterSize` `enum ( `[`AdapterSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#AdapterSize)` )`
+`adapterSize` `enum ( `[`SupervisedHyperParameters.AdapterSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#SupervisedHyperParameters.AdapterSize)` )`
 
 Optional. Adapter size for tuning.
 
@@ -348,12 +348,12 @@ Optional. Batch size for tuning. This feature is only available for open source 
   "epochCount": string,
   "learningRateMultiplier": number,
   "learningRate": number,
-  "adapterSize": enum (AdapterSize),
+  "adapterSize": enum (SupervisedHyperParameters.AdapterSize),
   "batchSize": string
 }
 ```
 
-## AdapterSize
+## SupervisedHyperParameters.AdapterSize
 
 Supported adapter sizes for tuning.
 
@@ -439,7 +439,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## TuningMode
+## SupervisedTuningSpec.TuningMode
 
 Supported tuning modes.
 
@@ -481,7 +481,7 @@ The student model that is being tuned, e.g., "google/gemma-2b-1.1-it". Deprecate
 
 Deprecated. A path in a Cloud Storage bucket, which will be treated as the root output directory of the distillation pipeline. It is used by the system to generate the paths of output artifacts.
 
-`tuningMode` `enum ( `[`TuningMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#TuningMode)` )`
+`tuningMode` `enum ( `[`SupervisedTuningSpec.TuningMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#SupervisedTuningSpec.TuningMode)` )`
 
 Optional. Specifies the tuning mode for distillation (sft part). This feature is only available for open source models.
 
@@ -514,7 +514,7 @@ Optional. Cloud Storage path to file containing validation dataset for tuning. T
   },
   "studentModel": string,
   "pipelineRootDirectory": string,
-  "tuningMode": enum (TuningMode),
+  "tuningMode": enum (SupervisedTuningSpec.TuningMode),
 
   // teacher_model
   "baseTeacherModel": string,
@@ -530,7 +530,7 @@ Hyperparameters for Distillation.
 
 Fields
 
-`adapterSize` `enum ( `[`AdapterSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#AdapterSize)` )`
+`adapterSize` `enum ( `[`SupervisedHyperParameters.AdapterSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#SupervisedHyperParameters.AdapterSize)` )`
 
 Optional. Adapter size for distillation.
 
@@ -554,7 +554,7 @@ Optional. Multiplier for adjusting the default learning rate.
 
 ```
 {
-  "adapterSize": enum (AdapterSize),
+  "adapterSize": enum (SupervisedHyperParameters.AdapterSize),
   "learningRate": number,
   "batchSize": string,
   "epochCount": string,
@@ -681,7 +681,7 @@ A unique reward name for identifying each single reinforcement tuning reward.
 
 Defines how to parse sample response.
 
-For example, given a sample response for evaluating the reward, users might want to extract the text only between `<ans>` and `</ans>` in the sample response, and keeps only the last one in case there are multiple such tags. To achieve such a purpose, they can define a regex `".*<ans>(.*?)</ans>"` using the [`ReinforcementTuningParseResponseConfig.ResponseParseType.REGEX_EXTRACT`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ResponseParseType.ENUM_VALUES.REGEX_EXTRACT) parse type.
+For example, given a sample response for evaluating the reward, users might want to extract the text only between `<ans>` and `</ans>` in the sample response, and keeps only the last one in case there are multiple such tags. To achieve such a purpose, they can define a regex `".*<ans>(.*?)</ans>"` using the [`ReinforcementTuningParseResponseConfig.ResponseParseType.REGEX_EXTRACT`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningParseResponseConfig.ResponseParseType.ENUM_VALUES.REGEX_EXTRACT) parse type.
 
 `reward_scorer` `Union type`
 
@@ -786,11 +786,11 @@ Fields
 
 Evaluates parsed response using either string match expression or json match expression. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`stringMatchExpression` `object ( `[`StringMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#StringMatchExpression)` )`
+`stringMatchExpression` `object ( `[`ReinforcementTuningStringMatchRewardScorer.StringMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.StringMatchExpression)` )`
 
 uses string match expression to evaluate parsed response.
 
-`jsonMatchExpression` `object ( `[`JsonMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#JsonMatchExpression)` )`
+`jsonMatchExpression` `object ( `[`ReinforcementTuningStringMatchRewardScorer.JsonMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.JsonMatchExpression)` )`
 
 uses json match expression to evaluate parsed response.
 
@@ -811,10 +811,10 @@ Correct answer rewawrd is returned if the parsed response is evaluated as `true`
 
   // expression
   "stringMatchExpression": {
-    object (StringMatchExpression)
+    object (ReinforcementTuningStringMatchRewardScorer.StringMatchExpression)
   },
   "jsonMatchExpression": {
-    object (JsonMatchExpression)
+    object (ReinforcementTuningStringMatchRewardScorer.JsonMatchExpression)
   }
   // Union type
   "wrongAnswerReward": number,
@@ -822,13 +822,13 @@ Correct answer rewawrd is returned if the parsed response is evaluated as `true`
 }
 ```
 
-## StringMatchExpression
+## ReinforcementTuningStringMatchRewardScorer.StringMatchExpression
 
 Evaluates parsed response using match type against the expression. Returns `true` if `MatchOperation(target, expression)` evaluates to `true` , and `false` otherwise.
 
 Fields
 
-`matchOperation` `enum ( `[`MatchOperation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#MatchOperation)` )`
+`matchOperation` `enum ( `[`ReinforcementTuningStringMatchRewardScorer.StringMatchExpression.MatchOperation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.StringMatchExpression.MatchOperation)` )`
 
 Match operation to use for evaluating rewards.
 
@@ -836,7 +836,7 @@ Match operation to use for evaluating rewards.
 
 A string or a regular expression to match against for evaluating rewards.
 
-Users can also provide a references map of `{key: value}` whose `value` will be used to replace the placeholder {{references.key}} in the [`expression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#StringMatchExpression.FIELDS.expression) .
+Users can also provide a references map of `{key: value}` whose `value` will be used to replace the placeholder {{references.key}} in the [`expression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.StringMatchExpression.FIELDS.expression) .
 
 For example, if the following `references` are defined in the training / validation dataset:
 
@@ -851,7 +851,7 @@ For example, if the following `references` are defined in the training / validat
 }
 ```
 
-and if users define the following [`StringMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#StringMatchExpression) :
+and if users define the following [`StringMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.StringMatchExpression) :
 
 ```
 {
@@ -861,7 +861,7 @@ and if users define the following [`StringMatchExpression`](https://docs.cloud.g
 }
 ```
 
-On evaluating the reward for each sample response, this [`StringMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#StringMatchExpression) will be substituted as:
+On evaluating the reward for each sample response, this [`StringMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.StringMatchExpression) will be substituted as:
 
 ```
 {
@@ -874,29 +874,29 @@ On evaluating the reward for each sample response, this [`StringMatchExpression`
 
 ```
 {
-  "matchOperation": enum (MatchOperation),
+  "matchOperation": enum (ReinforcementTuningStringMatchRewardScorer.StringMatchExpression.MatchOperation),
   "expression": string
 }
 ```
 
-## MatchOperation
+## ReinforcementTuningStringMatchRewardScorer.StringMatchExpression.MatchOperation
 
 Match operation to use for evaluating rewards.
 
-| Enums                         |                                                                                                                                                                                                                                                 |
-|-------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `MATCH_OPERATION_UNSPECIFIED` | Default value. A user error will be returned if not set.                                                                                                                                                                                        |
-| `REGEX_CONTAINS`              | Equivalent to [GoogleSQL](https://cloud.google.com/bigquery/docs/reference/standard-sql/string_functions#regexp_contains) `REGEX_CONTAINS(target, expression)` .                                                                                |
-| `PARTIAL_MATCH`               | The match operation returns `true` if [`expression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#StringMatchExpression.FIELDS.expression) is a substring of the target. |
-| `EXACT_MATCH`                 | The match operation returns `true` [`expression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#StringMatchExpression.FIELDS.expression) is an exact match of the target. |
+| Enums                         |                                                                                                                                                                                                                                                                                            |
+|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `MATCH_OPERATION_UNSPECIFIED` | Default value. A user error will be returned if not set.                                                                                                                                                                                                                                   |
+| `REGEX_CONTAINS`              | Equivalent to [GoogleSQL](https://cloud.google.com/bigquery/docs/reference/standard-sql/string_functions#regexp_contains) `REGEX_CONTAINS(target, expression)` .                                                                                                                           |
+| `PARTIAL_MATCH`               | The match operation returns `true` if [`expression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.StringMatchExpression.FIELDS.expression) is a substring of the target. |
+| `EXACT_MATCH`                 | The match operation returns `true` [`expression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.StringMatchExpression.FIELDS.expression) is an exact match of the target. |
 
-## JsonMatchExpression
+## ReinforcementTuningStringMatchRewardScorer.JsonMatchExpression
 
-[`JsonMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#JsonMatchExpression) supports converting the parsed responses to JSON format, finding the value in the JSON response that matches the [`keyName`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#JsonMatchExpression.FIELDS.key_name) in the first level, and performing [`StringMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#StringMatchExpression) operation on the matched JSON value.
+[`JsonMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.JsonMatchExpression) supports converting the parsed responses to JSON format, finding the value in the JSON response that matches the [`keyName`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.JsonMatchExpression.FIELDS.key_name) in the first level, and performing [`StringMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.StringMatchExpression) operation on the matched JSON value.
 
 Fields
 
-`valueStringMatchExpression` `object ( `[`StringMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#StringMatchExpression)` )`
+`valueStringMatchExpression` `object ( `[`ReinforcementTuningStringMatchRewardScorer.StringMatchExpression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningStringMatchRewardScorer.StringMatchExpression)` )`
 
 String match expression to match against the extracted value from the JSON representation of the parsed response.
 
@@ -909,7 +909,7 @@ The key name to find the value in the parsed response that's in JSON format. Onl
 ```
 {
   "valueStringMatchExpression": {
-    object (StringMatchExpression)
+    object (ReinforcementTuningStringMatchRewardScorer.StringMatchExpression)
   },
   "keyName": string
 }
@@ -942,13 +942,13 @@ Parses autorater returned response for scoring. For example, if the autorater re
 
 Scorer to be used for scoring autorater responses. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`parsedResponseConversionScorer` `object ( `[`ParsedResponseConversionScorer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ParsedResponseConversionScorer)` )`
+`parsedResponseConversionScorer` `object ( `[`ReinforcementTuningAutoraterScorer.ParsedResponseConversionScorer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningAutoraterScorer.ParsedResponseConversionScorer)` )`
 
 Scores autorater responses by directly converting parsed autorater response to a float reward.
 
 Note: Reward is clipped to be within `[-1, 1]` , i.e., `reward = max(min(reward, 1.0), -1.0)` .
 
-`exactMatchScorer` `object ( `[`ExactMatchScorer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ExactMatchScorer)` )`
+`exactMatchScorer` `object ( `[`ReinforcementTuningAutoraterScorer.ExactMatchScorer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningAutoraterScorer.ExactMatchScorer)` )`
 
 Scores autorater responses by using string match reward scorer.
 
@@ -968,16 +968,16 @@ End of mutually exclusive fields.
 
   // autorater_scorer
   "parsedResponseConversionScorer": {
-    object (ParsedResponseConversionScorer)
+    object (ReinforcementTuningAutoraterScorer.ParsedResponseConversionScorer)
   },
   "exactMatchScorer": {
-    object (ExactMatchScorer)
+    object (ReinforcementTuningAutoraterScorer.ExactMatchScorer)
   }
   // Union type
 }
 ```
 
-## ParsedResponseConversionScorer
+## ReinforcementTuningAutoraterScorer.ParsedResponseConversionScorer
 
 This type has no fields.
 
@@ -985,7 +985,7 @@ Scores responses by directly converting the parsed autorater response to a float
 
 Note: Reward is clipped to be within `[-1, 1]` , i.e., `reward = max(min(reward, 1.0), -1.0)` .
 
-## ExactMatchScorer
+## ReinforcementTuningAutoraterScorer.ExactMatchScorer
 
 Scores autorater responses by using exact string match reward scorer.
 
@@ -1001,9 +1001,9 @@ Assigns this reward score if the parsed reward value does not equal the expressi
 
 `expression` `string`
 
-The string expression to match against for scoring. This field supports placeholders in the format of {{references.key}} that will be replaced before matching. Regex is not supported for this [`expression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ExactMatchScorer.FIELDS.expression) .
+The string expression to match against for scoring. This field supports placeholders in the format of {{references.key}} that will be replaced before matching. Regex is not supported for this [`expression`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningAutoraterScorer.ExactMatchScorer.FIELDS.expression) .
 
-For example, users can define an [`ExactMatchScorer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ExactMatchScorer) as follows:
+For example, users can define an [`ExactMatchScorer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningAutoraterScorer.ExactMatchScorer) as follows:
 
 ```
 {
@@ -1026,7 +1026,7 @@ When evaluating the reward for each parsed autorater response, if the prompt ref
 }
 ```
 
-The above [`ExactMatchScorer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ExactMatchScorer) will be replaced as follows for scoring:
+The above [`ExactMatchScorer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningAutoraterScorer.ExactMatchScorer) will be replaced as follows for scoring:
 
 ```
 {
@@ -1073,30 +1073,30 @@ The resulting parsed response would be `"Yes"` and will be passed to the reward 
 
 Fields
 
-`parseType` `enum ( `[`ResponseParseType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ResponseParseType)` )`
+`parseType` `enum ( `[`ReinforcementTuningParseResponseConfig.ResponseParseType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningParseResponseConfig.ResponseParseType)` )`
 
 Defines the type for parsing sample response.
 
 `regexExtractExpression` `string`
 
-Defines the regex for extracting the important part of sample response. This field is only used when [`parseType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningParseResponseConfig.FIELDS.parse_type) is [`ResponseParseType.REGEX_EXTRACT`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ResponseParseType.ENUM_VALUES.REGEX_EXTRACT) .
+Defines the regex for extracting the important part of sample response. This field is only used when [`parseType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningParseResponseConfig.FIELDS.parse_type) is [`ResponseParseType.REGEX_EXTRACT`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningParseResponseConfig.ResponseParseType.ENUM_VALUES.REGEX_EXTRACT) .
 
 **JSON representation**
 
 ```
 {
-  "parseType": enum (ResponseParseType),
+  "parseType": enum (ReinforcementTuningParseResponseConfig.ResponseParseType),
   "regexExtractExpression": string
 }
 ```
 
-## ResponseParseType
+## ReinforcementTuningParseResponseConfig.ResponseParseType
 
 Defines the type for parsing sample response.
 
 | Enums                             |                                                                                                                                                                                                                                                                                                                              |
 |-----------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `RESPONSE_PARSE_TYPE_UNSPECIFIED` | Default value. Fallback to [`IDENTITY`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ResponseParseType.ENUM_VALUES.IDENTITY)                                                                                                                          |
+| `RESPONSE_PARSE_TYPE_UNSPECIFIED` | Default value. Fallback to [`IDENTITY`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningParseResponseConfig.ResponseParseType.ENUM_VALUES.IDENTITY)                                                                                   |
 | `IDENTITY`                        | Returns the sample response as is.                                                                                                                                                                                                                                                                                           |
 | `REGEX_EXTRACT`                   | uses regex to extract the important part of sample response. Similar to [GoogleSQL](https://cloud.google.com/bigquery/docs/reference/standard-sql/string_functions#regexp_extract) `REGEX_EXTRACT(response, regexExtractExpression)` , but different in that if there are multiple matches, the last match will be returned. |
 
@@ -1200,7 +1200,7 @@ Composite reward function configuration for reinforcement tuning.
 
 Fields
 
-`weightedRewardConfigs[]` `object ( `[`WeightedRewardConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#WeightedRewardConfig)` )`
+`weightedRewardConfigs[]` `object ( `[`CompositeReinforcementTuningRewardConfig.WeightedRewardConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#CompositeReinforcementTuningRewardConfig.WeightedRewardConfig)` )`
 
 List of reward function configurations with weights.
 
@@ -1210,13 +1210,13 @@ List of reward function configurations with weights.
 {
   "weightedRewardConfigs": [
     {
-      object (WeightedRewardConfig)
+      object (CompositeReinforcementTuningRewardConfig.WeightedRewardConfig)
     }
   ]
 }
 ```
 
-## WeightedRewardConfig
+## CompositeReinforcementTuningRewardConfig.WeightedRewardConfig
 
 Reward function configuration with a weight. The weight is used to combine the reward with other rewards.
 
@@ -1255,7 +1255,7 @@ Hyperparameters for Reinforcement Tuning.
 
 Fields
 
-`adapterSize` `enum ( `[`AdapterSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#AdapterSize)` )`
+`adapterSize` `enum ( `[`SupervisedHyperParameters.AdapterSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#SupervisedHyperParameters.AdapterSize)` )`
 
 Optional. Adapter size for Reinforcement Tuning.
 
@@ -1309,7 +1309,7 @@ Optional. How often at steps to evaluate the tuning job during training. If not 
 
 Optional. The maximum number of tokens to generate per prompt. Default to 32768.
 
-`thinkingLevel` `enum ( `[`ReinforcementTuningThinkingLevel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningThinkingLevel)` )`
+`thinkingLevel` `enum ( `[`ReinforcementTuningHyperParameters.ReinforcementTuningThinkingLevel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningHyperParameters.ReinforcementTuningThinkingLevel)` )`
 
 Indicates the maximum thinking depth during tuning. Starting from Gemini 3.5 models, the old [`thinkingBudget`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningHyperParameters.FIELDS.thinking_budget) will no longer be supported and will result in a user error if set. Instead, users should use the [`thinkingLevel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#ReinforcementTuningHyperParameters.FIELDS.thinking_level) parameter to control the maximum thinking depth.
 
@@ -1317,7 +1317,7 @@ Indicates the maximum thinking depth during tuning. Starting from Gemini 3.5 mod
 
 ```
 {
-  "adapterSize": enum (AdapterSize),
+  "adapterSize": enum (SupervisedHyperParameters.AdapterSize),
 
   // checkpoint_config
   "checkpointInterval": integer
@@ -1330,11 +1330,11 @@ Indicates the maximum thinking depth during tuning. Starting from Gemini 3.5 mod
   "batchSize": integer,
   "evaluateInterval": integer,
   "maxOutputTokens": integer,
-  "thinkingLevel": enum (ReinforcementTuningThinkingLevel)
+  "thinkingLevel": enum (ReinforcementTuningHyperParameters.ReinforcementTuningThinkingLevel)
 }
 ```
 
-## ReinforcementTuningThinkingLevel
+## ReinforcementTuningHyperParameters.ReinforcementTuningThinkingLevel
 
 Represents how much to think for the tuning job.
 
@@ -1390,11 +1390,11 @@ Optional. Number of complete passes the model makes over the entire training dat
 
 Optional. Multiplier for adjusting the default learning rate.
 
-`tuningTask` `enum ( `[`TuningTask`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#TuningTask)` )`
+`tuningTask` `enum ( `[`VeoHyperParameters.TuningTask`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#VeoHyperParameters.TuningTask)` )`
 
 The tuning task for Veo.
 
-`adapterSize` `enum ( `[`AdapterSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#AdapterSize_1)` )`
+`adapterSize` `enum ( `[`VeoHyperParameters.AdapterSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#VeoHyperParameters.AdapterSize)` )`
 
 Optional. The adapter size for LoRA tuning.
 
@@ -1402,7 +1402,7 @@ Optional. The adapter size for LoRA tuning.
 
 Optional. The ratio of Google internal dataset to use in the training mixture, in range of `[0, 1)` . If `0.2` , it means 20% of Google internal dataset and 80% of user dataset will be used for training. If not set, the default value is 0.1.
 
-`tuningSpeed` `enum ( `[`TuningSpeed`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#TuningSpeed)` )`
+`tuningSpeed` `enum ( `[`VeoHyperParameters.TuningSpeed`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#VeoHyperParameters.TuningSpeed)` )`
 
 The speed of the tuning job. Only supported for Veo 3.0 models.
 
@@ -1412,14 +1412,14 @@ The speed of the tuning job. Only supported for Veo 3.0 models.
 {
   "epochCount": string,
   "learningRateMultiplier": number,
-  "tuningTask": enum (TuningTask),
-  "adapterSize": enum (AdapterSize),
+  "tuningTask": enum (VeoHyperParameters.TuningTask),
+  "adapterSize": enum (VeoHyperParameters.AdapterSize),
   "veoDataMixtureRatio": number,
-  "tuningSpeed": enum (TuningSpeed)
+  "tuningSpeed": enum (VeoHyperParameters.TuningSpeed)
 }
 ```
 
-## TuningTask
+## VeoHyperParameters.TuningTask
 
 An enum defining the tuning task used for Veo.
 
@@ -1430,7 +1430,7 @@ An enum defining the tuning task used for Veo.
 | `TUNING_TASK_T2V`         | Tuning task for text to video.       |
 | `TUNING_TASK_R2V`         | Tuning task for reference to video.  |
 
-## TuningSpeed
+## VeoHyperParameters.TuningSpeed
 
 The speed of the tuning job. Only supported for Veo 3.0 models.
 
@@ -1440,7 +1440,7 @@ The speed of the tuning job. Only supported for Veo 3.0 models.
 | `REGULAR`                  | Regular tuning speed.                                                 |
 | `FAST`                     | Fast tuning speed.                                                    |
 
-## AdapterSize
+## VeoHyperParameters.AdapterSize
 
 Adapter size for LoRA tuning.
 
@@ -1717,7 +1717,7 @@ Output only. The 5th percentile of the values in the population.
 
 Output only. The 95th percentile of the values in the population.
 
-`buckets[]` `object ( `[`DatasetBucket`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#DatasetBucket)` )`
+`buckets[]` `object ( `[`SupervisedTuningDatasetDistribution.DatasetBucket`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#SupervisedTuningDatasetDistribution.DatasetBucket)` )`
 
 Output only. Defines the histogram bucket.
 
@@ -1735,13 +1735,13 @@ Output only. Defines the histogram bucket.
   "p95": number,
   "buckets": [
     {
-      object (DatasetBucket)
+      object (SupervisedTuningDatasetDistribution.DatasetBucket)
     }
   ]
 }
 ```
 
-## DatasetBucket
+## SupervisedTuningDatasetDistribution.DatasetBucket
 
 Dataset bucket used to create a histogram for the distribution given a population of values.
 
@@ -2001,7 +2001,7 @@ Output only. The 5th percentile of the values in the population.
 
 Output only. The 95th percentile of the values in the population.
 
-`buckets[]` `object ( `[`DistributionBucket`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#DistributionBucket)` )`
+`buckets[]` `object ( `[`DatasetDistribution.DistributionBucket`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tuningJobs#DatasetDistribution.DistributionBucket)` )`
 
 Output only. Defines the histogram bucket.
 
@@ -2018,13 +2018,13 @@ Output only. Defines the histogram bucket.
   "p95": number,
   "buckets": [
     {
-      object (DistributionBucket)
+      object (DatasetDistribution.DistributionBucket)
     }
   ]
 }
 ```
 
-## DistributionBucket
+## DatasetDistribution.DistributionBucket
 
 Dataset bucket used to create a histogram for the distribution given a population of values.
 
@@ -2194,7 +2194,7 @@ The aggregation result for a single metric.
 
 Fields
 
-`aggregationMetric` `enum ( `[`AggregationMetric`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/AggregationMetric)` )`
+`aggregationMetric` `enum ( `[`Metric.AggregationMetric`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Metric.AggregationMetric)` )`
 
 Aggregation metric.
 
@@ -2232,7 +2232,7 @@ End of mutually exclusive fields.
 
 ```
 {
-  "aggregationMetric": enum (AggregationMetric),
+  "aggregationMetric": enum (Metric.AggregationMetric),
 
   // aggregation_result
   "pointwiseMetricResult": {

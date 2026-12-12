@@ -20,15 +20,15 @@ Whether to use advanced PDF parsing.
 
 The parser to use for RagFiles. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`advancedParser` `object ( `[`AdvancedParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagFileParsingConfig#AdvancedParser)` )`
+`advancedParser` `object ( `[`RagFileParsingConfig.AdvancedParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagFileParsingConfig#RagFileParsingConfig.AdvancedParser)` )`
 
 The Advanced Parser to use for RagFiles.
 
-`layoutParser` `object ( `[`LayoutParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagFileParsingConfig#LayoutParser)` )`
+`layoutParser` `object ( `[`RagFileParsingConfig.LayoutParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagFileParsingConfig#RagFileParsingConfig.LayoutParser)` )`
 
 The Layout Parser to use for RagFiles.
 
-`llmParser` `object ( `[`LlmParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#LlmParser)` )`
+`llmParser` `object ( `[`RagFileParsingConfig.LlmParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagFileParsingConfig.LlmParser)` )`
 
 The LLM Parser to use for RagFiles.
 
@@ -42,19 +42,19 @@ End of mutually exclusive fields.
 
   // parser
   "advancedParser": {
-    object (AdvancedParser)
+    object (RagFileParsingConfig.AdvancedParser)
   },
   "layoutParser": {
-    object (LayoutParser)
+    object (RagFileParsingConfig.LayoutParser)
   },
   "llmParser": {
-    object (LlmParser)
+    object (RagFileParsingConfig.LlmParser)
   }
   // Union type
 }
 ```
 
-## AdvancedParser
+## RagFileParsingConfig.AdvancedParser
 
 Specifies the advanced parsing for RagFiles.
 
@@ -72,7 +72,7 @@ Whether to use advanced PDF parsing.
 }
 ```
 
-## LayoutParser
+## RagFileParsingConfig.LayoutParser
 
 Document AI Layout Parser config.
 

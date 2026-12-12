@@ -6,14 +6,6 @@ description: Learn how Semantic governance policies secure AI agents and tool ca
 data_source: docs.cloud.google.com
 ---
 
-> **Preview**
->
-> This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://cloud.google.com/terms/service-terms#1) and the [Generative AI Service Specific Terms](https://cloud.google.com/terms/service-terms#20) , as well as the [Additional Terms for Generative AI Preview Products](https://cloud.google.com/trustedtester/aitos?e=48754805) .
->
-> When you use this feature with AI Agents, the terms applicable to AI Agents in the Agreement apply.
->
-> Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
-
 > **Note:** Semantic governance policy is a Generative AI Service that uses an LLM to implement natural language policies. LLMs are probabilistic and can make mistakes. Verdicts may not be accurate.
 
 ## Overview
@@ -151,7 +143,7 @@ For every evaluation, the system returns a verdict:
 >
 > **Workarounds:** To prevent policy rationales from being shown to end users, do either of the following:
 >
-> - Set a fixed [**Denial message**](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#create-a-policy) on the policy (up to 1,000 characters). When configured, the policy engine shows this message to end users in place of the rationale on denial. Configure it in the Google Cloud console on the policy create or edit page, set `agentResponseCustomization.denialMessage` on the policy resource using the REST API, or set `--agent-response-denial-message` on `gcloud beta ai semantic-governance-policies create` or `gcloud beta ai semantic-governance-policies update` . See also [Denial messages with multiple policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#denial-messages-multiple-policies) .
+> - Set a fixed [**Denial message**](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#create-a-policy) on the policy (up to 1,000 characters). When configured, the policy engine shows this message to end users in place of the rationale on denial. Configure it in the Google Cloud console on the policy create or edit page, set `agentResponseCustomization.denialMessage` on the policy resource using the REST API, or set `--agent-response-denial-message` on `gcloud ai semantic-governance-policies create` or `gcloud ai semantic-governance-policies update` . See also [Denial messages with multiple policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#denial-messages-multiple-policies) .
 > - Write logic in your agent application code to intercept the denial response and redact or replace the rationale before presenting the message to the user.
 
 ### Applying Constraints

@@ -32,7 +32,7 @@ A list of supporting references retrieved from the grounding source. This field 
 
 Optional. A list of grounding supports that connect the generated content to the grounding chunks. This field is populated when the grounding source is Google Search or Agent Platform Search.
 
-`sourceFlaggingUris[]` `object ( `[`SourceFlaggingUri`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#SourceFlaggingUri)` )`
+`sourceFlaggingUris[]` `object ( `[`GroundingMetadata.SourceFlaggingUri`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#GroundingMetadata.SourceFlaggingUri)` )`
 
 Optional. Output only. A list of URIs that can be used to flag a place or review for inappropriate content. This field is populated only when the grounding source is Google Maps.
 
@@ -77,7 +77,7 @@ A token that can be used to render a Google Maps widget with the contextual data
   ],
   "sourceFlaggingUris": [
     {
-      object (SourceFlaggingUri)
+      object (GroundingMetadata.SourceFlaggingUri)
     }
   ],
   "searchEntryPoint": {
@@ -129,15 +129,15 @@ Fields
 
 The source of the grounding chunk, which can be from Google Search, Agent Platform Search, or Google Maps. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`web` `object ( `[`Web`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#Web)` )`
+`web` `object ( `[`GroundingChunk.Web`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#GroundingChunk.Web)` )`
 
 A grounding chunk from a web page, typically from Google Search. See the `Web` message for details.
 
-`retrievedContext` `object ( `[`RetrievedContext`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#RetrievedContext)` )`
+`retrievedContext` `object ( `[`GroundingChunk.RetrievedContext`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#GroundingChunk.RetrievedContext)` )`
 
 A grounding chunk from a data source retrieved by a retrieval tool, such as Agent Platform Search. See the `RetrievedContext` message for details
 
-`maps` `object ( `[`Maps`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#Maps)` )`
+`maps` `object ( `[`GroundingChunk.Maps`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#GroundingChunk.Maps)` )`
 
 A grounding chunk from Google Maps. See the `Maps` message for details.
 
@@ -150,19 +150,19 @@ End of mutually exclusive fields.
 
   // chunk_type
   "web": {
-    object (Web)
+    object (GroundingChunk.Web)
   },
   "retrievedContext": {
-    object (RetrievedContext)
+    object (GroundingChunk.RetrievedContext)
   },
   "maps": {
-    object (Maps)
+    object (GroundingChunk.Maps)
   }
   // Union type
 }
 ```
 
-## Web
+## GroundingChunk.Web
 
 A `Web` chunk is a piece of evidence that comes from a web page. It contains the URI of the web page, the title of the page, and the domain of the page. This is used to provide the user with a link to the source of the information.
 
@@ -190,7 +190,7 @@ The domain of the web page that contains the evidence. This can be used to filte
 }
 ```
 
-## RetrievedContext
+## GroundingChunk.RetrievedContext
 
 Context retrieved from a data source to ground the model's response. This is used when a retrieval tool fetches information from a user-provided corpus or a public dataset.
 
@@ -239,13 +239,13 @@ Output only. The full resource name of the referenced Agent Platform Search docu
 }
 ```
 
-## Maps
+## GroundingChunk.Maps
 
 A `Maps` chunk is a piece of evidence that comes from Google Maps, containing information about places or routes. This is used to provide the user with rich, location-based information.
 
 Fields
 
-`placeAnswerSources` `object ( `[`PlaceAnswerSources`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#PlaceAnswerSources)` )`
+`placeAnswerSources` `object ( `[`GroundingChunk.Maps.PlaceAnswerSources`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#GroundingChunk.Maps.PlaceAnswerSources)` )`
 
 The sources that were used to generate the place answer. This includes review snippets and photos that were used to generate the answer, as well as URIs to flag content.
 
@@ -270,7 +270,7 @@ This Place's resource name, in `places/{placeId}` format. This can be used to lo
 ```
 {
   "placeAnswerSources": {
-    object (PlaceAnswerSources)
+    object (GroundingChunk.Maps.PlaceAnswerSources)
   },
   "uri": string,
   "title": string,
@@ -279,13 +279,13 @@ This Place's resource name, in `places/{placeId}` format. This can be used to lo
 }
 ```
 
-## PlaceAnswerSources
+## GroundingChunk.Maps.PlaceAnswerSources
 
 The sources that were used to generate the place answer. This includes review snippets and photos that were used to generate the answer, as well as URIs to flag content.
 
 Fields
 
-`reviewSnippets[]` `object ( `[`ReviewSnippet`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#ReviewSnippet)` )`
+`reviewSnippets[]` `object ( `[`GroundingChunk.Maps.PlaceAnswerSources.ReviewSnippet`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GroundingMetadata#GroundingChunk.Maps.PlaceAnswerSources.ReviewSnippet)` )`
 
 Snippets of reviews that were used to generate the answer.
 
@@ -295,13 +295,13 @@ Snippets of reviews that were used to generate the answer.
 {
   "reviewSnippets": [
     {
-      object (ReviewSnippet)
+      object (GroundingChunk.Maps.PlaceAnswerSources.ReviewSnippet)
     }
   ]
 }
 ```
 
-## ReviewSnippet
+## GroundingChunk.Maps.PlaceAnswerSources.ReviewSnippet
 
 A review snippet that is used to generate the answer.
 
@@ -425,7 +425,7 @@ Optional. A score indicating how likely it is that a Google Search query could h
 }
 ```
 
-## SourceFlaggingUri
+## GroundingMetadata.SourceFlaggingUri
 
 A URI that can be used to flag a place or review for inappropriate content. This is populated only when the grounding source is Google Maps.
 

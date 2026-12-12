@@ -36,7 +36,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 
 `sliceDimensions[]` `string`
 
-All possible [`dimensions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#Slice.FIELDS.dimension) of ModelEvaluationSlices. The dimensions can be used as the filter of the [`ModelService.ListModelEvaluationSlices`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices/list#google.cloud.aiplatform.v1.ModelService.ListModelEvaluationSlices) request, in the form of `slice.dimension = <dimension>` .
+All possible [`dimensions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#ModelEvaluationSlice.Slice.FIELDS.dimension) of ModelEvaluationSlices. The dimensions can be used as the filter of the [`ModelService.ListModelEvaluationSlices`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices/list#google.cloud.aiplatform.v1.ModelService.ListModelEvaluationSlices) request, in the form of `slice.dimension = <dimension>` .
 
 `dataItemSchemaUri` `string`
 
@@ -54,7 +54,7 @@ This field is not populated if there are neither EvaluatedDataItemViews nor Eval
 
 Aggregated explanation metrics for the Model's prediction output over the data this ModelEvaluation uses. This field is populated only if the Model is evaluated with explanations, and only for AutoML tabular Models.
 
-`explanationSpecs[]` `object ( `[`ModelEvaluationExplanationSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations#ModelEvaluationExplanationSpec)` )`
+`explanationSpecs[]` `object ( `[`ModelEvaluation.ModelEvaluationExplanationSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations#ModelEvaluation.ModelEvaluationExplanationSpec)` )`
 
 Describes the values of [`ExplanationSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec) that are used for explaining the predicted values on the evaluated data.
 
@@ -81,14 +81,14 @@ The metadata of the ModelEvaluation. For the ModelEvaluation uploaded from Manag
   },
   "explanationSpecs": [
     {
-      object (ModelEvaluationExplanationSpec)
+      object (ModelEvaluation.ModelEvaluationExplanationSpec)
     }
   ],
   "metadata": value
 }
 ```
 
-## ModelEvaluationExplanationSpec
+## ModelEvaluation.ModelEvaluationExplanationSpec
 
 Fields
 

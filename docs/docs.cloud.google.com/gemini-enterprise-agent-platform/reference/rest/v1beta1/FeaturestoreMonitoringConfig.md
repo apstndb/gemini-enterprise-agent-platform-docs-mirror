@@ -10,42 +10,42 @@ Configuration of how features in Featurestore are monitored.
 
 Fields
 
-`snapshotAnalysis` `object ( `[`SnapshotAnalysis`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#SnapshotAnalysis)` )`
+`snapshotAnalysis` `object ( `[`FeaturestoreMonitoringConfig.SnapshotAnalysis`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#FeaturestoreMonitoringConfig.SnapshotAnalysis)` )`
 
 The config for Snapshot Analysis Based feature Monitoring.
 
-`importFeaturesAnalysis` `object ( `[`ImportFeaturesAnalysis`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#ImportFeaturesAnalysis)` )`
+`importFeaturesAnalysis` `object ( `[`FeaturestoreMonitoringConfig.ImportFeaturesAnalysis`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#FeaturestoreMonitoringConfig.ImportFeaturesAnalysis)` )`
 
 The config for ImportFeatures Analysis Based feature Monitoring.
 
-`numericalThresholdConfig` `object ( `[`ThresholdConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#ThresholdConfig)` )`
+`numericalThresholdConfig` `object ( `[`FeaturestoreMonitoringConfig.ThresholdConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#FeaturestoreMonitoringConfig.ThresholdConfig)` )`
 
-Threshold for numerical features of anomaly detection. This is shared by all objectives of Featurestore Monitoring for numerical features (i.e. Features with type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.ValueType) ) DOUBLE or INT64).
+Threshold for numerical features of anomaly detection. This is shared by all objectives of Featurestore Monitoring for numerical features (i.e. Features with type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.Feature.ValueType) ) DOUBLE or INT64).
 
-`categoricalThresholdConfig` `object ( `[`ThresholdConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#ThresholdConfig)` )`
+`categoricalThresholdConfig` `object ( `[`FeaturestoreMonitoringConfig.ThresholdConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#FeaturestoreMonitoringConfig.ThresholdConfig)` )`
 
-Threshold for categorical features of anomaly detection. This is shared by all types of Featurestore Monitoring for categorical features (i.e. Features with type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.ValueType) ) BOOL or STRING).
+Threshold for categorical features of anomaly detection. This is shared by all types of Featurestore Monitoring for categorical features (i.e. Features with type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.Feature.ValueType) ) BOOL or STRING).
 
 **JSON representation**
 
 ```
 {
   "snapshotAnalysis": {
-    object (SnapshotAnalysis)
+    object (FeaturestoreMonitoringConfig.SnapshotAnalysis)
   },
   "importFeaturesAnalysis": {
-    object (ImportFeaturesAnalysis)
+    object (FeaturestoreMonitoringConfig.ImportFeaturesAnalysis)
   },
   "numericalThresholdConfig": {
-    object (ThresholdConfig)
+    object (FeaturestoreMonitoringConfig.ThresholdConfig)
   },
   "categoricalThresholdConfig": {
-    object (ThresholdConfig)
+    object (FeaturestoreMonitoringConfig.ThresholdConfig)
   }
 }
 ```
 
-## SnapshotAnalysis
+## FeaturestoreMonitoringConfig.SnapshotAnalysis
 
 Configuration of the Featurestore's Snapshot Analysis Based Monitoring. This type of analysis generates statistics for each feature based on a snapshot of the latest feature value of each entities every monitoringInterval.
 
@@ -59,7 +59,7 @@ The monitoring schedule for snapshot analysis. For EntityType-level config: unse
 
 > This item is deprecated!
 
-Configuration of the snapshot analysis based monitoring pipeline running interval. The value is rolled up to full day. If both [`monitoringIntervalDays`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#SnapshotAnalysis.FIELDS.monitoring_interval_days) and the deprecated `monitoringInterval` field are set when creating/updating EntityTypes/Features, [`monitoringIntervalDays`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#SnapshotAnalysis.FIELDS.monitoring_interval_days) will be used.
+Configuration of the snapshot analysis based monitoring pipeline running interval. The value is rolled up to full day. If both [`monitoringIntervalDays`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#FeaturestoreMonitoringConfig.SnapshotAnalysis.FIELDS.monitoring_interval_days) and the deprecated `monitoringInterval` field are set when creating/updating EntityTypes/Features, [`monitoringIntervalDays`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#FeaturestoreMonitoringConfig.SnapshotAnalysis.FIELDS.monitoring_interval_days) will be used.
 
 A duration in seconds with up to nine fractional digits, ending with ' `s` '. Example: `"3.5s"` .
 
@@ -82,17 +82,17 @@ Customized export features time window for snapshot analysis. Unit is one day. D
 }
 ```
 
-## ImportFeaturesAnalysis
+## FeaturestoreMonitoringConfig.ImportFeaturesAnalysis
 
 Configuration of the Featurestore's ImportFeature Analysis Based Monitoring. This type of analysis generates statistics for values of each feature imported by every [`ImportFeatureValues`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/importFeatureValues#google.cloud.aiplatform.v1beta1.FeaturestoreService.ImportFeatureValues) operation.
 
 Fields
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#State)` )`
+`state` `enum ( `[`FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State)` )`
 
 Whether to enable / disable / inherite default hebavior for import features analysis.
 
-`anomalyDetectionBaseline` `enum ( `[`Baseline`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#Baseline)` )`
+`anomalyDetectionBaseline` `enum ( `[`FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline)` )`
 
 The baseline used to do anomaly detection for the statistics generated by import features analysis.
 
@@ -100,12 +100,12 @@ The baseline used to do anomaly detection for the statistics generated by import
 
 ```
 {
-  "state": enum (State),
-  "anomalyDetectionBaseline": enum (Baseline)
+  "state": enum (FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State),
+  "anomalyDetectionBaseline": enum (FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline)
 }
 ```
 
-## State
+## FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.State
 
 The state defines whether to enable ImportFeature analysis.
 
@@ -116,7 +116,7 @@ The state defines whether to enable ImportFeature analysis.
 | `ENABLED`           | Explicitly enables import features analysis. EntityType-level config: by default enables import features analysis for all Features under it. feature-level config: enables import features analysis regardless of the EntityType-level config.    |
 | `DISABLED`          | Explicitly disables import features analysis. EntityType-level config: by default disables import features analysis for all Features under it. feature-level config: disables import features analysis regardless of the EntityType-level config. |
 
-## Baseline
+## FeaturestoreMonitoringConfig.ImportFeaturesAnalysis.Baseline
 
 Defines the baseline to do anomaly detection for feature values imported by each [`ImportFeatureValues`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/importFeatureValues#google.cloud.aiplatform.v1beta1.FeaturestoreService.ImportFeatureValues) operation.
 
@@ -127,7 +127,7 @@ Defines the baseline to do anomaly detection for feature values imported by each
 | `MOST_RECENT_SNAPSHOT_STATS`     | Use the statistics generated by the most recent snapshot analysis if exists.                                                                                                                          |
 | `PREVIOUS_IMPORT_FEATURES_STATS` | Use the statistics generated by the previous import features analysis if exists.                                                                                                                      |
 
-## ThresholdConfig
+## FeaturestoreMonitoringConfig.ThresholdConfig
 
 The config for Featurestore Monitoring threshold.
 

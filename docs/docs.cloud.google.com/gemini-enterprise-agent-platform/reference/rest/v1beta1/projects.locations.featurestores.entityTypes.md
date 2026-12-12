@@ -48,7 +48,7 @@ Optional. Used to perform a consistent read-modify-write updates. If not set, a 
 
 `monitoringConfig` `object ( `[`FeaturestoreMonitoringConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig)` )`
 
-Optional. The default monitoring configuration for all Features with value type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.ValueType) ) BOOL, STRING, DOUBLE or INT64 under this EntityType.
+Optional. The default monitoring configuration for all Features with value type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.Feature.ValueType) ) BOOL, STRING, DOUBLE or INT64 under this EntityType.
 
 If this is populated with \[FeaturestoreMonitoringConfig.monitoring_interval\] specified, snapshot analysis monitoring is enabled. Otherwise, snapshot analysis monitoring is disabled.
 

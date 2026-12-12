@@ -20,7 +20,7 @@ Immutable. Resource name of the ModelMonitor. Format: `projects/{project}/locati
 
 The display name of the ModelMonitor. The name can be up to 128 characters long and can consist of any UTF-8.
 
-`modelMonitoringTarget` `object ( `[`ModelMonitoringTarget`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#ModelMonitoringTarget)` )`
+`modelMonitoringTarget` `object ( `[`ModelMonitor.ModelMonitoringTarget`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#ModelMonitor.ModelMonitoringTarget)` )`
 
 The entity that is subject to analysis. Currently only models in Agent Platform Model Registry are supported. If you want to analyze the model which is outside the Agent Platform, you could register a model in Agent Platform Model Registry using just a display name.
 
@@ -72,7 +72,7 @@ Output only. reserved for future use.
 
 Optional default monitoring objective, it can be overridden in the ModelMonitoringJob objective spec. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`tabularObjective` `object ( `[`TabularObjective`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/TabularObjective)` )`
+`tabularObjective` `object ( `[`ModelMonitoringObjectiveSpec.TabularObjective`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringObjectiveSpec.TabularObjective)` )`
 
 Optional default tabular model monitoring objective.
 
@@ -85,7 +85,7 @@ End of mutually exclusive fields.
   "name": string,
   "displayName": string,
   "modelMonitoringTarget": {
-    object (ModelMonitoringTarget)
+    object (ModelMonitor.ModelMonitoringTarget)
   },
   "trainingDataset": {
     object (ModelMonitoringInput)
@@ -112,13 +112,13 @@ End of mutually exclusive fields.
 
   // default_objective
   "tabularObjective": {
-    object (TabularObjective)
+    object (ModelMonitoringObjectiveSpec.TabularObjective)
   }
   // Union type
 }
 ```
 
-## ModelMonitoringTarget
+## ModelMonitor.ModelMonitoringTarget
 
 The monitoring target refers to the entity that is subject to analysis. e.g. Agent Platform Model version.
 
@@ -128,7 +128,7 @@ Fields
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`vertexModel` `object ( `[`VertexModelSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#VertexModelSource)` )`
+`vertexModel` `object ( `[`ModelMonitor.ModelMonitoringTarget.VertexModelSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#ModelMonitor.ModelMonitoringTarget.VertexModelSource)` )`
 
 Model in Agent Platform Model Registry.
 
@@ -141,13 +141,13 @@ End of mutually exclusive fields.
 
   // source
   "vertexModel": {
-    object (VertexModelSource)
+    object (ModelMonitor.ModelMonitoringTarget.VertexModelSource)
   }
   // Union type
 }
 ```
 
-## VertexModelSource
+## ModelMonitor.ModelMonitoringTarget.VertexModelSource
 
 Model in Agent Platform Model Registry.
 
@@ -176,15 +176,15 @@ The Model Monitoring Schema definition.
 
 Fields
 
-`featureFields[]` `object ( `[`FieldSchema`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#FieldSchema)` )`
+`featureFields[]` `object ( `[`ModelMonitoringSchema.FieldSchema`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#ModelMonitoringSchema.FieldSchema)` )`
 
 feature names of the model. Agent Platform will try to match the features from your dataset as follows: \* For 'csv' files, the header names are required, and we will extract the corresponding feature values when the header names align with the feature names. \* For 'jsonl' files, we will extract the corresponding feature values if the key names match the feature names. Note: Nested features are not supported, so please ensure your features are flattened. Ensure the feature values are scalar or an array of scalars. \* For 'bigquery' dataset, we will extract the corresponding feature values if the column names match the feature names. Note: The column type can be a scalar or an array of scalars. STRUCT or JSON types are not supported. You may use SQL queries to select or aggregate the relevant features from your original table. However, ensure that the 'schema' of the query results meets our requirements. \* For the Agent Platform Endpoint Request Response Logging table or Agent Platform Batch Prediction Job results. If the `instanceType` is an array, ensure that the sequence in [`featureFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#ModelMonitoringSchema.FIELDS.feature_fields) matches the order of features in the prediction instance. We will match the feature with the array in the order specified in \[featureFields\].
 
-`predictionFields[]` `object ( `[`FieldSchema`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#FieldSchema)` )`
+`predictionFields[]` `object ( `[`ModelMonitoringSchema.FieldSchema`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#ModelMonitoringSchema.FieldSchema)` )`
 
 Prediction output names of the model. The requirements are the same as the [`featureFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#ModelMonitoringSchema.FIELDS.feature_fields) . For AutoML Tables, the prediction output name presented in schema will be: `predicted_{targetColumn}` , the `targetColumn` is the one you specified when you train the model. For Prediction output drift analysis: \* AutoML Classification, the distribution of the argmax label will be analyzed. \* AutoML Regression, the distribution of the value will be analyzed.
 
-`groundTruthFields[]` `object ( `[`FieldSchema`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#FieldSchema)` )`
+`groundTruthFields[]` `object ( `[`ModelMonitoringSchema.FieldSchema`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors#ModelMonitoringSchema.FieldSchema)` )`
 
 Target /ground truth names of the model.
 
@@ -194,23 +194,23 @@ Target /ground truth names of the model.
 {
   "featureFields": [
     {
-      object (FieldSchema)
+      object (ModelMonitoringSchema.FieldSchema)
     }
   ],
   "predictionFields": [
     {
-      object (FieldSchema)
+      object (ModelMonitoringSchema.FieldSchema)
     }
   ],
   "groundTruthFields": [
     {
-      object (FieldSchema)
+      object (ModelMonitoringSchema.FieldSchema)
     }
   ]
 }
 ```
 
-## FieldSchema
+## ModelMonitoringSchema.FieldSchema
 
 Schema field definition.
 

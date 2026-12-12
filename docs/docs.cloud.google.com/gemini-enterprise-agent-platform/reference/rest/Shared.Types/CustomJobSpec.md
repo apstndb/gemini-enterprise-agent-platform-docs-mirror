@@ -326,7 +326,7 @@ A ReservationAffinity can be used to configure a Agent Platform resource (e.g., 
 
 Fields
 
-`reservationAffinityType` `enum ( `[`Type`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Type)` )`
+`reservationAffinityType` `enum ( `[`ReservationAffinity.Type`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ReservationAffinity.Type)` )`
 
 Required. Specifies the reservation affinity type.
 
@@ -342,7 +342,7 @@ Optional. Corresponds to the label values of a reservation resource. This must b
 
 ```
 {
-  "reservationAffinityType": enum (Type),
+  "reservationAffinityType": enum (ReservationAffinity.Type),
   "key": string,
   "values": [
     string
@@ -450,7 +450,7 @@ A duration in seconds with up to nine fractional digits, ending with ' `s` '. Ex
 
 Optional. Restarts the entire CustomJob if a worker gets restarted. This feature can be used by distributed training jobs that are not resilient to workers leaving and joining a job.
 
-`strategy` `enum ( `[`Strategy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Strategy)` )`
+`strategy` `enum ( `[`Scheduling.Strategy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Scheduling.Strategy)` )`
 
 Optional. This determines which type of scheduling strategy to use.
 
@@ -470,7 +470,7 @@ A duration in seconds with up to nine fractional digits, ending with ' `s` '. Ex
 {
   "timeout": string,
   "restartJobOnWorkerRestart": boolean,
-  "strategy": enum (Strategy),
+  "strategy": enum (Scheduling.Strategy),
   "disableRetries": boolean,
   "maxWaitDuration": string
 }

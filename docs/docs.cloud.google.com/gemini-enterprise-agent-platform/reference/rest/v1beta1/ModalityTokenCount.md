@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 Represents a breakdown of token usage by modality.
 
-This message is used in \[CountTokensResponse\]\[google.cloud.aiplatform.master.CountTokensResponse\] and [`GenerateContentResponse.UsageMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#UsageMetadata) to provide a detailed view of how many tokens are used by each modality (e.g., text, image, video) in a request. This is particularly useful for multimodal models, allowing you to track and manage token consumption for billing and quota purposes.
+This message is used in \[CountTokensResponse\]\[google.cloud.aiplatform.master.CountTokensResponse\] and [`GenerateContentResponse.UsageMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#GenerateContentResponse.UsageMetadata) to provide a detailed view of how many tokens are used by each modality (e.g., text, image, video) in a request. This is particularly useful for multimodal models, allowing you to track and manage token consumption for billing and quota purposes.
 
 Fields
 

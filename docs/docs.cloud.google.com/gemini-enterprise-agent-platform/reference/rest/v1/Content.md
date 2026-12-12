@@ -61,7 +61,7 @@ Fields
 
 Required. The text content.
 
-`annotations[]` `object ( `[`Annotation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Annotation)` )`
+`annotations[]` `object ( `[`TextContent.Annotation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/TextContent.Annotation)` )`
 
 Citation information for model-generated content.
 
@@ -72,7 +72,7 @@ Citation information for model-generated content.
   "text": string,
   "annotations": [
     {
-      object (Annotation)
+      object (TextContent.Annotation)
     }
   ]
 }
@@ -248,9 +248,9 @@ End of mutually exclusive fields.
 
 How the model processes this video for understanding. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`processingType` `enum ( `[`Processing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Content#Processing)` )`
+`processingType` `enum ( `[`VideoContent.Processing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Content#VideoContent.Processing)` )`
 
-`processingConfig` `object ( `[`MediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Content#MediaProcessing)` )`
+`processingConfig` `object ( `[`VideoContent.MediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Content#VideoContent.MediaProcessing)` )`
 
 End of mutually exclusive fields.
 
@@ -268,15 +268,15 @@ End of mutually exclusive fields.
   // Union type
 
   // processing
-  "processingType": enum (Processing),
+  "processingType": enum (VideoContent.Processing),
   "processingConfig": {
-    object (MediaProcessing)
+    object (VideoContent.MediaProcessing)
   }
   // Union type
 }
 ```
 
-## Processing
+## VideoContent.Processing
 
 How the model processes input media for understanding.
 
@@ -286,7 +286,7 @@ How the model processes input media for understanding.
 | `STATIC`                 | Fixed-rate frame extraction. All frames placed in context.                                |
 | `AGENTIC`                | Model-driven dynamic navigation.                                                          |
 
-## MediaProcessing
+## VideoContent.MediaProcessing
 
 Fields
 
@@ -294,7 +294,7 @@ Fields
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`static` `object ( `[`StaticMediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Content#StaticMediaProcessing)` )`
+`static` `object ( `[`VideoContent.StaticMediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Content#VideoContent.StaticMediaProcessing)` )`
 
 End of mutually exclusive fields.
 
@@ -305,13 +305,13 @@ End of mutually exclusive fields.
 
   // type
   "static": {
-    object (StaticMediaProcessing)
+    object (VideoContent.StaticMediaProcessing)
   }
   // Union type
 }
 ```
 
-## StaticMediaProcessing
+## VideoContent.StaticMediaProcessing
 
 Fields
 

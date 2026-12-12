@@ -44,7 +44,7 @@ See <https://goo.gl/xmQnxf> for more information on and examples of labels. No m
 
 Optional. description of the FeatureGroup.
 
-`serviceAgentType` `enum ( `[`ServiceAgentType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups#ServiceAgentType)` )`
+`serviceAgentType` `enum ( `[`FeatureGroup.ServiceAgentType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups#FeatureGroup.ServiceAgentType)` )`
 
 Optional. service agent type used during jobs under a FeatureGroup. By default, the Agent Platform service Agent is used. When using an IAM Policy to isolate this FeatureGroup within a project, a separate service account should be provisioned by setting this field to `SERVICE_AGENT_TYPE_FEATURE_GROUP` . This will generate a separate service account to access the BigQuery source table.
 
@@ -56,7 +56,7 @@ Output only. A service Account unique to this FeatureGroup. The role bigquery.da
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`bigQuery` `object ( `[`BigQuery`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups#BigQuery)` )`
+`bigQuery` `object ( `[`FeatureGroup.BigQuery`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups#FeatureGroup.BigQuery)` )`
 
 Indicates that features for this group come from BigQuery Table/View. By default treats the source as a sparse time series source. The BigQuery source table or view must have at least one entity id column and a column named `feature_timestamp` .
 
@@ -75,18 +75,18 @@ End of mutually exclusive fields.
     ...
   },
   "description": string,
-  "serviceAgentType": enum (ServiceAgentType),
+  "serviceAgentType": enum (FeatureGroup.ServiceAgentType),
   "serviceAccountEmail": string,
 
   // source
   "bigQuery": {
-    object (BigQuery)
+    object (FeatureGroup.BigQuery)
   }
   // Union type
 }
 ```
 
-## BigQuery
+## FeatureGroup.BigQuery
 
 Input source type for BigQuery Tables and Views.
 
@@ -104,7 +104,7 @@ Optional. columns to construct entityId / row keys. If not provided defaults to 
 
 Optional. Set if the data source is not a time-series.
 
-`timeSeries` `object ( `[`TimeSeries`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups#TimeSeries)` )`
+`timeSeries` `object ( `[`FeatureGroup.BigQuery.TimeSeries`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups#FeatureGroup.BigQuery.TimeSeries)` )`
 
 Optional. If the source is a time-series source, this can be set to control how downstream sources (ex: [`FeatureView`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews#FeatureView) ) will treat time-series sources. If not set, will treat the source as a time-series source with `feature_timestamp` as timestamp column and no scan boundary.
 
@@ -124,13 +124,13 @@ Optional. If set, all feature values will be fetched from a single row per uniqu
   ],
   "staticDataSource": boolean,
   "timeSeries": {
-    object (TimeSeries)
+    object (FeatureGroup.BigQuery.TimeSeries)
   },
   "dense": boolean
 }
 ```
 
-## TimeSeries
+## FeatureGroup.BigQuery.TimeSeries
 
 Fields
 
@@ -146,7 +146,7 @@ Optional. column hosting timestamp values for a time-series source. Will be used
 }
 ```
 
-## ServiceAgentType
+## FeatureGroup.ServiceAgentType
 
 service agent type used during jobs under a FeatureGroup.
 

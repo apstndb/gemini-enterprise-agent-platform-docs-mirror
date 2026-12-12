@@ -16,7 +16,7 @@ Fields
 
 Optional. The number of contexts to retrieve.
 
-`ranking `**`(deprecated)`** `object ( `[`Ranking`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagQuery#Ranking)` )`
+`ranking `**`(deprecated)`** `object ( `[`RagQuery.Ranking`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagQuery#RagQuery.Ranking)` )`
 
 > This item is deprecated!
 
@@ -42,7 +42,7 @@ End of mutually exclusive fields.
 {
   "similarityTopK": integer,
   "ranking": {
-    object (Ranking)
+    object (RagQuery.Ranking)
   },
   "ragRetrievalConfig": {
     object (RagRetrievalConfig)
@@ -54,7 +54,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## Ranking
+## RagQuery.Ranking
 
 Configurations for hybrid search results ranking.
 

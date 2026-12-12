@@ -14,7 +14,7 @@ Fields
 
 Required. Output only. A unique identifier for the interaction completion.
 
-`status` `enum ( `[`Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Status)` )`
+`status` `enum ( `[`Interaction.Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction.Status)` )`
 
 Required. Output only. The status of the interaction.
 
@@ -34,7 +34,7 @@ System instruction for the interaction.
 
 A list of tool declarations the model may call during interaction.
 
-`usage` `object ( `[`Usage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Usage)` )`
+`usage` `object ( `[`Interaction.Usage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction.Usage)` )`
 
 Output only. Statistics on the interaction request's token usage.
 
@@ -121,7 +121,7 @@ End of mutually exclusive fields.
 ```
 {
   "id": string,
-  "status": enum (Status),
+  "status": enum (Interaction.Status),
   "created": string,
   "updated": string,
   "systemInstruction": string,
@@ -131,7 +131,7 @@ End of mutually exclusive fields.
     }
   ],
   "usage": {
-    object (Usage)
+    object (Interaction.Usage)
   },
   "previousInteractionId": string,
   "environmentId": string,
@@ -324,7 +324,7 @@ A tool that can be used by the model to interact with the computer.
 
 Fields
 
-`environment` `enum ( `[`Environment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#Environment)` )`
+`environment` `enum ( `[`ComputerUse.Environment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#ComputerUse.Environment)` )`
 
 The environment being operated.
 
@@ -336,7 +336,7 @@ The list of predefined functions that are excluded from the model call.
 
 Whether enable the prompt injection detection check on computer-use request.
 
-`disabledSafetyPolicies[]` `enum ( `[`SafetyPolicy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#SafetyPolicy)` )`
+`disabledSafetyPolicies[]` `enum ( `[`ComputerUse.SafetyPolicy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#ComputerUse.SafetyPolicy)` )`
 
 Optional. disabled safety policies for computer use.
 
@@ -344,18 +344,18 @@ Optional. disabled safety policies for computer use.
 
 ```
 {
-  "environment": enum (Environment),
+  "environment": enum (ComputerUse.Environment),
   "excludedPredefinedFunctions": [
     string
   ],
   "enablePromptInjectionDetection": boolean,
   "disabledSafetyPolicies": [
-    enum (SafetyPolicy)
+    enum (ComputerUse.SafetyPolicy)
   ]
 }
 ```
 
-## Environment
+## ComputerUse.Environment
 
 Represents the environment being operated, such as a web browser.
 
@@ -366,7 +366,7 @@ Represents the environment being operated, such as a web browser.
 | `MOBILE`                  | Operates in a mobile environment.  |
 | `DESKTOP`                 | Operates in a desktop environment. |
 
-## SafetyPolicy
+## ComputerUse.SafetyPolicy
 
 | Enums                         |                                                                 |
 |-------------------------------|-----------------------------------------------------------------|
@@ -471,7 +471,7 @@ A tool that can be used by the model to search Google.
 
 Fields
 
-`searchTypes[]` `enum ( `[`SearchType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/SearchType)` )`
+`searchTypes[]` `enum ( `[`GoogleSearch.SearchType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GoogleSearch.SearchType)` )`
 
 The types of search grounding to enable.
 
@@ -480,7 +480,7 @@ The types of search grounding to enable.
 ```
 {
   "searchTypes": [
-    enum (SearchType)
+    enum (GoogleSearch.SearchType)
   ]
 }
 ```
@@ -549,7 +549,7 @@ A tool that can be used by the model to retrieve files.
 
 Fields
 
-`retrievalTypes[]` `enum ( `[`RetrievalType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/RetrievalType)` )`
+`retrievalTypes[]` `enum ( `[`Retrieval.RetrievalType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Retrieval.RetrievalType)` )`
 
 The types of file retrieval to enable.
 
@@ -574,7 +574,7 @@ Used to specify configuration for RagStore.
 ```
 {
   "retrievalTypes": [
-    enum (RetrievalType)
+    enum (Retrieval.RetrievalType)
   ],
   "vertexAiSearchConfig": {
     object (VertexAISearchConfig)
@@ -672,11 +672,11 @@ Use to specify configuration for RAG Store.
 
 Fields
 
-`ragResources[]` `object ( `[`RagResource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#RagResource)` )`
+`ragResources[]` `object ( `[`RagStoreConfig.RagResource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#RagStoreConfig.RagResource)` )`
 
 Optional. The representation of the rag source.
 
-`ragRetrievalConfig` `object ( `[`RagRetrievalConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#RagRetrievalConfig)` )`
+`ragRetrievalConfig` `object ( `[`RagStoreConfig.RagRetrievalConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#RagStoreConfig.RagRetrievalConfig)` )`
 
 Optional. The retrieval config for the Rag query.
 
@@ -686,16 +686,16 @@ Optional. The retrieval config for the Rag query.
 {
   "ragResources": [
     {
-      object (RagResource)
+      object (RagStoreConfig.RagResource)
     }
   ],
   "ragRetrievalConfig": {
-    object (RagRetrievalConfig)
+    object (RagStoreConfig.RagRetrievalConfig)
   }
 }
 ```
 
-## RagResource
+## RagStoreConfig.RagResource
 
 The definition of the Rag resource.
 
@@ -720,7 +720,7 @@ Optional. ragFileId. The files should be in the same ragCorpus set in ragCorpus 
 }
 ```
 
-## RagRetrievalConfig
+## RagStoreConfig.RagRetrievalConfig
 
 Specifies the context retrieval config.
 
@@ -730,15 +730,15 @@ Fields
 
 Optional. The number of contexts to retrieve.
 
-`hybridSearch` `object ( `[`HybridSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#HybridSearch)` )`
+`hybridSearch` `object ( `[`RagStoreConfig.RagRetrievalConfig.HybridSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#RagStoreConfig.RagRetrievalConfig.HybridSearch)` )`
 
 Optional. Config for Hybrid Search.
 
-`filter` `object ( `[`Filter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#Filter)` )`
+`filter` `object ( `[`RagStoreConfig.RagRetrievalConfig.Filter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#RagStoreConfig.RagRetrievalConfig.Filter)` )`
 
 Optional. Config for filters.
 
-`ranking` `object ( `[`Ranking`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#Ranking)` )`
+`ranking` `object ( `[`RagStoreConfig.RagRetrievalConfig.Ranking`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#RagStoreConfig.RagRetrievalConfig.Ranking)` )`
 
 Optional. Config for ranking and reranking.
 
@@ -748,18 +748,18 @@ Optional. Config for ranking and reranking.
 {
   "topK": integer,
   "hybridSearch": {
-    object (HybridSearch)
+    object (RagStoreConfig.RagRetrievalConfig.HybridSearch)
   },
   "filter": {
-    object (Filter)
+    object (RagStoreConfig.RagRetrievalConfig.Filter)
   },
   "ranking": {
-    object (Ranking)
+    object (RagStoreConfig.RagRetrievalConfig.Ranking)
   }
 }
 ```
 
-## HybridSearch
+## RagStoreConfig.RagRetrievalConfig.HybridSearch
 
 Config for Hybrid Search.
 
@@ -777,7 +777,7 @@ Optional. Alpha value controls the weight between dense and sparse vector search
 }
 ```
 
-## Filter
+## RagStoreConfig.RagRetrievalConfig.Filter
 
 Config for filters.
 
@@ -814,7 +814,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## Ranking
+## RagStoreConfig.RagRetrievalConfig.Ranking
 
 Config for ranking and reranking.
 
@@ -824,7 +824,7 @@ Fields
 
 Config options for ranking. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`rankService` `object ( `[`RankService`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#RankService)` )`
+`rankService` `object ( `[`RagStoreConfig.RagRetrievalConfig.Ranking.RankService`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#RagStoreConfig.RagRetrievalConfig.Ranking.RankService)` )`
 
 Config for Rank service.
 
@@ -837,13 +837,13 @@ End of mutually exclusive fields.
 
   // ranking_config
   "rankService": {
-    object (RankService)
+    object (RagStoreConfig.RagRetrievalConfig.Ranking.RankService)
   }
   // Union type
 }
 ```
 
-## RankService
+## RagStoreConfig.RagRetrievalConfig.Ranking.RankService
 
 Config for Rank service.
 
@@ -954,11 +954,11 @@ Configuration for audio output format.
 
 Fields
 
-`mimeType` `enum ( `[`MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#MimeType)` )`
+`mimeType` `enum ( `[`AudioResponseFormat.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#AudioResponseFormat.MimeType)` )`
 
 The MIME type of the audio output.
 
-`delivery` `enum ( `[`Delivery`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#Delivery)` )`
+`delivery` `enum ( `[`AudioResponseFormat.Delivery`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#AudioResponseFormat.Delivery)` )`
 
 The delivery mode for the audio output.
 
@@ -974,14 +974,14 @@ Bit rate in bits per second (bps). Only applicable for compressed formats (MP3, 
 
 ```
 {
-  "mimeType": enum (MimeType),
-  "delivery": enum (Delivery),
+  "mimeType": enum (AudioResponseFormat.MimeType),
+  "delivery": enum (AudioResponseFormat.Delivery),
   "sampleRate": integer,
   "bitRate": integer
 }
 ```
 
-## MimeType
+## AudioResponseFormat.MimeType
 
 Supported MIME types for audio output.
 
@@ -995,7 +995,7 @@ Supported MIME types for audio output.
 | `TYPE_ALAW`        | A-law audio format.                  |
 | `TYPE_MULAW`       | Mu-law audio format.                 |
 
-## Delivery
+## AudioResponseFormat.Delivery
 
 Delivery mode for audio output.
 
@@ -1011,7 +1011,7 @@ Configuration for text output format.
 
 Fields
 
-`mimeType` `enum ( `[`MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#MimeType_1)` )`
+`mimeType` `enum ( `[`TextResponseFormat.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#TextResponseFormat.MimeType)` )`
 
 The MIME type of the text output.
 
@@ -1025,14 +1025,14 @@ Supports a subset of JSON Schema. `minLength` , `maxLength` , `minProperties` , 
 
 ```
 {
-  "mimeType": enum (MimeType),
+  "mimeType": enum (TextResponseFormat.MimeType),
   "schema": {
     object (Struct)
   }
 }
 ```
 
-## MimeType
+## TextResponseFormat.MimeType
 
 Supported MIME types for text output.
 
@@ -1048,19 +1048,19 @@ Configuration for image output format.
 
 Fields
 
-`mimeType` `enum ( `[`MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#MimeType_2)` )`
+`mimeType` `enum ( `[`ImageResponseFormat.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#ImageResponseFormat.MimeType)` )`
 
 The MIME type of the image output.
 
-`delivery` `enum ( `[`Delivery`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#Delivery_1)` )`
+`delivery` `enum ( `[`ImageResponseFormat.Delivery`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#ImageResponseFormat.Delivery)` )`
 
 The delivery mode for the image output.
 
-`aspectRatio` `enum ( `[`AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#AspectRatio)` )`
+`aspectRatio` `enum ( `[`ImageResponseFormat.AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#ImageResponseFormat.AspectRatio)` )`
 
 The aspect ratio for the image output.
 
-`imageSize` `enum ( `[`ImageSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#ImageSize)` )`
+`imageSize` `enum ( `[`ImageResponseFormat.ImageSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#ImageResponseFormat.ImageSize)` )`
 
 The size of the image output.
 
@@ -1068,14 +1068,14 @@ The size of the image output.
 
 ```
 {
-  "mimeType": enum (MimeType),
-  "delivery": enum (Delivery),
-  "aspectRatio": enum (AspectRatio),
-  "imageSize": enum (ImageSize)
+  "mimeType": enum (ImageResponseFormat.MimeType),
+  "delivery": enum (ImageResponseFormat.Delivery),
+  "aspectRatio": enum (ImageResponseFormat.AspectRatio),
+  "imageSize": enum (ImageResponseFormat.ImageSize)
 }
 ```
 
-## MimeType
+## ImageResponseFormat.MimeType
 
 Supported MIME types for image output.
 
@@ -1084,7 +1084,7 @@ Supported MIME types for image output.
 | `TYPE_UNSPECIFIED` | Default value. This value is unused. |
 | `TYPE_JPEG`        | JPEG image format.                   |
 
-## Delivery
+## ImageResponseFormat.Delivery
 
 Delivery mode for image output.
 
@@ -1094,7 +1094,7 @@ Delivery mode for image output.
 | `INLINE`               | Image data is returned inline in the response. |
 | `URI`                  | Image data is returned as a URI.               |
 
-## AspectRatio
+## ImageResponseFormat.AspectRatio
 
 Supported aspect ratios for image output.
 
@@ -1116,7 +1116,7 @@ Supported aspect ratios for image output.
 | `ASPECT_RATIO_ONE_BY_FOUR`        | 1:4 aspect ratio.                    |
 | `ASPECT_RATIO_FOUR_BY_ONE`        | 4:1 aspect ratio.                    |
 
-## ImageSize
+## ImageResponseFormat.ImageSize
 
 Supported image sizes for image output.
 
@@ -1134,7 +1134,7 @@ Configuration for video output format.
 
 Fields
 
-`delivery` `enum ( `[`Delivery`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#Delivery_2)` )`
+`delivery` `enum ( `[`VideoResponseFormat.Delivery`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#VideoResponseFormat.Delivery)` )`
 
 The delivery mode for the video output.
 
@@ -1142,7 +1142,7 @@ The delivery mode for the video output.
 
 The Cloud Storage URI to store the video output. Required for Vertex if delivery mode is URI.
 
-`aspectRatio` `enum ( `[`AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#AspectRatio_1)` )`
+`aspectRatio` `enum ( `[`VideoResponseFormat.AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#VideoResponseFormat.AspectRatio)` )`
 
 The aspect ratio for the video output.
 
@@ -1152,7 +1152,7 @@ The duration for the video output.
 
 A duration in seconds with up to nine fractional digits, ending with ' `s` '. Example: `"3.5s"` .
 
-`resolution` `enum ( `[`Resolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#Resolution)` )`
+`resolution` `enum ( `[`VideoResponseFormat.Resolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#VideoResponseFormat.Resolution)` )`
 
 The video output resolution. Defaults to 720p.
 
@@ -1160,15 +1160,15 @@ The video output resolution. Defaults to 720p.
 
 ```
 {
-  "delivery": enum (Delivery),
+  "delivery": enum (VideoResponseFormat.Delivery),
   "gcsUri": string,
-  "aspectRatio": enum (AspectRatio),
+  "aspectRatio": enum (VideoResponseFormat.AspectRatio),
   "duration": string,
-  "resolution": enum (Resolution)
+  "resolution": enum (VideoResponseFormat.Resolution)
 }
 ```
 
-## Delivery
+## VideoResponseFormat.Delivery
 
 Delivery mode for video output.
 
@@ -1178,7 +1178,7 @@ Delivery mode for video output.
 | `INLINE`               | Video data is returned inline in the response. |
 | `URI`                  | Video data is returned as a URI.               |
 
-## AspectRatio
+## VideoResponseFormat.AspectRatio
 
 Supported aspect ratios for video output.
 
@@ -1188,7 +1188,7 @@ Supported aspect ratios for video output.
 | `ASPECT_RATIO_SIXTEEN_BY_NINE` | 16:9 aspect ratio.                   |
 | `ASPECT_RATIO_NINE_BY_SIXTEEN` | 9:16 aspect ratio.                   |
 
-## Resolution
+## VideoResponseFormat.Resolution
 
 Supported resolutions for video output.
 
@@ -1363,7 +1363,7 @@ Configuration options for video generation.
 
 Fields
 
-`task` `enum ( `[`Task`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#Task)` )`
+`task` `enum ( `[`VideoConfig.Task`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#VideoConfig.Task)` )`
 
 Optional task mode for video generation. If not specified, the model automatically determines the appropriate mode based on the provided text prompt and input media.
 
@@ -1371,11 +1371,11 @@ Optional task mode for video generation. If not specified, the model automatical
 
 ```
 {
-  "task": enum (Task)
+  "task": enum (VideoConfig.Task)
 }
 ```
 
-## Task
+## VideoConfig.Task
 
 Supported video generation tasks.
 
@@ -1512,7 +1512,7 @@ Fields
 
 Whether to include thought summaries in the response.
 
-`visualization` `enum ( `[`VisualizationMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#VisualizationMode)` )`
+`visualization` `enum ( `[`DeepResearchAgentConfig.VisualizationMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#DeepResearchAgentConfig.VisualizationMode)` )`
 
 Whether to include visualizations in the response.
 
@@ -1529,13 +1529,13 @@ Enables bigquery tool for the Deep Research agent.
 ```
 {
   "thinkingSummaries": enum (ThinkingSummaries),
-  "visualization": enum (VisualizationMode),
+  "visualization": enum (DeepResearchAgentConfig.VisualizationMode),
   "collaborativePlanning": boolean,
   "enableBigqueryTool": boolean
 }
 ```
 
-## VisualizationMode
+## DeepResearchAgentConfig.VisualizationMode
 
 Enum for visualization mode. Eventually we will support an interactive mode where the user can choose whether to include HTML visualizations in the response.
 
@@ -1555,7 +1555,7 @@ Fields
 
 Parameter for grouping multiple interactions that belong to the same CodeMender session.
 
-`sessionConfig` `object ( `[`SessionConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#SessionConfig)` )`
+`sessionConfig` `object ( `[`CodeMenderAgentConfig.SessionConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#CodeMenderAgentConfig.SessionConfig)` )`
 
 Optional session-specific configurations to override default agent behavior.
 
@@ -1567,11 +1567,11 @@ The name of the model to use for the CodeMender agent. One CodeMender session wi
 
 CodeMender's request type. Set exactly one of find_request/fix_request only on the first round to start a session; on subsequent rounds (e.g. submitting tool results), leave this unset and identify the session via session_id. This oneof is intentionally not a subtype_source discriminator so it can be omitted on resume rounds. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`findRequest` `object ( `[`FindRequest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#FindRequest)` )`
+`findRequest` `object ( `[`CodeMenderAgentConfig.FindRequest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#CodeMenderAgentConfig.FindRequest)` )`
 
 Parameters for finding vulnerabilities.
 
-`fixRequest` `object ( `[`FixRequest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#FixRequest)` )`
+`fixRequest` `object ( `[`CodeMenderAgentConfig.FixRequest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#CodeMenderAgentConfig.FixRequest)` )`
 
 Parameters for fixing vulnerabilities.
 
@@ -1583,22 +1583,22 @@ End of mutually exclusive fields.
 {
   "sessionId": string,
   "sessionConfig": {
-    object (SessionConfig)
+    object (CodeMenderAgentConfig.SessionConfig)
   },
   "model": string,
 
   // request
   "findRequest": {
-    object (FindRequest)
+    object (CodeMenderAgentConfig.FindRequest)
   },
   "fixRequest": {
-    object (FixRequest)
+    object (CodeMenderAgentConfig.FixRequest)
   }
   // Union type
 }
 ```
 
-## SessionConfig
+## CodeMenderAgentConfig.SessionConfig
 
 The configuration of CodeMender sessions.
 
@@ -1616,13 +1616,13 @@ The maximum number of interaction rounds the agent is allowed to perform before 
 }
 ```
 
-## FindRequest
+## CodeMenderAgentConfig.FindRequest
 
 Request parameters specific to FIND sessions, used for discovering vulnerabilities in a codebase.
 
 Fields
 
-`sourceFiles[]` `object ( `[`FileContent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#FileContent)` )`
+`sourceFiles[]` `object ( `[`CodeMenderAgentConfig.FileContent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#CodeMenderAgentConfig.FileContent)` )`
 
 A list of source files to provide as context for the scan.
 
@@ -1634,7 +1634,7 @@ The identifier of a specific finding to verify. This is primarily used in VERIFY
 
 Additional context or custom instructions provided by the user to guide the vulnerability analysis.
 
-`mode` `enum ( `[`Mode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#Mode)` )`
+`mode` `enum ( `[`CodeMenderAgentConfig.FindRequest.Mode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#CodeMenderAgentConfig.FindRequest.Mode)` )`
 
 The mode of the find session.
 
@@ -1644,16 +1644,16 @@ The mode of the find session.
 {
   "sourceFiles": [
     {
-      object (FileContent)
+      object (CodeMenderAgentConfig.FileContent)
     }
   ],
   "findingId": string,
   "description": string,
-  "mode": enum (Mode)
+  "mode": enum (CodeMenderAgentConfig.FindRequest.Mode)
 }
 ```
 
-## FileContent
+## CodeMenderAgentConfig.FileContent
 
 Content of a single file in the codebase.
 
@@ -1676,7 +1676,7 @@ The UTF-8 encoded text content of the file.
 }
 ```
 
-## Mode
+## CodeMenderAgentConfig.FindRequest.Mode
 
 Defines the depth and thoroughness of the find session.
 
@@ -1686,13 +1686,13 @@ Defines the depth and thoroughness of the find session.
 | `MODE_SCAN`        | Fast scan using only the initial classifier.                |
 | `MODE_VERIFY`      | Performs classification followed by detailed investigation. |
 
-## FixRequest
+## CodeMenderAgentConfig.FixRequest
 
 Request parameters specific to FIX sessions, used for generating and validating security patches.
 
 Fields
 
-`sourceFiles[]` `object ( `[`FileContent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#FileContent)` )`
+`sourceFiles[]` `object ( `[`CodeMenderAgentConfig.FileContent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#CodeMenderAgentConfig.FileContent)` )`
 
 A list of source files providing context for the remediation. These files are typically the ones containing the identified vulnerability.
 
@@ -1710,7 +1710,7 @@ Additional context or custom instructions provided by the user to guide the patc
 {
   "sourceFiles": [
     {
-      object (FileContent)
+      object (CodeMenderAgentConfig.FileContent)
     }
   ],
   "findingId": string,
@@ -1730,11 +1730,11 @@ Fields
 
 Required. The type of harm category to be blocked.
 
-`threshold` `enum ( `[`HarmBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#HarmBlockThreshold)` )`
+`threshold` `enum ( `[`SafetySetting.HarmBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#SafetySetting.HarmBlockThreshold)` )`
 
 Required. The threshold for blocking content. If the harm probability exceeds this threshold, the content will be blocked.
 
-`method` `enum ( `[`HarmBlockMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#HarmBlockMethod)` )`
+`method` `enum ( `[`SafetySetting.HarmBlockMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Interaction#SafetySetting.HarmBlockMethod)` )`
 
 Optional. The method for blocking content. If not specified, the default behavior is to use the probability score.
 
@@ -1743,8 +1743,8 @@ Optional. The method for blocking content. If not specified, the default behavio
 ```
 {
   "type": enum (HarmCategory),
-  "threshold": enum (HarmBlockThreshold),
-  "method": enum (HarmBlockMethod)
+  "threshold": enum (SafetySetting.HarmBlockThreshold),
+  "method": enum (SafetySetting.HarmBlockMethod)
 }
 ```
 
@@ -1814,7 +1814,7 @@ Harm categories that can be detected in user input and model responses.
 </tbody>
 </table>
 
-## HarmBlockThreshold
+## SafetySetting.HarmBlockThreshold
 
 Thresholds for blocking content based on harm probability.
 
@@ -1827,7 +1827,7 @@ Thresholds for blocking content based on harm probability.
 | `BLOCK_NONE`                       | Do not block any content, regardless of its harm probability. |
 | `OFF`                              | Turn off the safety filter entirely.                          |
 
-## HarmBlockMethod
+## SafetySetting.HarmBlockMethod
 
 The method for blocking content.
 

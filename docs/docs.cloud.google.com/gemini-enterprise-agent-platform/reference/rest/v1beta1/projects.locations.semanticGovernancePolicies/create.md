@@ -30,6 +30,10 @@ Required. The id to use for the SemanticGovernancePolicy, which will become the 
 
 This value may be up to 63 characters, and valid characters are `[a-z0-9-]` . The first character cannot be a number or hyphen. The last character must be a letter or a number.
 
+`ignoreConflicts` `boolean`
+
+Optional. Optional. If true, the policy is saved without running the conflict check, even if it conflicts with other policies on its agent. `policyAnalysis.state` is then SKIPPED, because the check didn't run. If false, the check runs when it's enabled for the project, and a conflict fails the operation. The check compares only policies that set `naturalLanguageConstraint` . Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+
 ### Request body
 
 The request body contains an instance of [`SemanticGovernancePolicy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.semanticGovernancePolicies#SemanticGovernancePolicy) .

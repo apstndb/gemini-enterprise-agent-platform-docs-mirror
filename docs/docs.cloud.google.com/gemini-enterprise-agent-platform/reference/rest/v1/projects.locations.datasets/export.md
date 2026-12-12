@@ -74,7 +74,7 @@ Only Annotations that both match this schema and belong to DataItems not ignored
 
 When used in conjunction with [`annotationsFilter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.datasets/export#ExportDataConfig.FIELDS.annotations_filter) , the Annotations used for training are filtered by both [`annotationsFilter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.datasets/export#ExportDataConfig.FIELDS.annotations_filter) and [`annotationSchemaUri`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.datasets/export#ExportDataConfig.FIELDS.annotation_schema_uri) .
 
-`exportUse` `enum ( `[`ExportUse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.datasets/export#ExportUse)` )`
+`exportUse` `enum ( `[`ExportDataConfig.ExportUse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.datasets/export#ExportDataConfig.ExportUse)` )`
 
 Indicates the usage of the exported files.
 
@@ -109,7 +109,7 @@ End of mutually exclusive fields.
   "annotationsFilter": string,
   "savedQueryId": string,
   "annotationSchemaUri": string,
-  "exportUse": enum (ExportUse),
+  "exportUse": enum (ExportDataConfig.ExportUse),
 
   // destination
   "gcsDestination": {
@@ -186,7 +186,7 @@ Required. A filter on DataItems of the Dataset. DataItems that match this filter
 }
 ```
 
-## ExportUse
+## ExportDataConfig.ExportUse
 
 ExportUse indicates the usage of the exported files. It restricts file destination, format, annotations to be exported, whether to allow unannotated data to be exported and whether to clone files to temp Cloud Storage bucket.
 

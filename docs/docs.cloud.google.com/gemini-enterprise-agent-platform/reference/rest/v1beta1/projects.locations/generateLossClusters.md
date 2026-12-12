@@ -40,7 +40,7 @@ The source of evaluation data to analyze. The following is a list of mutually ex
 
 Reference to a persisted EvaluationSet. The service will read items from this set.
 
-`inlineResults` `object ( `[`EvaluationResultList`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/generateLossClusters#EvaluationResultList)` )`
+`inlineResults` `object ( `[`GenerateLossClustersRequest.EvaluationResultList`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/generateLossClusters#GenerateLossClustersRequest.EvaluationResultList)` )`
 
 Inline evaluation results. Useful for ephemeral analysis in notebooks/SDKs where data isn't persisted.
 
@@ -50,7 +50,7 @@ End of mutually exclusive fields.
 
 If successful, the response body contains an instance of [`Operation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ListOperationsResponse#Operation) .
 
-## EvaluationResultList
+## GenerateLossClustersRequest.EvaluationResultList
 
 This type has no fields.
 

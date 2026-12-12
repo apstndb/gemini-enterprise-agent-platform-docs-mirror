@@ -83,7 +83,7 @@ The following is a list of mutually exclusive fields. At most one of the fields 
 
 A comma-separated list of data item fields to order by, sorted in ascending order. Use "desc" after a field name for descending.
 
-`orderByAnnotation` `object ( `[`OrderByAnnotation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/searchDataItems#OrderByAnnotation)` )`
+`orderByAnnotation` `object ( `[`SearchDataItemsRequest.OrderByAnnotation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/searchDataItems#SearchDataItemsRequest.OrderByAnnotation)` )`
 
 Expression that allows ranking results based on annotation's property.
 
@@ -130,7 +130,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## OrderByAnnotation
+## SearchDataItemsRequest.OrderByAnnotation
 
 Expression that allows ranking results based on annotation's property.
 
@@ -163,7 +163,7 @@ Fields
 
 The DataItem.
 
-`annotations[]` `object ( ``Annotation`` )`
+`annotations[]` `object ( `[`Annotation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Annotation)` )`
 
 The Annotations on the DataItem. If too many Annotations should be returned for the DataItem, this field will be truncated per annotationsLimit in request. If it was, then the hasTruncatedAnnotations will be set to true.
 

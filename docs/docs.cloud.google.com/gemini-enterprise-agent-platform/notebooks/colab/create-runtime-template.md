@@ -96,7 +96,7 @@ Your runtime template appears in the list on the **Runtime templates** tab.
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `DISPLAY_NAME` : the display name of your runtime template.
 - `PROJECT_ID` : your project ID.

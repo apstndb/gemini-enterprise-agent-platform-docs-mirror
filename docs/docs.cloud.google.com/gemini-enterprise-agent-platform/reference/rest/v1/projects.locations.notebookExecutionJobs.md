@@ -70,15 +70,15 @@ Customer-managed encryption key spec for the notebook execution job. This field 
 
 The input notebook. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`dataformRepositorySource` `object ( `[`DataformRepositorySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookExecutionJobs#NotebookExecutionJob.DataformRepositorySource)` )`
+`dataformRepositorySource` `object ( `[`NotebookExecutionJob.DataformRepositorySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookExecutionJobs#NotebookExecutionJob.NotebookExecutionJob.DataformRepositorySource)` )`
 
 The Dataform Repository pointing to a single file notebook repository.
 
-`gcsNotebookSource` `object ( `[`GcsNotebookSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookExecutionJobs#NotebookExecutionJob.GcsNotebookSource)` )`
+`gcsNotebookSource` `object ( `[`NotebookExecutionJob.GcsNotebookSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookExecutionJobs#NotebookExecutionJob.NotebookExecutionJob.GcsNotebookSource)` )`
 
 The Cloud Storage url pointing to the ipynb file. Format: `gs://bucket/notebookFile.ipynb`
 
-`directNotebookSource` `object ( `[`DirectNotebookSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookExecutionJobs#NotebookExecutionJob.DirectNotebookSource)` )`
+`directNotebookSource` `object ( `[`NotebookExecutionJob.DirectNotebookSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookExecutionJobs#NotebookExecutionJob.NotebookExecutionJob.DirectNotebookSource)` )`
 
 The contents of an input notebook file.
 
@@ -92,7 +92,7 @@ The compute config to use for an execution job. The following is a list of mutua
 
 The NotebookRuntimeTemplate to source compute configuration from.
 
-`customEnvironmentSpec` `object ( `[`CustomEnvironmentSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookExecutionJobs#NotebookExecutionJob.CustomEnvironmentSpec)` )`
+`customEnvironmentSpec` `object ( `[`NotebookExecutionJob.CustomEnvironmentSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookExecutionJobs#NotebookExecutionJob.NotebookExecutionJob.CustomEnvironmentSpec)` )`
 
 The custom compute configuration for an execution job.
 
@@ -126,7 +126,7 @@ End of mutually exclusive fields.
 
 Runtime environment for the notebook execution job. If unspecified, the default runtime of Colab is used. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`workbenchRuntime` `object ( `[`WorkbenchRuntime`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookExecutionJobs#NotebookExecutionJob.WorkbenchRuntime)` )`
+`workbenchRuntime` `object ( `[`NotebookExecutionJob.WorkbenchRuntime`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookExecutionJobs#NotebookExecutionJob.NotebookExecutionJob.WorkbenchRuntime)` )`
 
 The Workbench runtime configuration to use for the notebook execution.
 
@@ -157,20 +157,20 @@ End of mutually exclusive fields.
 
   // notebook_source
   "dataformRepositorySource": {
-    object (DataformRepositorySource)
+    object (NotebookExecutionJob.DataformRepositorySource)
   },
   "gcsNotebookSource": {
-    object (GcsNotebookSource)
+    object (NotebookExecutionJob.GcsNotebookSource)
   },
   "directNotebookSource": {
-    object (DirectNotebookSource)
+    object (NotebookExecutionJob.DirectNotebookSource)
   }
   // Union type
 
   // environment_spec
   "notebookRuntimeTemplateResourceName": string,
   "customEnvironmentSpec": {
-    object (CustomEnvironmentSpec)
+    object (NotebookExecutionJob.CustomEnvironmentSpec)
   }
   // Union type
 
@@ -185,13 +185,13 @@ End of mutually exclusive fields.
 
   // runtime_environment
   "workbenchRuntime": {
-    object (WorkbenchRuntime)
+    object (NotebookExecutionJob.WorkbenchRuntime)
   }
   // Union type
 }
 ```
 
-### DataformRepositorySource
+### NotebookExecutionJob.DataformRepositorySource
 
 The Dataform Repository containing the input notebook.
 
@@ -214,7 +214,7 @@ The commit SHA to read repository with. If unset, the file will be read at HEAD.
 }
 ```
 
-### GcsNotebookSource
+### NotebookExecutionJob.GcsNotebookSource
 
 The Cloud Storage uri for the input notebook.
 
@@ -237,7 +237,7 @@ The version of the Cloud Storage object to read. If unset, the current version o
 }
 ```
 
-### DirectNotebookSource
+### NotebookExecutionJob.DirectNotebookSource
 
 The content of the input notebook in ipynb format.
 
@@ -257,7 +257,7 @@ A base64-encoded string.
 }
 ```
 
-### CustomEnvironmentSpec
+### NotebookExecutionJob.CustomEnvironmentSpec
 
 Compute configuration to use for an execution job.
 
@@ -291,7 +291,7 @@ The network configuration to use for the execution job.
 }
 ```
 
-### WorkbenchRuntime
+### NotebookExecutionJob.WorkbenchRuntime
 
 This type has no fields.
 

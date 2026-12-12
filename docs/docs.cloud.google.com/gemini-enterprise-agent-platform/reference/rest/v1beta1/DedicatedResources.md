@@ -52,7 +52,7 @@ Optional. If true, schedule the deployment workload on [spot VMs](https://cloud.
 
 Optional. Immutable. If set, use DWS resource to schedule the deployment workload. reference: ( <https://cloud.google.com/blog/products/compute/introducing-dynamic-workload-scheduler> )
 
-`scaleToZeroSpec` `object ( `[`ScaleToZeroSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/DedicatedResources#ScaleToZeroSpec)` )`
+`scaleToZeroSpec` `object ( `[`DedicatedResources.ScaleToZeroSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/DedicatedResources#DedicatedResources.ScaleToZeroSpec)` )`
 
 Optional. Specification for scale-to-zero feature.
 
@@ -77,7 +77,7 @@ Optional. Specification for scale-to-zero feature.
     object (FlexStart)
   },
   "scaleToZeroSpec": {
-    object (ScaleToZeroSpec)
+    object (DedicatedResources.ScaleToZeroSpec)
   }
 }
 ```
@@ -122,7 +122,7 @@ Optional. The Cloud Monitoring monitored resource labels as key value pairs used
 }
 ```
 
-## ScaleToZeroSpec
+## DedicatedResources.ScaleToZeroSpec
 
 Specification for scale-to-zero feature.
 

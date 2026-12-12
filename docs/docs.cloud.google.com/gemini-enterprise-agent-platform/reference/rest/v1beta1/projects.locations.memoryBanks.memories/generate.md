@@ -40,15 +40,15 @@ Optional. The scope of the memories that should be generated. Memories will be c
 
 Source content used to generate memories. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`vertexSessionSource` `object ( `[`VertexSessionSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/VertexSessionSource)` )`
+`vertexSessionSource` `object ( `[`GenerateMemoriesRequest.VertexSessionSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GenerateMemoriesRequest.VertexSessionSource)` )`
 
 Defines a Vertex Session as the source content from which to generate memories.
 
-`directContentsSource` `object ( `[`DirectContentsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/DirectContentsSource)` )`
+`directContentsSource` `object ( `[`GenerateMemoriesRequest.DirectContentsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GenerateMemoriesRequest.DirectContentsSource)` )`
 
 Defines a direct source of content as the source content from which to generate memories.
 
-`directMemoriesSource` `object ( `[`DirectMemoriesSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/DirectMemoriesSource)` )`
+`directMemoriesSource` `object ( `[`GenerateMemoriesRequest.DirectMemoriesSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GenerateMemoriesRequest.DirectMemoriesSource)` )`
 
 Defines a direct source of memories that should be uploaded to Memory Bank. This is similar to `memories.create` , but it allows for consolidation between these new memories and existing memories for the same scope.
 

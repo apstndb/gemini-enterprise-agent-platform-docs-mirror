@@ -54,19 +54,19 @@ Fields
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`migrateMlEngineModelVersionConfig` `object ( `[`MigrateMlEngineModelVersionConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/batchMigrate#MigrateMlEngineModelVersionConfig)` )`
+`migrateMlEngineModelVersionConfig` `object ( `[`MigrateResourceRequest.MigrateMlEngineModelVersionConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/batchMigrate#MigrateResourceRequest.MigrateMlEngineModelVersionConfig)` )`
 
 Config for migrating version in ml.googleapis.com to Agent Platform's Model.
 
-`migrateAutomlModelConfig` `object ( `[`MigrateAutomlModelConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/batchMigrate#MigrateAutomlModelConfig)` )`
+`migrateAutomlModelConfig` `object ( `[`MigrateResourceRequest.MigrateAutomlModelConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/batchMigrate#MigrateResourceRequest.MigrateAutomlModelConfig)` )`
 
 Config for migrating Model in automl.googleapis.com to Agent Platform's Model.
 
-`migrateAutomlDatasetConfig` `object ( `[`MigrateAutomlDatasetConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/batchMigrate#MigrateAutomlDatasetConfig)` )`
+`migrateAutomlDatasetConfig` `object ( `[`MigrateResourceRequest.MigrateAutomlDatasetConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/batchMigrate#MigrateResourceRequest.MigrateAutomlDatasetConfig)` )`
 
 Config for migrating Dataset in automl.googleapis.com to Agent Platform's Dataset.
 
-`migrateDataLabelingDatasetConfig `**`(deprecated)`** `object ( `[`MigrateDataLabelingDatasetConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/batchMigrate#MigrateDataLabelingDatasetConfig)` )`
+`migrateDataLabelingDatasetConfig `**`(deprecated)`** `object ( `[`MigrateResourceRequest.MigrateDataLabelingDatasetConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/batchMigrate#MigrateResourceRequest.MigrateDataLabelingDatasetConfig)` )`
 
 > This item is deprecated!
 
@@ -81,22 +81,22 @@ End of mutually exclusive fields.
 
   // request
   "migrateMlEngineModelVersionConfig": {
-    object (MigrateMlEngineModelVersionConfig)
+    object (MigrateResourceRequest.MigrateMlEngineModelVersionConfig)
   },
   "migrateAutomlModelConfig": {
-    object (MigrateAutomlModelConfig)
+    object (MigrateResourceRequest.MigrateAutomlModelConfig)
   },
   "migrateAutomlDatasetConfig": {
-    object (MigrateAutomlDatasetConfig)
+    object (MigrateResourceRequest.MigrateAutomlDatasetConfig)
   },
   "migrateDataLabelingDatasetConfig": {
-    object (MigrateDataLabelingDatasetConfig)
+    object (MigrateResourceRequest.MigrateDataLabelingDatasetConfig)
   }
   // Union type
 }
 ```
 
-## MigrateMlEngineModelVersionConfig
+## MigrateResourceRequest.MigrateMlEngineModelVersionConfig
 
 Config for migrating version in ml.googleapis.com to Agent Platform's Model.
 
@@ -132,7 +132,7 @@ Required. Display name of the model in Agent Platform. System will pick a displa
 }
 ```
 
-## MigrateAutomlModelConfig
+## MigrateResourceRequest.MigrateAutomlModelConfig
 
 Config for migrating Model in automl.googleapis.com to Agent Platform's Model.
 
@@ -155,7 +155,7 @@ Optional. Display name of the model in Agent Platform. System will pick a displa
 }
 ```
 
-## MigrateAutomlDatasetConfig
+## MigrateResourceRequest.MigrateAutomlDatasetConfig
 
 Config for migrating Dataset in automl.googleapis.com to Agent Platform's Dataset.
 
@@ -178,7 +178,7 @@ Required. Display name of the Dataset in Agent Platform. System will pick a disp
 }
 ```
 
-## MigrateDataLabelingDatasetConfig
+## MigrateResourceRequest.MigrateDataLabelingDatasetConfig
 
 Config for migrating Dataset in datalabeling.googleapis.com to Agent Platform's Dataset.
 
@@ -192,7 +192,7 @@ Required. Full resource name of data labeling Dataset. Format: `projects/{projec
 
 Optional. Display name of the Dataset in Agent Platform. System will pick a display name if unspecified.
 
-`migrateDataLabelingAnnotatedDatasetConfigs[]` `object ( `[`MigrateDataLabelingAnnotatedDatasetConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/batchMigrate#MigrateDataLabelingAnnotatedDatasetConfig)` )`
+`migrateDataLabelingAnnotatedDatasetConfigs[]` `object ( `[`MigrateResourceRequest.MigrateDataLabelingDatasetConfig.MigrateDataLabelingAnnotatedDatasetConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/batchMigrate#MigrateResourceRequest.MigrateDataLabelingDatasetConfig.MigrateDataLabelingAnnotatedDatasetConfig)` )`
 
 Optional. Configs for migrating AnnotatedDataset in datalabeling.googleapis.com to Agent Platform's SavedQuery. The specified AnnotatedDatasets have to belong to the datalabeling Dataset.
 
@@ -204,13 +204,13 @@ Optional. Configs for migrating AnnotatedDataset in datalabeling.googleapis.com 
   "datasetDisplayName": string,
   "migrateDataLabelingAnnotatedDatasetConfigs": [
     {
-      object (MigrateDataLabelingAnnotatedDatasetConfig)
+      object (MigrateResourceRequest.MigrateDataLabelingDatasetConfig.MigrateDataLabelingAnnotatedDatasetConfig)
     }
   ]
 }
 ```
 
-## MigrateDataLabelingAnnotatedDatasetConfig
+## MigrateResourceRequest.MigrateDataLabelingDatasetConfig.MigrateDataLabelingAnnotatedDatasetConfig
 
 Config for migrating AnnotatedDataset in datalabeling.googleapis.com to Agent Platform's SavedQuery.
 

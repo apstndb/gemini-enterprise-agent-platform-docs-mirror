@@ -20,7 +20,7 @@ Output only. The resource name of the Execution.
 
 user provided display name of the Execution. May be up to 128 Unicode characters.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.metadataStores.executions#Execution.State)` )`
+`state` `enum ( `[`Execution.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.metadataStores.executions#Execution.Execution.State)` )`
 
 The state of this Execution. This is a property of the Execution, and does not imply or capture any ongoing process. This property is managed by clients (such as Agent Platform Pipelines) and the system does not prescribe or check the validity of state transitions.
 
@@ -72,7 +72,7 @@ description of the Execution
 {
   "name": string,
   "displayName": string,
-  "state": enum (State),
+  "state": enum (Execution.State),
   "etag": string,
   "labels": {
     string: string,
@@ -89,7 +89,7 @@ description of the Execution
 }
 ```
 
-### State
+### Execution.State
 
 Describes the state of the Execution.
 

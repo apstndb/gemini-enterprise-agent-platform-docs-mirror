@@ -26,7 +26,7 @@ Required. The id of the session that the feedback relates to.
 
 Required. The id of the event within the session that the feedback relates to.
 
-`feedbackType` `enum ( `[`FeedbackType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.feedbackEntries#FeedbackType)` )`
+`feedbackType` `enum ( `[`FeedbackEntry.FeedbackType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.feedbackEntries#FeedbackEntry.FeedbackType)` )`
 
 Required. The coarse-grained type of feedback provided by the user. Must be set to a value other than `FEEDBACK_TYPE_UNSPECIFIED` .
 
@@ -67,7 +67,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
   "name": string,
   "sessionId": string,
   "eventId": string,
-  "feedbackType": enum (FeedbackType),
+  "feedbackType": enum (FeedbackEntry.FeedbackType),
   "feedbackLabels": [
     string
   ],
@@ -83,7 +83,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 }
 ```
 
-## FeedbackType
+## FeedbackEntry.FeedbackType
 
 The coarse-grained type of feedback provided by the user.
 

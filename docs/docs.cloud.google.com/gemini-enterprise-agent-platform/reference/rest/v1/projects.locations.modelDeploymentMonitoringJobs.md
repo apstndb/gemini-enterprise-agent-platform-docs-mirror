@@ -28,11 +28,11 @@ Required. Endpoint resource name. Format: `projects/{project}/locations/{locatio
 
 Output only. The detailed state of the monitoring job. When the job is still creating, the state will be 'PENDING'. Once the job is successfully created, the state will be 'RUNNING'. Pause the job, the state will be 'PAUSED'. Resume the job, the state will return to 'RUNNING'.
 
-`scheduleState` `enum ( `[`MonitoringScheduleState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#MonitoringScheduleState)` )`
+`scheduleState` `enum ( `[`ModelDeploymentMonitoringJob.MonitoringScheduleState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ModelDeploymentMonitoringJob.MonitoringScheduleState)` )`
 
 Output only. Schedule state when the monitoring job is in Running state.
 
-`latestMonitoringPipelineMetadata` `object ( `[`LatestMonitoringPipelineMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#LatestMonitoringPipelineMetadata)` )`
+`latestMonitoringPipelineMetadata` `object ( `[`ModelDeploymentMonitoringJob.LatestMonitoringPipelineMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ModelDeploymentMonitoringJob.LatestMonitoringPipelineMetadata)` )`
 
 Output only. Latest triggered monitoring pipeline metadata.
 
@@ -134,9 +134,9 @@ Output only. reserved for future use.
   "displayName": string,
   "endpoint": string,
   "state": enum (JobState),
-  "scheduleState": enum (MonitoringScheduleState),
+  "scheduleState": enum (ModelDeploymentMonitoringJob.MonitoringScheduleState),
   "latestMonitoringPipelineMetadata": {
-    object (LatestMonitoringPipelineMetadata)
+    object (ModelDeploymentMonitoringJob.LatestMonitoringPipelineMetadata)
   },
   "modelDeploymentMonitoringObjectiveConfigs": [
     {
@@ -183,7 +183,7 @@ Output only. reserved for future use.
 }
 ```
 
-## MonitoringScheduleState
+## ModelDeploymentMonitoringJob.MonitoringScheduleState
 
 The state to Specify the monitoring pipeline.
 
@@ -194,7 +194,7 @@ The state to Specify the monitoring pipeline.
 | `OFFLINE`                               | The pipeline is offline and will be scheduled for next run. |
 | `RUNNING`                               | The pipeline is running.                                    |
 
-## LatestMonitoringPipelineMetadata
+## ModelDeploymentMonitoringJob.LatestMonitoringPipelineMetadata
 
 All metadata of most recent monitoring pipelines.
 
@@ -252,19 +252,19 @@ The objective configuration for model monitoring, including the information need
 
 Fields
 
-`trainingDataset` `object ( `[`TrainingDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#TrainingDataset)` )`
+`trainingDataset` `object ( `[`ModelMonitoringObjectiveConfig.TrainingDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ModelMonitoringObjectiveConfig.TrainingDataset)` )`
 
 Training dataset for models. This field has to be set only if TrainingPredictionSkewDetectionConfig is specified.
 
-`trainingPredictionSkewDetectionConfig` `object ( `[`TrainingPredictionSkewDetectionConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#TrainingPredictionSkewDetectionConfig)` )`
+`trainingPredictionSkewDetectionConfig` `object ( `[`ModelMonitoringObjectiveConfig.TrainingPredictionSkewDetectionConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ModelMonitoringObjectiveConfig.TrainingPredictionSkewDetectionConfig)` )`
 
 The config for skew between training data and prediction data.
 
-`predictionDriftDetectionConfig` `object ( `[`PredictionDriftDetectionConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#PredictionDriftDetectionConfig)` )`
+`predictionDriftDetectionConfig` `object ( `[`ModelMonitoringObjectiveConfig.PredictionDriftDetectionConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ModelMonitoringObjectiveConfig.PredictionDriftDetectionConfig)` )`
 
 The config for drift of prediction data.
 
-`explanationConfig` `object ( `[`ExplanationConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ExplanationConfig)` )`
+`explanationConfig` `object ( `[`ModelMonitoringObjectiveConfig.ExplanationConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ModelMonitoringObjectiveConfig.ExplanationConfig)` )`
 
 The config for integrating with Vertex Explainable AI.
 
@@ -273,21 +273,21 @@ The config for integrating with Vertex Explainable AI.
 ```
 {
   "trainingDataset": {
-    object (TrainingDataset)
+    object (ModelMonitoringObjectiveConfig.TrainingDataset)
   },
   "trainingPredictionSkewDetectionConfig": {
-    object (TrainingPredictionSkewDetectionConfig)
+    object (ModelMonitoringObjectiveConfig.TrainingPredictionSkewDetectionConfig)
   },
   "predictionDriftDetectionConfig": {
-    object (PredictionDriftDetectionConfig)
+    object (ModelMonitoringObjectiveConfig.PredictionDriftDetectionConfig)
   },
   "explanationConfig": {
-    object (ExplanationConfig)
+    object (ModelMonitoringObjectiveConfig.ExplanationConfig)
   }
 }
 ```
 
-## TrainingDataset
+## ModelMonitoringObjectiveConfig.TrainingDataset
 
 Training Dataset information.
 
@@ -355,7 +355,7 @@ Sampling Strategy for logging, can be for both training and prediction dataset.
 
 Fields
 
-`randomSampleConfig` `object ( `[`RandomSampleConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#RandomSampleConfig)` )`
+`randomSampleConfig` `object ( `[`SamplingStrategy.RandomSampleConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#SamplingStrategy.RandomSampleConfig)` )`
 
 Random sample config. Will support more sampling strategies later.
 
@@ -364,12 +364,12 @@ Random sample config. Will support more sampling strategies later.
 ```
 {
   "randomSampleConfig": {
-    object (RandomSampleConfig)
+    object (SamplingStrategy.RandomSampleConfig)
   }
 }
 ```
 
-## RandomSampleConfig
+## SamplingStrategy.RandomSampleConfig
 
 Requests are randomly selected.
 
@@ -387,7 +387,7 @@ Sample rate (0, 1\]
 }
 ```
 
-## TrainingPredictionSkewDetectionConfig
+## ModelMonitoringObjectiveConfig.TrainingPredictionSkewDetectionConfig
 
 The config for Training & Prediction data skew detection. It specifies the training dataset sources and the skew detection parameters.
 
@@ -454,7 +454,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## PredictionDriftDetectionConfig
+## ModelMonitoringObjectiveConfig.PredictionDriftDetectionConfig
 
 The config for Prediction data drift detection.
 
@@ -494,7 +494,7 @@ Drift anomaly detection threshold used by all features. When the per-feature thr
 }
 ```
 
-## ExplanationConfig
+## ModelMonitoringObjectiveConfig.ExplanationConfig
 
 The config for integrating with Vertex Explainable AI. Only applicable if the Model has explanationSpec populated.
 
@@ -504,7 +504,7 @@ Fields
 
 If want to analyze the Vertex Explainable AI feature attribute scores or not. If set to true, Agent Platform will log the feature attributions from explain response and do the skew/drift detection for them.
 
-`explanationBaseline` `object ( `[`ExplanationBaseline`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ExplanationBaseline)` )`
+`explanationBaseline` `object ( `[`ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline)` )`
 
 Predictions generated by the BatchPredictionJob using baseline dataset.
 
@@ -514,18 +514,18 @@ Predictions generated by the BatchPredictionJob using baseline dataset.
 {
   "enableFeatureAttributes": boolean,
   "explanationBaseline": {
-    object (ExplanationBaseline)
+    object (ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline)
   }
 }
 ```
 
-## ExplanationBaseline
+## ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline
 
 Output from [`BatchPredictionJob`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob) for Model Monitoring baseline dataset, which can be used to generate baseline attribution scores.
 
 Fields
 
-`predictionFormat` `enum ( `[`PredictionFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#PredictionFormat)` )`
+`predictionFormat` `enum ( `[`ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat)` )`
 
 The storage format of the predictions generated BatchPrediction job.
 
@@ -547,7 +547,7 @@ End of mutually exclusive fields.
 
 ```
 {
-  "predictionFormat": enum (PredictionFormat),
+  "predictionFormat": enum (ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat),
 
   // destination
   "gcs": {
@@ -560,7 +560,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## PredictionFormat
+## ModelMonitoringObjectiveConfig.ExplanationConfig.ExplanationBaseline.PredictionFormat
 
 The storage format of the predictions generated BatchPrediction job.
 
@@ -615,7 +615,7 @@ Resource names of the NotificationChannels to send alert. Must be of the format 
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`emailAlertConfig` `object ( `[`EmailAlertConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#EmailAlertConfig)` )`
+`emailAlertConfig` `object ( `[`ModelMonitoringAlertConfig.EmailAlertConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ModelMonitoringAlertConfig.EmailAlertConfig)` )`
 
 email alert config.
 
@@ -632,13 +632,13 @@ End of mutually exclusive fields.
 
   // alert
   "emailAlertConfig": {
-    object (EmailAlertConfig)
+    object (ModelMonitoringAlertConfig.EmailAlertConfig)
   }
   // Union type
 }
 ```
 
-## EmailAlertConfig
+## ModelMonitoringAlertConfig.EmailAlertConfig
 
 The config for email alert.
 
@@ -664,11 +664,11 @@ ModelDeploymentMonitoringBigQueryTable specifies the BigQuery table name as well
 
 Fields
 
-`logSource` `enum ( `[`LogSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#LogSource)` )`
+`logSource` `enum ( `[`ModelDeploymentMonitoringBigQueryTable.LogSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ModelDeploymentMonitoringBigQueryTable.LogSource)` )`
 
 The source of log.
 
-`logType` `enum ( `[`LogType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#LogType)` )`
+`logType` `enum ( `[`ModelDeploymentMonitoringBigQueryTable.LogType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs#ModelDeploymentMonitoringBigQueryTable.LogType)` )`
 
 The type of log.
 
@@ -684,14 +684,14 @@ Output only. The schema version of the request/response logging BigQuery table. 
 
 ```
 {
-  "logSource": enum (LogSource),
-  "logType": enum (LogType),
+  "logSource": enum (ModelDeploymentMonitoringBigQueryTable.LogSource),
+  "logType": enum (ModelDeploymentMonitoringBigQueryTable.LogType),
   "bigqueryTablePath": string,
   "requestResponseLoggingSchemaVersion": string
 }
 ```
 
-## LogSource
+## ModelDeploymentMonitoringBigQueryTable.LogSource
 
 Indicates where does the log come from.
 
@@ -701,7 +701,7 @@ Indicates where does the log come from.
 | `TRAINING`               | Logs coming from Training dataset. |
 | `SERVING`                | Logs coming from Serving traffic.  |
 
-## LogType
+## ModelDeploymentMonitoringBigQueryTable.LogType
 
 Indicates what type of traffic does the log belong to.
 

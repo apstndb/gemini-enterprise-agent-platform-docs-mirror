@@ -81,11 +81,11 @@ ReasoningEngine configurations
 
 Fields
 
-`packageSpec` `object ( `[`PackageSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#PackageSpec)` )`
+`packageSpec` `object ( `[`ReasoningEngineSpec.PackageSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.PackageSpec)` )`
 
 Optional. user provided package spec of the ReasoningEngine. Ignored when users directly specify a deployment image through `deploymentSpec.first_party_image_override` , but keeping the field_behavior to avoid introducing breaking changes. The `deployment_source` field should not be set if `packageSpec` is specified.
 
-`deploymentSpec` `object ( `[`DeploymentSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#DeploymentSpec)` )`
+`deploymentSpec` `object ( `[`ReasoningEngineSpec.DeploymentSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.DeploymentSpec)` )`
 
 Optional. The specification of a Reasoning Engine deployment.
 
@@ -97,7 +97,7 @@ Optional. Declarations for object class methods in OpenAPI specification format.
 
 Optional. The OSS agent framework used to develop the agent. Currently supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-index", "custom", "claude-sdk", "openai-sdk".
 
-`identityType` `enum ( `[`IdentityType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#IdentityType)` )`
+`identityType` `enum ( `[`ReasoningEngineSpec.IdentityType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.IdentityType)` )`
 
 Optional. The identity type to use for the Reasoning Engine. If not specified, the `serviceAccount` field will be used if set, otherwise the default Agent Platform Reasoning Engine service Agent in the project will be used.
 
@@ -107,11 +107,11 @@ WARNING: The default Agent Platform Reasoning Engine service Agent ( `service-{p
 
 Defines the source for the deployment. The `package_spec` field should not be set if `deployment_source` is specified. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`sourceCodeSpec` `object ( `[`SourceCodeSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#SourceCodeSpec)` )`
+`sourceCodeSpec` `object ( `[`ReasoningEngineSpec.SourceCodeSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.SourceCodeSpec)` )`
 
 Deploy from source code files with a defined entrypoint.
 
-`containerSpec` `object ( `[`ContainerSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ContainerSpec)` )`
+`containerSpec` `object ( `[`ReasoningEngineSpec.ContainerSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.ContainerSpec)` )`
 
 Deploy from a container image with a defined entrypoint and commands.
 
@@ -128,10 +128,10 @@ WARNING: The default Agent Platform Reasoning Engine service Agent ( `service-{p
 ```
 {
   "packageSpec": {
-    object (PackageSpec)
+    object (ReasoningEngineSpec.PackageSpec)
   },
   "deploymentSpec": {
-    object (DeploymentSpec)
+    object (ReasoningEngineSpec.DeploymentSpec)
   },
   "classMethods": [
     {
@@ -139,21 +139,21 @@ WARNING: The default Agent Platform Reasoning Engine service Agent ( `service-{p
     }
   ],
   "agentFramework": string,
-  "identityType": enum (IdentityType),
+  "identityType": enum (ReasoningEngineSpec.IdentityType),
 
   // deployment_source
   "sourceCodeSpec": {
-    object (SourceCodeSpec)
+    object (ReasoningEngineSpec.SourceCodeSpec)
   },
   "containerSpec": {
-    object (ContainerSpec)
+    object (ReasoningEngineSpec.ContainerSpec)
   }
   // Union type
   "serviceAccount": string
 }
 ```
 
-## SourceCodeSpec
+## ReasoningEngineSpec.SourceCodeSpec
 
 Specification for deploying from source code.
 
@@ -163,15 +163,15 @@ Fields
 
 Specifies where the source code is located. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`inlineSource` `object ( `[`InlineSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#InlineSource)` )`
+`inlineSource` `object ( `[`ReasoningEngineSpec.SourceCodeSpec.InlineSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.SourceCodeSpec.InlineSource)` )`
 
 Source code is provided directly in the request.
 
-`developerConnectSource` `object ( `[`DeveloperConnectSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#DeveloperConnectSource)` )`
+`developerConnectSource` `object ( `[`ReasoningEngineSpec.SourceCodeSpec.DeveloperConnectSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.SourceCodeSpec.DeveloperConnectSource)` )`
 
 Source code is in a Git repository managed by Developer Connect.
 
-`agentConfigSource` `object ( `[`AgentConfigSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#AgentConfigSource)` )`
+`agentConfigSource` `object ( `[`ReasoningEngineSpec.SourceCodeSpec.AgentConfigSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.SourceCodeSpec.AgentConfigSource)` )`
 
 Source code is generated from the agent config.
 
@@ -181,11 +181,11 @@ End of mutually exclusive fields.
 
 Specifies the language-specific configuration for building and running the code. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`pythonSpec` `object ( `[`PythonSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#PythonSpec)` )`
+`pythonSpec` `object ( `[`ReasoningEngineSpec.SourceCodeSpec.PythonSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.SourceCodeSpec.PythonSpec)` )`
 
 Configuration for a Python application.
 
-`imageSpec` `object ( `[`ImageSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ImageSpec)` )`
+`imageSpec` `object ( `[`ReasoningEngineSpec.SourceCodeSpec.ImageSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.SourceCodeSpec.ImageSpec)` )`
 
 Optional. Configuration for building an image with custom config file.
 
@@ -198,28 +198,28 @@ End of mutually exclusive fields.
 
   // source
   "inlineSource": {
-    object (InlineSource)
+    object (ReasoningEngineSpec.SourceCodeSpec.InlineSource)
   },
   "developerConnectSource": {
-    object (DeveloperConnectSource)
+    object (ReasoningEngineSpec.SourceCodeSpec.DeveloperConnectSource)
   },
   "agentConfigSource": {
-    object (AgentConfigSource)
+    object (ReasoningEngineSpec.SourceCodeSpec.AgentConfigSource)
   }
   // Union type
 
   // language_spec
   "pythonSpec": {
-    object (PythonSpec)
+    object (ReasoningEngineSpec.SourceCodeSpec.PythonSpec)
   },
   "imageSpec": {
-    object (ImageSpec)
+    object (ReasoningEngineSpec.SourceCodeSpec.ImageSpec)
   }
   // Union type
 }
 ```
 
-## InlineSource
+## ReasoningEngineSpec.SourceCodeSpec.InlineSource
 
 Specifies source code provided as a byte stream.
 
@@ -239,13 +239,13 @@ A base64-encoded string.
 }
 ```
 
-## DeveloperConnectSource
+## ReasoningEngineSpec.SourceCodeSpec.DeveloperConnectSource
 
 Specifies source code to be fetched from a Git repository managed through the Developer Connect service.
 
 Fields
 
-`config` `object ( `[`DeveloperConnectConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#DeveloperConnectConfig)` )`
+`config` `object ( `[`ReasoningEngineSpec.SourceCodeSpec.DeveloperConnectConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.SourceCodeSpec.DeveloperConnectConfig)` )`
 
 Required. The Developer Connect configuration that defines the specific repository, revision, and directory to use as the source code root.
 
@@ -254,12 +254,12 @@ Required. The Developer Connect configuration that defines the specific reposito
 ```
 {
   "config": {
-    object (DeveloperConnectConfig)
+    object (ReasoningEngineSpec.SourceCodeSpec.DeveloperConnectConfig)
   }
 }
 ```
 
-## DeveloperConnectConfig
+## ReasoningEngineSpec.SourceCodeSpec.DeveloperConnectConfig
 
 Specifies the configuration for fetching source code from a Git repository that is managed by Developer Connect. This includes the repository, revision, and directory to use.
 
@@ -287,17 +287,17 @@ Required. The revision to fetch from the Git repository such as a branch, a tag,
 }
 ```
 
-## AgentConfigSource
+## ReasoningEngineSpec.SourceCodeSpec.AgentConfigSource
 
 Specification for the deploying from agent config.
 
 Fields
 
-`adkConfig` `object ( `[`AdkConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#AdkConfig)` )`
+`adkConfig` `object ( `[`ReasoningEngineSpec.SourceCodeSpec.AgentConfigSource.AdkConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.SourceCodeSpec.AgentConfigSource.AdkConfig)` )`
 
 Required. The ADK configuration.
 
-`inlineSource` `object ( `[`InlineSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#InlineSource)` )`
+`inlineSource` `object ( `[`ReasoningEngineSpec.SourceCodeSpec.InlineSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec.SourceCodeSpec.InlineSource)` )`
 
 Optional. Any additional files needed to interpret the config. If a `requirements.txt` file is present in the `inlineSource` , the corresponding packages will be installed. If no `requirements.txt` file is present in `inlineSource` , then the latest version of `google-adk` will be installed for interpreting the ADK config.
 
@@ -306,15 +306,15 @@ Optional. Any additional files needed to interpret the config. If a `requirement
 ```
 {
   "adkConfig": {
-    object (AdkConfig)
+    object (ReasoningEngineSpec.SourceCodeSpec.AgentConfigSource.AdkConfig)
   },
   "inlineSource": {
-    object (InlineSource)
+    object (ReasoningEngineSpec.SourceCodeSpec.InlineSource)
   }
 }
 ```
 
-## AdkConfig
+## ReasoningEngineSpec.SourceCodeSpec.AgentConfigSource.AdkConfig
 
 Configuration for the Agent Development Kit (ADK).
 
@@ -334,7 +334,7 @@ Required. The value of the ADK config in JSON format.
 }
 ```
 
-## PythonSpec
+## ReasoningEngineSpec.SourceCodeSpec.PythonSpec
 
 Specification for running a Python application from source.
 
@@ -373,7 +373,7 @@ Optional. The path to the requirements file, relative to the source root. If not
 }
 ```
 
-## ImageSpec
+## ReasoningEngineSpec.SourceCodeSpec.ImageSpec
 
 The image spec for building an image (within a single build step), based on the config file (i.e. Dockerfile) in the source directory.
 
@@ -394,7 +394,7 @@ Optional. Build arguments to be used. They will be passed through --build-arg fl
 }
 ```
 
-## ContainerSpec
+## ReasoningEngineSpec.ContainerSpec
 
 Specification for deploying from a container image.
 
@@ -417,7 +417,7 @@ Optional. The port the container listens on. Defaults to 8080 if unset.
 }
 ```
 
-## PackageSpec
+## ReasoningEngineSpec.PackageSpec
 
 user-provided package specification, containing pickled object and package requirements.
 
@@ -450,7 +450,7 @@ Optional. The Python version. Supported values are 3.10, 3.11, 3.12, 3.13, 3.14.
 }
 ```
 
-## DeploymentSpec
+## ReasoningEngineSpec.DeploymentSpec
 
 The specification of a Reasoning Engine deployment.
 
@@ -586,7 +586,7 @@ For `ContainerSpec` or Dockerfile ( `SourceCodeSpec.ImageSpec` ) deployments, sp
 
 Fields
 
-`httpGet` `object ( `[`HttpGet`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#HttpGet)` )`
+`httpGet` `object ( `[`KeepAliveProbe.HttpGet`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#KeepAliveProbe.HttpGet)` )`
 
 Optional. Specifies the HTTP GET configuration for the probe.
 
@@ -599,13 +599,13 @@ Optional. Specifies the maximum duration (in seconds) to keep the instance alive
 ```
 {
   "httpGet": {
-    object (HttpGet)
+    object (KeepAliveProbe.HttpGet)
   },
   "maxSeconds": integer
 }
 ```
 
-## HttpGet
+## KeepAliveProbe.HttpGet
 
 Specifies the HTTP GET configuration for the probe.
 
@@ -628,7 +628,7 @@ Optional. Specifies the port number on the container to which the request is sen
 }
 ```
 
-## IdentityType
+## ReasoningEngineSpec.IdentityType
 
 The identity type to use for the Reasoning Engine.
 

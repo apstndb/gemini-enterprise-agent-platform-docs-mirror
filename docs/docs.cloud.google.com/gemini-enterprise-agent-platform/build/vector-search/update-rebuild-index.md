@@ -25,7 +25,7 @@ To replace the content of an existing batch update or streaming `Index` , use th
 1.  [Update your index metadata file](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/create-manage-index#index-metadata-file) to set `contentsDeltaUri` and `isCompleteOverwrite=true` .
 2.  Use the [`gcloud ai indexes update` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/indexes/update) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` LOCAL_PATH_TO_METADATA_FILE ` : The local path to the metadata file.
 - ` INDEX_ID ` : The ID of the index.
@@ -207,7 +207,7 @@ Only the vectors specified in `Index.metadata.contentsDeltaUri` are updated, ins
 1.  [Update your index metadata file](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/create-manage-index#index-metadata-file) to set `contentsDeltaUri` .
 2.  Use the [`gcloud ai indexes update` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/indexes/update) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` LOCAL_PATH_TO_METADATA_FILE ` : The local path to the metadata file.
 - ` INDEX_ID ` : The ID of the index.
@@ -576,7 +576,7 @@ def vector_search_remove_datapoints(
 1.  [Update your index metadata file](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/create-manage-index#index-metadata-file) .
 2.  Use the [`gcloud ai indexes update` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/indexes/update) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` LOCAL_PATH_TO_METADATA_FILE ` : The local path to the metadata file.
 - ` INDEX_ID ` : The ID of the index.

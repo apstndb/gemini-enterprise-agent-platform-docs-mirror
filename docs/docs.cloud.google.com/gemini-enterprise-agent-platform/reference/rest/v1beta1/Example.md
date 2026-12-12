@@ -62,7 +62,7 @@ Optional. (Optional) the search key used for retrieval. If not provided at uploa
 
 Required. The example to be used with GenerateContent.
 
-`searchKeyGenerationMethod` `object ( `[`SearchKeyGenerationMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SearchKeyGenerationMethod)` )`
+`searchKeyGenerationMethod` `object ( `[`StoredContentsExample.SearchKeyGenerationMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/StoredContentsExample.SearchKeyGenerationMethod)` )`
 
 Optional. The method used to generate the search key from `contentsExample.contents` . This is ignored when uploading an example if `searchKey` is provided.
 
@@ -75,7 +75,7 @@ Optional. The method used to generate the search key from `contentsExample.conte
     object (ContentsExample)
   },
   "searchKeyGenerationMethod": {
-    object (SearchKeyGenerationMethod)
+    object (StoredContentsExample.SearchKeyGenerationMethod)
   }
 }
 ```
@@ -90,7 +90,7 @@ Fields
 
 Required. The content of the conversation with the model that resulted in the expected output.
 
-`expectedContents[]` `object ( `[`ExpectedContent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Example#ExpectedContent)` )`
+`expectedContents[]` `object ( `[`ContentsExample.ExpectedContent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Example#ContentsExample.ExpectedContent)` )`
 
 Required. The expected output for the given `contents` . To represent multi-step reasoning, this is a repeated field that contains the iterative steps of the expected output.
 
@@ -105,13 +105,13 @@ Required. The expected output for the given `contents` . To represent multi-step
   ],
   "expectedContents": [
     {
-      object (ExpectedContent)
+      object (ContentsExample.ExpectedContent)
     }
   ]
 }
 ```
 
-## ExpectedContent
+## ContentsExample.ExpectedContent
 
 A single step of the expected output.
 

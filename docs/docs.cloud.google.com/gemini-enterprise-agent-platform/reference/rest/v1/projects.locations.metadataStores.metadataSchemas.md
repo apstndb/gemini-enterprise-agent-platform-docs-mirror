@@ -26,7 +26,7 @@ Required. The raw YAML string representation of the MetadataSchema. The combinat
 
 The schema is defined as an OpenAPI 3.0.2 [MetadataSchema Object](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.2.md#schemaObject)
 
-`schemaType` `enum ( `[`MetadataSchemaType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.metadataStores.metadataSchemas#MetadataSchemaType)` )`
+`schemaType` `enum ( `[`MetadataSchema.MetadataSchemaType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.metadataStores.metadataSchemas#MetadataSchema.MetadataSchemaType)` )`
 
 The type of the MetadataSchema. This is a property that identifies which metadata types will use the MetadataSchema.
 
@@ -47,13 +47,13 @@ description of the metadata Schema
   "name": string,
   "schemaVersion": string,
   "schema": string,
-  "schemaType": enum (MetadataSchemaType),
+  "schemaType": enum (MetadataSchema.MetadataSchemaType),
   "createTime": string,
   "description": string
 }
 ```
 
-## MetadataSchemaType
+## MetadataSchema.MetadataSchemaType
 
 Describes the type of the MetadataSchema.
 

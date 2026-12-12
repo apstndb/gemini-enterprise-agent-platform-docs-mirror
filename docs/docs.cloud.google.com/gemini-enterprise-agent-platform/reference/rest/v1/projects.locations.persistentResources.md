@@ -24,7 +24,7 @@ Optional. The display name of the PersistentResource. The name can be up to 128 
 
 Required. The spec of the pools of different resources.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.persistentResources#State)` )`
+`state` `enum ( `[`PersistentResource.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.persistentResources#PersistentResource.State)` )`
 
 Output only. The detailed state of a Study.
 
@@ -109,7 +109,7 @@ Output only. reserved for future use.
       object (ResourcePool)
     }
   ],
-  "state": enum (State),
+  "state": enum (PersistentResource.State),
   "error": {
     object (Status)
   },
@@ -163,7 +163,7 @@ Optional. Disk spec for the machine in this node pool.
 
 Output only. The number of machines currently in use by training jobs for this resource pool. Will replace idle_replica_count.
 
-`autoscalingSpec` `object ( `[`AutoscalingSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.persistentResources#AutoscalingSpec)` )`
+`autoscalingSpec` `object ( `[`ResourcePool.AutoscalingSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.persistentResources#ResourcePool.AutoscalingSpec)` )`
 
 Optional. Optional spec to configure GKE or Ray-on-Vertex autoscaling
 
@@ -184,13 +184,13 @@ Optional. The total number of machines to use for this resource pool.
   },
   "usedReplicaCount": string,
   "autoscalingSpec": {
-    object (AutoscalingSpec)
+    object (ResourcePool.AutoscalingSpec)
   },
   "replicaCount": string
 }
 ```
 
-## AutoscalingSpec
+## ResourcePool.AutoscalingSpec
 
 The min/max number of replicas allowed if enabling autoscaling
 
@@ -213,7 +213,7 @@ Optional. max replicas in the node pool, must be ≥ replicaCount and \> minRepl
 }
 ```
 
-## State
+## PersistentResource.State
 
 Describes the PersistentResource state.
 

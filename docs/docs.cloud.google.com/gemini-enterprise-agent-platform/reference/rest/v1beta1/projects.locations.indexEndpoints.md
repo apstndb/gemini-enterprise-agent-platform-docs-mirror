@@ -218,7 +218,7 @@ Creating `deployment_groups` with `reservedIpRanges` is a recommended practice w
 
 Note: we only support up to 5 deployment groups(not including 'default').
 
-`deploymentTier` `enum ( `[`DeploymentTier`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexEndpoints#DeploymentTier)` )`
+`deploymentTier` `enum ( `[`DeployedIndex.DeploymentTier`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexEndpoints#DeployedIndex.DeploymentTier)` )`
 
 Optional. The deployment tier that the index is deployed to. DEPLOYMENT_TIER_UNSPECIFIED will use a system-chosen default tier.
 
@@ -253,7 +253,7 @@ Optional. If set for PSC deployed index, PSC connection will be automatically cr
     string
   ],
   "deploymentGroup": string,
-  "deploymentTier": enum (DeploymentTier),
+  "deploymentTier": enum (DeployedIndex.DeploymentTier),
   "pscAutomationConfigs": [
     {
       object (PSCAutomationConfig)
@@ -328,7 +328,7 @@ Used to set up the auth on the DeployedIndex's private endpoint.
 
 Fields
 
-`authProvider` `object ( `[`AuthProvider`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexEndpoints#AuthProvider)` )`
+`authProvider` `object ( `[`DeployedIndexAuthConfig.AuthProvider`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexEndpoints#DeployedIndexAuthConfig.AuthProvider)` )`
 
 Defines the authentication provider that the DeployedIndex uses.
 
@@ -337,12 +337,12 @@ Defines the authentication provider that the DeployedIndex uses.
 ```
 {
   "authProvider": {
-    object (AuthProvider)
+    object (DeployedIndexAuthConfig.AuthProvider)
   }
 }
 ```
 
-## AuthProvider
+## DeployedIndexAuthConfig.AuthProvider
 
 Configuration for an authentication provider, including support for [JSON Web token (JWT)](https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32) .
 
@@ -371,7 +371,7 @@ A list of allowed JWT issuers. Each entry must be a valid Google service account
 }
 ```
 
-## DeploymentTier
+## DeployedIndex.DeploymentTier
 
 Tiers encapsulate serving time attributes like latency and throughput.
 

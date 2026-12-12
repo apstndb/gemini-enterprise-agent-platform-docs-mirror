@@ -70,7 +70,7 @@ See <https://goo.gl/xmQnxf> for more information and examples of labels.
 
 Note there is some reserved label key for Agent Platform Pipelines. - `vertex-ai-pipelines-run-billing-id` , user set value will get overrided.
 
-`runtimeConfig` `object ( `[`RuntimeConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.RuntimeConfig)` )`
+`runtimeConfig` `object ( `[`PipelineJob.RuntimeConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineJob.RuntimeConfig)` )`
 
 Runtime config of the pipeline.
 
@@ -159,7 +159,7 @@ Optional. The rerun configs for each task in the pipeline job. By default, the r
     ...
   },
   "runtimeConfig": {
-    object (RuntimeConfig)
+    object (PipelineJob.RuntimeConfig)
   },
   "encryptionSpec": {
     object (EncryptionSpec)
@@ -265,7 +265,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 
 Output only. The detailed execution info.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.State)` )`
+`state` `enum ( `[`PipelineTaskDetail.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineTaskDetail.State)` )`
 
 Output only. state of the task.
 
@@ -277,15 +277,15 @@ Output only. The execution metadata of the task.
 
 Output only. The error that occurred during task execution. Only populated when the task's state is FAILED or CANCELLED.
 
-`pipelineTaskStatus[]` `object ( `[`PipelineTaskStatus`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineTaskStatus)` )`
+`pipelineTaskStatus[]` `object ( `[`PipelineTaskDetail.PipelineTaskStatus`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineTaskDetail.PipelineTaskStatus)` )`
 
 Output only. A list of task status. This field keeps a record of task status evolving over time.
 
-`inputs` `map (key: string, value: object ( `[`ArtifactList`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.ArtifactList)` ))`
+`inputs` `map (key: string, value: object ( `[`PipelineTaskDetail.ArtifactList`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineTaskDetail.ArtifactList)` ))`
 
 Output only. The runtime input artifacts of the task.
 
-`outputs` `map (key: string, value: object ( `[`ArtifactList`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.ArtifactList)` ))`
+`outputs` `map (key: string, value: object ( `[`PipelineTaskDetail.ArtifactList`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineTaskDetail.ArtifactList)` ))`
 
 Output only. The runtime output artifacts of the task.
 
@@ -306,7 +306,7 @@ Output only. The unique name of a task. This field is used by rerun pipeline job
   "executorDetail": {
     object (PipelineTaskExecutorDetail)
   },
-  "state": enum (State),
+  "state": enum (PipelineTaskDetail.State),
   "execution": {
     object (Execution)
   },
@@ -315,18 +315,18 @@ Output only. The unique name of a task. This field is used by rerun pipeline job
   },
   "pipelineTaskStatus": [
     {
-      object (PipelineTaskStatus)
+      object (PipelineTaskDetail.PipelineTaskStatus)
     }
   ],
   "inputs": {
     string: {
-      object (ArtifactList)
+      object (PipelineTaskDetail.ArtifactList)
     },
     ...
   },
   "outputs": {
     string: {
-      object (ArtifactList)
+      object (PipelineTaskDetail.ArtifactList)
     },
     ...
   },
@@ -344,11 +344,11 @@ Fields
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`containerDetail` `object ( `[`ContainerDetail`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.ContainerDetail)` )`
+`containerDetail` `object ( `[`PipelineTaskExecutorDetail.ContainerDetail`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineTaskExecutorDetail.ContainerDetail)` )`
 
 Output only. The detailed info for a container executor.
 
-`customJobDetail` `object ( `[`CustomJobDetail`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.CustomJobDetail)` )`
+`customJobDetail` `object ( `[`PipelineTaskExecutorDetail.CustomJobDetail`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineTaskExecutorDetail.CustomJobDetail)` )`
 
 Output only. The detailed info for a custom job executor.
 
@@ -361,16 +361,16 @@ End of mutually exclusive fields.
 
   // details
   "containerDetail": {
-    object (ContainerDetail)
+    object (PipelineTaskExecutorDetail.ContainerDetail)
   },
   "customJobDetail": {
-    object (CustomJobDetail)
+    object (PipelineTaskExecutorDetail.CustomJobDetail)
   }
   // Union type
 }
 ```
 
-### ContainerDetail
+### PipelineTaskExecutorDetail.ContainerDetail
 
 The detail of a container execution. It contains the job names of the lifecycle of a container execution.
 
@@ -407,7 +407,7 @@ Output only. The names of the previously failed [`CustomJob`](https://docs.cloud
 }
 ```
 
-### CustomJobDetail
+### PipelineTaskExecutorDetail.CustomJobDetail
 
 The detailed info for a custom job executor.
 
@@ -432,7 +432,7 @@ Output only. The names of the previously failed [`CustomJob`](https://docs.cloud
 }
 ```
 
-### State
+### PipelineTaskDetail.State
 
 Specifies state of TaskExecution
 
@@ -449,7 +449,7 @@ Specifies state of TaskExecution
 | `SKIPPED`           | Specifies task was skipped due to cache hit.                                                                                                                                                                                                                                                                                                      |
 | `NOT_TRIGGERED`     | Specifies that the task was not triggered because the task's trigger policy is not satisfied. The trigger policy is specified in the `condition` field of [`PipelineJob.pipeline_spec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.FIELDS.pipeline_spec) . |
 
-### PipelineTaskStatus
+### PipelineTaskDetail.PipelineTaskStatus
 
 A single record of the task status.
 
@@ -461,7 +461,7 @@ Output only. Update time of this status.
 
 Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` .
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.State)` )`
+`state` `enum ( `[`PipelineTaskDetail.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineTaskDetail.State)` )`
 
 Output only. The state of the task.
 
@@ -474,14 +474,14 @@ Output only. The error that occurred during the state. May be set when the state
 ```
 {
   "updateTime": string,
-  "state": enum (State),
+  "state": enum (PipelineTaskDetail.State),
   "error": {
     object (Status)
   }
 }
 ```
 
-### ArtifactList
+### PipelineTaskDetail.ArtifactList
 
 A list of artifact metadata.
 
@@ -503,7 +503,7 @@ Output only. A list of artifact metadata.
 }
 ```
 
-### RuntimeConfig
+### PipelineJob.RuntimeConfig
 
 The runtime config of a PipelineJob.
 
@@ -513,7 +513,7 @@ Fields
 
 > This item is deprecated!
 
-Deprecated. Use [`RuntimeConfig.parameter_values`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.RuntimeConfig.FIELDS.parameter_values) instead. The runtime parameters of the PipelineJob. The parameters will be passed into [`PipelineJob.pipeline_spec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.FIELDS.pipeline_spec) to replace the placeholders at runtime. This field is used by pipelines built using `PipelineJob.pipeline_spec.schema_version` 2.0.0 or lower, such as pipelines built using Kubeflow Pipelines SDK 1.8 or lower.
+Deprecated. Use [`RuntimeConfig.parameter_values`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineJob.RuntimeConfig.FIELDS.parameter_values) instead. The runtime parameters of the PipelineJob. The parameters will be passed into [`PipelineJob.pipeline_spec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.FIELDS.pipeline_spec) to replace the placeholders at runtime. This field is used by pipelines built using `PipelineJob.pipeline_spec.schema_version` 2.0.0 or lower, such as pipelines built using Kubeflow Pipelines SDK 1.8 or lower.
 
 `gcsOutputDirectory` `string`
 
@@ -527,11 +527,11 @@ The runtime parameters of the PipelineJob. The parameters will be passed into [`
 
 Represents the failure policy of a pipeline. Currently, the default of a pipeline is that the pipeline will continue to run until no more tasks can be executed, also known as PIPELINE_FAILURE_POLICY_FAIL_SLOW. However, if a pipeline is set to PIPELINE_FAILURE_POLICY_FAIL_FAST, it will stop scheduling any new tasks when a task has failed. Any scheduled tasks will continue to completion.
 
-`inputArtifacts` `map (key: string, value: object ( `[`InputArtifact`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.InputArtifact)` ))`
+`inputArtifacts` `map (key: string, value: object ( `[`PipelineJob.RuntimeConfig.InputArtifact`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineJob.RuntimeConfig.InputArtifact)` ))`
 
 The runtime artifacts of the PipelineJob. The key will be the input artifact name and the value would be one of the InputArtifact.
 
-`defaultRuntime` `object ( `[`DefaultRuntime`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.DefaultRuntime)` )`
+`defaultRuntime` `object ( `[`PipelineJob.RuntimeConfig.DefaultRuntime`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineJob.RuntimeConfig.DefaultRuntime)` )`
 
 Optional. The default runtime for the PipelineJob. If not set, Standard Vertex Custom Job( <https://cloud.google.com/vertex-ai/docs/training/overview> ) is used as the runtime. If set, all pipeline tasks will run on the default runtime unless a task is a GCPC custom job component ( <https://cloud.google.com/vertex-ai/docs/pipelines/customjob-component> ) based task. If the task is based on a GCPC custom job component, it runs solely according to the component's configuration.
 
@@ -553,12 +553,12 @@ Optional. The default runtime for the PipelineJob. If not set, Standard Vertex C
   "failurePolicy": enum (PipelineFailurePolicy),
   "inputArtifacts": {
     string: {
-      object (InputArtifact)
+      object (PipelineJob.RuntimeConfig.InputArtifact)
     },
     ...
   },
   "defaultRuntime": {
-    object (DefaultRuntime)
+    object (PipelineJob.RuntimeConfig.DefaultRuntime)
   }
 }
 ```
@@ -610,7 +610,7 @@ Represents the failure policy of a pipeline. Currently, the default of a pipelin
 | `PIPELINE_FAILURE_POLICY_FAIL_SLOW`   | Indicates that the pipeline should continue to run until all possible tasks have been scheduled and completed. |
 | `PIPELINE_FAILURE_POLICY_FAIL_FAST`   | Indicates that the pipeline should stop scheduling new tasks after a task has failed.                          |
 
-### InputArtifact
+### PipelineJob.RuntimeConfig.InputArtifact
 
 The type of an input artifact.
 
@@ -637,7 +637,7 @@ End of mutually exclusive fields.
 }
 ```
 
-### DefaultRuntime
+### PipelineJob.RuntimeConfig.DefaultRuntime
 
 The default runtime for the PipelineJob.
 
@@ -647,7 +647,7 @@ Fields
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`persistentResourceRuntimeDetail` `object ( `[`PersistentResourceRuntimeDetail`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PersistentResourceRuntimeDetail)` )`
+`persistentResourceRuntimeDetail` `object ( `[`PipelineJob.RuntimeConfig.PersistentResourceRuntimeDetail`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineJob.RuntimeConfig.PersistentResourceRuntimeDetail)` )`
 
 Persistent resource based runtime detail.
 
@@ -660,13 +660,13 @@ End of mutually exclusive fields.
 
   // runtime_detail
   "persistentResourceRuntimeDetail": {
-    object (PersistentResourceRuntimeDetail)
+    object (PipelineJob.RuntimeConfig.PersistentResourceRuntimeDetail)
   }
   // Union type
 }
 ```
 
-### PersistentResourceRuntimeDetail
+### PipelineJob.RuntimeConfig.PersistentResourceRuntimeDetail
 
 Persistent resource based runtime detail. For more information about persistent resource, refer to <https://cloud.google.com/vertex-ai/docs/training/persistent-resource-overview>
 
@@ -680,7 +680,7 @@ Persistent resource name. Format: `projects/{project}/locations/{location}/persi
 
 The max time a pipeline task waits for the required CPU, memory, or accelerator resource to become available from the specified persistent resource. Default wait time is 0.
 
-`taskResourceUnavailableTimeoutBehavior` `enum ( `[`TaskResourceUnavailableTimeoutBehavior`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.TaskResourceUnavailableTimeoutBehavior)` )`
+`taskResourceUnavailableTimeoutBehavior` `enum ( `[`PipelineJob.RuntimeConfig.PersistentResourceRuntimeDetail.TaskResourceUnavailableTimeoutBehavior`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineJob.RuntimeConfig.PersistentResourceRuntimeDetail.TaskResourceUnavailableTimeoutBehavior)` )`
 
 Specifies the behavior to take if the timeout is reached.
 
@@ -690,11 +690,11 @@ Specifies the behavior to take if the timeout is reached.
 {
   "persistentResourceName": string,
   "taskResourceUnavailableWaitTimeMs": string,
-  "taskResourceUnavailableTimeoutBehavior": enum (TaskResourceUnavailableTimeoutBehavior)
+  "taskResourceUnavailableTimeoutBehavior": enum (PipelineJob.RuntimeConfig.PersistentResourceRuntimeDetail.TaskResourceUnavailableTimeoutBehavior)
 }
 ```
 
-### TaskResourceUnavailableTimeoutBehavior
+### PipelineJob.RuntimeConfig.PersistentResourceRuntimeDetail.TaskResourceUnavailableTimeoutBehavior
 
 An enum that specifies the behavior to take if the timeout is reached.
 
@@ -740,7 +740,7 @@ Optional. The system generated id of the task. Retrieved from original run.
 
 Optional. The name of the task.
 
-`inputs` `object ( `[`Inputs`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.Inputs)` )`
+`inputs` `object ( `[`PipelineTaskRerunConfig.Inputs`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineTaskRerunConfig.Inputs)` )`
 
 Optional. The runtime input of the task overridden by the user.
 
@@ -759,20 +759,20 @@ Optional. Whether to skip downstream tasks. Default value is False.
   "taskId": string,
   "taskName": string,
   "inputs": {
-    object (Inputs)
+    object (PipelineTaskRerunConfig.Inputs)
   },
   "skipTask": boolean,
   "skipDownstreamTasks": boolean
 }
 ```
 
-### Inputs
+### PipelineTaskRerunConfig.Inputs
 
 Runtime inputs data of the task.
 
 Fields
 
-`artifacts` `map (key: string, value: object ( `[`ArtifactList`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.ArtifactList_1)` ))`
+`artifacts` `map (key: string, value: object ( `[`PipelineTaskRerunConfig.ArtifactList`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.pipelineJobs#PipelineJob.PipelineTaskRerunConfig.ArtifactList)` ))`
 
 Optional. Input artifacts.
 
@@ -786,7 +786,7 @@ Optional. Input parameters.
 {
   "artifacts": {
     string: {
-      object (ArtifactList)
+      object (PipelineTaskRerunConfig.ArtifactList)
     },
     ...
   },
@@ -797,7 +797,7 @@ Optional. Input parameters.
 }
 ```
 
-### ArtifactList
+### PipelineTaskRerunConfig.ArtifactList
 
 A list of artifact metadata.
 

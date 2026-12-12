@@ -48,7 +48,7 @@ Fields
 
 Output only. The publisher endpoint that the project is enabled for. Format: `projects/{project}/locations/{location}/publishers/{publisher}/models/{publisherModel}`
 
-`enablementState` `enum ( `[`EnablementState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.publishers.models/enableModel#EnablementState)` )`
+`enablementState` `enum ( `[`EnableModelResponse.EnablementState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.publishers.models/enableModel#EnableModelResponse.EnablementState)` )`
 
 Output only. The result of the model enablement.
 
@@ -57,7 +57,7 @@ Output only. The result of the model enablement.
 ```
 {
   "publisherEndpoint": string,
-  "enablementState": enum (EnablementState)
+  "enablementState": enum (EnableModelResponse.EnablementState)
 }
 ```
 
@@ -69,7 +69,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## EnablementState
+## EnableModelResponse.EnablementState
 
 state of the models.enable response.
 

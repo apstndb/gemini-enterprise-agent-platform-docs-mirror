@@ -275,7 +275,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` DATA_FILE ` : The local path to a JSON file containing the data part of the data object.
 
@@ -543,7 +543,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` COLLECTION_ID ` : The ID of the collection.
 - ` LOCATION ` : The region where you are using Agent Platform.
@@ -784,7 +784,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` DATA_OBJECT_ID ` : The ID of the data object.
 - ` COLLECTION_ID ` : The ID of the collection.
@@ -989,7 +989,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` DATA_OBJECT_ID ` : The ID of the data object.
 - ` COLLECTION_ID ` : The ID of the collection.
@@ -1155,7 +1155,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` COLLECTION_ID ` : The ID of the collection.
 - ` LOCATION ` : The region where you are using Agent Platform.
@@ -1343,7 +1343,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` COLLECTION_ID ` : The ID of the collection.
 - ` LOCATION ` : The region where you are using Agent Platform.
@@ -1645,7 +1645,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` COLLECTION_ID ` : The ID of the collection.
 - ` LOCATION ` : The region where you are using Agent Platform.
@@ -1774,7 +1774,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` DATA_OBJECT_ID ` : The ID of the data object.
 - ` COLLECTION_ID ` : The ID of the collection.
@@ -1904,7 +1904,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` COLLECTION_ID ` : The ID of the collection.
 - ` LOCATION ` : The region where you are using Agent Platform.
@@ -2056,7 +2056,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` COLLECTION_ID ` : The ID of the collection.
 - ` LOCATION ` : The region where you are using Agent Platform.

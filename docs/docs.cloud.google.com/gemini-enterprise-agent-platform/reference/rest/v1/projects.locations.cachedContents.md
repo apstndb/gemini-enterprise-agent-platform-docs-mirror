@@ -52,7 +52,7 @@ Output only. When the cache entry was last updated in UTC time.
 
 Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` .
 
-`usageMetadata` `object ( `[`UsageMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#UsageMetadata)` )`
+`usageMetadata` `object ( `[`CachedContent.UsageMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#CachedContent.UsageMetadata)` )`
 
 Output only. metadata on the usage of the cached content.
 
@@ -104,7 +104,7 @@ End of mutually exclusive fields.
   "createTime": string,
   "updateTime": string,
   "usageMetadata": {
-    object (UsageMetadata)
+    object (CachedContent.UsageMetadata)
   },
   "encryptionSpec": {
     object (EncryptionSpec)
@@ -133,7 +133,7 @@ Optional. Function tool type. One or more function declarations to be passed to 
 
 Optional. Retrieval tool type. System will always execute the provided retrieval tool(s) to get external knowledge to answer the prompt. Retrieval results are presented to the model for generation.
 
-`googleSearch` `object ( `[`GoogleSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#GoogleSearch)` )`
+`googleSearch` `object ( `[`Tool.GoogleSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Tool.GoogleSearch)` )`
 
 Optional. GoogleSearch tool type. Tool to support Google Search in Model. Powered by Google.
 
@@ -151,15 +151,15 @@ Optional. GoogleMaps tool type. Tool to support Google Maps in Model.
 
 Optional. Tool to support searching public web data, powered by Agent Platform Search and Sec4 compliance.
 
-`parallelAiSearch` `object ( `[`ParallelAiSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#ParallelAiSearch)` )`
+`parallelAiSearch` `object ( `[`Tool.ParallelAiSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Tool.ParallelAiSearch)` )`
 
 Optional. If specified, Agent Platform will use Parallel.ai to search for information to answer user queries. The search results will be grounded on Parallel.ai and presented to the model for response generation
 
-`exaAiSearch` `object ( `[`ExaAiSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#ExaAiSearch)` )`
+`exaAiSearch` `object ( `[`Tool.ExaAiSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Tool.ExaAiSearch)` )`
 
 Optional. uses Exa.ai to search for information to answer user queries. The search results will be grounded on Exa.ai and presented to the model for response generation
 
-`codeExecution` `object ( `[`CodeExecution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#CodeExecution)` )`
+`codeExecution` `object ( `[`Tool.CodeExecution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Tool.CodeExecution)` )`
 
 Optional. CodeExecution tool type. Enables the model to execute code as part of generation.
 
@@ -167,7 +167,7 @@ Optional. CodeExecution tool type. Enables the model to execute code as part of 
 
 Optional. Tool to support URL context retrieval.
 
-`computerUse` `object ( `[`ComputerUse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#ComputerUse)` )`
+`computerUse` `object ( `[`Tool.ComputerUse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Tool.ComputerUse)` )`
 
 Optional. Tool to support the model interacting directly with the computer. If enabled, it automatically populates computer-use specific Function Declarations.
 
@@ -184,7 +184,7 @@ Optional. Tool to support the model interacting directly with the computer. If e
     object (Retrieval)
   },
   "googleSearch": {
-    object (GoogleSearch)
+    object (Tool.GoogleSearch)
   },
   "googleSearchRetrieval": {
     object (GoogleSearchRetrieval)
@@ -196,19 +196,19 @@ Optional. Tool to support the model interacting directly with the computer. If e
     object (EnterpriseWebSearch)
   },
   "parallelAiSearch": {
-    object (ParallelAiSearch)
+    object (Tool.ParallelAiSearch)
   },
   "exaAiSearch": {
-    object (ExaAiSearch)
+    object (Tool.ExaAiSearch)
   },
   "codeExecution": {
-    object (CodeExecution)
+    object (Tool.CodeExecution)
   },
   "urlContext": {
     object (UrlContext)
   },
   "computerUse": {
-    object (ComputerUse)
+    object (Tool.ComputerUse)
   }
 }
 ```
@@ -342,7 +342,7 @@ Optional. Number of search results to return per query. The default value is 10.
 
 Optional. Filter strings to be passed to the search API.
 
-`dataStoreSpecs[]` `object ( `[`DataStoreSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#DataStoreSpec)` )`
+`dataStoreSpecs[]` `object ( `[`VertexAISearch.DataStoreSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#VertexAISearch.DataStoreSpec)` )`
 
 Specifications that define the specific DataStores to be searched, along with configurations for those data stores. This is only considered for Engines with multiple data stores. It should only be set if engine is used.
 
@@ -356,13 +356,13 @@ Specifications that define the specific DataStores to be searched, along with co
   "filter": string,
   "dataStoreSpecs": [
     {
-      object (DataStoreSpec)
+      object (VertexAISearch.DataStoreSpec)
     }
   ]
 }
 ```
 
-## DataStoreSpec
+## VertexAISearch.DataStoreSpec
 
 Define data stores within engine to filter on in a search call and configurations for those data stores. For more information, see <https://cloud.google.com/generative-ai-app-builder/docs/reference/rpc/google.cloud.discoveryengine.v1#datastorespec>
 
@@ -391,7 +391,7 @@ Retrieve from Vertex RAG Store for grounding.
 
 Fields
 
-`ragResources[]` `object ( `[`RagResource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#RagResource)` )`
+`ragResources[]` `object ( `[`VertexRagStore.RagResource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#VertexRagStore.RagResource)` )`
 
 Optional. The representation of the rag source. It can be used to specify corpus only or ragfiles. Currently only support one corpus or multiple files from one corpus. In the future we may open up multiple corpora support.
 
@@ -417,7 +417,7 @@ Optional. Only return results with vector distance smaller than the threshold.
 {
   "ragResources": [
     {
-      object (RagResource)
+      object (VertexRagStore.RagResource)
     }
   ],
   "ragRetrievalConfig": {
@@ -428,7 +428,7 @@ Optional. Only return results with vector distance smaller than the threshold.
 }
 ```
 
-## RagResource
+## VertexRagStore.RagResource
 
 The definition of the Rag resource.
 
@@ -463,11 +463,11 @@ Fields
 
 Optional. The number of contexts to retrieve.
 
-`filter` `object ( `[`Filter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Filter)` )`
+`filter` `object ( `[`RagRetrievalConfig.Filter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#RagRetrievalConfig.Filter)` )`
 
 Optional. Config for filters.
 
-`ranking` `object ( `[`Ranking`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Ranking)` )`
+`ranking` `object ( `[`RagRetrievalConfig.Ranking`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#RagRetrievalConfig.Ranking)` )`
 
 Optional. Config for ranking and reranking.
 
@@ -477,15 +477,15 @@ Optional. Config for ranking and reranking.
 {
   "topK": integer,
   "filter": {
-    object (Filter)
+    object (RagRetrievalConfig.Filter)
   },
   "ranking": {
-    object (Ranking)
+    object (RagRetrievalConfig.Ranking)
   }
 }
 ```
 
-## Filter
+## RagRetrievalConfig.Filter
 
 Config for filters.
 
@@ -522,7 +522,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## Ranking
+## RagRetrievalConfig.Ranking
 
 Config for ranking and reranking.
 
@@ -532,11 +532,11 @@ Fields
 
 Config options for ranking. Currently only Rank Service is supported. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`rankService` `object ( `[`RankService`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#RankService)` )`
+`rankService` `object ( `[`RagRetrievalConfig.Ranking.RankService`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#RagRetrievalConfig.Ranking.RankService)` )`
 
 Optional. Config for Rank service.
 
-`llmRanker` `object ( `[`LlmRanker`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#LlmRanker)` )`
+`llmRanker` `object ( `[`RagRetrievalConfig.Ranking.LlmRanker`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#RagRetrievalConfig.Ranking.LlmRanker)` )`
 
 Optional. Config for LlmRanker.
 
@@ -549,16 +549,16 @@ End of mutually exclusive fields.
 
   // ranking_config
   "rankService": {
-    object (RankService)
+    object (RagRetrievalConfig.Ranking.RankService)
   },
   "llmRanker": {
-    object (LlmRanker)
+    object (RagRetrievalConfig.Ranking.LlmRanker)
   }
   // Union type
 }
 ```
 
-## RankService
+## RagRetrievalConfig.Ranking.RankService
 
 Config for Rank service.
 
@@ -576,7 +576,7 @@ Optional. The model name of the rank service. Format: `semantic-ranker-512@lates
 }
 ```
 
-## LlmRanker
+## RagRetrievalConfig.Ranking.LlmRanker
 
 Config for LlmRanker.
 
@@ -594,7 +594,7 @@ Optional. The model name used for ranking. See [Supported models](https://cloud.
 }
 ```
 
-## GoogleSearch
+## Tool.GoogleSearch
 
 GoogleSearch tool type. Tool to support Google Search in Model. Powered by Google.
 
@@ -604,7 +604,7 @@ Fields
 
 Optional. List of domains to be excluded from the search results. The default limit is 2000 domains. Example: \["amazon.com", "facebook.com"\].
 
-`blockingConfidence` `enum ( `[`PhishBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#PhishBlockThreshold)` )`
+`blockingConfidence` `enum ( `[`Tool.PhishBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Tool.PhishBlockThreshold)` )`
 
 Optional. Sites with confidence level chosen & above this value will be blocked from the search results.
 
@@ -615,11 +615,11 @@ Optional. Sites with confidence level chosen & above this value will be blocked 
   "excludeDomains": [
     string
   ],
-  "blockingConfidence": enum (PhishBlockThreshold)
+  "blockingConfidence": enum (Tool.PhishBlockThreshold)
 }
 ```
 
-## PhishBlockThreshold
+## Tool.PhishBlockThreshold
 
 These are available confidence level user can set to block malicious urls with chosen confidence and above. For understanding different confidence of webrisk, please refer to <https://cloud.google.com/web-risk/docs/reference/rpc/google.cloud.webrisk.v1eap1#confidencelevel>
 
@@ -659,7 +659,7 @@ Describes the options to customize dynamic retrieval.
 
 Fields
 
-`mode` `enum ( `[`Mode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Mode)` )`
+`mode` `enum ( `[`DynamicRetrievalConfig.Mode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#DynamicRetrievalConfig.Mode)` )`
 
 The mode of the predictor to be used in dynamic retrieval.
 
@@ -671,12 +671,12 @@ Optional. The threshold to be used in dynamic retrieval. If not set, a system de
 
 ```
 {
-  "mode": enum (Mode),
+  "mode": enum (DynamicRetrievalConfig.Mode),
   "dynamicThreshold": number
 }
 ```
 
-## Mode
+## DynamicRetrievalConfig.Mode
 
 The mode of the predictor to be used in dynamic retrieval.
 
@@ -717,7 +717,7 @@ Fields
 
 Optional. List of domains to be excluded from the search results. The default limit is 2000 domains.
 
-`blockingConfidence` `enum ( `[`PhishBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#PhishBlockThreshold)` )`
+`blockingConfidence` `enum ( `[`Tool.PhishBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Tool.PhishBlockThreshold)` )`
 
 Optional. Sites with confidence level chosen & above this value will be blocked from the search results.
 
@@ -728,11 +728,11 @@ Optional. Sites with confidence level chosen & above this value will be blocked 
   "excludeDomains": [
     string
   ],
-  "blockingConfidence": enum (PhishBlockThreshold)
+  "blockingConfidence": enum (Tool.PhishBlockThreshold)
 }
 ```
 
-## ParallelAiSearch
+## Tool.ParallelAiSearch
 
 ParallelAiSearch tool type. A tool that uses the Parallel.ai search engine for grounding.
 
@@ -757,7 +757,7 @@ Optional. Custom configs for ParallelAiSearch. This field can be used to pass an
 }
 ```
 
-## ExaAiSearch
+## Tool.ExaAiSearch
 
 ExaAiSearch tool type. A tool that uses the Exa.ai search engine for grounding.
 
@@ -782,7 +782,7 @@ Optional. This field can be used to pass any parameter from the Exa.ai Search AP
 }
 ```
 
-## CodeExecution
+## Tool.CodeExecution
 
 This type has no fields.
 
@@ -796,13 +796,13 @@ This type has no fields.
 
 Tool to support URL context.
 
-## ComputerUse
+## Tool.ComputerUse
 
 A tool that enables the model to interact directly with a computer environment.
 
 Fields
 
-`environment` `enum ( `[`Environment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Environment)` )`
+`environment` `enum ( `[`Tool.ComputerUse.Environment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Tool.ComputerUse.Environment)` )`
 
 Required. The target environment where the computer use tool operates.
 
@@ -814,14 +814,14 @@ Optional. A list of predefined functions to explicitly exclude from the model ca
 
 ```
 {
-  "environment": enum (Environment),
+  "environment": enum (Tool.ComputerUse.Environment),
   "excludedPredefinedFunctions": [
     string
   ]
 }
 ```
 
-## Environment
+## Tool.ComputerUse.Environment
 
 The environment in which the computer use tool operates.
 
@@ -868,7 +868,7 @@ Function calling config.
 
 Fields
 
-`mode` `enum ( `[`Mode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#Mode_1)` )`
+`mode` `enum ( `[`FunctionCallingConfig.Mode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.cachedContents#FunctionCallingConfig.Mode)` )`
 
 Optional. Function calling mode.
 
@@ -884,7 +884,7 @@ Optional. When set to true, arguments of a single function call will be streamed
 
 ```
 {
-  "mode": enum (Mode),
+  "mode": enum (FunctionCallingConfig.Mode),
   "allowedFunctionNames": [
     string
   ],
@@ -892,7 +892,7 @@ Optional. When set to true, arguments of a single function call will be streamed
 }
 ```
 
-## Mode
+## FunctionCallingConfig.Mode
 
 Function calling mode.
 
@@ -929,7 +929,7 @@ The language code of the user.
 }
 ```
 
-## UsageMetadata
+## CachedContent.UsageMetadata
 
 metadata on the usage of the cached content.
 

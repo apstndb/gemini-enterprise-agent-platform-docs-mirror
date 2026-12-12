@@ -14,7 +14,7 @@ Fields
 
 Optional. List of domains to be excluded from the search results. The default limit is 2000 domains.
 
-`blockingConfidence` `enum ( `[`PhishBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/PhishBlockThreshold)` )`
+`blockingConfidence` `enum ( `[`Tool.PhishBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Tool.PhishBlockThreshold)` )`
 
 Optional. Sites with confidence level chosen & above this value will be blocked from the search results.
 
@@ -25,6 +25,6 @@ Optional. Sites with confidence level chosen & above this value will be blocked 
   "excludeDomains": [
     string
   ],
-  "blockingConfidence": enum (PhishBlockThreshold)
+  "blockingConfidence": enum (Tool.PhishBlockThreshold)
 }
 ```

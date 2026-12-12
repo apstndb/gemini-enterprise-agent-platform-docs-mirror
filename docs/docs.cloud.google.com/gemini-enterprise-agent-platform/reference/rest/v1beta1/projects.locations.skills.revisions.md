@@ -26,7 +26,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 
 Output only. The state of the Skill at this revision.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.skills.revisions#State)` )`
+`state` `enum ( `[`SkillRevision.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.skills.revisions#SkillRevision.State)` )`
 
 Output only. The state of the Skill Revision.
 
@@ -39,11 +39,11 @@ Output only. The state of the Skill Revision.
   "skill": {
     object (Skill)
   },
-  "state": enum (State)
+  "state": enum (SkillRevision.State)
 }
 ```
 
-## State
+## SkillRevision.State
 
 The state of the Skill Revision.
 

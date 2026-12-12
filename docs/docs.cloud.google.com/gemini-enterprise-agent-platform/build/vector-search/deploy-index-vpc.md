@@ -22,7 +22,7 @@ Before you use an index to serve online vector matching queries, you must deploy
 
 The following example uses the [`gcloud ai index-endpoints create`](https://docs.cloud.google.com/sdk/gcloud/reference/ai/index-endpoints/create) command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INDEX_ENDPOINT_NAME ` : Display name of the index endpoint.
 - ` VPC_NETWORK_NAME ` : The Compute Engine network name to which the index endpoint should be peered.
@@ -298,7 +298,7 @@ Use these instructions to create an index endpoint.
 
 This example uses the [`gcloud ai index-endpoints deploy-index` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/index-endpoints/deploy-index) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INDEX_ENDPOINT_ID ` : The ID of the index endpoint.
 - ` DEPLOYED_INDEX_ID ` : A user specified string to uniquely identify the deployed index. It must start with a letter and contain only letters, numbers or underscores. See [DeployedIndex.id](https://cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DeployedIndex) for format guidelines.
@@ -606,7 +606,7 @@ To enable autoscaling, specify the `maxReplicaCount` and `minReplicaCount` when 
 
 The following example uses the [`gcloud ai index-endpoints deploy-index`](https://docs.cloud.google.com/sdk/gcloud/reference/ai/index-endpoints/deploy-index) command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INDEX_ENDPOINT_ID ` : The ID of the index endpoint.
 - ` DEPLOYED_INDEX_ID ` : A user specified string to uniquely identify the deployed index. It must start with a letter and contain only letters, numbers or underscores. See [DeployedIndex.id](https://cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DeployedIndex) for format guidelines.
@@ -833,7 +833,7 @@ You can use `MutateDeployedIndex` API to update the deployment resources (for ex
 
 The following example uses the [`gcloud ai index-endpoints mutate-deployed-index` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/index-endpoints/mutate-deployed-index) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INDEX_ENDPOINT_ID ` : The ID of the index endpoint.
 - ` DEPLOYED_INDEX_ID ` : A user specified string to uniquely identify the deployed index. It must start with a letter and contain only letters, numbers or underscores. See [DeployedIndex.id](https://cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DeployedIndex) for format guidelines.
@@ -1167,7 +1167,7 @@ To list your `IndexEndpoint` resources and view the information of any associate
 
 The following example uses the [`gcloud ai index-endpoints list` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/index-endpoints/list) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` LOCATION ` : The region where you are using Agent Platform.
 - ` PROJECT_ID ` : Your Google Cloud [project ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects) .
@@ -1323,7 +1323,7 @@ To undeploy an index, run the following code:
 
 The following example uses the [`gcloud ai index-endpoints undeploy-index` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/index-endpoints/undeploy-index) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INDEX_ENDPOINT_ID ` : The ID of the index endpoint.
 - ` DEPLOYED_INDEX_ID ` : A user specified string to uniquely identify the deployed index. It must start with a letter and contain only letters, numbers or underscores. See [DeployedIndex.id](https://cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DeployedIndex) for format guidelines.
@@ -1494,7 +1494,7 @@ Before you delete an `IndexEndpoint` , you must [undeploy](https://docs.cloud.go
 
 The following example uses the [`gcloud ai index-endpoints delete`](https://docs.cloud.google.com/sdk/gcloud/reference/ai/index-endpoints/delete) command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INDEX_ENDPOINT_ID ` : The ID of the index endpoint.
 - ` LOCATION ` : The region where you are using Agent Platform.

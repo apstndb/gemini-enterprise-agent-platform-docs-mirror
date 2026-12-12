@@ -50,7 +50,7 @@ If successful, the response body contains data with the following structure:
 
 Fields
 
-`results[]` `object ( `[`SimilarExample`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.exampleStores/searchExamples#SimilarExample)` )`
+`results[]` `object ( `[`SearchExamplesResponse.SimilarExample`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.exampleStores/searchExamples#SearchExamplesResponse.SimilarExample)` )`
 
 The results of searching for similar examples.
 
@@ -60,7 +60,7 @@ The results of searching for similar examples.
 {
   "results": [
     {
-      object (SimilarExample)
+      object (SearchExamplesResponse.SimilarExample)
     }
   ]
 }
@@ -92,7 +92,7 @@ The query to use to retrieve similar StoredContentsExamples. The following is a 
 
 The exact search key to use for retrieval.
 
-`contentSearchKey` `object ( `[`ContentSearchKey`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.exampleStores/searchExamples#ContentSearchKey)` )`
+`contentSearchKey` `object ( `[`StoredContentsExampleParameters.ContentSearchKey`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.exampleStores/searchExamples#StoredContentsExampleParameters.ContentSearchKey)` )`
 
 The chat history to use to generate the search key for retrieval.
 
@@ -109,13 +109,13 @@ End of mutually exclusive fields.
   // query
   "searchKey": string,
   "contentSearchKey": {
-    object (ContentSearchKey)
+    object (StoredContentsExampleParameters.ContentSearchKey)
   }
   // Union type
 }
 ```
 
-## ContentSearchKey
+## StoredContentsExampleParameters.ContentSearchKey
 
 The chat history to use to generate the search key for retrieval.
 
@@ -125,7 +125,7 @@ Fields
 
 Required. The conversation for generating a search key.
 
-`searchKeyGenerationMethod` `object ( `[`SearchKeyGenerationMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SearchKeyGenerationMethod)` )`
+`searchKeyGenerationMethod` `object ( `[`StoredContentsExample.SearchKeyGenerationMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/StoredContentsExample.SearchKeyGenerationMethod)` )`
 
 Required. The method of generating a search key.
 
@@ -139,12 +139,12 @@ Required. The method of generating a search key.
     }
   ],
   "searchKeyGenerationMethod": {
-    object (SearchKeyGenerationMethod)
+    object (StoredContentsExample.SearchKeyGenerationMethod)
   }
 }
 ```
 
-## SimilarExample
+## SearchExamplesResponse.SimilarExample
 
 The result of the similar example.
 

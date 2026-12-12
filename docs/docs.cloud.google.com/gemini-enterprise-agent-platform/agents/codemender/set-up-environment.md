@@ -33,6 +33,7 @@ Ensure the following Google Cloud APIs are enabled in your project:
 
 1.  **Agent Platform API** ( `aiplatform.googleapis.com` ) — Powers the streaming and management of active sessions.
 2.  **Cloud Resource Manager API** ( `cloudresourcemanager.googleapis.com` ) — Validates user authentication states and project metadata.
+3.  **Service Usage API** ( `serviceusage.googleapis.com` ) — Enables quota and billing project attribution ( `X-Goog-User-Project` ) for API requests.
 
 #### Recommended predefined IAM roles
 
@@ -303,14 +304,14 @@ cm health --strict --json
 
 The following table describes the `cm health` exit codes:
 
-| Exit code | Layer           | Description                                                                                                                                            |
-|-----------|-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `0`       | —               | All health checks passed.                                                                                                                              |
-| `10`      | `credentials`   | The CLI couldn't acquire a valid OAuth or Application Default Credentials token, or the server rejected the token ( `401 Unauthorized` ).              |
-| `20`      | `config`        | The local `config.yaml` file, the `--team-id` flag, or the `CM_TEAM_ID` environment variable is invalid.                                               |
-| `30`      | `reachability`  | The CLI couldn't reach the Agent Platform API endpoint (for example, due to DNS, TLS, proxy, or VPC Service Controls restrictions).                    |
-| `40`      | `authorization` | The server was reached, but the caller or project isn't authorized to run CodeMender scans (for example, missing `roles/aiplatform.user` permissions). |
-| `50`      | —               | The health check exceeded the `--timeout` duration (default `30s` ).                                                                                   |
+| Exit code | Layer           | Description                                                                                                                                                                                      |
+|-----------|-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `0`       | —               | All health checks passed.                                                                                                                                                                        |
+| `10`      | `credentials`   | The CLI couldn't acquire a valid OAuth or Application Default Credentials token, or the server rejected the token ( `401 Unauthorized` ).                                                        |
+| `20`      | `config`        | The local `config.yaml` file, the `--team-id` flag, or the `CM_TEAM_ID` environment variable is invalid.                                                                                         |
+| `30`      | `reachability`  | The CLI couldn't reach the Agent Platform API endpoint (for example, due to DNS, TLS, proxy, or VPC Service Controls restrictions).                                                              |
+| `40`      | `authorization` | The server was reached, but the caller or project isn't authorized to run CodeMender scans (for example, missing the `roles/aiplatform.user` or `roles/serviceusage.serviceUsageConsumer` role). |
+| `50`      | —               | The health check exceeded the `--timeout` duration (default `30s` ).                                                                                                                             |
 
 The following flags are supported by `cm health` :
 

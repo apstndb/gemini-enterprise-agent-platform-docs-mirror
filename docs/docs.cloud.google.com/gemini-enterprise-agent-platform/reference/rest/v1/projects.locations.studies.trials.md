@@ -20,11 +20,11 @@ Output only. Resource name of the Trial assigned by the service.
 
 Output only. The identifier of the Trial assigned by the service.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.studies.trials#Trial.State)` )`
+`state` `enum ( `[`Trial.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.studies.trials#Trial.Trial.State)` )`
 
 Output only. The detailed state of the Trial.
 
-`parameters[]` `object ( `[`Parameter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.studies.trials#Trial.Parameter)` )`
+`parameters[]` `object ( `[`Trial.Parameter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.studies.trials#Trial.Trial.Parameter)` )`
 
 Output only. The parameters of the Trial.
 
@@ -74,10 +74,10 @@ The values are the URIs for each node's interactive shell.
 {
   "name": string,
   "id": string,
-  "state": enum (State),
+  "state": enum (Trial.State),
   "parameters": [
     {
-      object (Parameter)
+      object (Trial.Parameter)
     }
   ],
   "finalMeasurement": {
@@ -100,7 +100,7 @@ The values are the URIs for each node's interactive shell.
 }
 ```
 
-### State
+### Trial.State
 
 Describes a Trial state.
 
@@ -113,7 +113,7 @@ Describes a Trial state.
 | `SUCCEEDED`         | Indicates that the Trial is completed successfully.                                                                                                 |
 | `INFEASIBLE`        | Indicates that the Trial should not be attempted again. The service will set a Trial to INFEASIBLE when it's done but missing the finalMeasurement. |
 
-### Parameter
+### Trial.Parameter
 
 A message representing a parameter to be tuned.
 

@@ -91,7 +91,7 @@ Fields
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`tabularStatsFilter` `object ( `[`TabularStatsFilter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors/searchModelMonitoringStats#TabularStatsFilter)` )`
+`tabularStatsFilter` `object ( `[`SearchModelMonitoringStatsFilter.TabularStatsFilter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors/searchModelMonitoringStats#SearchModelMonitoringStatsFilter.TabularStatsFilter)` )`
 
 Tabular statistics filter.
 
@@ -104,13 +104,13 @@ End of mutually exclusive fields.
 
   // filter
   "tabularStatsFilter": {
-    object (TabularStatsFilter)
+    object (SearchModelMonitoringStatsFilter.TabularStatsFilter)
   }
   // Union type
 }
 ```
 
-## TabularStatsFilter
+## SearchModelMonitoringStatsFilter.TabularStatsFilter
 
 Tabular statistics filter.
 
@@ -215,11 +215,11 @@ Represents a single statistics data point.
 
 Fields
 
-`currentStats` `object ( `[`TypedValue`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors/searchModelMonitoringStats#TypedValue)` )`
+`currentStats` `object ( `[`ModelMonitoringStatsDataPoint.TypedValue`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors/searchModelMonitoringStats#ModelMonitoringStatsDataPoint.TypedValue)` )`
 
 Statistics from current dataset.
 
-`baselineStats` `object ( `[`TypedValue`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors/searchModelMonitoringStats#TypedValue)` )`
+`baselineStats` `object ( `[`ModelMonitoringStatsDataPoint.TypedValue`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors/searchModelMonitoringStats#ModelMonitoringStatsDataPoint.TypedValue)` )`
 
 Statistics from baseline dataset.
 
@@ -254,10 +254,10 @@ algorithm used to calculated the metrics, eg: jensen_shannon_divergence, l_infin
 ```
 {
   "currentStats": {
-    object (TypedValue)
+    object (ModelMonitoringStatsDataPoint.TypedValue)
   },
   "baselineStats": {
-    object (TypedValue)
+    object (ModelMonitoringStatsDataPoint.TypedValue)
   },
   "thresholdValue": number,
   "hasAnomaly": boolean,
@@ -268,7 +268,7 @@ algorithm used to calculated the metrics, eg: jensen_shannon_divergence, l_infin
 }
 ```
 
-## TypedValue
+## ModelMonitoringStatsDataPoint.TypedValue
 
 Typed value of the statistics.
 
@@ -282,7 +282,7 @@ The typed value. The following is a list of mutually exclusive fields. At most o
 
 Double.
 
-`distributionValue` `object ( `[`DistributionDataValue`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors/searchModelMonitoringStats#DistributionDataValue)` )`
+`distributionValue` `object ( `[`ModelMonitoringStatsDataPoint.TypedValue.DistributionDataValue`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors/searchModelMonitoringStats#ModelMonitoringStatsDataPoint.TypedValue.DistributionDataValue)` )`
 
 Distribution.
 
@@ -296,13 +296,13 @@ End of mutually exclusive fields.
   // value
   "doubleValue": number,
   "distributionValue": {
-    object (DistributionDataValue)
+    object (ModelMonitoringStatsDataPoint.TypedValue.DistributionDataValue)
   }
   // Union type
 }
 ```
 
-## DistributionDataValue
+## ModelMonitoringStatsDataPoint.TypedValue.DistributionDataValue
 
 Summary statistics for a population of values.
 

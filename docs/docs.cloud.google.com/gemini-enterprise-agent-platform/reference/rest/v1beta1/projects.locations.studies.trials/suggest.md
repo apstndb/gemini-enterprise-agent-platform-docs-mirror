@@ -66,7 +66,7 @@ Fields
 
 A human-readable field which can store a description of this context. This will become part of the resulting Trial's description field.
 
-`parameters[]` `object ( `[`Parameter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.studies.trials#Trial.Parameter)` )`
+`parameters[]` `object ( `[`Trial.Parameter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.studies.trials#Trial.Trial.Parameter)` )`
 
 If/when a Trial is generated or selected from this Context, its Parameters will match any parameters specified here. (I.e. if this context specifies parameter name:'a' intValue:3, then a resulting Trial will have intValue:3 for its parameter named 'a'.) Note that we first attempt to match existing REQUESTED Trials with contexts, and if there are no matches, we generate suggestions in the subspace defined by the parameters specified here. NOTE: a Context without any Parameters matches the entire feasible search space.
 
@@ -77,7 +77,7 @@ If/when a Trial is generated or selected from this Context, its Parameters will 
   "description": string,
   "parameters": [
     {
-      object (Parameter)
+      object (Trial.Parameter)
     }
   ]
 }

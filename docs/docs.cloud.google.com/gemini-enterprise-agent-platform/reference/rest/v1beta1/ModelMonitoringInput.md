@@ -14,15 +14,15 @@ Fields
 
 Dataset source. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`columnizedDataset` `object ( `[`ModelMonitoringDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#ModelMonitoringDataset)` )`
+`columnizedDataset` `object ( `[`ModelMonitoringInput.ModelMonitoringDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#ModelMonitoringInput.ModelMonitoringDataset)` )`
 
 Columnized dataset.
 
-`batchPredictionOutput` `object ( `[`BatchPredictionOutput`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#BatchPredictionOutput)` )`
+`batchPredictionOutput` `object ( `[`ModelMonitoringInput.BatchPredictionOutput`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#ModelMonitoringInput.BatchPredictionOutput)` )`
 
 Agent Platform Batch prediction Job.
 
-`vertexEndpointLogs` `object ( `[`VertexEndpointLogs`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#VertexEndpointLogs)` )`
+`vertexEndpointLogs` `object ( `[`ModelMonitoringInput.VertexEndpointLogs`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#ModelMonitoringInput.VertexEndpointLogs)` )`
 
 Agent Platform Endpoint request & response logging.
 
@@ -36,7 +36,7 @@ Time specification for the dataset. The following is a list of mutually exclusiv
 
 The time interval (pair of startTime and endTime) for which results should be returned.
 
-`timeOffset` `object ( `[`TimeOffset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#TimeOffset)` )`
+`timeOffset` `object ( `[`ModelMonitoringInput.TimeOffset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#ModelMonitoringInput.TimeOffset)` )`
 
 The time offset setting for which results should be returned.
 
@@ -49,13 +49,13 @@ End of mutually exclusive fields.
 
   // dataset
   "columnizedDataset": {
-    object (ModelMonitoringDataset)
+    object (ModelMonitoringInput.ModelMonitoringDataset)
   },
   "batchPredictionOutput": {
-    object (BatchPredictionOutput)
+    object (ModelMonitoringInput.BatchPredictionOutput)
   },
   "vertexEndpointLogs": {
-    object (VertexEndpointLogs)
+    object (ModelMonitoringInput.VertexEndpointLogs)
   }
   // Union type
 
@@ -64,13 +64,13 @@ End of mutually exclusive fields.
     object (Interval)
   },
   "timeOffset": {
-    object (TimeOffset)
+    object (ModelMonitoringInput.TimeOffset)
   }
   // Union type
 }
 ```
 
-## ModelMonitoringDataset
+## ModelMonitoringInput.ModelMonitoringDataset
 
 Input dataset spec.
 
@@ -88,11 +88,11 @@ Choose one of supported data location for columnized dataset. The following is a
 
 Resource name of the Agent Platform managed dataset.
 
-`gcsSource` `object ( `[`ModelMonitoringGcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#ModelMonitoringGcsSource)` )`
+`gcsSource` `object ( `[`ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringGcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringGcsSource)` )`
 
 Google Cloud Storage data source.
 
-`bigquerySource` `object ( `[`ModelMonitoringBigQuerySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#ModelMonitoringBigQuerySource)` )`
+`bigquerySource` `object ( `[`ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringBigQuerySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringBigQuerySource)` )`
 
 BigQuery data source.
 
@@ -107,16 +107,16 @@ End of mutually exclusive fields.
   // data_location
   "vertexDataset": string,
   "gcsSource": {
-    object (ModelMonitoringGcsSource)
+    object (ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringGcsSource)
   },
   "bigquerySource": {
-    object (ModelMonitoringBigQuerySource)
+    object (ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringBigQuerySource)
   }
   // Union type
 }
 ```
 
-## ModelMonitoringGcsSource
+## ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringGcsSource
 
 Dataset spec for data stored in Google Cloud Storage.
 
@@ -126,7 +126,7 @@ Fields
 
 Google Cloud Storage URI to the input file(s). May contain wildcards. For more information on wildcards, see <https://cloud.google.com/storage/docs/wildcards> .
 
-`format` `enum ( `[`DataFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#DataFormat)` )`
+`format` `enum ( `[`ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringGcsSource.DataFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringInput#ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringGcsSource.DataFormat)` )`
 
 data format of the dataset.
 
@@ -135,11 +135,11 @@ data format of the dataset.
 ```
 {
   "gcsUri": string,
-  "format": enum (DataFormat)
+  "format": enum (ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringGcsSource.DataFormat)
 }
 ```
 
-## DataFormat
+## ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringGcsSource.DataFormat
 
 Supported data format.
 
@@ -150,7 +150,7 @@ Supported data format.
 | `TF_RECORD`               | TfRecord files                                          |
 | `JSONL`                   | JsonL files.                                            |
 
-## ModelMonitoringBigQuerySource
+## ModelMonitoringInput.ModelMonitoringDataset.ModelMonitoringBigQuerySource
 
 Dataset spec for data sotred in BigQuery.
 
@@ -184,7 +184,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## BatchPredictionOutput
+## ModelMonitoringInput.BatchPredictionOutput
 
 data from Agent Platform Batch prediction job output.
 
@@ -202,7 +202,7 @@ Agent Platform Batch prediction job resource name. The job must match the model 
 }
 ```
 
-## VertexEndpointLogs
+## ModelMonitoringInput.VertexEndpointLogs
 
 data from Agent Platform Endpoint request response logging.
 
@@ -222,7 +222,7 @@ List of endpoint resource names. The endpoints must enable the logging with the 
 }
 ```
 
-## TimeOffset
+## ModelMonitoringInput.TimeOffset
 
 time offset setting.
 

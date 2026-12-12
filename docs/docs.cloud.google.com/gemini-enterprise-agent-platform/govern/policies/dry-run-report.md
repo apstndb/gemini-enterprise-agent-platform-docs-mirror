@@ -240,7 +240,7 @@ After you confirm that only unauthorized or unsafe requests appear in the dry-ru
           --location=LOCATION
       ```
 
-    - **Cross-cloud ( `GCPExtensionBinding` )** : In your IAP `GCPExtensionBinding` manifest, remove `iamEnforcementMode: "DRY_RUN"` from `spec.producerMetadata` or set it to `"ENFORCE"` , and reapply the manifest. For instructions, see [Configure IAP](https://docs.cloud.google.com/iap/agents/governance/agent-gateway-cross-cloud/enforce-policies#configure-iap) .
+    - **Cross-cloud ( `GCPExtensionBinding` )** : In your IAP `GCPExtensionBinding` manifest, remove `iamEnforcementMode: "DRY_RUN"` from `spec.producerMetadata` or set it to `"ENFORCE"` , and reapply the manifest. For instructions, see [Configure IAP](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/enforce-policies#configure-iap) .
 
 2.  **Semantic Governance policies** : In your Semantic Governance authorization extension configuration, remove `sgpEnforcementMode: "DRY_RUN"` from the `metadata` block (or set `sgpEnforcementMode: "ENFORCE"` ), and re-import the extension. For instructions, see [Configure Semantic Governance policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance) .
 

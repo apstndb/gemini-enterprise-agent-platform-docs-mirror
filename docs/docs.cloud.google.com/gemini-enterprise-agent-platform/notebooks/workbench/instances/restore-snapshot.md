@@ -34,7 +34,7 @@ Compute Engine creates a snapshot of the data disk.
 
 To create a snapshot of your instance's data disk, use the [`gcloud compute snapshots create`](https://docs.cloud.google.com/sdk/gcloud/reference/compute/snapshots/create) command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `SNAPSHOT_NAME` : a name for your snapshot
 - `SOURCE_ZONE` : the zone where your instance is located
@@ -155,7 +155,7 @@ You can create an instance with snapshot schedules attached using the Google Clo
 
 To create an instance with a snapshot schedule, use the [`gcloud workbench instances create`](https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/create) command and specify your resource policies by using the `--data-disk-resource-policies` flag.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `INSTANCE_NAME` : the name of your Agent Platform Workbench instance; must start with a letter followed by up to 62 lowercase letters, numbers, or hyphens (-), and cannot end with a hyphen
 - `PROJECT_ID` : your project ID
@@ -279,7 +279,7 @@ You can add, replace, or update the backup schedules on an existing instance by 
 
 To update the backup schedules on an existing instance, use the [`gcloud workbench instances update`](https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/update) command and specify your resource policies by using the `--data-disk-resource-policies` flag. The provided list of resource policies replaces the existing list entirely.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `INSTANCE_NAME` : the name of your Agent Platform Workbench instance
 - `PROJECT_ID` : your project ID
@@ -399,7 +399,7 @@ You can remove all backup schedules from an existing instance by setting the res
 
 To remove all backup schedules from an existing instance, use the [`gcloud workbench instances update`](https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/update) command and pass an empty value for the `--data-disk-resource-policies` flag. This removes all active schedules from the instance.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `INSTANCE_NAME` : the name of your Agent Platform Workbench instance
 - `PROJECT_ID` : your project ID
@@ -517,7 +517,7 @@ You can restore data on an instance by using the gcloud CLI or the REST API:
 
 To restore data on an instance, use the [`gcloud workbench instances restore`](https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/restore) command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `INSTANCE_NAME` : the name of your instance
 - `LOCATION` : the zone where your instance is located

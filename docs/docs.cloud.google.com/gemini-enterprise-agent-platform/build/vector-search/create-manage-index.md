@@ -75,7 +75,7 @@ To [create an index](https://docs.cloud.google.com/gemini-enterprise-agent-platf
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` LOCAL_PATH_TO_METADATA_FILE ` : The local path to the metadata file.
 - ` INDEX_NAME ` : Display name for the index.
@@ -756,7 +756,7 @@ To create an empty index, the request is almost identical to creating an index f
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INDEX_NAME ` : Display name for the index.
 - ` LOCATION ` : The region where you are using Agent Platform.
@@ -1061,7 +1061,7 @@ https://us-central1-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/location
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INDEX_ID ` : The ID of the index.
 - ` LOCATION ` : The region where you are using Agent Platform.

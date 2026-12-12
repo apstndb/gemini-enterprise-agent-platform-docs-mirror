@@ -10,23 +10,23 @@ Represents specification of a Study.
 
 Fields
 
-`metrics[]` `object ( `[`MetricSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#MetricSpec)` )`
+`metrics[]` `object ( `[`StudySpec.MetricSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.MetricSpec)` )`
 
 Required. Metric specs for the Study.
 
-`parameters[]` `object ( `[`ParameterSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#ParameterSpec)` )`
+`parameters[]` `object ( `[`StudySpec.ParameterSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.ParameterSpec)` )`
 
 Required. The set of parameters to tune.
 
-`algorithm` `enum ( `[`Algorithm`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Algorithm)` )`
+`algorithm` `enum ( `[`StudySpec.Algorithm`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec.Algorithm)` )`
 
 The search algorithm specified for the Study.
 
-`observationNoise` `enum ( `[`ObservationNoise`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ObservationNoise)` )`
+`observationNoise` `enum ( `[`StudySpec.ObservationNoise`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec.ObservationNoise)` )`
 
 The observation noise level of the study. Currently only supported by the Agent Platform Vizier service. Not supported by HyperparameterTuningJob or TrainingPipeline.
 
-`measurementSelectionType` `enum ( `[`MeasurementSelectionType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/MeasurementSelectionType)` )`
+`measurementSelectionType` `enum ( `[`StudySpec.MeasurementSelectionType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec.MeasurementSelectionType)` )`
 
 Describe which measurement selection type will be used
 
@@ -34,21 +34,21 @@ Describe which measurement selection type will be used
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`decayCurveStoppingSpec` `object ( `[`DecayCurveAutomatedStoppingSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#DecayCurveAutomatedStoppingSpec)` )`
+`decayCurveStoppingSpec` `object ( `[`StudySpec.DecayCurveAutomatedStoppingSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.DecayCurveAutomatedStoppingSpec)` )`
 
 The automated early stopping spec using decay curve rule.
 
-`medianAutomatedStoppingSpec` `object ( `[`MedianAutomatedStoppingSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#MedianAutomatedStoppingSpec)` )`
+`medianAutomatedStoppingSpec` `object ( `[`StudySpec.MedianAutomatedStoppingSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.MedianAutomatedStoppingSpec)` )`
 
 The automated early stopping spec using median rule.
 
-`convexAutomatedStoppingSpec` `object ( `[`ConvexAutomatedStoppingSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#ConvexAutomatedStoppingSpec)` )`
+`convexAutomatedStoppingSpec` `object ( `[`StudySpec.ConvexAutomatedStoppingSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.ConvexAutomatedStoppingSpec)` )`
 
 The automated early stopping spec using convex stopping rule.
 
 End of mutually exclusive fields.
 
-`studyStoppingConfig` `object ( `[`StudyStoppingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudyStoppingConfig)` )`
+`studyStoppingConfig` `object ( `[`StudySpec.StudyStoppingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.StudyStoppingConfig)` )`
 
 Conditions for automated stopping of a Study. Enable automated stopping by configuring at least one condition.
 
@@ -58,36 +58,36 @@ Conditions for automated stopping of a Study. Enable automated stopping by confi
 {
   "metrics": [
     {
-      object (MetricSpec)
+      object (StudySpec.MetricSpec)
     }
   ],
   "parameters": [
     {
-      object (ParameterSpec)
+      object (StudySpec.ParameterSpec)
     }
   ],
-  "algorithm": enum (Algorithm),
-  "observationNoise": enum (ObservationNoise),
-  "measurementSelectionType": enum (MeasurementSelectionType),
+  "algorithm": enum (StudySpec.Algorithm),
+  "observationNoise": enum (StudySpec.ObservationNoise),
+  "measurementSelectionType": enum (StudySpec.MeasurementSelectionType),
 
   // automated_stopping_spec
   "decayCurveStoppingSpec": {
-    object (DecayCurveAutomatedStoppingSpec)
+    object (StudySpec.DecayCurveAutomatedStoppingSpec)
   },
   "medianAutomatedStoppingSpec": {
-    object (MedianAutomatedStoppingSpec)
+    object (StudySpec.MedianAutomatedStoppingSpec)
   },
   "convexAutomatedStoppingSpec": {
-    object (ConvexAutomatedStoppingSpec)
+    object (StudySpec.ConvexAutomatedStoppingSpec)
   }
   // Union type
   "studyStoppingConfig": {
-    object (StudyStoppingConfig)
+    object (StudySpec.StudyStoppingConfig)
   }
 }
 ```
 
-## DecayCurveAutomatedStoppingSpec
+## StudySpec.DecayCurveAutomatedStoppingSpec
 
 The decay curve automated stopping rule builds a Gaussian Process Regressor to predict the final objective value of a Trial based on the already completed Trials and the intermediate measurements of the current Trial. Early stopping is requested for the current Trial if there is very low probability to exceed the optimal value found so far.
 
@@ -105,7 +105,7 @@ True if [`Measurement.elapsed_duration`](https://docs.cloud.google.com/gemini-en
 }
 ```
 
-## MedianAutomatedStoppingSpec
+## StudySpec.MedianAutomatedStoppingSpec
 
 The median automated stopping rule stops a pending Trial if the Trial's best objectiveValue is strictly below the median 'performance' of all completed Trials reported up to the Trial's last measurement. Currently, 'performance' refers to the running average of the objective values reported by the Trial in each measurement.
 
@@ -123,7 +123,7 @@ True if median automated stopping rule applies on [`Measurement.elapsed_duration
 }
 ```
 
-## ConvexAutomatedStoppingSpec
+## StudySpec.ConvexAutomatedStoppingSpec
 
 Configuration for ConvexAutomatedStoppingSpec. When there are enough completed trials (configured by minMeasurementCount), for pending trials with enough measurements and steps, the policy first computes an overestimate of the objective value at maxNumSteps according to the slope of the incomplete objective value curve. No prediction can be made if the curve is completely flat. If the overestimation is worse than the best objective value of the completed trials, this pending trial will be early-stopped, but a last measurement will be added to the pending trial with maxNumSteps and predicted objective value from the autoregression model.
 
@@ -166,7 +166,7 @@ ConvexAutomatedStoppingSpec by default only updates the trials that needs to be 
 }
 ```
 
-## MetricSpec
+## StudySpec.MetricSpec
 
 Represents a metric to optimize.
 
@@ -176,11 +176,11 @@ Fields
 
 Required. The id of the metric. Must not contain whitespaces and must be unique amongst all MetricSpecs.
 
-`goal` `enum ( `[`GoalType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GoalType)` )`
+`goal` `enum ( `[`StudySpec.MetricSpec.GoalType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec.MetricSpec.GoalType)` )`
 
 Required. The optimization goal of the metric.
 
-`safetyConfig` `object ( `[`SafetyMetricConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#SafetyMetricConfig)` )`
+`safetyConfig` `object ( `[`StudySpec.MetricSpec.SafetyMetricConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.MetricSpec.SafetyMetricConfig)` )`
 
 Used for safe search. In the case, the metric will be a safety metric. You must provide a separate metric for objective metric.
 
@@ -189,14 +189,14 @@ Used for safe search. In the case, the metric will be a safety metric. You must 
 ```
 {
   "metricId": string,
-  "goal": enum (GoalType),
+  "goal": enum (StudySpec.MetricSpec.GoalType),
   "safetyConfig": {
-    object (SafetyMetricConfig)
+    object (StudySpec.MetricSpec.SafetyMetricConfig)
   }
 }
 ```
 
-## SafetyMetricConfig
+## StudySpec.MetricSpec.SafetyMetricConfig
 
 Used in safe optimization to specify threshold levels and risk tolerance.
 
@@ -219,7 +219,7 @@ Desired minimum fraction of safe trials (over total number of trials) that shoul
 }
 ```
 
-## ParameterSpec
+## StudySpec.ParameterSpec
 
 Represents a single parameter to optimize.
 
@@ -229,11 +229,11 @@ Fields
 
 Required. The id of the parameter. Must not contain whitespaces and must be unique amongst all ParameterSpecs.
 
-`scaleType` `enum ( `[`ScaleType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ScaleType)` )`
+`scaleType` `enum ( `[`StudySpec.ParameterSpec.ScaleType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec.ParameterSpec.ScaleType)` )`
 
 How the parameter should be scaled. Leave unset for `CATEGORICAL` parameters.
 
-`conditionalParameterSpecs[]` `object ( `[`ConditionalParameterSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#ConditionalParameterSpec)` )`
+`conditionalParameterSpecs[]` `object ( `[`StudySpec.ParameterSpec.ConditionalParameterSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.ParameterSpec.ConditionalParameterSpec)` )`
 
 A conditional parameter node is active if the parameter's value matches the conditional node's parent_value_condition.
 
@@ -243,19 +243,19 @@ If two items in conditionalParameterSpecs have the same name, they must have dis
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`doubleValueSpec` `object ( `[`DoubleValueSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#DoubleValueSpec)` )`
+`doubleValueSpec` `object ( `[`StudySpec.ParameterSpec.DoubleValueSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.ParameterSpec.DoubleValueSpec)` )`
 
 The value spec for a 'DOUBLE' parameter.
 
-`integerValueSpec` `object ( `[`IntegerValueSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#IntegerValueSpec)` )`
+`integerValueSpec` `object ( `[`StudySpec.ParameterSpec.IntegerValueSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.ParameterSpec.IntegerValueSpec)` )`
 
 The value spec for an 'INTEGER' parameter.
 
-`categoricalValueSpec` `object ( `[`CategoricalValueSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#CategoricalValueSpec)` )`
+`categoricalValueSpec` `object ( `[`StudySpec.ParameterSpec.CategoricalValueSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.ParameterSpec.CategoricalValueSpec)` )`
 
 The value spec for a 'CATEGORICAL' parameter.
 
-`discreteValueSpec` `object ( `[`DiscreteValueSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#DiscreteValueSpec)` )`
+`discreteValueSpec` `object ( `[`StudySpec.ParameterSpec.DiscreteValueSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.ParameterSpec.DiscreteValueSpec)` )`
 
 The value spec for a 'DISCRETE' parameter.
 
@@ -266,31 +266,31 @@ End of mutually exclusive fields.
 ```
 {
   "parameterId": string,
-  "scaleType": enum (ScaleType),
+  "scaleType": enum (StudySpec.ParameterSpec.ScaleType),
   "conditionalParameterSpecs": [
     {
-      object (ConditionalParameterSpec)
+      object (StudySpec.ParameterSpec.ConditionalParameterSpec)
     }
   ],
 
   // parameter_value_spec
   "doubleValueSpec": {
-    object (DoubleValueSpec)
+    object (StudySpec.ParameterSpec.DoubleValueSpec)
   },
   "integerValueSpec": {
-    object (IntegerValueSpec)
+    object (StudySpec.ParameterSpec.IntegerValueSpec)
   },
   "categoricalValueSpec": {
-    object (CategoricalValueSpec)
+    object (StudySpec.ParameterSpec.CategoricalValueSpec)
   },
   "discreteValueSpec": {
-    object (DiscreteValueSpec)
+    object (StudySpec.ParameterSpec.DiscreteValueSpec)
   }
   // Union type
 }
 ```
 
-## DoubleValueSpec
+## StudySpec.ParameterSpec.DoubleValueSpec
 
 value specification for a parameter in `DOUBLE` type.
 
@@ -320,7 +320,7 @@ Currently only supported by the Agent Platform Vizier service. Not supported by 
 }
 ```
 
-## IntegerValueSpec
+## StudySpec.ParameterSpec.IntegerValueSpec
 
 value specification for a parameter in `INTEGER` type.
 
@@ -350,7 +350,7 @@ Currently only supported by the Agent Platform Vizier service. Not supported by 
 }
 ```
 
-## CategoricalValueSpec
+## StudySpec.ParameterSpec.CategoricalValueSpec
 
 value specification for a parameter in `CATEGORICAL` type.
 
@@ -377,7 +377,7 @@ Currently only supported by the Agent Platform Vizier service. Not supported by 
 }
 ```
 
-## DiscreteValueSpec
+## StudySpec.ParameterSpec.DiscreteValueSpec
 
 value specification for a parameter in `DISCRETE` type.
 
@@ -404,13 +404,13 @@ Currently only supported by the Agent Platform Vizier service. Not supported by 
 }
 ```
 
-## ConditionalParameterSpec
+## StudySpec.ParameterSpec.ConditionalParameterSpec
 
 Represents a parameter spec with condition from its parent parameter.
 
 Fields
 
-`parameterSpec` `object ( `[`ParameterSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#ParameterSpec)` )`
+`parameterSpec` `object ( `[`StudySpec.ParameterSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.ParameterSpec)` )`
 
 Required. The spec for a conditional parameter.
 
@@ -418,15 +418,15 @@ Required. The spec for a conditional parameter.
 
 A set of parameter values from the parent ParameterSpec's feasible space. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`parentDiscreteValues` `object ( `[`DiscreteValueCondition`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#DiscreteValueCondition)` )`
+`parentDiscreteValues` `object ( `[`StudySpec.ParameterSpec.ConditionalParameterSpec.DiscreteValueCondition`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.ParameterSpec.ConditionalParameterSpec.DiscreteValueCondition)` )`
 
 The spec for matching values from a parent parameter of `DISCRETE` type.
 
-`parentIntValues` `object ( `[`IntValueCondition`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#IntValueCondition)` )`
+`parentIntValues` `object ( `[`StudySpec.ParameterSpec.ConditionalParameterSpec.IntValueCondition`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.ParameterSpec.ConditionalParameterSpec.IntValueCondition)` )`
 
 The spec for matching values from a parent parameter of `INTEGER` type.
 
-`parentCategoricalValues` `object ( `[`CategoricalValueCondition`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#CategoricalValueCondition)` )`
+`parentCategoricalValues` `object ( `[`StudySpec.ParameterSpec.ConditionalParameterSpec.CategoricalValueCondition`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/StudySpec#StudySpec.ParameterSpec.ConditionalParameterSpec.CategoricalValueCondition)` )`
 
 The spec for matching values from a parent parameter of `CATEGORICAL` type.
 
@@ -437,24 +437,24 @@ End of mutually exclusive fields.
 ```
 {
   "parameterSpec": {
-    object (ParameterSpec)
+    object (StudySpec.ParameterSpec)
   },
 
   // parent_value_condition
   "parentDiscreteValues": {
-    object (DiscreteValueCondition)
+    object (StudySpec.ParameterSpec.ConditionalParameterSpec.DiscreteValueCondition)
   },
   "parentIntValues": {
-    object (IntValueCondition)
+    object (StudySpec.ParameterSpec.ConditionalParameterSpec.IntValueCondition)
   },
   "parentCategoricalValues": {
-    object (CategoricalValueCondition)
+    object (StudySpec.ParameterSpec.ConditionalParameterSpec.CategoricalValueCondition)
   }
   // Union type
 }
 ```
 
-## DiscreteValueCondition
+## StudySpec.ParameterSpec.ConditionalParameterSpec.DiscreteValueCondition
 
 Represents the spec to match discrete values from parent parameter.
 
@@ -476,7 +476,7 @@ The Epsilon of the value matching is 1e-10.
 }
 ```
 
-## IntValueCondition
+## StudySpec.ParameterSpec.ConditionalParameterSpec.IntValueCondition
 
 Represents the spec to match integer values from parent parameter.
 
@@ -496,7 +496,7 @@ Required. Matches values of the parent parameter of 'INTEGER' type. All values m
 }
 ```
 
-## CategoricalValueCondition
+## StudySpec.ParameterSpec.ConditionalParameterSpec.CategoricalValueCondition
 
 Represents the spec to match categorical values from parent parameter.
 
@@ -516,7 +516,7 @@ Required. Matches values of the parent parameter of 'CATEGORICAL' type. All valu
 }
 ```
 
-## StudyStoppingConfig
+## StudySpec.StudyStoppingConfig
 
 The configuration (stopping conditions) for automated stopping of a Study. Conditions include trial budgets, time budgets, and convergence detection.
 

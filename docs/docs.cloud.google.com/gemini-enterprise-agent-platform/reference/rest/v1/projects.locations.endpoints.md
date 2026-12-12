@@ -240,7 +240,7 @@ Output only. Provide paths for users to send predict/explain/health requests dir
 
 Configuration for faster model deployment.
 
-`status` `object ( `[`Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints#Status)` )`
+`status` `object ( `[`DeployedModel.Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints#DeployedModel.Status)` )`
 
 Output only. Runtime status of the deployed model.
 
@@ -298,7 +298,7 @@ End of mutually exclusive fields.
     object (FasterDeploymentConfig)
   },
   "status": {
-    object (Status)
+    object (DeployedModel.Status)
   },
   "systemLabels": {
     string: string,
@@ -372,7 +372,7 @@ If true, enable fast tryout feature for this deployed model.
 }
 ```
 
-## Status
+## DeployedModel.Status
 
 Runtime status of the deployed model.
 
@@ -416,11 +416,11 @@ The number of speculative tokens to generate at each step.
 
 The type of speculation method to use. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`draftModelSpeculation` `object ( `[`DraftModelSpeculation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints#DraftModelSpeculation)` )`
+`draftModelSpeculation` `object ( `[`SpeculativeDecodingSpec.DraftModelSpeculation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints#SpeculativeDecodingSpec.DraftModelSpeculation)` )`
 
 draft model speculation.
 
-`ngramSpeculation` `object ( `[`NgramSpeculation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints#NgramSpeculation)` )`
+`ngramSpeculation` `object ( `[`SpeculativeDecodingSpec.NgramSpeculation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints#SpeculativeDecodingSpec.NgramSpeculation)` )`
 
 N-Gram speculation.
 
@@ -434,16 +434,16 @@ End of mutually exclusive fields.
 
   // speculation
   "draftModelSpeculation": {
-    object (DraftModelSpeculation)
+    object (SpeculativeDecodingSpec.DraftModelSpeculation)
   },
   "ngramSpeculation": {
-    object (NgramSpeculation)
+    object (SpeculativeDecodingSpec.NgramSpeculation)
   }
   // Union type
 }
 ```
 
-## DraftModelSpeculation
+## SpeculativeDecodingSpec.DraftModelSpeculation
 
 Draft model speculation works by using the smaller model to generate candidate tokens for speculative decoding.
 
@@ -461,7 +461,7 @@ Required. The resource name of the draft model.
 }
 ```
 
-## NgramSpeculation
+## SpeculativeDecodingSpec.NgramSpeculation
 
 N-Gram speculation works by trying to find matching tokens in the previous prompt sequence and use those as speculation for generating new tokens.
 
@@ -535,7 +535,7 @@ Configuration for GenAiAdvancedFeatures.
 
 Fields
 
-`ragConfig` `object ( `[`RagConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints#RagConfig)` )`
+`ragConfig` `object ( `[`GenAiAdvancedFeaturesConfig.RagConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints#GenAiAdvancedFeaturesConfig.RagConfig)` )`
 
 Configuration for Retrieval Augmented Generation feature.
 
@@ -544,12 +544,12 @@ Configuration for Retrieval Augmented Generation feature.
 ```
 {
   "ragConfig": {
-    object (RagConfig)
+    object (GenAiAdvancedFeaturesConfig.RagConfig)
   }
 }
 ```
 
-## RagConfig
+## GenAiAdvancedFeaturesConfig.RagConfig
 
 Configuration for Retrieval Augmented Generation feature.
 

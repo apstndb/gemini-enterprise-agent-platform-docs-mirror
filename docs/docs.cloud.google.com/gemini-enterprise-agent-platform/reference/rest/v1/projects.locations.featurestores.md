@@ -40,11 +40,11 @@ label keys and values can be no longer than 64 characters (Unicode codepoints), 
 
 See <https://goo.gl/xmQnxf> for more information on and examples of labels. No more than 64 user labels can be associated with one Featurestore(System labels are excluded)." System reserved label keys are prefixed with "aiplatform.googleapis.com/" and are immutable.
 
-`onlineServingConfig` `object ( `[`OnlineServingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores#OnlineServingConfig)` )`
+`onlineServingConfig` `object ( `[`Featurestore.OnlineServingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores#Featurestore.OnlineServingConfig)` )`
 
 Optional. Config for online storage resources. The field should not co-exist with the field of `OnlineStoreReplicationConfig` . If both of it and OnlineStoreReplicationConfig are unset, the feature store will not have an online store and cannot be used for online serving.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores#State)` )`
+`state` `enum ( `[`Featurestore.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores#Featurestore.State)` )`
 
 Output only. state of the featurestore.
 
@@ -77,9 +77,9 @@ Output only. reserved for future use.
     ...
   },
   "onlineServingConfig": {
-    object (OnlineServingConfig)
+    object (Featurestore.OnlineServingConfig)
   },
-  "state": enum (State),
+  "state": enum (Featurestore.State),
   "onlineStorageTtlDays": integer,
   "encryptionSpec": {
     object (EncryptionSpec)
@@ -89,7 +89,7 @@ Output only. reserved for future use.
 }
 ```
 
-## OnlineServingConfig
+## Featurestore.OnlineServingConfig
 
 OnlineServingConfig specifies the details for provisioning online serving resources.
 
@@ -99,7 +99,7 @@ Fields
 
 The number of nodes for the online store. The number of nodes doesn't scale automatically, but you can manually update the number of nodes. If set to 0, the featurestore will not have an online store and cannot be used for online serving.
 
-`scaling` `object ( `[`Scaling`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores#Scaling)` )`
+`scaling` `object ( `[`Featurestore.OnlineServingConfig.Scaling`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores#Featurestore.OnlineServingConfig.Scaling)` )`
 
 Online serving scaling configuration. Only one of `fixedNodeCount` and `scaling` can be set. Setting one will reset the other.
 
@@ -109,12 +109,12 @@ Online serving scaling configuration. Only one of `fixedNodeCount` and `scaling`
 {
   "fixedNodeCount": integer,
   "scaling": {
-    object (Scaling)
+    object (Featurestore.OnlineServingConfig.Scaling)
   }
 }
 ```
 
-## Scaling
+## Featurestore.OnlineServingConfig.Scaling
 
 Online serving scaling configuration. If minNodeCount and maxNodeCount are set to the same value, the cluster will be configured with the fixed number of node (no auto-scaling).
 
@@ -142,7 +142,7 @@ Optional. The cpu utilization that the Autoscaler should be trying to achieve. T
 }
 ```
 
-## State
+## Featurestore.State
 
 Possible states a featurestore can have.
 

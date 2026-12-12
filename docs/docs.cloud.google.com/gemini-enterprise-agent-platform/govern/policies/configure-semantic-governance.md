@@ -6,14 +6,6 @@ description: Configure and manage Semantic governance policies for AI agents usi
 data_source: docs.cloud.google.com
 ---
 
-> **Preview**
->
-> This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://cloud.google.com/terms/service-terms#1) and the [Generative AI Service Specific Terms](https://cloud.google.com/terms/service-terms#20) , as well as the [Additional Terms for Generative AI Preview Products](https://cloud.google.com/trustedtester/aitos?e=48754805) .
->
-> When you use this feature with AI Agents, the terms applicable to AI Agents in the Agreement apply.
->
-> Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
-
 > **Note:** Semantic governance policy is a Generative AI Service that uses an LLM to implement natural language policies. LLMs are probabilistic and can make mistakes. Verdicts may not be accurate.
 
 ## Configure Semantic governance policies and the policy engine
@@ -66,6 +58,8 @@ The corresponding removal commands are in [Remove the IAM bindings](https://docs
 > **Prerequisites:** This guide assumes you have already created an Agent Gateway, including the service identity and required IAM roles. For instructions, see [Set up Agent Gateway](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway) .
 
 > **Administrative quotas:** Semantic governance policy management operations—such as creating policies or enabling the policy engine—consume administrative quotas. For information about rate limits and how to view your quota in the Google Cloud console, see [Semantic governance policy quotas](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas#sgp-quotas) .
+
+> **Gemini model usage:** To evaluate requests, the policy engine calls Gemini models on Gemini Enterprise Agent Platform. These calls use your project's Gemini quota and are billed to your project.
 
 #### Agent eligibility requirements
 
@@ -147,7 +141,7 @@ curl -X PATCH \
 ### gcloud
 
 ```
-gcloud beta ai semantic-governance-policy-engine update \
+gcloud ai semantic-governance-policy-engine update \
 --location=LOCATION \
 --project=PROJECT_ID \
 --gateway-config="name='GATEWAY_NAME',network=NETWORK_NAME,subnetwork=SUBNETWORK_NAME,dns-zone-name=DNS_NAME"
@@ -174,7 +168,7 @@ To retrieve the automatically generated DNS hostname:
 Run the following command to describe the policy engine configuration:
 
 ```
-gcloud beta ai semantic-governance-policy-engine describe \
+gcloud ai semantic-governance-policy-engine describe \
     --location=LOCATION \
     --project=PROJECT_ID
 ```
@@ -206,7 +200,7 @@ curl  -X PATCH "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_I
 ### gcloud
 
 ```
-gcloud beta ai semantic-governance-policy-engine update \
+gcloud ai semantic-governance-policy-engine update \
     --location=LOCATION \
     --project=PROJECT_ID
 ```
@@ -506,12 +500,12 @@ Once the policy engine is active, you can define the technical and behavioral gu
       - To apply the constraint to every action, select the **Apply constraints to all tools** checkbox.
       - To target specific resources, select an **MCP Server** and the individual **Tools** from the drop-down menus.
     - **Constraints** : Enter your business rules in natural language (up to 5,000 characters).
-    - **Denial message** : (Optional) Enter a message (up to 1,000 characters) to show users when this policy denies a request, in place of the policy rationale. In the REST API, this maps to `agentResponseCustomization.denialMessage` on the policy resource; with the Google Cloud CLI, use `--agent-response-denial-message` on `gcloud beta ai semantic-governance-policies create` or `gcloud beta ai semantic-governance-policies update` (see the **gcloud** tab below). See [Information exposure risk](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview#natural-language-constraints-nlc) and [Denial messages with multiple policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#denial-messages-multiple-policies) .
+    - **Denial message** : (Optional) Enter a message (up to 1,000 characters) to show users when this policy denies a request, in place of the policy rationale. In the REST API, this maps to `agentResponseCustomization.denialMessage` on the policy resource; with the Google Cloud CLI, use `--agent-response-denial-message` on `gcloud ai semantic-governance-policies create` or `gcloud ai semantic-governance-policies update` (see the **gcloud** tab below). See [Information exposure risk](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview#natural-language-constraints-nlc) and [Denial messages with multiple policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#denial-messages-multiple-policies) .
 4.  Click **Create** .
 
 ### gcloud
 
-You can configure a constraint at **agent scope** (applies to all tools) or **tool scope** using the [`gcloud beta ai semantic-governance-policies create`](https://docs.cloud.google.com/sdk/gcloud/reference/beta/ai/semantic-governance-policies) command.
+You can configure a constraint at **agent scope** (applies to all tools) or **tool scope** using the [`gcloud ai semantic-governance-policies create`](https://docs.cloud.google.com/sdk/gcloud/reference/ai/semantic-governance-policies/create) command.
 
 ##### Find your agent ID
 
@@ -535,7 +529,7 @@ gcloud config set api_endpoint_overrides/aiplatform \
 ##### Create an agent-scope policy
 
 ```
-gcloud beta ai semantic-governance-policies create POLICY_ID \
+gcloud ai semantic-governance-policies create POLICY_ID \
     --location=LOCATION \
     --display-name="Semantic governance policy for ShippingAgent-1" \
     --description="Applies to all tool calls from the Cymbal shipping assistant agent" \
@@ -547,7 +541,7 @@ gcloud beta ai semantic-governance-policies create POLICY_ID \
 To configure a denial message (see the **Denial message** bullet under the **Console** tab, and [Denial messages with multiple policies](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#denial-messages-multiple-policies) ), add `--agent-response-denial-message` :
 
 ```
-gcloud beta ai semantic-governance-policies create POLICY_ID \
+gcloud ai semantic-governance-policies create POLICY_ID \
     --location=LOCATION \
     --display-name="Semantic governance policy for ShippingAgent-1" \
     --agent=projects/PROJECT_ID/locations/LOCATION/agents/AGENT_ID \
@@ -556,7 +550,7 @@ gcloud beta ai semantic-governance-policies create POLICY_ID \
     --project=PROJECT_ID
 ```
 
-You can also add or update `--agent-response-denial-message` on an existing policy with `gcloud beta ai semantic-governance-policies update` .
+You can also add or update `--agent-response-denial-message` on an existing policy with `gcloud ai semantic-governance-policies update` .
 
 ##### Find your MCP server
 
@@ -569,7 +563,7 @@ gcloud alpha agent-registry mcp-servers list \
 ##### Create a tool-scope policy
 
 ```
-gcloud beta ai semantic-governance-policies create POLICY_ID \
+gcloud ai semantic-governance-policies create POLICY_ID \
     --location=LOCATION \
     --display-name="DISPLAY_NAME" \
     --description="DESCRIPTION" \
@@ -742,7 +736,7 @@ After Semantic governance policy is running, you can delete individual policies 
 To remove an individual policy without affecting the overall Semantic governance policy integration:
 
 ```
-gcloud beta ai semantic-governance-policies delete POLICY_ID \
+gcloud ai semantic-governance-policies delete POLICY_ID \
     --location=LOCATION \
     --project=PROJECT_ID
 ```
@@ -769,7 +763,7 @@ curl  -X POST "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID
 ### gcloud
 
 ```
-gcloud beta ai semantic-governance-policy-engine deprovision \
+gcloud ai semantic-governance-policy-engine deprovision \
     --location=LOCATION \
     --project=PROJECT_ID
 ```
@@ -893,5 +887,5 @@ The following table lists errors that you might encounter when managing Semantic
 
 ## What's next
 
-- Learn more about [Gemini platform gcloud CLI commands](https://docs.cloud.google.com/sdk/gcloud/reference/beta/ai) .
+- Learn more about [Gemini platform gcloud CLI commands](https://docs.cloud.google.com/sdk/gcloud/reference/ai) .
 - Monitor policy verdicts in [Log Explorer](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#view-logs) .

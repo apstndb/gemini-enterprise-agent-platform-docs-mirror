@@ -16,11 +16,11 @@ Fields
 
 Required. The harm category to be blocked.
 
-`threshold` `enum ( `[`HarmBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/HarmBlockThreshold)` )`
+`threshold` `enum ( `[`SafetySetting.HarmBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/SafetySetting.HarmBlockThreshold)` )`
 
 Required. The threshold for blocking content. If the harm probability exceeds this threshold, the content will be blocked.
 
-`method` `enum ( `[`HarmBlockMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/SafetySetting#HarmBlockMethod)` )`
+`method` `enum ( `[`SafetySetting.HarmBlockMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/SafetySetting#SafetySetting.HarmBlockMethod)` )`
 
 Optional. The method for blocking content. If not specified, the default behavior is to use the probability score.
 
@@ -29,12 +29,12 @@ Optional. The method for blocking content. If not specified, the default behavio
 ```
 {
   "category": enum (HarmCategory),
-  "threshold": enum (HarmBlockThreshold),
-  "method": enum (HarmBlockMethod)
+  "threshold": enum (SafetySetting.HarmBlockThreshold),
+  "method": enum (SafetySetting.HarmBlockMethod)
 }
 ```
 
-## HarmBlockMethod
+## SafetySetting.HarmBlockMethod
 
 The method for blocking content.
 

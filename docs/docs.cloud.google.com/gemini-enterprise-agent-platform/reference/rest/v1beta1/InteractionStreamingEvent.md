@@ -169,14 +169,14 @@ Fields
 
 `interactionId` `string`
 
-`status` `enum ( `[`Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Status)` )`
+`status` `enum ( `[`Interaction.Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Interaction.Status)` )`
 
 **JSON representation**
 
 ```
 {
   "interactionId": string,
-  "status": enum (Status)
+  "status": enum (Interaction.Status)
 }
 ```
 
@@ -270,7 +270,7 @@ Fields
 
 Fields
 
-`mimeType` `enum ( ``MimeType`` )`
+`mimeType` `enum ( `[`ImageContent.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ImageContent.MimeType)` )`
 
 `resolution` `enum ( `[`MediaResolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/MediaResolution)` )`
 
@@ -292,7 +292,7 @@ End of mutually exclusive fields.
 
 ```
 {
-  "mimeType": enum (MimeType),
+  "mimeType": enum (ImageContent.MimeType),
   "resolution": enum (MediaResolution),
 
   // data_or_uri
@@ -306,7 +306,7 @@ End of mutually exclusive fields.
 
 Fields
 
-`mimeType` `enum ( `[`MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/MimeType)` )`
+`mimeType` `enum ( `[`AudioContent.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/AudioContent.MimeType)` )`
 
 `rate `**`(deprecated)`** `integer`
 
@@ -338,7 +338,7 @@ End of mutually exclusive fields.
 
 ```
 {
-  "mimeType": enum (MimeType),
+  "mimeType": enum (AudioContent.MimeType),
   "rate": integer,
   "sampleRate": integer,
   "channels": integer,
@@ -354,7 +354,7 @@ End of mutually exclusive fields.
 
 Fields
 
-`mimeType` `enum ( ``MimeType`` )`
+`mimeType` `enum ( `[`DocumentContent.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/DocumentContent.MimeType)` )`
 
 `data_or_uri` `Union type`
 
@@ -372,7 +372,7 @@ End of mutually exclusive fields.
 
 ```
 {
-  "mimeType": enum (MimeType),
+  "mimeType": enum (DocumentContent.MimeType),
 
   // data_or_uri
   "data": string,
@@ -385,7 +385,7 @@ End of mutually exclusive fields.
 
 Fields
 
-`mimeType` `enum ( ``MimeType`` )`
+`mimeType` `enum ( `[`VideoContent.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/VideoContent.MimeType)` )`
 
 `resolution` `enum ( `[`MediaResolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/MediaResolution)` )`
 
@@ -407,7 +407,7 @@ End of mutually exclusive fields.
 
 ```
 {
-  "mimeType": enum (MimeType),
+  "mimeType": enum (VideoContent.MimeType),
   "resolution": enum (MediaResolution),
 
   // data_or_uri
@@ -543,14 +543,14 @@ Fields
 
 Fields
 
-`arguments` `object ( `[`CodeExecutionCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/CodeExecutionCallArguments)` )`
+`arguments` `object ( `[`CodeExecutionCallContent.CodeExecutionCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/CodeExecutionCallContent.CodeExecutionCallArguments)` )`
 
 **JSON representation**
 
 ```
 {
   "arguments": {
-    object (CodeExecutionCallArguments)
+    object (CodeExecutionCallContent.CodeExecutionCallArguments)
   }
 }
 ```
@@ -559,14 +559,14 @@ Fields
 
 Fields
 
-`arguments` `object ( `[`UrlContextCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/UrlContextCallArguments)` )`
+`arguments` `object ( `[`UrlContextCallContent.UrlContextCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/UrlContextCallContent.UrlContextCallArguments)` )`
 
 **JSON representation**
 
 ```
 {
   "arguments": {
-    object (UrlContextCallArguments)
+    object (UrlContextCallContent.UrlContextCallArguments)
   }
 }
 ```
@@ -575,14 +575,14 @@ Fields
 
 Fields
 
-`arguments` `object ( `[`GoogleSearchCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleSearchCallArguments)` )`
+`arguments` `object ( `[`GoogleSearchCallContent.GoogleSearchCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleSearchCallContent.GoogleSearchCallArguments)` )`
 
 **JSON representation**
 
 ```
 {
   "arguments": {
-    object (GoogleSearchCallArguments)
+    object (GoogleSearchCallContent.GoogleSearchCallArguments)
   }
 }
 ```
@@ -617,7 +617,7 @@ This type has no fields.
 
 Fields
 
-`arguments` `object ( `[`GoogleMapsCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleMapsCallArguments)` )`
+`arguments` `object ( `[`GoogleMapsCallContent.GoogleMapsCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleMapsCallContent.GoogleMapsCallArguments)` )`
 
 The arguments to pass to the Google Maps tool.
 
@@ -626,7 +626,7 @@ The arguments to pass to the Google Maps tool.
 ```
 {
   "arguments": {
-    object (GoogleMapsCallArguments)
+    object (GoogleMapsCallContent.GoogleMapsCallArguments)
   }
 }
 ```
@@ -741,7 +741,7 @@ Fields
 
 Fields
 
-`result[]` `object ( `[`UrlContextResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/UrlContextResult)` )`
+`result[]` `object ( `[`UrlContextResultContent.UrlContextResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/UrlContextResultContent.UrlContextResult)` )`
 
 `isError` `boolean`
 
@@ -751,7 +751,7 @@ Fields
 {
   "result": [
     {
-      object (UrlContextResult)
+      object (UrlContextResultContent.UrlContextResult)
     }
   ],
   "isError": boolean
@@ -762,7 +762,7 @@ Fields
 
 Fields
 
-`result[]` `object ( `[`GoogleSearchResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleSearchResult)` )`
+`result[]` `object ( `[`GoogleSearchResultContent.GoogleSearchResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleSearchResultContent.GoogleSearchResult)` )`
 
 `isError` `boolean`
 
@@ -772,7 +772,7 @@ Fields
 {
   "result": [
     {
-      object (GoogleSearchResult)
+      object (GoogleSearchResultContent.GoogleSearchResult)
     }
   ],
   "isError": boolean
@@ -805,7 +805,7 @@ Fields
 
 Fields
 
-`result[]` `object ( `[`FileSearchResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FileSearchResult)` )`
+`result[]` `object ( `[`FileSearchResultContent.FileSearchResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FileSearchResultContent.FileSearchResult)` )`
 
 **JSON representation**
 
@@ -813,7 +813,7 @@ Fields
 {
   "result": [
     {
-      object (FileSearchResult)
+      object (FileSearchResultContent.FileSearchResult)
     }
   ]
 }
@@ -823,7 +823,7 @@ Fields
 
 Fields
 
-`result[]` `object ( `[`GoogleMapsResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleMapsResult)` )`
+`result[]` `object ( `[`GoogleMapsResultContent.GoogleMapsResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleMapsResultContent.GoogleMapsResult)` )`
 
 The results of the Google Maps.
 
@@ -833,7 +833,7 @@ The results of the Google Maps.
 {
   "result": [
     {
-      object (GoogleMapsResult)
+      object (GoogleMapsResultContent.GoogleMapsResult)
     }
   ]
 }
@@ -843,7 +843,7 @@ The results of the Google Maps.
 
 Fields
 
-`annotations[]` `object ( `[`Annotation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Annotation)` )`
+`annotations[]` `object ( `[`TextContent.Annotation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/TextContent.Annotation)` )`
 
 Citation information for model-generated content.
 
@@ -853,7 +853,7 @@ Citation information for model-generated content.
 {
   "annotations": [
     {
-      object (Annotation)
+      object (TextContent.Annotation)
     }
   ]
 }
@@ -881,6 +881,8 @@ Fields
 
 `index` `integer`
 
+Required. The 0-based index of the step.
+
 `step` `object ( `[`Step`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step)` )`
 
 **JSON representation**
@@ -899,6 +901,8 @@ Fields
 Fields
 
 `index` `integer`
+
+Required. The 0-based index of the step to which this delta applies.
 
 `delta` `object ( `[`StepDeltaData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/InteractionStreamingEvent#StepDeltaData)` )`
 
@@ -1075,11 +1079,11 @@ Used by Vertex Retrieval tools such as Parallel AI, Exa AI, Agent Platform Searc
 
 Fields
 
-`arguments` `object ( `[`RetrievalStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RetrievalStepArguments)` )`
+`arguments` `object ( `[`RetrievalCallStep.RetrievalStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RetrievalCallStep.RetrievalStepArguments)` )`
 
 Required. The arguments to pass to the Retrieval tool.
 
-`retrievalType` `enum ( `[`RetrievalType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RetrievalType)` )`
+`retrievalType` `enum ( `[`Retrieval.RetrievalType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Retrieval.RetrievalType)` )`
 
 The type of retrieval tools.
 
@@ -1088,9 +1092,9 @@ The type of retrieval tools.
 ```
 {
   "arguments": {
-    object (RetrievalStepArguments)
+    object (RetrievalCallStep.RetrievalStepArguments)
   },
-  "retrievalType": enum (RetrievalType)
+  "retrievalType": enum (Retrieval.RetrievalType)
 }
 ```
 
@@ -1180,11 +1184,13 @@ Fields
 
 `index` `integer`
 
-`usage` `object ( `[`Usage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Usage)` )`
+Required. The 0-based index of the step that stopped.
+
+`usage` `object ( `[`Interaction.Usage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Interaction.Usage)` )`
 
 Cumulative model usage stats from the start of the session.
 
-`stepUsage` `object ( `[`Usage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Usage)` )`
+`stepUsage` `object ( `[`Interaction.Usage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Interaction.Usage)` )`
 
 Model usage stats for this specific step.
 
@@ -1194,10 +1200,10 @@ Model usage stats for this specific step.
 {
   "index": integer,
   "usage": {
-    object (Usage)
+    object (Interaction.Usage)
   },
   "stepUsage": {
-    object (Usage)
+    object (Interaction.Usage)
   }
 }
 ```

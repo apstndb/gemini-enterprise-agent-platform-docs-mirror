@@ -1748,7 +1748,7 @@ Map of placeholder in metric prompt template to contents of model input.
 
 Fields
 
-`values` `map (key: string, value: object ( `[`Contents`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#Contents)` ))`
+`values` `map (key: string, value: object ( `[`ContentMap.Contents`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#ContentMap.Contents)` ))`
 
 Optional. Map of placeholder to contents.
 
@@ -1758,14 +1758,14 @@ Optional. Map of placeholder to contents.
 {
   "values": {
     string: {
-      object (Contents)
+      object (ContentMap.Contents)
     },
     ...
   }
 }
 ```
 
-## Contents
+## ContentMap.Contents
 
 Repeated Content type.
 
@@ -2133,7 +2133,7 @@ Optional. Source language in BCP-47 format.
 
 Optional. Target language in BCP-47 format. Covers both prediction and reference.
 
-`version` `enum ( `[`CometVersion`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#CometVersion)` )`
+`version` `enum ( `[`CometSpec.CometVersion`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#CometSpec.CometVersion)` )`
 
 Required. Which version to use for evaluation.
 
@@ -2143,11 +2143,11 @@ Required. Which version to use for evaluation.
 {
   "sourceLanguage": string,
   "targetLanguage": string,
-  "version": enum (CometVersion)
+  "version": enum (CometSpec.CometVersion)
 }
 ```
 
-## CometVersion
+## CometSpec.CometVersion
 
 Comet version options.
 
@@ -2225,7 +2225,7 @@ Optional. Source language in BCP-47 format.
 
 Optional. Target language in BCP-47 format. Covers both prediction and reference.
 
-`version` `enum ( `[`MetricxVersion`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#MetricxVersion)` )`
+`version` `enum ( `[`MetricxSpec.MetricxVersion`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#MetricxSpec.MetricxVersion)` )`
 
 Required. Which version to use for evaluation.
 
@@ -2235,11 +2235,11 @@ Required. Which version to use for evaluation.
 {
   "sourceLanguage": string,
   "targetLanguage": string,
-  "version": enum (MetricxVersion)
+  "version": enum (MetricxSpec.MetricxVersion)
 }
 ```
 
-## MetricxVersion
+## MetricxSpec.MetricxVersion
 
 MetricX version options.
 
@@ -2766,7 +2766,7 @@ A single instance to be evaluated. Instances are used to specify the input data 
 
 Fields
 
-`prompt` `object ( `[`InstanceData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/InstanceData)` )`
+`prompt` `object ( `[`EvaluationInstance.InstanceData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/EvaluationInstance.InstanceData)` )`
 
 Optional. data used to populate placeholder `prompt` in a metric prompt template.
 
@@ -2774,19 +2774,19 @@ Optional. data used to populate placeholder `prompt` in a metric prompt template
 
 Optional. Named groups of rubrics associated with the prompt. This is used for rubric-based evaluations where rubrics can be referenced by a key. The key could represent versions, associated metrics, etc.
 
-`response` `object ( `[`InstanceData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/InstanceData)` )`
+`response` `object ( `[`EvaluationInstance.InstanceData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/EvaluationInstance.InstanceData)` )`
 
 Optional. data used to populate placeholder `response` in a metric prompt template.
 
-`reference` `object ( `[`InstanceData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/InstanceData)` )`
+`reference` `object ( `[`EvaluationInstance.InstanceData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/EvaluationInstance.InstanceData)` )`
 
 Optional. data used to populate placeholder `reference` in a metric prompt template.
 
-`otherData` `object ( `[`MapInstance`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#MapInstance)` )`
+`otherData` `object ( `[`EvaluationInstance.MapInstance`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#EvaluationInstance.MapInstance)` )`
 
 Optional. Other data used to populate placeholders based on their key. If a key conflicts with a field in the EvaluationInstance (e.g. `prompt` ), the value of the field will take precedence over the value in otherData.
 
-`agentData `**`(deprecated)`** `object ( `[`DeprecatedAgentData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#DeprecatedAgentData)` )`
+`agentData `**`(deprecated)`** `object ( `[`EvaluationInstance.DeprecatedAgentData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#EvaluationInstance.DeprecatedAgentData)` )`
 
 > This item is deprecated!
 
@@ -2801,7 +2801,7 @@ Optional. data used for agent evaluation.
 ```
 {
   "prompt": {
-    object (InstanceData)
+    object (EvaluationInstance.InstanceData)
   },
   "rubricGroups": {
     string: {
@@ -2810,16 +2810,16 @@ Optional. data used for agent evaluation.
     ...
   },
   "response": {
-    object (InstanceData)
+    object (EvaluationInstance.InstanceData)
   },
   "reference": {
-    object (InstanceData)
+    object (EvaluationInstance.InstanceData)
   },
   "otherData": {
-    object (MapInstance)
+    object (EvaluationInstance.MapInstance)
   },
   "agentData": {
-    object (DeprecatedAgentData)
+    object (EvaluationInstance.DeprecatedAgentData)
   },
   "agentEvalData": {
     object (AgentData)
@@ -2859,13 +2859,13 @@ Rubrics that are part of this group.
 }
 ```
 
-## MapInstance
+## EvaluationInstance.MapInstance
 
 Instance data specified as a map.
 
 Fields
 
-`mapInstance` `map (key: string, value: object ( `[`InstanceData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/InstanceData)` ))`
+`mapInstance` `map (key: string, value: object ( `[`EvaluationInstance.InstanceData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/EvaluationInstance.InstanceData)` ))`
 
 Optional. Map of instance data.
 
@@ -2875,14 +2875,14 @@ Optional. Map of instance data.
 {
   "mapInstance": {
     string: {
-      object (InstanceData)
+      object (EvaluationInstance.InstanceData)
     },
     ...
   }
 }
 ```
 
-## DeprecatedAgentData
+## EvaluationInstance.DeprecatedAgentData
 
 > This item is deprecated!
 
@@ -2890,21 +2890,21 @@ Deprecated: Use `agentEvalData` instead. Contains data specific to agent evaluat
 
 Fields
 
-`agents` `map (key: string, value: object ( `[`DeprecatedAgentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/DeprecatedAgentConfig)` ))`
+`agents` `map (key: string, value: object ( `[`EvaluationInstance.DeprecatedAgentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/EvaluationInstance.DeprecatedAgentConfig)` ))`
 
 Optional. The static Agent Configuration. This map defines the graph structure of the agent system. Key: agentId (matches the `author` field in events). value: The static configuration of the agent (tools, instructions, sub-agents).
 
-`turns[]` `object ( `[`ConversationTurn`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#ConversationTurn)` )`
+`turns[]` `object ( `[`EvaluationInstance.DeprecatedAgentData.ConversationTurn`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#EvaluationInstance.DeprecatedAgentData.ConversationTurn)` )`
 
 Optional. The chronological list of conversation turns. Each turn represents a logical execution cycle (e.g., user Input -\> Agent Response).
 
-`developerInstruction `**`(deprecated)`** `object ( `[`InstanceData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/InstanceData)` )`
+`developerInstruction `**`(deprecated)`** `object ( `[`EvaluationInstance.InstanceData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/EvaluationInstance.InstanceData)` )`
 
 > This item is deprecated!
 
 Optional. Deprecated: Use `agents.developer_instruction` or `turns.events.active_instruction` instead. A field containing instructions from the developer for the agent.
 
-`agentConfig` `object ( `[`DeprecatedAgentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/DeprecatedAgentConfig)` )`
+`agentConfig` `object ( `[`EvaluationInstance.DeprecatedAgentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/EvaluationInstance.DeprecatedAgentConfig)` )`
 
 Optional. Deprecated: Use `agentEvalData` instead. Agent configuration.
 
@@ -2918,7 +2918,7 @@ Optional. Deprecated: Use `agentEvalData` instead. Agent configuration.
 
 A JSON string containing a list of tools available to an agent with info such as name, description, parameters and required parameters.
 
-`tools `**`(deprecated)`** `object ( `[`Tools`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#Tools)` )`
+`tools `**`(deprecated)`** `object ( `[`EvaluationInstance.DeprecatedAgentData.Tools`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#EvaluationInstance.DeprecatedAgentData.Tools)` )`
 
 > This item is deprecated!
 
@@ -2930,7 +2930,7 @@ End of mutually exclusive fields.
 
 The sequence of function calls and function responses that form the agent's trajectory. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`events` `object ( `[`Events`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#Events)` )`
+`events` `object ( `[`EvaluationInstance.DeprecatedAgentData.Events`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#EvaluationInstance.DeprecatedAgentData.Events)` )`
 
 A list of events.
 
@@ -2942,38 +2942,38 @@ End of mutually exclusive fields.
 {
   "agents": {
     string: {
-      object (DeprecatedAgentConfig)
+      object (EvaluationInstance.DeprecatedAgentConfig)
     },
     ...
   },
   "turns": [
     {
-      object (ConversationTurn)
+      object (EvaluationInstance.DeprecatedAgentData.ConversationTurn)
     }
   ],
   "developerInstruction": {
-    object (InstanceData)
+    object (EvaluationInstance.InstanceData)
   },
   "agentConfig": {
-    object (DeprecatedAgentConfig)
+    object (EvaluationInstance.DeprecatedAgentConfig)
   },
 
   // tools_data
   "toolsText": string,
   "tools": {
-    object (Tools)
+    object (EvaluationInstance.DeprecatedAgentData.Tools)
   }
   // Union type
 
   // events_data
   "events": {
-    object (Events)
+    object (EvaluationInstance.DeprecatedAgentData.Events)
   }
   // Union type
 }
 ```
 
-## Tools
+## EvaluationInstance.DeprecatedAgentData.Tools
 
 Deprecated: Use `agentEvalData` instead. Represents a list of tools for an agent.
 
@@ -2997,7 +2997,7 @@ Optional. List of tools: each tool can have multiple function declarations.
 }
 ```
 
-## Events
+## EvaluationInstance.DeprecatedAgentData.Events
 
 Represents a list of events for an agent.
 
@@ -3019,7 +3019,7 @@ Optional. A list of events.
 }
 ```
 
-## ConversationTurn
+## EvaluationInstance.DeprecatedAgentData.ConversationTurn
 
 Represents a single turn/invocation in the conversation.
 
@@ -3029,7 +3029,7 @@ Fields
 
 Optional. A unique identifier for the turn. Useful for referencing specific turns across systems.
 
-`events[]` `object ( `[`AgentEvent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#AgentEvent)` )`
+`events[]` `object ( `[`EvaluationInstance.DeprecatedAgentData.AgentEvent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#EvaluationInstance.DeprecatedAgentData.AgentEvent)` )`
 
 Optional. The list of events that occurred during this turn.
 
@@ -3044,14 +3044,14 @@ Required. The 0-based index of the turn in the conversation sequence.
   "turnId": string,
   "events": [
     {
-      object (AgentEvent)
+      object (EvaluationInstance.DeprecatedAgentData.AgentEvent)
     }
   ],
   "turnIndex": integer
 }
 ```
 
-## AgentEvent
+## EvaluationInstance.DeprecatedAgentData.AgentEvent
 
 A single event in the execution trace.
 
@@ -3109,7 +3109,7 @@ Fields
 
 Optional. A map containing the static configurations for each agent in the system. Key: agentId (matches the `author` field in events). value: The static configuration of the agent.
 
-`turns[]` `object ( `[`ConversationTurn`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#ConversationTurn_1)` )`
+`turns[]` `object ( `[`ConversationTurn`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#ConversationTurn)` )`
 
 Optional. A chronological list of conversation turns. Each turn represents a logical execution cycle (e.g., user Input -\> Agent Response).
 
@@ -3190,7 +3190,7 @@ Fields
 
 Optional. A unique identifier for the turn. Useful for referencing specific turns across systems.
 
-`events[]` `object ( `[`AgentEvent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#AgentEvent_1)` )`
+`events[]` `object ( `[`AgentEvent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances#AgentEvent)` )`
 
 Optional. The list of events that occurred during this turn.
 

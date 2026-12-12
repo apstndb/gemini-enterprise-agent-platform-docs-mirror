@@ -18,7 +18,7 @@ The data key associated with this response. Will only be populated for \[Feature
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`keyValues` `object ( `[`FeatureNameValuePairList`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/FetchFeatureValuesResponse#FeatureNameValuePairList)` )`
+`keyValues` `object ( `[`FetchFeatureValuesResponse.FeatureNameValuePairList`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/FetchFeatureValuesResponse#FetchFeatureValuesResponse.FeatureNameValuePairList)` )`
 
 feature values in keyvalue format.
 
@@ -38,7 +38,7 @@ End of mutually exclusive fields.
 
   // format
   "keyValues": {
-    object (FeatureNameValuePairList)
+    object (FetchFeatureValuesResponse.FeatureNameValuePairList)
   },
   "protoStruct": {
     object
@@ -47,13 +47,13 @@ End of mutually exclusive fields.
 }
 ```
 
-## FeatureNameValuePairList
+## FetchFeatureValuesResponse.FeatureNameValuePairList
 
 Response structure in the format of key (feature name) and (feature) value pair.
 
 Fields
 
-`features[]` `object ( `[`FeatureNameValuePair`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/FetchFeatureValuesResponse#FeatureNameValuePair)` )`
+`features[]` `object ( `[`FetchFeatureValuesResponse.FeatureNameValuePairList.FeatureNameValuePair`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/FetchFeatureValuesResponse#FetchFeatureValuesResponse.FeatureNameValuePairList.FeatureNameValuePair)` )`
 
 List of feature names and values.
 
@@ -63,13 +63,13 @@ List of feature names and values.
 {
   "features": [
     {
-      object (FeatureNameValuePair)
+      object (FetchFeatureValuesResponse.FeatureNameValuePairList.FeatureNameValuePair)
     }
   ]
 }
 ```
 
-## FeatureNameValuePair
+## FetchFeatureValuesResponse.FeatureNameValuePairList.FeatureNameValuePair
 
 feature name & value pair.
 

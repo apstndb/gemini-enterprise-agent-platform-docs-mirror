@@ -34,13 +34,13 @@ Fields
 
 Required. Specifies output location and format.
 
-`passThroughFields[]` `object ( `[`PassThroughField`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores/batchReadFeatureValues#PassThroughField)` )`
+`passThroughFields[]` `object ( `[`BatchReadFeatureValuesRequest.PassThroughField`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores/batchReadFeatureValues#BatchReadFeatureValuesRequest.PassThroughField)` )`
 
 When not empty, the specified fields in the \*\_read_instances source will be joined as-is in the output, in addition to those fields from the Featurestore Entity.
 
 For BigQuery source, the type of the pass-through values will be automatically inferred. For CSV source, the pass-through values will be passed as opaque bytes.
 
-`entityTypeSpecs[]` `object ( `[`EntityTypeSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores/batchReadFeatureValues#EntityTypeSpec)` )`
+`entityTypeSpecs[]` `object ( `[`BatchReadFeatureValuesRequest.EntityTypeSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores/batchReadFeatureValues#BatchReadFeatureValuesRequest.EntityTypeSpec)` )`
 
 Required. Specifies EntityType grouping Features to read values of and settings.
 
@@ -90,7 +90,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## PassThroughField
+## BatchReadFeatureValuesRequest.PassThroughField
 
 Describe pass-through fields in read_instance source.
 
@@ -108,7 +108,7 @@ Required. The name of the field in the CSV header or the name of the column in B
 }
 ```
 
-## EntityTypeSpec
+## BatchReadFeatureValuesRequest.EntityTypeSpec
 
 Selects Features of an EntityType to read values of and specifies read settings.
 

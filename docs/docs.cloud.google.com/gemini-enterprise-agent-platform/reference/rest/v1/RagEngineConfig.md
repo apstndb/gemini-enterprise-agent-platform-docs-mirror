@@ -39,19 +39,19 @@ Fields
 
 The tier of the RagManagedDb. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`scaled `**`(deprecated)`** `object ( `[`Scaled`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/RagEngineConfig#Scaled)` )`
+`scaled `**`(deprecated)`** `object ( `[`RagManagedDbConfig.Scaled`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/RagEngineConfig#RagManagedDbConfig.Scaled)` )`
 
 > This item is deprecated!
 
 Deprecated: Use `mode` instead to set the tier under Spanner. Sets the RagManagedDb to the Scaled tier.
 
-`basic `**`(deprecated)`** `object ( `[`Basic`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/RagEngineConfig#Basic)` )`
+`basic `**`(deprecated)`** `object ( `[`RagManagedDbConfig.Basic`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/RagEngineConfig#RagManagedDbConfig.Basic)` )`
 
 > This item is deprecated!
 
 Deprecated: Use `mode` instead to set the tier under Spanner. Sets the RagManagedDb to the Basic tier.
 
-`unprovisioned `**`(deprecated)`** `object ( `[`Unprovisioned`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/RagEngineConfig#Unprovisioned)` )`
+`unprovisioned `**`(deprecated)`** `object ( `[`RagManagedDbConfig.Unprovisioned`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/RagEngineConfig#RagManagedDbConfig.Unprovisioned)` )`
 
 > This item is deprecated!
 
@@ -66,25 +66,25 @@ End of mutually exclusive fields.
 
   // tier
   "scaled": {
-    object (Scaled)
+    object (RagManagedDbConfig.Scaled)
   },
   "basic": {
-    object (Basic)
+    object (RagManagedDbConfig.Basic)
   },
   "unprovisioned": {
-    object (Unprovisioned)
+    object (RagManagedDbConfig.Unprovisioned)
   }
   // Union type
 }
 ```
 
-## Scaled
+## RagManagedDbConfig.Scaled
 
 This type has no fields.
 
 Scaled tier offers production grade performance along with autoscaling functionality. It is suitable for customers with large amounts of data or performance sensitive workloads.
 
-## Basic
+## RagManagedDbConfig.Basic
 
 This type has no fields.
 
@@ -92,7 +92,7 @@ Basic tier is a cost-effective and low compute tier suitable for the following c
 
 NOTE: This is the default tier under Spanner mode if not explicitly chosen.
 
-## Unprovisioned
+## RagManagedDbConfig.Unprovisioned
 
 This type has no fields.
 

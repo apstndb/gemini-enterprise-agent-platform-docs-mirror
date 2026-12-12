@@ -32,7 +32,7 @@ Output only. The timestamp when this SandboxEnvironment was most recently update
 
 Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` .
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#State)` )`
+`state` `enum ( `[`SandboxEnvironment.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#SandboxEnvironment.State)` )`
 
 Output only. The runtime state of the SandboxEnvironment.
 
@@ -44,7 +44,7 @@ Optional. The configuration of the SandboxEnvironment.
 
 Optional. The name of the SandboxEnvironmentTemplate specified in the parent Agent Engine resource that this SandboxEnvironment is created from.
 
-`connectionInfo` `object ( `[`ConnectionInfo`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#ConnectionInfo)` )`
+`connectionInfo` `object ( `[`SandboxEnvironment.ConnectionInfo`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#SandboxEnvironment.ConnectionInfo)` )`
 
 Output only. The connection information of the SandboxEnvironment.
 
@@ -86,13 +86,13 @@ End of mutually exclusive fields.
   "displayName": string,
   "createTime": string,
   "updateTime": string,
-  "state": enum (State),
+  "state": enum (SandboxEnvironment.State),
   "spec": {
     object (SandboxEnvironmentSpec)
   },
   "sandboxEnvironmentTemplate": string,
   "connectionInfo": {
-    object (ConnectionInfo)
+    object (SandboxEnvironment.ConnectionInfo)
   },
   "latestSandboxEnvironmentSnapshot": string,
   "owner": string,
@@ -105,7 +105,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## State
+## SandboxEnvironment.State
 
 The state of the SandboxEnvironment.
 
@@ -136,15 +136,15 @@ Optional. Immutable. Whether to provision the SandboxEnvironment via the GKE TD 
 
 The supported sandbox runtime environment categories. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`computerUseEnvironment` `object ( `[`ComputerUseEnvironment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#ComputerUseEnvironment)` )`
+`computerUseEnvironment` `object ( `[`SandboxEnvironmentSpec.ComputerUseEnvironment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#SandboxEnvironmentSpec.ComputerUseEnvironment)` )`
 
 Optional. The computer use environment.
 
-`codeExecutionEnvironment` `object ( `[`CodeExecutionEnvironment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#CodeExecutionEnvironment)` )`
+`codeExecutionEnvironment` `object ( `[`SandboxEnvironmentSpec.CodeExecutionEnvironment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#SandboxEnvironmentSpec.CodeExecutionEnvironment)` )`
 
 Optional. The code execution environment.
 
-`shellEnvironment` `object ( `[`ShellEnvironment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#ShellEnvironment)` )`
+`shellEnvironment` `object ( `[`SandboxEnvironmentSpec.ShellEnvironment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#SandboxEnvironmentSpec.ShellEnvironment)` )`
 
 Optional. The shell environment for executing shell commands and scripts.
 
@@ -158,35 +158,35 @@ End of mutually exclusive fields.
 
   // sandbox_environment_category
   "computerUseEnvironment": {
-    object (ComputerUseEnvironment)
+    object (SandboxEnvironmentSpec.ComputerUseEnvironment)
   },
   "codeExecutionEnvironment": {
-    object (CodeExecutionEnvironment)
+    object (SandboxEnvironmentSpec.CodeExecutionEnvironment)
   },
   "shellEnvironment": {
-    object (ShellEnvironment)
+    object (SandboxEnvironmentSpec.ShellEnvironment)
   }
   // Union type
 }
 ```
 
-## ComputerUseEnvironment
+## SandboxEnvironmentSpec.ComputerUseEnvironment
 
 This type has no fields.
 
 The computer use environment with customized settings.
 
-## CodeExecutionEnvironment
+## SandboxEnvironmentSpec.CodeExecutionEnvironment
 
 The code execution environment with customized settings.
 
 Fields
 
-`machineConfig` `enum ( `[`MachineConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#MachineConfig)` )`
+`machineConfig` `enum ( `[`SandboxEnvironmentSpec.MachineConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#SandboxEnvironmentSpec.MachineConfig)` )`
 
 The machine config of the code execution environment.
 
-`codeLanguage` `enum ( `[`Language`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#Language)` )`
+`codeLanguage` `enum ( `[`SandboxEnvironmentSpec.CodeExecutionEnvironment.Language`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironments#SandboxEnvironmentSpec.CodeExecutionEnvironment.Language)` )`
 
 The coding language supported in this environment.
 
@@ -194,12 +194,12 @@ The coding language supported in this environment.
 
 ```
 {
-  "machineConfig": enum (MachineConfig),
-  "codeLanguage": enum (Language)
+  "machineConfig": enum (SandboxEnvironmentSpec.MachineConfig),
+  "codeLanguage": enum (SandboxEnvironmentSpec.CodeExecutionEnvironment.Language)
 }
 ```
 
-## MachineConfig
+## SandboxEnvironmentSpec.MachineConfig
 
 The machine config of the code execution environment.
 
@@ -208,7 +208,7 @@ The machine config of the code execution environment.
 | `MACHINE_CONFIG_UNSPECIFIED`   | The default value: milligcu 2000, memory 1.5Gib |
 | `MACHINE_CONFIG_VCPU4_RAM4GIB` | The default value: milligcu 4000, memory 4 Gib  |
 
-## Language
+## SandboxEnvironmentSpec.CodeExecutionEnvironment.Language
 
 The coding language supported by the code execution environment.
 
@@ -218,13 +218,13 @@ The coding language supported by the code execution environment.
 | `LANGUAGE_PYTHON`      | The coding language is Python.           |
 | `LANGUAGE_JAVASCRIPT`  | The coding language is JavaScript.       |
 
-## ShellEnvironment
+## SandboxEnvironmentSpec.ShellEnvironment
 
 This type has no fields.
 
 The shell environment.
 
-## ConnectionInfo
+## SandboxEnvironment.ConnectionInfo
 
 The connection information of the SandboxEnvironment.
 

@@ -40,7 +40,7 @@ Output only. timestamp when this NotebookRuntime was most recently updated.
 
 Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` .
 
-`healthState` `enum ( `[`HealthState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookRuntimes#HealthState)` )`
+`healthState` `enum ( `[`NotebookRuntime.HealthState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookRuntimes#NotebookRuntime.HealthState)` )`
 
 Output only. The health state of the NotebookRuntime.
 
@@ -58,7 +58,7 @@ Output only. Deprecated: This field is no longer used and the "Agent Platform No
 
 The service account that the NotebookRuntime workload runs as.
 
-`runtimeState` `enum ( `[`RuntimeState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookRuntimes#RuntimeState)` )`
+`runtimeState` `enum ( `[`NotebookRuntime.RuntimeState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookRuntimes#NotebookRuntime.RuntimeState)` )`
 
 Output only. The runtime (instance) state of the NotebookRuntime.
 
@@ -147,11 +147,11 @@ Output only. reserved for future use.
   "proxyUri": string,
   "createTime": string,
   "updateTime": string,
-  "healthState": enum (HealthState),
+  "healthState": enum (NotebookRuntime.HealthState),
   "displayName": string,
   "description": string,
   "serviceAccount": string,
-  "runtimeState": enum (RuntimeState),
+  "runtimeState": enum (NotebookRuntime.RuntimeState),
   "isUpgradable": boolean,
   "labels": {
     string: string,
@@ -210,7 +210,7 @@ Immutable. A resource name of the NotebookRuntimeTemplate.
 }
 ```
 
-## HealthState
+## NotebookRuntime.HealthState
 
 The substate of the NotebookRuntime to display health information.
 
@@ -220,7 +220,7 @@ The substate of the NotebookRuntime to display health information.
 | `HEALTHY`                  | NotebookRuntime is in healthy state. Applies to ACTIVE state.   |
 | `UNHEALTHY`                | NotebookRuntime is in unhealthy state. Applies to ACTIVE state. |
 
-## RuntimeState
+## NotebookRuntime.RuntimeState
 
 The substate of the NotebookRuntime to display state of runtime. The resource of NotebookRuntime is in ACTIVE state for these sub state.
 

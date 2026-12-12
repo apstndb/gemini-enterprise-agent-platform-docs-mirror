@@ -24,7 +24,7 @@ Required. Describes the Study, default value is empty string.
 
 Required. Configuration of the Study.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.studies#State)` )`
+`state` `enum ( `[`Study.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.studies#Study.State)` )`
 
 Output only. The detailed state of a Study.
 
@@ -47,13 +47,13 @@ Output only. A human readable reason why the Study is inactive. This should be e
   "studySpec": {
     object (StudySpec)
   },
-  "state": enum (State),
+  "state": enum (Study.State),
   "createTime": string,
   "inactiveReason": string
 }
 ```
 
-## State
+## Study.State
 
 Describes the Study state.
 

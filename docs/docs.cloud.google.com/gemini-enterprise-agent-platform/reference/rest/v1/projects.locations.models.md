@@ -64,7 +64,7 @@ Immutable. Points to a YAML file stored on Google Cloud Storage describing addit
 
 Immutable. An additional information about the Model; the schema of the metadata can be found in [`metadataSchema`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.FIELDS.metadata_schema_uri) . Unset if the Model does not have any additional information.
 
-`supportedExportFormats[]` `object ( `[`ExportFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.ExportFormat)` )`
+`supportedExportFormats[]` `object ( `[`Model.ExportFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.Model.ExportFormat)` )`
 
 Output only. The formats in which this Model may be exported. If empty, this Model is not available for export.
 
@@ -84,7 +84,7 @@ The specification of the container that is to be used when deploying this Model.
 
 Immutable. The path to the directory containing the Model artifact and any of its supporting files. Not required for AutoML Models.
 
-`supportedDeploymentResourcesTypes[]` `enum ( `[`DeploymentResourcesType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.DeploymentResourcesType)` )`
+`supportedDeploymentResourcesTypes[]` `enum ( `[`Model.DeploymentResourcesType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.Model.DeploymentResourcesType)` )`
 
 Output only. When this Model is deployed, its prediction resources are described by the `prediction_resources` field of the [`Endpoint.deployed_models`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints#Endpoint.FIELDS.deployed_models) object. Because not all Models support all resource configuration types, the configuration types this Model supports are listed here. If no configuration types are listed, the Model cannot be deployed to an [`Endpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints#Endpoint) and does not support online predictions ( [`PredictionService.Predict`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints/predict#google.cloud.aiplatform.v1.PredictionService.Predict) or [`PredictionService.Explain`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints/explain#google.cloud.aiplatform.v1.PredictionService.Explain) ). Such a Model can serve predictions by using a [`BatchPredictionJob`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob) , if it has at least one entry each in [`supportedInputStorageFormats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.FIELDS.supported_input_storage_formats) and [`supportedOutputStorageFormats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.FIELDS.supported_output_storage_formats) .
 
@@ -94,17 +94,17 @@ Output only. The formats this Model supports in [`BatchPredictionJob.input_confi
 
 The possible formats are:
 
-- `jsonl` The JSON Lines format, where each instance is a single line. uses [`GcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#InputConfig.FIELDS.gcs_source) .
+- `jsonl` The JSON Lines format, where each instance is a single line. uses [`GcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob.InputConfig.FIELDS.gcs_source) .
 
-- `csv` The CSV format, where each instance is a single comma-separated line. The first line in the file is the header, containing comma-separated field names. uses [`GcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#InputConfig.FIELDS.gcs_source) .
+- `csv` The CSV format, where each instance is a single comma-separated line. The first line in the file is the header, containing comma-separated field names. uses [`GcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob.InputConfig.FIELDS.gcs_source) .
 
-- `tf-record` The TFRecord format, where each instance is a single record in tfrecord syntax. uses [`GcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#InputConfig.FIELDS.gcs_source) .
+- `tf-record` The TFRecord format, where each instance is a single record in tfrecord syntax. uses [`GcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob.InputConfig.FIELDS.gcs_source) .
 
-- `tf-record-gzip` Similar to `tf-record` , but the file is gzipped. uses [`GcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#InputConfig.FIELDS.gcs_source) .
+- `tf-record-gzip` Similar to `tf-record` , but the file is gzipped. uses [`GcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob.InputConfig.FIELDS.gcs_source) .
 
-- `bigquery` Each instance is a single row in BigQuery. uses [`BigQuerySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#InputConfig.FIELDS.bigquery_source) .
+- `bigquery` Each instance is a single row in BigQuery. uses [`BigQuerySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob.InputConfig.FIELDS.bigquery_source) .
 
-- `file-list` Each line of the file is the location of an instance to process, uses `gcsSource` field of the [`InputConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#InputConfig) object.
+- `file-list` Each line of the file is the location of an instance to process, uses `gcsSource` field of the [`InputConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob.InputConfig) object.
 
 If this Model doesn't support any of these formats it means it cannot be used with a [`BatchPredictionJob`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob) . However, if it has [`supportedDeploymentResourcesTypes`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.FIELDS.supported_deployment_resources_types) , it could serve online predictions by using [`PredictionService.Predict`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints/predict#google.cloud.aiplatform.v1.PredictionService.Predict) or [`PredictionService.Explain`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints/explain#google.cloud.aiplatform.v1.PredictionService.Explain) .
 
@@ -114,11 +114,11 @@ Output only. The formats this Model supports in [`BatchPredictionJob.output_conf
 
 The possible formats are:
 
-- `jsonl` The JSON Lines format, where each prediction is a single line. uses [`GcsDestination`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#OutputConfig.FIELDS.gcs_destination) .
+- `jsonl` The JSON Lines format, where each prediction is a single line. uses [`GcsDestination`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob.OutputConfig.FIELDS.gcs_destination) .
 
-- `csv` The CSV format, where each prediction is a single comma-separated line. The first line in the file is the header, containing comma-separated field names. uses [`GcsDestination`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#OutputConfig.FIELDS.gcs_destination) .
+- `csv` The CSV format, where each prediction is a single comma-separated line. The first line in the file is the header, containing comma-separated field names. uses [`GcsDestination`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob.OutputConfig.FIELDS.gcs_destination) .
 
-- `bigquery` Each prediction is a single row in a BigQuery table, uses [`BigQueryDestination`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#OutputConfig.FIELDS.bigquery_destination) .
+- `bigquery` Each prediction is a single row in a BigQuery table, uses [`BigQueryDestination`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob.OutputConfig.FIELDS.bigquery_destination) .
 
 If this Model doesn't support any of these formats it means it cannot be used with a [`BatchPredictionJob`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs#BatchPredictionJob) . However, if it has [`supportedDeploymentResourcesTypes`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.FIELDS.supported_deployment_resources_types) , it could serve online predictions by using [`PredictionService.Predict`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints/predict#google.cloud.aiplatform.v1.PredictionService.Predict) or [`PredictionService.Explain`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints/explain#google.cloud.aiplatform.v1.PredictionService.Explain) .
 
@@ -160,7 +160,7 @@ label keys and values can be no longer than 64 characters (Unicode codepoints), 
 
 See <https://goo.gl/xmQnxf> for more information and examples of labels.
 
-`dataStats` `object ( `[`DataStats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.DataStats)` )`
+`dataStats` `object ( `[`Model.DataStats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.Model.DataStats)` )`
 
 Stats of data used for training or evaluating the Model.
 
@@ -174,7 +174,7 @@ Customer-managed encryption key spec for a Model. If set, this Model and all sub
 
 Output only. Source of a model. It can either be automl training pipeline, custom training pipeline, BigQuery ML, or saved and tuned from Genie or Model Garden.
 
-`originalModelInfo` `object ( `[`OriginalModelInfo`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.OriginalModelInfo)` )`
+`originalModelInfo` `object ( `[`Model.OriginalModelInfo`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.Model.OriginalModelInfo)` )`
 
 Output only. If this Model is a copy of another Model, this contains info about the original.
 
@@ -182,7 +182,7 @@ Output only. If this Model is a copy of another Model, this contains info about 
 
 Output only. The resource name of the Artifact that was created in MetadataStore when creating the Model. The Artifact resource name pattern is `projects/{project}/locations/{location}/metadataStores/{metadataStore}/artifacts/{artifact}` .
 
-`baseModelSource` `object ( `[`BaseModelSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.BaseModelSource)` )`
+`baseModelSource` `object ( `[`Model.BaseModelSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.Model.BaseModelSource)` )`
 
 Optional. user input field to specify the base model source. Currently it only supports specifing the Model Garden models and Genie models.
 
@@ -220,7 +220,7 @@ Optional. Output only. The checkpoints of the model.
   "metadata": value,
   "supportedExportFormats": [
     {
-      object (ExportFormat)
+      object (Model.ExportFormat)
     }
   ],
   "trainingPipeline": string,
@@ -230,7 +230,7 @@ Optional. Output only. The checkpoints of the model.
   },
   "artifactUri": string,
   "supportedDeploymentResourcesTypes": [
-    enum (DeploymentResourcesType)
+    enum (Model.DeploymentResourcesType)
   ],
   "supportedInputStorageFormats": [
     string
@@ -254,7 +254,7 @@ Optional. Output only. The checkpoints of the model.
     ...
   },
   "dataStats": {
-    object (DataStats)
+    object (Model.DataStats)
   },
   "encryptionSpec": {
     object (EncryptionSpec)
@@ -263,11 +263,11 @@ Optional. Output only. The checkpoints of the model.
     object (ModelSourceInfo)
   },
   "originalModelInfo": {
-    object (OriginalModelInfo)
+    object (Model.OriginalModelInfo)
   },
   "metadataArtifact": string,
   "baseModelSource": {
-    object (BaseModelSource)
+    object (Model.BaseModelSource)
   },
   "satisfiesPzs": boolean,
   "satisfiesPzi": boolean,
@@ -279,7 +279,7 @@ Optional. Output only. The checkpoints of the model.
 }
 ```
 
-### ExportFormat
+### Model.ExportFormat
 
 Represents export format supported by the Model. All formats export to Google Cloud Storage.
 
@@ -303,7 +303,7 @@ Output only. The id of the export format. The possible format IDs are:
 
 - `genie` A tuned Model Garden model.
 
-`exportableContents[]` `enum ( `[`ExportableContent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.ExportableContent)` )`
+`exportableContents[]` `enum ( `[`Model.ExportFormat.ExportableContent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.Model.ExportFormat.ExportableContent)` )`
 
 Output only. The content of this Model that may be exported.
 
@@ -313,12 +313,12 @@ Output only. The content of this Model that may be exported.
 {
   "id": string,
   "exportableContents": [
-    enum (ExportableContent)
+    enum (Model.ExportFormat.ExportableContent)
   ]
 }
 ```
 
-### ExportableContent
+### Model.ExportFormat.ExportableContent
 
 The Model content that can be exported.
 
@@ -328,7 +328,7 @@ The Model content that can be exported.
 | `ARTIFACT`                       | Model artifact and any of its supported files. Will be exported to the location specified by the `artifactDestination` field of the [`ExportModelRequest.output_config`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models/export#body.request_body.FIELDS.output_config) object.                 |
 | `IMAGE`                          | The container image that is to be used when deploying this Model. Will be exported to the location specified by the `imageDestination` field of the [`ExportModelRequest.output_config`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models/export#body.request_body.FIELDS.output_config) object. |
 
-### DeploymentResourcesType
+### Model.DeploymentResourcesType
 
 Identifies a type of Model's prediction resources.
 
@@ -367,7 +367,7 @@ Immutable. The id of the Checkpoint deployed in the DeployedModel.
 }
 ```
 
-### DataStats
+### Model.DataStats
 
 Stats of data used for train or evaluate the Model.
 
@@ -416,7 +416,7 @@ Detail description of the source information of the model.
 
 Fields
 
-`sourceType` `enum ( `[`ModelSourceType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.ModelSourceType)` )`
+`sourceType` `enum ( `[`ModelSourceInfo.ModelSourceType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models#Model.ModelSourceInfo.ModelSourceType)` )`
 
 type of the model source.
 
@@ -428,12 +428,12 @@ If this Model is copy of another Model. If true then [`sourceType`](https://docs
 
 ```
 {
-  "sourceType": enum (ModelSourceType),
+  "sourceType": enum (ModelSourceInfo.ModelSourceType),
   "copy": boolean
 }
 ```
 
-### ModelSourceType
+### ModelSourceInfo.ModelSourceType
 
 Source of the model. Different from `objective` field, this `ModelSourceType` enum indicates the source from which the model was accessed or obtained, whereas the `objective` indicates the overall aim or function of this model.
 
@@ -448,7 +448,7 @@ Source of the model. Different from `objective` field, this `ModelSourceType` en
 | `CUSTOM_TEXT_EMBEDDING`         | The Model is uploaded by text embedding finetuning pipeline. |
 | `MARKETPLACE`                   | The Model is saved or tuned from Marketplace.                |
 
-### OriginalModelInfo
+### Model.OriginalModelInfo
 
 Contains information about the original Model if this Model is a copy.
 
@@ -466,7 +466,7 @@ Output only. The resource name of the Model this Model is a copy of, including t
 }
 ```
 
-### BaseModelSource
+### Model.BaseModelSource
 
 user input field to specify the base model source. Currently it only supports specifing the Model Garden models and Genie models.
 

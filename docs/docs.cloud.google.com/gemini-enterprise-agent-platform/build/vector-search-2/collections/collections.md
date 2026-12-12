@@ -140,7 +140,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` DATA_SCHEMA_FILE ` : The local path to the JSON schema file for the data part of the data objects.
 
@@ -435,7 +435,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` COLLECTION_ID ` : The ID of the collection.
 - ` LOCATION ` : The region where you are using Agent Platform.
@@ -623,7 +623,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` LOCATION ` : The region where you are using Agent Platform.
 - ` PROJECT_ID ` : Your Google Cloud [project ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects) .
@@ -801,7 +801,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` COLLECTION_ID ` : The ID of the collection.
 - ` LOCATION ` : The region where you are using Agent Platform.

@@ -34,7 +34,7 @@ If successful, the response body contains data with the following structure:
 
 Fields
 
-`monthlyUsageData` `map (key: string, value: object ( `[`PerMonthUsageData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tensorboards/readUsage#PerMonthUsageData)` ))`
+`monthlyUsageData` `map (key: string, value: object ( `[`ReadTensorboardUsageResponse.PerMonthUsageData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tensorboards/readUsage#ReadTensorboardUsageResponse.PerMonthUsageData)` ))`
 
 Maps year-month (YYYYMM) string to per month usage data.
 
@@ -44,20 +44,20 @@ Maps year-month (YYYYMM) string to per month usage data.
 {
   "monthlyUsageData": {
     string: {
-      object (PerMonthUsageData)
+      object (ReadTensorboardUsageResponse.PerMonthUsageData)
     },
     ...
   }
 }
 ```
 
-## PerMonthUsageData
+## ReadTensorboardUsageResponse.PerMonthUsageData
 
 Per month usage data
 
 Fields
 
-`userUsageData[]` `object ( `[`PerUserUsageData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tensorboards/readUsage#PerUserUsageData)` )`
+`userUsageData[]` `object ( `[`ReadTensorboardUsageResponse.PerUserUsageData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tensorboards/readUsage#ReadTensorboardUsageResponse.PerUserUsageData)` )`
 
 Usage data for each user in the given month.
 
@@ -67,13 +67,13 @@ Usage data for each user in the given month.
 {
   "userUsageData": [
     {
-      object (PerUserUsageData)
+      object (ReadTensorboardUsageResponse.PerUserUsageData)
     }
   ]
 }
 ```
 
-## PerUserUsageData
+## ReadTensorboardUsageResponse.PerUserUsageData
 
 Per user usage data.
 

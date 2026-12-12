@@ -6,11 +6,15 @@ description: Gemini platform is a central console designed for platform and secu
 data_source: docs.cloud.google.com
 ---
 
-Identifies a type of reservation affinity.
+type contains the list of OpenAPI data types as defined by <https://swagger.io/docs/specification/data-models/data-types/>
 
-| Enums                  |                                                                                                                         |
-|------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| `TYPE_UNSPECIFIED`     | Default value. This should not be used.                                                                                 |
-| `NO_RESERVATION`       | Do not consume from any reserved capacity, only use on-demand.                                                          |
-| `ANY_RESERVATION`      | Consume any reservation available, falling back to on-demand.                                                           |
-| `SPECIFIC_RESERVATION` | Consume from a specific reservation. When chosen, the reservation must be identified via the `key` and `values` fields. |
+| Enums              |                                    |
+|--------------------|------------------------------------|
+| `TYPE_UNSPECIFIED` | Not specified, should not be used. |
+| `STRING`           | OpenAPI string type                |
+| `NUMBER`           | OpenAPI number type                |
+| `INTEGER`          | OpenAPI integer type               |
+| `BOOLEAN`          | OpenAPI boolean type               |
+| `ARRAY`            | OpenAPI array type                 |
+| `OBJECT`           | OpenAPI object type                |
+| `NULL`             | Null type                          |

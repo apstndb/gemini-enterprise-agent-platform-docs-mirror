@@ -12,7 +12,7 @@ Generated only when the `CodeExecution` tool is used.
 
 Fields
 
-`outcome` `enum ( `[`Outcome`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Outcome)` )`
+`outcome` `enum ( `[`CodeExecutionResult.Outcome`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CodeExecutionResult.Outcome)` )`
 
 Required. Outcome of the code execution.
 
@@ -28,7 +28,7 @@ Optional. The identifier of the `ExecutableCode` part this result is for. Only p
 
 ```
 {
-  "outcome": enum (Outcome),
+  "outcome": enum (CodeExecutionResult.Outcome),
   "output": string,
   "id": string
 }

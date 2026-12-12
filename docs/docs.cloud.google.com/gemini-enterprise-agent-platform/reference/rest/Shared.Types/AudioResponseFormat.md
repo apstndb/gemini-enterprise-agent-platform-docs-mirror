@@ -10,11 +10,11 @@ Configuration for audio-specific output formatting.
 
 Fields
 
-`delivery` `enum ( `[`DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/DeliveryMode)` )`
+`delivery` `enum ( `[`ResponseFormat.DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ResponseFormat.DeliveryMode)` )`
 
 Optional. Delivery mode for the generated content.
 
-`mimeType` `enum ( `[`MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/MimeType)` )`
+`mimeType` `enum ( `[`AudioResponseFormat.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/AudioResponseFormat.MimeType)` )`
 
 Optional. The MIME type of the audio output.
 
@@ -30,8 +30,8 @@ Optional. Bit rate in bits per second (bps). Only applicable for compressed form
 
 ```
 {
-  "delivery": enum (DeliveryMode),
-  "mimeType": enum (MimeType),
+  "delivery": enum (ResponseFormat.DeliveryMode),
+  "mimeType": enum (AudioResponseFormat.MimeType),
   "sampleRate": integer,
   "bitRate": integer
 }

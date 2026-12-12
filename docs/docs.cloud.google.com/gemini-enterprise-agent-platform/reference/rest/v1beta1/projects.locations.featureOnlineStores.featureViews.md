@@ -40,25 +40,25 @@ label keys and values can be no longer than 64 characters (Unicode codepoints), 
 
 See <https://goo.gl/xmQnxf> for more information on and examples of labels. No more than 64 user labels can be associated with one FeatureOnlineStore(System labels are excluded)." System reserved label keys are prefixed with "aiplatform.googleapis.com/" and are immutable.
 
-`syncConfig` `object ( `[`SyncConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#SyncConfig)` )`
+`syncConfig` `object ( `[`FeatureView.SyncConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.SyncConfig)` )`
 
 Configures when data is to be synced/updated for this FeatureView. At the end of the sync the latest featureValues for each entityId of this FeatureView are made ready for online serving.
 
-`vectorSearchConfig `**`(deprecated)`** `object ( `[`VectorSearchConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#VectorSearchConfig)` )`
+`vectorSearchConfig `**`(deprecated)`** `object ( `[`FeatureView.VectorSearchConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.VectorSearchConfig)` )`
 
 > This item is deprecated!
 
 Optional. Deprecated: please use [`FeatureView.index_config`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.FIELDS.index_config) instead.
 
-`indexConfig` `object ( `[`IndexConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#IndexConfig)` )`
+`indexConfig` `object ( `[`FeatureView.IndexConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.IndexConfig)` )`
 
 Optional. Configuration for index preparation for vector search. It contains the required configurations to create an index from source data, so that approximate nearest neighbor (a.k.a ANN) algorithms search can be performed during online serving.
 
-`optimizedConfig` `object ( `[`OptimizedConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#OptimizedConfig)` )`
+`optimizedConfig` `object ( `[`FeatureView.OptimizedConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.OptimizedConfig)` )`
 
 Optional. Configuration for FeatureView created under Optimized FeatureOnlineStore.
 
-`serviceAgentType` `enum ( `[`ServiceAgentType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#ServiceAgentType)` )`
+`serviceAgentType` `enum ( `[`FeatureView.ServiceAgentType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.ServiceAgentType)` )`
 
 Optional. service agent type used during data sync. By default, the Agent Platform service Agent is used. When using an IAM Policy to isolate this FeatureView within a project, a separate service account should be provisioned by setting this field to `SERVICE_AGENT_TYPE_FEATURE_VIEW` . This will generate a separate service account to access the BigQuery source table.
 
@@ -74,7 +74,7 @@ Output only. reserved for future use.
 
 Output only. reserved for future use.
 
-`bigtableMetadata` `object ( `[`BigtableMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#BigtableMetadata)` )`
+`bigtableMetadata` `object ( `[`FeatureView.BigtableMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.BigtableMetadata)` )`
 
 Output only. metadata containing information about the Cloud Bigtable.
 
@@ -82,15 +82,15 @@ Output only. metadata containing information about the Cloud Bigtable.
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`bigQuerySource` `object ( `[`BigQuerySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#BigQuerySource)` )`
+`bigQuerySource` `object ( `[`FeatureView.BigQuerySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.BigQuerySource)` )`
 
 Optional. Configures how data is supposed to be extracted from a BigQuery source to be loaded onto the FeatureOnlineStore.
 
-`featureRegistrySource` `object ( `[`FeatureRegistrySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureRegistrySource)` )`
+`featureRegistrySource` `object ( `[`FeatureView.FeatureRegistrySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.FeatureRegistrySource)` )`
 
 Optional. Configures the features from a feature Registry source that need to be loaded onto the FeatureOnlineStore.
 
-`vertexRagSource` `object ( `[`VertexRagSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#VertexRagSource)` )`
+`vertexRagSource` `object ( `[`FeatureView.VertexRagSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.VertexRagSource)` )`
 
 Optional. The Vertex RAG Source that the FeatureView is linked to.
 
@@ -109,40 +109,40 @@ End of mutually exclusive fields.
     ...
   },
   "syncConfig": {
-    object (SyncConfig)
+    object (FeatureView.SyncConfig)
   },
   "vectorSearchConfig": {
-    object (VectorSearchConfig)
+    object (FeatureView.VectorSearchConfig)
   },
   "indexConfig": {
-    object (IndexConfig)
+    object (FeatureView.IndexConfig)
   },
   "optimizedConfig": {
-    object (OptimizedConfig)
+    object (FeatureView.OptimizedConfig)
   },
-  "serviceAgentType": enum (ServiceAgentType),
+  "serviceAgentType": enum (FeatureView.ServiceAgentType),
   "serviceAccountEmail": string,
   "satisfiesPzs": boolean,
   "satisfiesPzi": boolean,
   "bigtableMetadata": {
-    object (BigtableMetadata)
+    object (FeatureView.BigtableMetadata)
   },
 
   // source
   "bigQuerySource": {
-    object (BigQuerySource)
+    object (FeatureView.BigQuerySource)
   },
   "featureRegistrySource": {
-    object (FeatureRegistrySource)
+    object (FeatureView.FeatureRegistrySource)
   },
   "vertexRagSource": {
-    object (VertexRagSource)
+    object (FeatureView.VertexRagSource)
   }
   // Union type
 }
 ```
 
-## BigQuerySource
+## FeatureView.BigQuerySource
 
 Fields
 
@@ -165,13 +165,13 @@ Required. columns to construct entityId / row keys.
 }
 ```
 
-## FeatureRegistrySource
+## FeatureView.FeatureRegistrySource
 
 A feature Registry source for features that need to be synced to Online Store.
 
 Fields
 
-`featureGroups[]` `object ( `[`FeatureGroup`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureGroup)` )`
+`featureGroups[]` `object ( `[`FeatureView.FeatureRegistrySource.FeatureGroup`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.FeatureRegistrySource.FeatureGroup)` )`
 
 Required. List of features that need to be synced to Online Store.
 
@@ -185,14 +185,14 @@ Optional. The project number of the parent project of the feature Groups.
 {
   "featureGroups": [
     {
-      object (FeatureGroup)
+      object (FeatureView.FeatureRegistrySource.FeatureGroup)
     }
   ],
   "projectNumber": string
 }
 ```
 
-## FeatureGroup
+## FeatureView.FeatureRegistrySource.FeatureGroup
 
 Features belonging to a single feature group that will be synced to Online Store.
 
@@ -217,7 +217,7 @@ Required. Identifiers of features under the feature group.
 }
 ```
 
-## VertexRagSource
+## FeatureView.VertexRagSource
 
 A Vertex Rag source for features that need to be synced to Online Store.
 
@@ -240,7 +240,7 @@ Optional. The RAG corpus id corresponding to this FeatureView.
 }
 ```
 
-## SyncConfig
+## FeatureView.SyncConfig
 
 Configuration for Sync. Only one option is set.
 
@@ -263,11 +263,11 @@ Optional. If true, syncs the FeatureView in a continuous manner to Online Store.
 }
 ```
 
-## VectorSearchConfig
+## FeatureView.VectorSearchConfig
 
 > This item is deprecated!
 
-Deprecated. Use [`IndexConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#IndexConfig) instead.
+Deprecated. Use [`IndexConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.IndexConfig) instead.
 
 Fields
 
@@ -283,7 +283,7 @@ Optional. columns of features that're used to filter vector search results.
 
 Optional. column of crowding. This column contains crowding attribute which is a constraint on a neighbor list produced by [`FeatureOnlineStoreService.SearchNearestEntities`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#google.cloud.aiplatform.v1beta1.FeatureOnlineStoreService.SearchNearestEntities) to diversify search results. If [`NearestNeighborQuery.per_crowding_attribute_neighbor_count`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#NearestNeighborQuery.FIELDS.per_crowding_attribute_neighbor_count) is set to K in `SearchNearestEntitiesRequest` , it's guaranteed that no more than K entities of the same crowding attribute are returned in the response.
 
-`distanceMeasureType` `enum ( `[`DistanceMeasureType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#DistanceMeasureType)` )`
+`distanceMeasureType` `enum ( `[`FeatureView.VectorSearchConfig.DistanceMeasureType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.VectorSearchConfig.DistanceMeasureType)` )`
 
 Optional. The distance measure used in nearest neighbor search.
 
@@ -291,11 +291,11 @@ Optional. The distance measure used in nearest neighbor search.
 
 The configuration with regard to the algorithms used for efficient search. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`treeAhConfig` `object ( `[`TreeAHConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#TreeAHConfig)` )`
+`treeAhConfig` `object ( `[`FeatureView.VectorSearchConfig.TreeAHConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.VectorSearchConfig.TreeAHConfig)` )`
 
 Optional. Configuration options for the tree-AH algorithm (Shallow tree + Asymmetric Hashing). Please refer to this paper for more details: <https://arxiv.org/abs/1908.10396>
 
-`bruteForceConfig` `object ( `[`BruteForceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#BruteForceConfig)` )`
+`bruteForceConfig` `object ( `[`FeatureView.VectorSearchConfig.BruteForceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.VectorSearchConfig.BruteForceConfig)` )`
 
 Optional. Configuration options for using brute force search, which simply implements the standard linear search in the database for each query. It is primarily meant for benchmarking and to generate the ground truth for approximate search.
 
@@ -314,21 +314,21 @@ Optional. The number of dimensions of the input embedding.
     string
   ],
   "crowdingColumn": string,
-  "distanceMeasureType": enum (DistanceMeasureType),
+  "distanceMeasureType": enum (FeatureView.VectorSearchConfig.DistanceMeasureType),
 
   // algorithm_config
   "treeAhConfig": {
-    object (TreeAHConfig)
+    object (FeatureView.VectorSearchConfig.TreeAHConfig)
   },
   "bruteForceConfig": {
-    object (BruteForceConfig)
+    object (FeatureView.VectorSearchConfig.BruteForceConfig)
   }
   // Union type
   "embeddingDimension": integer
 }
 ```
 
-## TreeAHConfig
+## FeatureView.VectorSearchConfig.TreeAHConfig
 
 Fields
 
@@ -344,11 +344,11 @@ Optional. Number of embeddings on each leaf node. The default value is 1000 if n
 }
 ```
 
-## BruteForceConfig
+## FeatureView.VectorSearchConfig.BruteForceConfig
 
 This type has no fields.
 
-## DistanceMeasureType
+## FeatureView.VectorSearchConfig.DistanceMeasureType
 
 | Enums                               |                                                                                                                                                                                                                                                                                                                                        |
 |-------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -357,7 +357,7 @@ This type has no fields.
 | `COSINE_DISTANCE`                   | Cosine Distance. Defined as 1 - cosine similarity. We strongly suggest using DOT_PRODUCT_DISTANCE + UNIT_L2_NORM instead of COSINE distance. Our algorithms have been more optimized for DOT_PRODUCT distance which, when combined with UNIT_L2_NORM, is mathematically equivalent to COSINE distance and results in the same ranking. |
 | `DOT_PRODUCT_DISTANCE`              | Dot Product Distance. Defined as a negative of the dot product.                                                                                                                                                                                                                                                                        |
 
-## IndexConfig
+## FeatureView.IndexConfig
 
 Configuration for vector indexing.
 
@@ -375,7 +375,7 @@ Optional. columns of features that're used to filter vector search results.
 
 Optional. column of crowding. This column contains crowding attribute which is a constraint on a neighbor list produced by [`FeatureOnlineStoreService.SearchNearestEntities`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#google.cloud.aiplatform.v1beta1.FeatureOnlineStoreService.SearchNearestEntities) to diversify search results. If [`NearestNeighborQuery.per_crowding_attribute_neighbor_count`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#NearestNeighborQuery.FIELDS.per_crowding_attribute_neighbor_count) is set to K in `SearchNearestEntitiesRequest` , it's guaranteed that no more than K entities of the same crowding attribute are returned in the response.
 
-`distanceMeasureType` `enum ( `[`DistanceMeasureType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#DistanceMeasureType_1)` )`
+`distanceMeasureType` `enum ( `[`FeatureView.IndexConfig.DistanceMeasureType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.IndexConfig.DistanceMeasureType)` )`
 
 Optional. The distance measure used in nearest neighbor search.
 
@@ -383,11 +383,11 @@ Optional. The distance measure used in nearest neighbor search.
 
 The configuration with regard to the algorithms used for efficient search. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`treeAhConfig` `object ( `[`TreeAHConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#TreeAHConfig_1)` )`
+`treeAhConfig` `object ( `[`FeatureView.IndexConfig.TreeAHConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.IndexConfig.TreeAHConfig)` )`
 
 Optional. Configuration options for the tree-AH algorithm (Shallow tree + Asymmetric Hashing). Please refer to this paper for more details: <https://arxiv.org/abs/1908.10396>
 
-`bruteForceConfig` `object ( `[`BruteForceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#BruteForceConfig_1)` )`
+`bruteForceConfig` `object ( `[`FeatureView.IndexConfig.BruteForceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews#FeatureView.IndexConfig.BruteForceConfig)` )`
 
 Optional. Configuration options for using brute force search, which simply implements the standard linear search in the database for each query. It is primarily meant for benchmarking and to generate the ground truth for approximate search.
 
@@ -406,21 +406,21 @@ Optional. The number of dimensions of the input embedding.
     string
   ],
   "crowdingColumn": string,
-  "distanceMeasureType": enum (DistanceMeasureType),
+  "distanceMeasureType": enum (FeatureView.IndexConfig.DistanceMeasureType),
 
   // algorithm_config
   "treeAhConfig": {
-    object (TreeAHConfig)
+    object (FeatureView.IndexConfig.TreeAHConfig)
   },
   "bruteForceConfig": {
-    object (BruteForceConfig)
+    object (FeatureView.IndexConfig.BruteForceConfig)
   }
   // Union type
   "embeddingDimension": integer
 }
 ```
 
-## TreeAHConfig
+## FeatureView.IndexConfig.TreeAHConfig
 
 Configuration options for the tree-AH algorithm.
 
@@ -438,13 +438,13 @@ Optional. Number of embeddings on each leaf node. The default value is 1000 if n
 }
 ```
 
-## BruteForceConfig
+## FeatureView.IndexConfig.BruteForceConfig
 
 This type has no fields.
 
 Configuration options for using brute force search.
 
-## DistanceMeasureType
+## FeatureView.IndexConfig.DistanceMeasureType
 
 The distance measure used in nearest neighbor search.
 
@@ -455,7 +455,7 @@ The distance measure used in nearest neighbor search.
 | `COSINE_DISTANCE`                   | Cosine Distance. Defined as 1 - cosine similarity. We strongly suggest using DOT_PRODUCT_DISTANCE + UNIT_L2_NORM instead of COSINE distance. Our algorithms have been more optimized for DOT_PRODUCT distance which, when combined with UNIT_L2_NORM, is mathematically equivalent to COSINE distance and results in the same ranking. |
 | `DOT_PRODUCT_DISTANCE`              | Dot Product Distance. Defined as a negative of the dot product.                                                                                                                                                                                                                                                                        |
 
-## OptimizedConfig
+## FeatureView.OptimizedConfig
 
 Configuration for FeatureViews created in Optimized FeatureOnlineStore.
 
@@ -475,7 +475,7 @@ Optional. A description of resources that the FeatureView uses, which to large d
 }
 ```
 
-## ServiceAgentType
+## FeatureView.ServiceAgentType
 
 service agent type used during data sync.
 
@@ -485,7 +485,7 @@ service agent type used during data sync.
 | `SERVICE_AGENT_TYPE_PROJECT`      | Indicates the project-level Agent Platform service Agent ( <https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents> ) will be used during sync jobs.                                |
 | `SERVICE_AGENT_TYPE_FEATURE_VIEW` | Enable a FeatureView service account to be created by Agent Platform and output in the field `serviceAccountEmail` . This service account will be used to read from the source BigQuery table during sync. |
 
-## BigtableMetadata
+## FeatureView.BigtableMetadata
 
 metadata for the Cloud Bigtable that supports directly interacting Bigtable instances.
 

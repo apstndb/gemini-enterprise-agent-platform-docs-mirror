@@ -22,7 +22,7 @@ The last part feature is assigned by the client. The feature can be up to 64 cha
 
 description of the feature.
 
-`valueType` `enum ( `[`ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups.features#Feature.ValueType)` )`
+`valueType` `enum ( `[`Feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups.features#Feature.Feature.ValueType)` )`
 
 Immutable. Only applicable for Agent Platform feature Store (Legacy). type of feature value.
 
@@ -52,11 +52,11 @@ Used to perform a consistent read-modify-write updates. If not set, a blind "ove
 
 `disableMonitoring` `boolean`
 
-Optional. Only applicable for Agent Platform feature Store (Legacy). If not set, use the monitoringConfig defined for the EntityType this feature belongs to. Only Features with type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups.features#Feature.ValueType) ) BOOL, STRING, DOUBLE or INT64 can enable monitoring.
+Optional. Only applicable for Agent Platform feature Store (Legacy). If not set, use the monitoringConfig defined for the EntityType this feature belongs to. Only Features with type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups.features#Feature.Feature.ValueType) ) BOOL, STRING, DOUBLE or INT64 can enable monitoring.
 
 If set to true, all types of data monitoring are disabled despite the config on EntityType.
 
-`monitoringStatsAnomalies[]` `object ( `[`MonitoringStatsAnomaly`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups.features#Feature.MonitoringStatsAnomaly)` )`
+`monitoringStatsAnomalies[]` `object ( `[`Feature.MonitoringStatsAnomaly`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureGroups.features#Feature.Feature.MonitoringStatsAnomaly)` )`
 
 Output only. Only applicable for Agent Platform feature Store (Legacy). The list of historical stats and anomalies with specified objectives.
 
@@ -74,7 +74,7 @@ Entity responsible for maintaining this feature. Can be comma separated list of 
 {
   "name": string,
   "description": string,
-  "valueType": enum (ValueType),
+  "valueType": enum (Feature.ValueType),
   "createTime": string,
   "updateTime": string,
   "labels": {
@@ -85,7 +85,7 @@ Entity responsible for maintaining this feature. Can be comma separated list of 
   "disableMonitoring": boolean,
   "monitoringStatsAnomalies": [
     {
-      object (MonitoringStatsAnomaly)
+      object (Feature.MonitoringStatsAnomaly)
     }
   ],
   "versionColumnName": string,

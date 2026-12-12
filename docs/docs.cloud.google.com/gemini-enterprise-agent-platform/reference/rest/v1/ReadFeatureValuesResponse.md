@@ -10,11 +10,11 @@ Response message for [`FeaturestoreOnlineServingService.ReadFeatureValues`](http
 
 Fields
 
-`header` `object ( `[`Header`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ReadFeatureValuesResponse#Header)` )`
+`header` `object ( `[`ReadFeatureValuesResponse.Header`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ReadFeatureValuesResponse#ReadFeatureValuesResponse.Header)` )`
 
 Response header.
 
-`entityView` `object ( `[`EntityView`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ReadFeatureValuesResponse#EntityView)` )`
+`entityView` `object ( `[`ReadFeatureValuesResponse.EntityView`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ReadFeatureValuesResponse#ReadFeatureValuesResponse.EntityView)` )`
 
 Entity view with feature values. This may be the entity in the Featurestore if values for all Features were requested, or a projection of the entity in the Featurestore if values for only some Features were requested.
 
@@ -23,15 +23,15 @@ Entity view with feature values. This may be the entity in the Featurestore if v
 ```
 {
   "header": {
-    object (Header)
+    object (ReadFeatureValuesResponse.Header)
   },
   "entityView": {
-    object (EntityView)
+    object (ReadFeatureValuesResponse.EntityView)
   }
 }
 ```
 
-## Header
+## ReadFeatureValuesResponse.Header
 
 Response header with metadata for the requested [`ReadFeatureValuesRequest.entity_type`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featurestores.entityTypes/readFeatureValues#body.PATH_PARAMETERS.entity_type) and Features.
 
@@ -41,9 +41,9 @@ Fields
 
 The resource name of the EntityType from the `ReadFeatureValuesRequest` . value format: `projects/{project}/locations/{location}/featurestores/{featurestore}/entityTypes/{entityType}` .
 
-`featureDescriptors[]` `object ( `[`FeatureDescriptor`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ReadFeatureValuesResponse#FeatureDescriptor)` )`
+`featureDescriptors[]` `object ( `[`ReadFeatureValuesResponse.FeatureDescriptor`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ReadFeatureValuesResponse#ReadFeatureValuesResponse.FeatureDescriptor)` )`
 
-List of feature metadata corresponding to each piece of [`ReadFeatureValuesResponse.EntityView.data`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ReadFeatureValuesResponse#EntityView.FIELDS.data) .
+List of feature metadata corresponding to each piece of [`ReadFeatureValuesResponse.EntityView.data`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ReadFeatureValuesResponse#ReadFeatureValuesResponse.EntityView.FIELDS.data) .
 
 **JSON representation**
 
@@ -52,13 +52,13 @@ List of feature metadata corresponding to each piece of [`ReadFeatureValuesRespo
   "entityType": string,
   "featureDescriptors": [
     {
-      object (FeatureDescriptor)
+      object (ReadFeatureValuesResponse.FeatureDescriptor)
     }
   ]
 }
 ```
 
-## FeatureDescriptor
+## ReadFeatureValuesResponse.FeatureDescriptor
 
 metadata for requested Features.
 
@@ -76,7 +76,7 @@ feature id.
 }
 ```
 
-## EntityView
+## ReadFeatureValuesResponse.EntityView
 
 Entity view with feature values.
 
@@ -86,7 +86,7 @@ Fields
 
 id of the requested entity.
 
-`data[]` `object ( `[`Data`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ReadFeatureValuesResponse#Data)` )`
+`data[]` `object ( `[`ReadFeatureValuesResponse.EntityView.Data`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ReadFeatureValuesResponse#ReadFeatureValuesResponse.EntityView.Data)` )`
 
 Each piece of data holds the k requested values for one requested feature. If no values for the requested feature exist, the corresponding cell will be empty. This has the same size and is in the same order as the features from the header [`ReadFeatureValuesResponse.header`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ReadFeatureValuesResponse#FIELDS.header) .
 
@@ -97,13 +97,13 @@ Each piece of data holds the k requested values for one requested feature. If no
   "entityId": string,
   "data": [
     {
-      object (Data)
+      object (ReadFeatureValuesResponse.EntityView.Data)
     }
   ]
 }
 ```
 
-## Data
+## ReadFeatureValuesResponse.EntityView.Data
 
 Container to hold value(s), successive in time, for one feature from the request.
 

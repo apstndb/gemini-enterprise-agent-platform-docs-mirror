@@ -8,6 +8,10 @@ data_source: docs.cloud.google.com
 
 The semantic governance policy engine automatically collects and processes operational metrics whenever it inspects an agent request. You can use these metrics to observe how many agent requests were governed, which verdicts the policies produced, how much LLM inference the policy evaluations consumed, and how the enforcement pipeline is performing end-to-end.
 
+## Known limitations
+
+Semantic governance policy engine instances provisioned on or after December 7, 2026, might not export metrics to Cloud Monitoring for the first few hours. Metrics from that gap aren't backfilled. Policy enforcement and billing aren't affected.
+
 ## Before you begin
 
 Enable the Cloud Monitoring API ( `monitoring.googleapis.com` ) on the project where the policy engine runs. See [Enable APIs](https://docs.cloud.google.com/monitoring/api/enable-api) for details.

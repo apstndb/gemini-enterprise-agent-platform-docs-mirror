@@ -20,11 +20,11 @@ Output only. Identifier. The resource name of the PublisherModel.
 
 Output only. Immutable. The version id of the PublisherModel. A new version is committed when a new model version is uploaded under an existing model id. It is an auto-incrementing decimal number in string representation.
 
-`openSourceCategory` `enum ( `[`OpenSourceCategory`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#OpenSourceCategory)` )`
+`openSourceCategory` `enum ( `[`PublisherModel.OpenSourceCategory`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.OpenSourceCategory)` )`
 
 Required. Indicates the open source category of the publisher model.
 
-`supportedActions` `object ( `[`CallToAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#CallToAction)` )`
+`supportedActions` `object ( `[`PublisherModel.CallToAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction)` )`
 
 Optional. Supported call-to-action options.
 
@@ -32,11 +32,11 @@ Optional. Supported call-to-action options.
 
 Optional. Additional information about the model's Frameworks.
 
-`launchStage` `enum ( `[`LaunchStage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#LaunchStage)` )`
+`launchStage` `enum ( `[`PublisherModel.LaunchStage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.LaunchStage)` )`
 
 Optional. Indicates the launch stage of the model.
 
-`versionState` `enum ( `[`VersionState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#VersionState)` )`
+`versionState` `enum ( `[`PublisherModel.VersionState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.VersionState)` )`
 
 Optional. Indicates the state of the model version.
 
@@ -54,15 +54,15 @@ Optional. The schemata that describes formats of the PublisherModel's prediction
 {
   "name": string,
   "versionId": string,
-  "openSourceCategory": enum (OpenSourceCategory),
+  "openSourceCategory": enum (PublisherModel.OpenSourceCategory),
   "supportedActions": {
-    object (CallToAction)
+    object (PublisherModel.CallToAction)
   },
   "frameworks": [
     string
   ],
-  "launchStage": enum (LaunchStage),
-  "versionState": enum (VersionState),
+  "launchStage": enum (PublisherModel.LaunchStage),
+  "versionState": enum (PublisherModel.VersionState),
   "publisherModelTemplate": string,
   "predictSchemata": {
     object (PredictSchemata)
@@ -70,7 +70,7 @@ Optional. The schemata that describes formats of the PublisherModel's prediction
 }
 ```
 
-## OpenSourceCategory
+## PublisherModel.OpenSourceCategory
 
 An enum representing the open source category of a PublisherModel.
 
@@ -83,61 +83,61 @@ An enum representing the open source category of a PublisherModel.
 | `GOOGLE_OWNED_OSS`                             | Used to indicate the PublisherModel is a Google-owned pure open source model.                 |
 | `THIRD_PARTY_OWNED_OSS`                        | Used to indicate the PublisherModel is a 3p-owned pure open source model.                     |
 
-## CallToAction
+## PublisherModel.CallToAction
 
 Actions could take on this Publisher Model.
 
 Fields
 
-`viewRestApi` `object ( `[`ViewRestApi`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#ViewRestApi)` )`
+`viewRestApi` `object ( `[`PublisherModel.CallToAction.ViewRestApi`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.ViewRestApi)` )`
 
 Optional. To view Rest API docs.
 
-`openNotebook` `object ( `[`RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#RegionalResourceReferences)` )`
+`openNotebook` `object ( `[`PublisherModel.CallToAction.RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.RegionalResourceReferences)` )`
 
 Optional. Open notebook of the PublisherModel.
 
-`createApplication` `object ( `[`RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#RegionalResourceReferences)` )`
+`createApplication` `object ( `[`PublisherModel.CallToAction.RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.RegionalResourceReferences)` )`
 
 Optional. Create application using the PublisherModel.
 
-`openFineTuningPipeline` `object ( `[`RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#RegionalResourceReferences)` )`
+`openFineTuningPipeline` `object ( `[`PublisherModel.CallToAction.RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.RegionalResourceReferences)` )`
 
 Optional. Open fine-tuning pipeline of the PublisherModel.
 
-`openPromptTuningPipeline` `object ( `[`RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#RegionalResourceReferences)` )`
+`openPromptTuningPipeline` `object ( `[`PublisherModel.CallToAction.RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.RegionalResourceReferences)` )`
 
 Optional. Open prompt-tuning pipeline of the PublisherModel.
 
-`openGenie` `object ( `[`RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#RegionalResourceReferences)` )`
+`openGenie` `object ( `[`PublisherModel.CallToAction.RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.RegionalResourceReferences)` )`
 
 Optional. Open Genie / Playground.
 
-`deploy` `object ( `[`Deploy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#Deploy)` )`
+`deploy` `object ( `[`PublisherModel.CallToAction.Deploy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.Deploy)` )`
 
 Optional. Deploy the PublisherModel to Vertex Endpoint.
 
-`deployGke` `object ( `[`DeployGke`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#DeployGke)` )`
+`deployGke` `object ( `[`PublisherModel.CallToAction.DeployGke`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.DeployGke)` )`
 
 Optional. Deploy PublisherModel to Google Kubernetes Engine.
 
-`openGenerationAiStudio` `object ( `[`RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#RegionalResourceReferences)` )`
+`openGenerationAiStudio` `object ( `[`PublisherModel.CallToAction.RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.RegionalResourceReferences)` )`
 
 Optional. Open in Generation AI Studio.
 
-`requestAccess` `object ( `[`RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#RegionalResourceReferences)` )`
+`requestAccess` `object ( `[`PublisherModel.CallToAction.RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.RegionalResourceReferences)` )`
 
 Optional. Request for access.
 
-`openEvaluationPipeline` `object ( `[`RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#RegionalResourceReferences)` )`
+`openEvaluationPipeline` `object ( `[`PublisherModel.CallToAction.RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.RegionalResourceReferences)` )`
 
 Optional. Open evaluation pipeline of the PublisherModel.
 
-`openNotebooks` `object ( `[`OpenNotebooks`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#OpenNotebooks)` )`
+`openNotebooks` `object ( `[`PublisherModel.CallToAction.OpenNotebooks`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.OpenNotebooks)` )`
 
 Optional. Open notebooks of the PublisherModel.
 
-`openFineTuningPipelines` `object ( `[`OpenFineTuningPipelines`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#OpenFineTuningPipelines)` )`
+`openFineTuningPipelines` `object ( `[`PublisherModel.CallToAction.OpenFineTuningPipelines`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.OpenFineTuningPipelines)` )`
 
 Optional. Open fine-tuning pipelines of the PublisherModel.
 
@@ -146,54 +146,54 @@ Optional. Open fine-tuning pipelines of the PublisherModel.
 ```
 {
   "viewRestApi": {
-    object (ViewRestApi)
+    object (PublisherModel.CallToAction.ViewRestApi)
   },
   "openNotebook": {
-    object (RegionalResourceReferences)
+    object (PublisherModel.CallToAction.RegionalResourceReferences)
   },
   "createApplication": {
-    object (RegionalResourceReferences)
+    object (PublisherModel.CallToAction.RegionalResourceReferences)
   },
   "openFineTuningPipeline": {
-    object (RegionalResourceReferences)
+    object (PublisherModel.CallToAction.RegionalResourceReferences)
   },
   "openPromptTuningPipeline": {
-    object (RegionalResourceReferences)
+    object (PublisherModel.CallToAction.RegionalResourceReferences)
   },
   "openGenie": {
-    object (RegionalResourceReferences)
+    object (PublisherModel.CallToAction.RegionalResourceReferences)
   },
   "deploy": {
-    object (Deploy)
+    object (PublisherModel.CallToAction.Deploy)
   },
   "deployGke": {
-    object (DeployGke)
+    object (PublisherModel.CallToAction.DeployGke)
   },
   "openGenerationAiStudio": {
-    object (RegionalResourceReferences)
+    object (PublisherModel.CallToAction.RegionalResourceReferences)
   },
   "requestAccess": {
-    object (RegionalResourceReferences)
+    object (PublisherModel.CallToAction.RegionalResourceReferences)
   },
   "openEvaluationPipeline": {
-    object (RegionalResourceReferences)
+    object (PublisherModel.CallToAction.RegionalResourceReferences)
   },
   "openNotebooks": {
-    object (OpenNotebooks)
+    object (PublisherModel.CallToAction.OpenNotebooks)
   },
   "openFineTuningPipelines": {
-    object (OpenFineTuningPipelines)
+    object (PublisherModel.CallToAction.OpenFineTuningPipelines)
   }
 }
 ```
 
-## ViewRestApi
+## PublisherModel.CallToAction.ViewRestApi
 
 Rest API docs.
 
 Fields
 
-`documentations[]` `object ( `[`Documentation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#Documentation)` )`
+`documentations[]` `object ( `[`PublisherModel.Documentation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.Documentation)` )`
 
 Required.
 
@@ -207,14 +207,14 @@ Required. The title of the view rest API.
 {
   "documentations": [
     {
-      object (Documentation)
+      object (PublisherModel.Documentation)
     }
   ],
   "title": string
 }
 ```
 
-## Documentation
+## PublisherModel.Documentation
 
 A named piece of documentation.
 
@@ -237,13 +237,13 @@ Required. Content of this piece of document (in Markdown format).
 }
 ```
 
-## RegionalResourceReferences
+## PublisherModel.CallToAction.RegionalResourceReferences
 
 The regional resource name or the URI. Key is region, e.g., us-central1, europe-west2, global, etc..
 
 Fields
 
-`references` `map (key: string, value: object ( `[`ResourceReference`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#ResourceReference)` ))`
+`references` `map (key: string, value: object ( `[`PublisherModel.ResourceReference`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.ResourceReference)` ))`
 
 Required.
 
@@ -269,7 +269,7 @@ Optional. description of the resource.
 {
   "references": {
     string: {
-      object (ResourceReference)
+      object (PublisherModel.ResourceReference)
     },
     ...
   },
@@ -280,7 +280,7 @@ Optional. description of the resource.
 }
 ```
 
-## ResourceReference
+## PublisherModel.ResourceReference
 
 Reference to a resource.
 
@@ -326,13 +326,13 @@ End of mutually exclusive fields.
 }
 ```
 
-## OpenNotebooks
+## PublisherModel.CallToAction.OpenNotebooks
 
 Open notebooks.
 
 Fields
 
-`notebooks[]` `object ( `[`RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#RegionalResourceReferences)` )`
+`notebooks[]` `object ( `[`PublisherModel.CallToAction.RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.RegionalResourceReferences)` )`
 
 Required. Regional resource references to notebooks.
 
@@ -342,19 +342,19 @@ Required. Regional resource references to notebooks.
 {
   "notebooks": [
     {
-      object (RegionalResourceReferences)
+      object (PublisherModel.CallToAction.RegionalResourceReferences)
     }
   ]
 }
 ```
 
-## OpenFineTuningPipelines
+## PublisherModel.CallToAction.OpenFineTuningPipelines
 
 Open fine tuning pipelines.
 
 Fields
 
-`fineTuningPipelines[]` `object ( `[`RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#RegionalResourceReferences)` )`
+`fineTuningPipelines[]` `object ( `[`PublisherModel.CallToAction.RegionalResourceReferences`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.RegionalResourceReferences)` )`
 
 Required. Regional resource references to fine tuning pipelines.
 
@@ -364,13 +364,13 @@ Required. Regional resource references to fine tuning pipelines.
 {
   "fineTuningPipelines": [
     {
-      object (RegionalResourceReferences)
+      object (PublisherModel.CallToAction.RegionalResourceReferences)
     }
   ]
 }
 ```
 
-## Deploy
+## PublisherModel.CallToAction.Deploy
 
 Model metadata that is needed for UploadModel or DeployModel/CreateEndpoint requests.
 
@@ -422,7 +422,7 @@ End of mutually exclusive fields.
 
 Optional. The name of the deploy task (e.g., "text to image generation").
 
-`deployMetadata` `object ( `[`DeployMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#DeployMetadata)` )`
+`deployMetadata` `object ( `[`PublisherModel.CallToAction.Deploy.DeployMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/publishers.models#PublisherModel.CallToAction.Deploy.DeployMetadata)` )`
 
 Optional. metadata information about this deployment config.
 
@@ -452,7 +452,7 @@ Optional. metadata information about this deployment config.
   // Union type
   "deployTaskName": string,
   "deployMetadata": {
-    object (DeployMetadata)
+    object (PublisherModel.CallToAction.Deploy.DeployMetadata)
   }
 }
 ```
@@ -475,7 +475,7 @@ Required. The unique name of the large Foundation or pre-built model. Like "chat
 }
 ```
 
-## DeployMetadata
+## PublisherModel.CallToAction.Deploy.DeployMetadata
 
 metadata information about the deployment for managing deployment config.
 
@@ -501,7 +501,7 @@ Optional. Sample request for deployed endpoint.
 }
 ```
 
-## DeployGke
+## PublisherModel.CallToAction.DeployGke
 
 Configurations for PublisherModel GKE deployment
 
@@ -521,7 +521,7 @@ Optional. GKE deployment configuration in yaml format.
 }
 ```
 
-## LaunchStage
+## PublisherModel.LaunchStage
 
 An enum representing the launch stage of a PublisherModel.
 
@@ -533,7 +533,7 @@ An enum representing the launch stage of a PublisherModel.
 | `PUBLIC_PREVIEW`           | Used to indicate the PublisherModel is at Public Preview launch stage, available to all customers, although not supported for production workloads.                                                                                                          |
 | `GA`                       | Used to indicate the PublisherModel is at GA launch stage, available to all customers and ready for production workload.                                                                                                                                     |
 
-## VersionState
+## PublisherModel.VersionState
 
 An enum representing the state of the PublicModelVersion.
 

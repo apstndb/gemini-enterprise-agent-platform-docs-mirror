@@ -10,7 +10,7 @@ value for a feature.
 
 Fields
 
-`metadata` `object ( `[`Metadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/FeatureValue#Metadata)` )`
+`metadata` `object ( `[`FeatureValue.Metadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/FeatureValue#FeatureValue.Metadata)` )`
 
 metadata of feature value.
 
@@ -67,7 +67,7 @@ End of mutually exclusive fields.
 ```
 {
   "metadata": {
-    object (Metadata)
+    object (FeatureValue.Metadata)
   },
 
   // value
@@ -222,7 +222,7 @@ The value for this field.
 }
 ```
 
-## Metadata
+## FeatureValue.Metadata
 
 metadata of feature value.
 

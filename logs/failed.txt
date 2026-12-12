@@ -1,2 +1,20 @@
 200 https://cloud.google.com/gemini-enterprise/agents
 200 https://cloud.google.com/gemini-enterprise/faq
+200 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines.sessions/list
+404 https://docs.cloud.google.com/agent-registry/reference/rpc/google.iam.v1/jose@example.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/deep-research
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/batchprediction-component/mailto: kubeflow-pipelines-components@google.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/customjob-component/mailto: kubeflow-pipelines-components@google.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/dataflow-component/mailto: kubeflow-pipelines-components@google.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/dataproc-component/mailto: kfp-dataproc-components@google.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/dataset-component/mailto: kubeflow-pipelines-components@google.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/model-endpoint-component/mailto: kubeflow-pipelines-components@google.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/vertex-automl-component/mailto: kubeflow-pipelines-components@google.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/distillation
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookRuntimeTemplates/service-PROJECT_NUMBER@gcp-sa-aiplatform-vm.iam.gserviceaccount.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.notebookRuntimes/service-PROJECT_NUMBER@gcp-sa-aiplatform-vm.iam.gserviceaccount.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.notebookRuntimeTemplates/service-PROJECT_NUMBER@gcp-sa-aiplatform-vm.iam.gserviceaccount.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.notebookRuntimes/service-PROJECT_NUMBER@gcp-sa-aiplatform-vm.iam.gserviceaccount.com
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes/gemini-enterprise-agent-platform/build/runtime/setup
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes/gemini-enterprise-agent-platform/govern/policies/overview
+404 https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes/gemini-enterprise-agent-platform/scale/memory-bank/revisions

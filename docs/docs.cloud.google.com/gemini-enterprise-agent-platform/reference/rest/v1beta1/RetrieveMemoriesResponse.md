@@ -10,7 +10,7 @@ Response message for [`MemoryBankService.RetrieveMemories`](https://docs.cloud.g
 
 Fields
 
-`retrievedMemories[]` `object ( `[`RetrievedMemory`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RetrieveMemoriesResponse#RetrievedMemory)` )`
+`retrievedMemories[]` `object ( `[`RetrieveMemoriesResponse.RetrievedMemory`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RetrieveMemoriesResponse#RetrieveMemoriesResponse.RetrievedMemory)` )`
 
 The retrieved memories.
 
@@ -24,14 +24,14 @@ A token that can be sent as `pageToken` to retrieve the next page. If this field
 {
   "retrievedMemories": [
     {
-      object (RetrievedMemory)
+      object (RetrieveMemoriesResponse.RetrievedMemory)
     }
   ],
   "nextPageToken": string
 }
 ```
 
-## RetrievedMemory
+## RetrieveMemoriesResponse.RetrievedMemory
 
 A retrieved memory.
 

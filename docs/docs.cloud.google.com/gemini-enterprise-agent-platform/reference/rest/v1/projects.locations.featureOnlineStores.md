@@ -40,11 +40,11 @@ label keys and values can be no longer than 64 characters (Unicode codepoints), 
 
 See <https://goo.gl/xmQnxf> for more information on and examples of labels. No more than 64 user labels can be associated with one FeatureOnlineStore(System labels are excluded)." System reserved label keys are prefixed with "aiplatform.googleapis.com/" and are immutable.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#State)` )`
+`state` `enum ( `[`FeatureOnlineStore.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.State)` )`
 
 Output only. state of the featureOnlineStore.
 
-`dedicatedServingEndpoint` `object ( `[`DedicatedServingEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#DedicatedServingEndpoint)` )`
+`dedicatedServingEndpoint` `object ( `[`FeatureOnlineStore.DedicatedServingEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.DedicatedServingEndpoint)` )`
 
 Optional. The dedicated serving endpoint for this FeatureOnlineStore, which is different from common Vertex service endpoint.
 
@@ -64,11 +64,11 @@ Output only. reserved for future use.
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`bigtable` `object ( `[`Bigtable`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#Bigtable)` )`
+`bigtable` `object ( `[`FeatureOnlineStore.Bigtable`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.Bigtable)` )`
 
 Contains settings for the Cloud Bigtable instance that will be created to serve featureValues for all FeatureViews under this FeatureOnlineStore.
 
-`optimized` `object ( `[`Optimized`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#Optimized)` )`
+`optimized` `object ( `[`FeatureOnlineStore.Optimized`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.Optimized)` )`
 
 Contains settings for the Optimized store that will be created to serve featureValues for all FeatureViews under this FeatureOnlineStore. When choose Optimized storage type, need to set [`PrivateServiceConnectConfig.enable_private_service_connect`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/PrivateServiceConnectConfig#FIELDS.enable_private_service_connect) to use private endpoint. Otherwise will use public endpoint by default.
 
@@ -86,9 +86,9 @@ End of mutually exclusive fields.
     string: string,
     ...
   },
-  "state": enum (State),
+  "state": enum (FeatureOnlineStore.State),
   "dedicatedServingEndpoint": {
-    object (DedicatedServingEndpoint)
+    object (FeatureOnlineStore.DedicatedServingEndpoint)
   },
   "encryptionSpec": {
     object (EncryptionSpec)
@@ -98,20 +98,20 @@ End of mutually exclusive fields.
 
   // storage_type
   "bigtable": {
-    object (Bigtable)
+    object (FeatureOnlineStore.Bigtable)
   },
   "optimized": {
-    object (Optimized)
+    object (FeatureOnlineStore.Optimized)
   }
   // Union type
 }
 ```
 
-## Bigtable
+## FeatureOnlineStore.Bigtable
 
 Fields
 
-`autoScaling` `object ( `[`AutoScaling`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#AutoScaling)` )`
+`autoScaling` `object ( `[`FeatureOnlineStore.Bigtable.AutoScaling`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.Bigtable.AutoScaling)` )`
 
 Required. Autoscaling config applied to Bigtable Instance.
 
@@ -119,7 +119,7 @@ Required. Autoscaling config applied to Bigtable Instance.
 
 Optional. It true, enable direct access to the Bigtable instance.
 
-`bigtableMetadata` `object ( `[`BigtableMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#BigtableMetadata)` )`
+`bigtableMetadata` `object ( `[`FeatureOnlineStore.Bigtable.BigtableMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.Bigtable.BigtableMetadata)` )`
 
 Output only. metadata of the Bigtable instance. Output only.
 
@@ -132,17 +132,17 @@ Optional. The zone where the underlying Bigtable cluster for the primary Bigtabl
 ```
 {
   "autoScaling": {
-    object (AutoScaling)
+    object (FeatureOnlineStore.Bigtable.AutoScaling)
   },
   "enableDirectBigtableAccess": boolean,
   "bigtableMetadata": {
-    object (BigtableMetadata)
+    object (FeatureOnlineStore.Bigtable.BigtableMetadata)
   },
   "zone": string
 }
 ```
 
-## AutoScaling
+## FeatureOnlineStore.Bigtable.AutoScaling
 
 Fields
 
@@ -168,7 +168,7 @@ Optional. A percentage of the cluster's CPU capacity. Can be from 10% to 80%. Wh
 }
 ```
 
-## BigtableMetadata
+## FeatureOnlineStore.Bigtable.BigtableMetadata
 
 metadata of the Bigtable instance. This is used by direct read access to the Bigtable in tenant project.
 
@@ -196,13 +196,13 @@ The Cloud Bigtable table id.
 }
 ```
 
-## Optimized
+## FeatureOnlineStore.Optimized
 
 This type has no fields.
 
 Optimized storage type
 
-## State
+## FeatureOnlineStore.State
 
 Possible states a featureOnlineStore can have.
 
@@ -212,7 +212,7 @@ Possible states a featureOnlineStore can have.
 | `STABLE`            | state when the featureOnlineStore configuration is not being updated and the fields reflect the current configuration of the featureOnlineStore. The featureOnlineStore is usable in this state.                                                                 |
 | `UPDATING`          | The state of the featureOnlineStore configuration when it is being updated. During an update, the fields reflect either the original configuration or the updated configuration of the featureOnlineStore. The featureOnlineStore is still usable in this state. |
 
-## DedicatedServingEndpoint
+## FeatureOnlineStore.DedicatedServingEndpoint
 
 The dedicated serving endpoint for this FeatureOnlineStore. Only need to set when you choose Optimized storage type. Public endpoint is provisioned by default.
 

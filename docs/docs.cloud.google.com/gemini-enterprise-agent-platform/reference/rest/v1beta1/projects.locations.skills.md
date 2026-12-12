@@ -50,7 +50,7 @@ Required. Provides the zipped filesystem of the Skill. This should contain the `
 
 A base64-encoded string.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.skills#Skill.State)` )`
+`state` `enum ( `[`Skill.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.skills#Skill.Skill.State)` )`
 
 Output only. The state of the Skill.
 
@@ -62,7 +62,7 @@ The labels with user-defined metadata to organize Skills.
 
 Output only. The SHA256 checksum of the zipped filesystem.
 
-`skillSource` `enum ( `[`SkillSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.skills#Skill.SkillSource)` )`
+`skillSource` `enum ( `[`Skill.SkillSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.skills#Skill.Skill.SkillSource)` )`
 
 Output only. The source of the Skill.
 
@@ -78,17 +78,17 @@ Output only. The source of the Skill.
   "license": string,
   "compatibility": string,
   "zippedFilesystem": string,
-  "state": enum (State),
+  "state": enum (Skill.State),
   "labels": {
     string: string,
     ...
   },
   "sha256": string,
-  "skillSource": enum (SkillSource)
+  "skillSource": enum (Skill.SkillSource)
 }
 ```
 
-### State
+### Skill.State
 
 The state of the Skill.
 
@@ -100,7 +100,7 @@ The state of the Skill.
 | `FAILED`            | The Skill was created, but failed to process. |
 | `DELETING`          | The Skill is being deleted.                   |
 
-### SkillSource
+### Skill.SkillSource
 
 The source of the Skill (system or user-created).
 

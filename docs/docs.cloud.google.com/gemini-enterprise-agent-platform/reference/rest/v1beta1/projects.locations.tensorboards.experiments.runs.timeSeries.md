@@ -24,7 +24,7 @@ Required. user provided name of this TensorboardTimeSeries. This value should be
 
 description of this TensorboardTimeSeries.
 
-`valueType` `enum ( `[`ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tensorboards.experiments.runs.timeSeries#ValueType)` )`
+`valueType` `enum ( `[`TensorboardTimeSeries.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tensorboards.experiments.runs.timeSeries#TensorboardTimeSeries.ValueType)` )`
 
 Required. Immutable. type of TensorboardTimeSeries value.
 
@@ -54,7 +54,7 @@ data of the current plugin, with the size limited to 65KB.
 
 A base64-encoded string.
 
-`metadata` `object ( `[`Metadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tensorboards.experiments.runs.timeSeries#Metadata)` )`
+`metadata` `object ( `[`TensorboardTimeSeries.Metadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tensorboards.experiments.runs.timeSeries#TensorboardTimeSeries.Metadata)` )`
 
 Output only. Scalar, Tensor, or blob metadata for this TensorboardTimeSeries.
 
@@ -65,19 +65,19 @@ Output only. Scalar, Tensor, or blob metadata for this TensorboardTimeSeries.
   "name": string,
   "displayName": string,
   "description": string,
-  "valueType": enum (ValueType),
+  "valueType": enum (TensorboardTimeSeries.ValueType),
   "createTime": string,
   "updateTime": string,
   "etag": string,
   "pluginName": string,
   "pluginData": string,
   "metadata": {
-    object (Metadata)
+    object (TensorboardTimeSeries.Metadata)
   }
 }
 ```
 
-## ValueType
+## TensorboardTimeSeries.ValueType
 
 An enum representing the value type of a TensorboardTimeSeries.
 
@@ -88,7 +88,7 @@ An enum representing the value type of a TensorboardTimeSeries.
 | `TENSOR`                 | Used for TensorboardTimeSeries that is a list of tensors. E.g. histograms of weights of layer in a model over epoch/time. |
 | `BLOB_SEQUENCE`          | Used for TensorboardTimeSeries that is a list of blob sequences. E.g. set of sample images with labels over epochs/time.  |
 
-## Metadata
+## TensorboardTimeSeries.Metadata
 
 Describes metadata for a TensorboardTimeSeries.
 

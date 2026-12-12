@@ -30,7 +30,7 @@ Output only. time when this FeatureViewSync is finished.
 
 Output only. Final status of the FeatureViewSync.
 
-`syncSummary` `object ( `[`SyncSummary`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews.featureViewSyncs#SyncSummary)` )`
+`syncSummary` `object ( `[`FeatureViewSync.SyncSummary`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews.featureViewSyncs#FeatureViewSync.SyncSummary)` )`
 
 Output only. Summary of the sync job.
 
@@ -55,14 +55,14 @@ Output only. reserved for future use.
     object (Status)
   },
   "syncSummary": {
-    object (SyncSummary)
+    object (FeatureViewSync.SyncSummary)
   },
   "satisfiesPzs": boolean,
   "satisfiesPzi": boolean
 }
 ```
 
-## SyncSummary
+## FeatureViewSync.SyncSummary
 
 Summary from the Sync job. For continuous syncs, the summary is updated periodically. For batch syncs, it gets updated on completion of the sync.
 

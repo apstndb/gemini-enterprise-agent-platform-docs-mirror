@@ -76,11 +76,11 @@ Fields
 
 Optional. The number of similar entities to be retrieved from feature view for each query.
 
-`stringFilters[]` `object ( `[`StringFilter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#StringFilter)` )`
+`stringFilters[]` `object ( `[`NearestNeighborQuery.StringFilter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#NearestNeighborQuery.StringFilter)` )`
 
 Optional. The list of string filters.
 
-`numericFilters[]` `object ( `[`NumericFilter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#NumericFilter)` )`
+`numericFilters[]` `object ( `[`NearestNeighborQuery.NumericFilter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#NearestNeighborQuery.NumericFilter)` )`
 
 Optional. The list of numeric filters.
 
@@ -88,7 +88,7 @@ Optional. The list of numeric filters.
 
 Optional. Crowding is a constraint on a neighbor list produced by nearest neighbor search requiring that no more than sper_crowding_attribute_neighbor_count of the k neighbors returned have the same value of crowdingAttribute. It's used for improving result diversity.
 
-`parameters` `object ( `[`Parameters`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#Parameters)` )`
+`parameters` `object ( `[`NearestNeighborQuery.Parameters`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#NearestNeighborQuery.Parameters)` )`
 
 Optional. Parameters that can be set to tune query on the fly.
 
@@ -100,7 +100,7 @@ The following is a list of mutually exclusive fields. At most one of the fields 
 
 Optional. The entity id whose similar entities should be searched for. If embedding is set, search will use embedding instead of entityId.
 
-`embedding` `object ( `[`Embedding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#Embedding)` )`
+`embedding` `object ( `[`NearestNeighborQuery.Embedding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#NearestNeighborQuery.Embedding)` )`
 
 Optional. The embedding vector that be used for similar search.
 
@@ -113,29 +113,29 @@ End of mutually exclusive fields.
   "neighborCount": integer,
   "stringFilters": [
     {
-      object (StringFilter)
+      object (NearestNeighborQuery.StringFilter)
     }
   ],
   "numericFilters": [
     {
-      object (NumericFilter)
+      object (NearestNeighborQuery.NumericFilter)
     }
   ],
   "perCrowdingAttributeNeighborCount": integer,
   "parameters": {
-    object (Parameters)
+    object (NearestNeighborQuery.Parameters)
   },
 
   // instance
   "entityId": string,
   "embedding": {
-    object (Embedding)
+    object (NearestNeighborQuery.Embedding)
   }
   // Union type
 }
 ```
 
-## Embedding
+## NearestNeighborQuery.Embedding
 
 The embedding vector.
 
@@ -155,7 +155,7 @@ Optional. Individual value in the embedding.
 }
 ```
 
-## StringFilter
+## NearestNeighborQuery.StringFilter
 
 String filter is used to search a subset of the entities by using boolean rules on string columns. For example: if a query specifies string filter with 'name = color, allowTokens = {red, blue}, denyTokens = {purple}',' then that query will match entities that are red or blue, but if those points are also purple, then they will be excluded even if they are red/blue. Only string filter is supported for now, numeric filter will be supported in the near future.
 
@@ -187,7 +187,7 @@ Optional. The denied tokens.
 }
 ```
 
-## NumericFilter
+## NearestNeighborQuery.NumericFilter
 
 Numeric filter is used to search a subset of the entities by using boolean rules on numeric columns. For example: Database Point 0: {name: "a" valueInt: 42} {name: "b" valueFloat: 1.0} Database Point 1: {name: "a" valueInt: 10} {name: "b" valueFloat: 2.0} Database Point 2: {name: "a" valueInt: -1} {name: "b" valueFloat: 3.0} Query: {name: "a" valueInt: 12 operator: LESS} // Matches Point 1, 2 {name: "b" valueFloat: 2.0 operator: EQUAL} // Matches Point 1
 
@@ -215,7 +215,7 @@ double value type.
 
 End of mutually exclusive fields.
 
-`op` `enum ( `[`Operator`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#Operator)` )`
+`op` `enum ( `[`NearestNeighborQuery.NumericFilter.Operator`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#NearestNeighborQuery.NumericFilter.Operator)` )`
 
 Optional. This MUST be specified for queries and must NOT be specified for database points.
 
@@ -230,11 +230,11 @@ Optional. This MUST be specified for queries and must NOT be specified for datab
   "valueFloat": number,
   "valueDouble": number
   // Union type
-  "op": enum (Operator)
+  "op": enum (NearestNeighborQuery.NumericFilter.Operator)
 }
 ```
 
-## Operator
+## NearestNeighborQuery.NumericFilter.Operator
 
 Datapoints for which Operator is true relative to the query's value field will be allowlisted.
 
@@ -248,7 +248,7 @@ Datapoints for which Operator is true relative to the query's value field will b
 | `GREATER`              | Entities are eligible if their value is \> the query's.  |
 | `NOT_EQUAL`            | Entities are eligible if their value is != the query's.  |
 
-## Parameters
+## NearestNeighborQuery.Parameters
 
 Parameters that can be overrided in each query to tune query latency and recall.
 
@@ -277,7 +277,7 @@ Nearest neighbors for one query.
 
 Fields
 
-`neighbors[]` `object ( `[`Neighbor`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#Neighbor)` )`
+`neighbors[]` `object ( `[`NearestNeighbors.Neighbor`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#NearestNeighbors.Neighbor)` )`
 
 All its neighbors.
 
@@ -287,13 +287,13 @@ All its neighbors.
 {
   "neighbors": [
     {
-      object (Neighbor)
+      object (NearestNeighbors.Neighbor)
     }
   ]
 }
 ```
 
-## Neighbor
+## NearestNeighbors.Neighbor
 
 A neighbor of the query vector.
 

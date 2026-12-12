@@ -14,15 +14,15 @@ Fields
 
 A text description of the video you want to generate. The prompt should specify the subject, style, and any specific elements or actions that should appear in the video.
 
-`image` `object ( `[`Image`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#Image)` )`
+`image` `object ( `[`VideoGenerationModelInstance.Image`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#VideoGenerationModelInstance.Image)` )`
 
 An optional image to use as a starting point for video generation, used as the first frame of the generated video. If `image` is provided, `video` and `referenceImages` cannot be used.
 
-`video` `object ( `[`Video`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#Video)` )`
+`video` `object ( `[`VideoGenerationModelInstance.Video`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#VideoGenerationModelInstance.Video)` )`
 
 An optional input video to use as a starting point for video generation. If `video` is provided, `image` and `referenceImages` cannot be used. If `mask` is also provided, the input video will be edited based on the mask. If `mask` is not provided, the input video will be extended in duration.
 
-`lastFrame` `object ( `[`Image`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#Image)` )`
+`lastFrame` `object ( `[`VideoGenerationModelInstance.Image`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#VideoGenerationModelInstance.Image)` )`
 
 Image to use as the last frame of the generated video. This field can only be used if `image` is also provided.
 
@@ -30,11 +30,11 @@ Image to use as the last frame of the generated video. This field can only be us
 
 The camera motion to apply to the generated video. This field can only be used if `image` is also provided. Supported values: - `fixed` : No camera motion. - `pan_left` : Pan camera to the left. - `pan_right` : Pan camera to the right. - `tilt_up` : Tilt camera up. - `tilt_down` : Tilt camera down. - `truck_left` : Move camera to the left. - `truck_right` : Move camera to the right. - `pedestal_up` : Move camera up. - `pedestal_down` : Move camera down. - `push_in` : Move camera closer to the subject. - `pull_out` : Move camera away from the subject.
 
-`mask` `object ( `[`Mask`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#Mask)` )`
+`mask` `object ( `[`VideoGenerationModelInstance.Mask`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#VideoGenerationModelInstance.Mask)` )`
 
 An optional mask to apply to the input `video` for video editing tasks like inserting or removing objects, or outpainting.
 
-`referenceImages[]` `object ( `[`ReferenceImage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#ReferenceImage)` )`
+`referenceImages[]` `object ( `[`VideoGenerationModelInstance.ReferenceImage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#VideoGenerationModelInstance.ReferenceImage)` )`
 
 Optional reference images to guide video generation. If `referenceImages` are provided, `prompt` must also be provided, and `image` , `video` , and `lastFrame` cannot be used. You can provide up to 3 `asset` images or 1 `style` image.
 
@@ -44,27 +44,27 @@ Optional reference images to guide video generation. If `referenceImages` are pr
 {
   "prompt": string,
   "image": {
-    object (Image)
+    object (VideoGenerationModelInstance.Image)
   },
   "video": {
-    object (Video)
+    object (VideoGenerationModelInstance.Video)
   },
   "lastFrame": {
-    object (Image)
+    object (VideoGenerationModelInstance.Image)
   },
   "cameraControl": string,
   "mask": {
-    object (Mask)
+    object (VideoGenerationModelInstance.Mask)
   },
   "referenceImages": [
     {
-      object (ReferenceImage)
+      object (VideoGenerationModelInstance.ReferenceImage)
     }
   ]
 }
 ```
 
-## Image
+## VideoGenerationModelInstance.Image
 
 Defines the input image format.
 
@@ -101,7 +101,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## Video
+## VideoGenerationModelInstance.Video
 
 Defines the input video format.
 
@@ -138,7 +138,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## Mask
+## VideoGenerationModelInstance.Mask
 
 Defines the input mask format for video editing. A mask specifies regions of a video or image to modify or preserve.
 
@@ -180,13 +180,13 @@ End of mutually exclusive fields.
 }
 ```
 
-## ReferenceImage
+## VideoGenerationModelInstance.ReferenceImage
 
 Defines the input reference image format. A reference image provides additional context to guide video generation, such as style or assets.
 
 Fields
 
-`image` `object ( `[`Image`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#Image)` )`
+`image` `object ( `[`VideoGenerationModelInstance.Image`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoGenerationModelInstance#VideoGenerationModelInstance.Image)` )`
 
 The image data for the reference image.
 
@@ -199,7 +199,7 @@ The type of reference image, which defines how it influences video generation. S
 ```
 {
   "image": {
-    object (Image)
+    object (VideoGenerationModelInstance.Image)
   },
   "referenceType": string
 }

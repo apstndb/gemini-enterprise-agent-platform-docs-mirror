@@ -10,7 +10,7 @@ feature selection configuration for the FeatureMonitor.
 
 Fields
 
-`featureConfigs[]` `object ( `[`FeatureConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeatureSelectionConfig#FeatureConfig)` )`
+`featureConfigs[]` `object ( `[`FeatureSelectionConfig.FeatureConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeatureSelectionConfig#FeatureSelectionConfig.FeatureConfig)` )`
 
 Optional. A list of features to be monitored and each feature's drift threshold.
 
@@ -20,13 +20,13 @@ Optional. A list of features to be monitored and each feature's drift threshold.
 {
   "featureConfigs": [
     {
-      object (FeatureConfig)
+      object (FeatureSelectionConfig.FeatureConfig)
     }
   ]
 }
 ```
 
-## FeatureConfig
+## FeatureSelectionConfig.FeatureConfig
 
 feature configuration.
 

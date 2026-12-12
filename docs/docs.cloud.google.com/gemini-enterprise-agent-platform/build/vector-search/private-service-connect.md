@@ -204,7 +204,7 @@ Now that the index is ready, in this step, you deploy the index to the endpoint 
 
 This example uses the [`gcloud ai index-endpoints deploy-index` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/index-endpoints/deploy-index) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` INDEX_ENDPOINT_ID ` : The ID of the index endpoint.
 - ` DEPLOYED_INDEX_ID ` : A user specified string to uniquely identify the deployed index. It must start with a letter and contain only letters, numbers or underscores. See [DeployedIndex.id](https://cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DeployedIndex) for format guidelines.

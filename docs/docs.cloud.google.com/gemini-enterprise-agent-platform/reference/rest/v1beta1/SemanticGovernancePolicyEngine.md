@@ -38,7 +38,7 @@ Output only. The private IPv4 address of the PSC endpoint.
 
 Output only. The URI of the PSC endpoint resource created in customer project. Format: projects/{project}/regions/{region}/forwardingRules/{forwardingRule}
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SemanticGovernancePolicyEngine#State)` )`
+`state` `enum ( `[`SemanticGovernancePolicyEngine.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SemanticGovernancePolicyEngine#SemanticGovernancePolicyEngine.State)` )`
 
 Output only. The state of the SemanticGovernancePolicyEngine.
 
@@ -56,7 +56,7 @@ Optional. Configurations for gateways. The keys are user-defined names for each 
   "pscServiceAttachment": string,
   "ipAddress": string,
   "pscForwardingRule": string,
-  "state": enum (State),
+  "state": enum (SemanticGovernancePolicyEngine.State),
   "gatewayConfigs": {
     string: {
       object (GatewayConfig)
@@ -66,7 +66,7 @@ Optional. Configurations for gateways. The keys are user-defined names for each 
 }
 ```
 
-## State
+## SemanticGovernancePolicyEngine.State
 
 state of the SemanticGovernancePolicyEngine.
 
@@ -101,7 +101,7 @@ Optional. name of the private Cloud DNS managed zone in which to create the gate
 
 The zone's DNS name is combined with a generated per-gateway label to form the record's fully qualified name, which must stay within the 255-octet DNS limit. If the full name is too long, gateway provisioning fails when it attempts to create the DNS record.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SemanticGovernancePolicyEngine#State_1)` )`
+`state` `enum ( `[`GatewayConfig.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SemanticGovernancePolicyEngine#GatewayConfig.State)` )`
 
 Output only. The state of the Gateway configuration.
 
@@ -128,7 +128,7 @@ Optional. Additional consumer projects permitted to attach their own PSC endpoin
   "network": string,
   "subnetwork": string,
   "dnsZoneName": string,
-  "state": enum (State),
+  "state": enum (GatewayConfig.State),
   "ipAddress": string,
   "pscEndpoint": string,
   "dnsRecord": string,
@@ -138,7 +138,7 @@ Optional. Additional consumer projects permitted to attach their own PSC endpoin
 }
 ```
 
-## State
+## GatewayConfig.State
 
 state of the Gateway configuration.
 

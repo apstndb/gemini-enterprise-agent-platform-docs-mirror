@@ -73,7 +73,7 @@ You can create a Gemini Enterprise Agent Platform Workbench using third party cr
 
 Follow the [IAM guide](https://docs.cloud.google.com/iam/docs/workforce-obtaining-short-lived-credentials) for authenticating the gcloud CLI with a workforce identity pool.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `INSTANCE_NAME` : the name of your Agent Platform Workbench instance; must start with a letter followed by up to 62 lowercase letters, numbers, or hyphens (-), and cannot end with a hyphen
 - `PROJECT_ID` : your project ID

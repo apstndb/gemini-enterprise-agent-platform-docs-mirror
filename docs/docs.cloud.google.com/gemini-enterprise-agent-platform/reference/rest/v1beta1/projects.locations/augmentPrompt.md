@@ -32,7 +32,7 @@ Fields
 
 Optional. Input content to augment, only text format is supported for now.
 
-`model` `object ( `[`Model`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/augmentPrompt#Model)` )`
+`model` `object ( `[`AugmentPromptRequest.Model`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/augmentPrompt#AugmentPromptRequest.Model)` )`
 
 Optional. metadata of the backend deployed model.
 
@@ -87,7 +87,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## Model
+## AugmentPromptRequest.Model
 
 metadata of the backend deployed model.
 

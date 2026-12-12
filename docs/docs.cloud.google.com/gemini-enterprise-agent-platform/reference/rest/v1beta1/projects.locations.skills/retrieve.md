@@ -44,7 +44,7 @@ If successful, the response body contains data with the following structure:
 
 Fields
 
-`retrievedSkills[]` `object ( `[`RetrievedSkill`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.skills/retrieve#RetrievedSkill)` )`
+`retrievedSkills[]` `object ( `[`RetrieveSkillsResponse.RetrievedSkill`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.skills/retrieve#RetrieveSkillsResponse.RetrievedSkill)` )`
 
 Skills ranked by similarity if applicable; otherwise, the order is undefined.
 
@@ -54,13 +54,13 @@ Skills ranked by similarity if applicable; otherwise, the order is undefined.
 {
   "retrievedSkills": [
     {
-      object (RetrievedSkill)
+      object (RetrieveSkillsResponse.RetrievedSkill)
     }
   ]
 }
 ```
 
-## RetrievedSkill
+## RetrieveSkillsResponse.RetrievedSkill
 
 A retrieved skill.
 

@@ -36,13 +36,13 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 
 `sliceDimensions[]` `string`
 
-All possible [`dimensions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices#Slice.FIELDS.dimension) of ModelEvaluationSlices. The dimensions can be used as the filter of the [`ModelService.ListModelEvaluationSlices`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices/list#google.cloud.aiplatform.v1beta1.ModelService.ListModelEvaluationSlices) request, in the form of `slice.dimension = <dimension>` .
+All possible [`dimensions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices#ModelEvaluationSlice.Slice.FIELDS.dimension) of ModelEvaluationSlices. The dimensions can be used as the filter of the [`ModelService.ListModelEvaluationSlices`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices/list#google.cloud.aiplatform.v1beta1.ModelService.ListModelEvaluationSlices) request, in the form of `slice.dimension = <dimension>` .
 
 `modelExplanation` `object ( `[`ModelExplanation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelExplanation)` )`
 
 Aggregated explanation metrics for the Model's prediction output over the data this ModelEvaluation uses. This field is populated only if the Model is evaluated with explanations, and only for AutoML tabular Models.
 
-`explanationSpecs[]` `object ( `[`ModelEvaluationExplanationSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations#ModelEvaluationExplanationSpec)` )`
+`explanationSpecs[]` `object ( `[`ModelEvaluation.ModelEvaluationExplanationSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations#ModelEvaluation.ModelEvaluationExplanationSpec)` )`
 
 Describes the values of [`ExplanationSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ExplanationSpec) that are used for explaining the predicted values on the evaluated data.
 
@@ -50,7 +50,7 @@ Describes the values of [`ExplanationSpec`](https://docs.cloud.google.com/gemini
 
 The metadata of the ModelEvaluation. For the ModelEvaluation uploaded from Managed Pipeline, metadata contains a structured value with keys of "pipelineJobId", "evaluation_dataset_type", "evaluation_dataset_path", "row_based_metrics_path".
 
-`biasConfigs` `object ( `[`BiasConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations#BiasConfig)` )`
+`biasConfigs` `object ( `[`ModelEvaluation.BiasConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations#ModelEvaluation.BiasConfig)` )`
 
 Specify the configuration for bias detection.
 
@@ -71,17 +71,17 @@ Specify the configuration for bias detection.
   },
   "explanationSpecs": [
     {
-      object (ModelEvaluationExplanationSpec)
+      object (ModelEvaluation.ModelEvaluationExplanationSpec)
     }
   ],
   "metadata": value,
   "biasConfigs": {
-    object (BiasConfig)
+    object (ModelEvaluation.BiasConfig)
   }
 }
 ```
 
-## ModelEvaluationExplanationSpec
+## ModelEvaluation.ModelEvaluationExplanationSpec
 
 Fields
 
@@ -109,13 +109,13 @@ Explanation spec details.
 }
 ```
 
-## BiasConfig
+## ModelEvaluation.BiasConfig
 
 Configuration for bias detection.
 
 Fields
 
-`biasSlices` `object ( `[`SliceSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SliceSpec)` )`
+`biasSlices` `object ( `[`ModelEvaluationSlice.Slice.SliceSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelEvaluationSlice.Slice.SliceSpec)` )`
 
 Specification for how the data should be sliced for bias. It contains a list of slices, with limitation of two slices. The first slice of data will be the slice_a. The second slice in the list (slice_b) will be compared against the first slice. If only a single slice is provided, then slice_a will be compared against "not slice_a". Below are examples with feature "education" with value "low", "medium", "high" in the dataset:
 
@@ -145,7 +145,7 @@ Positive labels selection on the target field.
 ```
 {
   "biasSlices": {
-    object (SliceSpec)
+    object (ModelEvaluationSlice.Slice.SliceSpec)
   },
   "labels": [
     string

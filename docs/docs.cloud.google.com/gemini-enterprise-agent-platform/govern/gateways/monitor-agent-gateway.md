@@ -10,7 +10,7 @@ Use this page to learn how to view logs, monitor requests, and track distributed
 
 ## Cloud Logging
 
-Agent Gateway logs are generated using the `networkservices.googleapis.com/Gateway` monitored resource, or the `networkservices.googleapis.com/AgentGateway` monitored resource for [cross-cloud gateways](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/overview) .
+Agent Gateway logs are generated using the `networkservices.googleapis.com/Gateway` monitored resource, or the `networkservices.googleapis.com/AgentGateway` monitored resource for [cross-cloud gateways](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/overview) .
 
 You can use these logs to monitor access requests to the gateway. This includes the logs created when Agent Gateway is deployed in dry-run mode. To query dry-run violation logs across Identity-Aware Proxy (IAP) Unified Access Policies (UAPs), Semantic Governance policies, Model Armor, and VPC Service Controls and generate a consolidated "would have been blocked" report, see [Audit dry-run policy violations across controls](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/dry-run-report) .
 
@@ -157,7 +157,7 @@ Use the following steps to access the observability dashboard for a gateway in t
 
 **Dashboard data requirements**
 
-The Agent Gateway observability dashboard uses Observability Analytics to display data. If the dashboard isn't loading data, ensure that you [upgrade the `_Default` log bucket to use Observability Analytics](https://docs.cloud.google.com/logging/docs/buckets#upgrade-bucket) . The dashboard retrieves data from the `_Default` bucket's [`_AllLogs` view](https://docs.cloud.google.com/logging/docs/logs-views#auto-create-views) . For [Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/overview) , the dashboard reads `networkservices.googleapis.com/agent_gateway_hybrid_access` logs and omits the table listing IAM denials.
+The Agent Gateway observability dashboard uses Observability Analytics to display data. If the dashboard isn't loading data, ensure that you [upgrade the `_Default` log bucket to use Observability Analytics](https://docs.cloud.google.com/logging/docs/buckets#upgrade-bucket) . The dashboard retrieves data from the `_Default` bucket's [`_AllLogs` view](https://docs.cloud.google.com/logging/docs/logs-views#auto-create-views) . For [Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/overview) , the dashboard reads `networkservices.googleapis.com/agent_gateway_hybrid_access` logs and omits the table listing IAM denials.
 
 ## Use Cloud Trace
 
@@ -165,7 +165,7 @@ The Agent Gateway observability dashboard uses Observability Analytics to displa
 >
 > This product or feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products and features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-> **Note:** For [Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/overview) , you don't create a `TelemetryPolicy` resource on the gateway. Instead, configure your agents to send OpenTelemetry trace spans to the in-cluster OpenTelemetry collector in the `geap-system` namespace; the collector exports them to Trace. For instructions, see [Configure agents to emit traces](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/observability#agent-traces) .
+> **Note:** For [Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/overview) , you don't create a `TelemetryPolicy` resource on the gateway. Instead, configure your agents to send OpenTelemetry trace spans to the in-cluster OpenTelemetry collector in the `geap-system` namespace; the collector exports them to Trace. For instructions, see [Configure agents to emit traces](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/observability#agent-traces) .
 
 Agent Gateway integrates with Cloud Trace to provide end-to-end request observability for agent workloads. Because Agent Gateway serves as the central control point for AI agents, enabling Trace gives you visibility into how requests travel from your agents through the gateway and across multiple Google Cloud services, tools, agents, and MCP servers. By tracking request flows across these service boundaries, Trace delivers complete distributed tracing for your agent architectures.
 
@@ -193,6 +193,8 @@ Additionally, to allow Agent Gateway to write trace spans to Trace, you must gra
 - Agent or client workload service account: If the calling AI agent or client workload initiates the trace and exports its own parent spans to Trace, then the workload's service account or the custom service account attached to the agent must also be granted the `roles/cloudtrace.agent` role on the project. Otherwise, only the Agent Gateway child span is written and the parent span will be missing in Trace.
 
 Replace `PROJECT_NUMBER` with your Google Cloud project number.
+
+If you haven't created an Agent Gateway in the project yet, [create the Agent Gateway service agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity#create-service-agent) before you grant `roles/cloudtrace.agent` to it.
 
 For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 

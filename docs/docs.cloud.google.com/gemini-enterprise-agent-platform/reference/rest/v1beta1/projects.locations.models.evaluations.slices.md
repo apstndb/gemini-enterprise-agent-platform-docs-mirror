@@ -16,7 +16,7 @@ Fields
 
 Output only. The resource name of the ModelEvaluationSlice.
 
-`slice` `object ( `[`Slice`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices#Slice)` )`
+`slice` `object ( `[`ModelEvaluationSlice.Slice`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices#ModelEvaluationSlice.Slice)` )`
 
 Output only. The slice of the test data that is used to evaluate the Model.
 
@@ -44,7 +44,7 @@ Output only. Aggregated explanation metrics for the Model's prediction output ov
 {
   "name": string,
   "slice": {
-    object (Slice)
+    object (ModelEvaluationSlice.Slice)
   },
   "metricsSchemaUri": string,
   "metrics": value,
@@ -55,7 +55,7 @@ Output only. Aggregated explanation metrics for the Model's prediction output ov
 }
 ```
 
-## Slice
+## ModelEvaluationSlice.Slice
 
 Definition of a slice.
 
@@ -63,13 +63,13 @@ Fields
 
 `dimension` `string`
 
-Output only. The dimension of the slice. Well-known dimensions are: \* `annotationSpec` : This slice is on the test data that has either ground truth or prediction with [`AnnotationSpec.display_name`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets.annotationSpecs#AnnotationSpec.FIELDS.display_name) equals to [`value`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices#Slice.FIELDS.value) . \* `slice` : This slice is a user customized slice defined by its SliceSpec.
+Output only. The dimension of the slice. Well-known dimensions are: \* `annotationSpec` : This slice is on the test data that has either ground truth or prediction with [`AnnotationSpec.display_name`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets.annotationSpecs#AnnotationSpec.FIELDS.display_name) equals to [`value`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices#ModelEvaluationSlice.Slice.FIELDS.value) . \* `slice` : This slice is a user customized slice defined by its SliceSpec.
 
 `value` `string`
 
 Output only. The value of the dimension in this slice.
 
-`sliceSpec` `object ( `[`SliceSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SliceSpec)` )`
+`sliceSpec` `object ( `[`ModelEvaluationSlice.Slice.SliceSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelEvaluationSlice.Slice.SliceSpec)` )`
 
 Output only. Specification for how the data was sliced.
 
@@ -80,7 +80,7 @@ Output only. Specification for how the data was sliced.
   "dimension": string,
   "value": string,
   "sliceSpec": {
-    object (SliceSpec)
+    object (ModelEvaluationSlice.Slice.SliceSpec)
   }
 }
 ```

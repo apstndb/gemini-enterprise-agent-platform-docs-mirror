@@ -36,19 +36,19 @@ Optional. The Gemini request read config for the dataset.
 
 The assessment type. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`tuningValidationAssessmentConfig` `object ( `[`TuningValidationAssessmentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/assess#TuningValidationAssessmentConfig)` )`
+`tuningValidationAssessmentConfig` `object ( `[`AssessDataRequest.TuningValidationAssessmentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/assess#AssessDataRequest.TuningValidationAssessmentConfig)` )`
 
 Optional. Configuration for the tuning validation assessment.
 
-`tuningResourceUsageAssessmentConfig` `object ( `[`TuningResourceUsageAssessmentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/assess#TuningResourceUsageAssessmentConfig)` )`
+`tuningResourceUsageAssessmentConfig` `object ( `[`AssessDataRequest.TuningResourceUsageAssessmentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/assess#AssessDataRequest.TuningResourceUsageAssessmentConfig)` )`
 
 Optional. Configuration for the tuning resource usage assessment.
 
-`batchPredictionValidationAssessmentConfig` `object ( `[`BatchPredictionValidationAssessmentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/assess#BatchPredictionValidationAssessmentConfig)` )`
+`batchPredictionValidationAssessmentConfig` `object ( `[`AssessDataRequest.BatchPredictionValidationAssessmentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/assess#AssessDataRequest.BatchPredictionValidationAssessmentConfig)` )`
 
 Optional. Configuration for the batch prediction validation assessment.
 
-`batchPredictionResourceUsageAssessmentConfig` `object ( `[`BatchPredictionResourceUsageAssessmentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/assess#BatchPredictionResourceUsageAssessmentConfig)` )`
+`batchPredictionResourceUsageAssessmentConfig` `object ( `[`AssessDataRequest.BatchPredictionResourceUsageAssessmentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/assess#AssessDataRequest.BatchPredictionResourceUsageAssessmentConfig)` )`
 
 Optional. Configuration for the batch prediction resource usage assessment.
 
@@ -58,7 +58,7 @@ End of mutually exclusive fields.
 
 If successful, the response body contains an instance of [`Operation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ListOperationsResponse#Operation) .
 
-## TuningValidationAssessmentConfig
+## AssessDataRequest.TuningValidationAssessmentConfig
 
 Configuration for the tuning validation assessment.
 
@@ -68,7 +68,7 @@ Fields
 
 Required. The name of the model used for tuning.
 
-`datasetUsage` `enum ( `[`DatasetUsage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/assess#DatasetUsage)` )`
+`datasetUsage` `enum ( `[`AssessDataRequest.TuningValidationAssessmentConfig.DatasetUsage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/assess#AssessDataRequest.TuningValidationAssessmentConfig.DatasetUsage)` )`
 
 Required. The dataset usage (e.g. training/validation).
 
@@ -77,11 +77,11 @@ Required. The dataset usage (e.g. training/validation).
 ```
 {
   "modelName": string,
-  "datasetUsage": enum (DatasetUsage)
+  "datasetUsage": enum (AssessDataRequest.TuningValidationAssessmentConfig.DatasetUsage)
 }
 ```
 
-## DatasetUsage
+## AssessDataRequest.TuningValidationAssessmentConfig.DatasetUsage
 
 The dataset usage (e.g. training/validation).
 
@@ -91,7 +91,7 @@ The dataset usage (e.g. training/validation).
 | `SFT_TRAINING`              | Supervised fine-tuning training dataset.   |
 | `SFT_VALIDATION`            | Supervised fine-tuning validation dataset. |
 
-## TuningResourceUsageAssessmentConfig
+## AssessDataRequest.TuningResourceUsageAssessmentConfig
 
 Configuration for the tuning resource usage assessment.
 
@@ -109,7 +109,7 @@ Required. The name of the model used for tuning.
 }
 ```
 
-## BatchPredictionValidationAssessmentConfig
+## AssessDataRequest.BatchPredictionValidationAssessmentConfig
 
 Configuration for the batch prediction validation assessment.
 
@@ -127,7 +127,7 @@ Required. The name of the model used for batch prediction.
 }
 ```
 
-## BatchPredictionResourceUsageAssessmentConfig
+## AssessDataRequest.BatchPredictionResourceUsageAssessmentConfig
 
 Configuration for the batch prediction resource usage assessment.
 

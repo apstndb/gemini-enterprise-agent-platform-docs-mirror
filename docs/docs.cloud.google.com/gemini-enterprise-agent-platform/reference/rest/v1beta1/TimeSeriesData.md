@@ -14,7 +14,7 @@ Fields
 
 Required. The id of the TensorboardTimeSeries, which will become the final component of the TensorboardTimeSeries' resource name
 
-`valueType` `enum ( `[`ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tensorboards.experiments.runs.timeSeries#ValueType)` )`
+`valueType` `enum ( `[`TensorboardTimeSeries.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.tensorboards.experiments.runs.timeSeries#TensorboardTimeSeries.ValueType)` )`
 
 Required. Immutable. The value type of this time series. All the values in this time series data must match this value type.
 
@@ -27,7 +27,7 @@ Required. data points in this time series.
 ```
 {
   "tensorboardTimeSeriesId": string,
-  "valueType": enum (ValueType),
+  "valueType": enum (TensorboardTimeSeries.ValueType),
   "values": [
     {
       object (TimeSeriesDataPoint)

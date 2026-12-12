@@ -18,6 +18,33 @@ Feature
 
 **[Preview](https://cloud.google.com/products#product-launch-stages)** : Use environment-based agent evaluation in Harbor sandboxes to test agents on multi-step tasks (such as shell, file, skill, and coding tasks) inside isolated containers in your Google Cloud project. Evaluation runs grade both deterministic verifier outcomes and execution trajectories, and you can optionally score coding tasks with the [`coding_quality_v1`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details#coding-quality) metric. Environment-based evaluation is available through the `v1beta1` REST API and Google Cloud console, with dataset import in the `agentplatform` module of `google-cloud-aiplatform` 2.11.0 and later. Preview runs use the `antigravity-cli` harness, a regional endpoint ( `global` isn't supported), and a run-as service account that you manage. End-to-end customer-managed encryption keys (CMEK) and VPC Service Controls aren't supported. For more information, see [Evaluate agents in Harbor sandboxes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor) .
 
+## December 11, 2026
+
+Security
+
+**Agent Gateway for cross-cloud `0.1.2-preview` (Limited Preview) security updates**
+
+[Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/overview) `0.1.2-preview` includes the following security updates:
+
+| CVE                                                                          | Effective severity | CVSS                | Package      | Fixed version     |
+|------------------------------------------------------------------------------|--------------------|---------------------|--------------|-------------------|
+| [CVE-2026-5435](https://security-tracker.debian.org/tracker/CVE-2026-5435)   | Low                | 7.3                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-6238](https://security-tracker.debian.org/tracker/CVE-2026-6238)   | Low                | 6.5                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-18374](https://security-tracker.debian.org/tracker/CVE-2026-18374) | Low                | Not available (N/A) | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-19499](https://security-tracker.debian.org/tracker/CVE-2026-19499) | Low                | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-19542](https://security-tracker.debian.org/tracker/CVE-2026-19542) | Low                | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-6368](https://security-tracker.debian.org/tracker/CVE-2026-6368)   | Low                | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-6791](https://security-tracker.debian.org/tracker/CVE-2026-6791)   | Low                | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-77117](https://security-tracker.debian.org/tracker/CVE-2026-77117) | Low                | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-80489](https://security-tracker.debian.org/tracker/CVE-2026-80489) | Low                | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-8674](https://security-tracker.debian.org/tracker/CVE-2026-8674)   | Unspecified        | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-86805](https://security-tracker.debian.org/tracker/CVE-2026-86805) | Unspecified        | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-89092](https://security-tracker.debian.org/tracker/CVE-2026-89092) | Unspecified        | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-95818](https://security-tracker.debian.org/tracker/CVE-2026-95818) | Unspecified        | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
+| [CVE-2026-97399](https://security-tracker.debian.org/tracker/CVE-2026-97399) | Unspecified        | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
+
+Common Vulnerabilities and Exposures (CVEs) resolved in Agent Gateway for cross-cloud 0.1.2-preview
+
 ## December 09, 2026
 
 Feature

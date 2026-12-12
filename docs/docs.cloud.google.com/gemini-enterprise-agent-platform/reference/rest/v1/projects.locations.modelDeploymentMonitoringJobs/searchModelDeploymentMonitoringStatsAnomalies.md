@@ -34,9 +34,9 @@ Required. The DeployedModel id of the \[ModelDeploymentMonitoringObjectiveConfig
 
 `featureDisplayName` `string`
 
-The feature display name. If specified, only return the stats belonging to this feature. Format: [`ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.feature_display_name`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs/searchModelDeploymentMonitoringStatsAnomalies#FeatureHistoricStatsAnomalies.FIELDS.feature_display_name) , example: "user_destination".
+The feature display name. If specified, only return the stats belonging to this feature. Format: [`ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.feature_display_name`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs/searchModelDeploymentMonitoringStatsAnomalies#ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.FIELDS.feature_display_name) , example: "user_destination".
 
-`objectives[]` `object ( `[`StatsAnomaliesObjective`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs/searchModelDeploymentMonitoringStatsAnomalies#StatsAnomaliesObjective)` )`
+`objectives[]` `object ( `[`SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs/searchModelDeploymentMonitoringStatsAnomalies#SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective)` )`
 
 Required. Objectives of the stats to retrieve.
 
@@ -70,7 +70,7 @@ Fields
 
 `monitoringStats[]` `object ( `[`ModelMonitoringStatsAnomalies`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs/searchModelDeploymentMonitoringStatsAnomalies#ModelMonitoringStatsAnomalies)` )`
 
-Stats retrieved for requested objectives. There are at most 1000 [`ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.prediction_stats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs/searchModelDeploymentMonitoringStatsAnomalies#FeatureHistoricStatsAnomalies.FIELDS.prediction_stats) in the response.
+Stats retrieved for requested objectives. There are at most 1000 [`ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.prediction_stats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs/searchModelDeploymentMonitoringStatsAnomalies#ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.FIELDS.prediction_stats) in the response.
 
 `nextPageToken` `string`
 
@@ -97,7 +97,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## StatsAnomaliesObjective
+## SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective
 
 Stats requested for specific objective.
 
@@ -148,7 +148,7 @@ Deployed Model id.
 
 Number of anomalies within all stats.
 
-`featureStats[]` `object ( `[`FeatureHistoricStatsAnomalies`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs/searchModelDeploymentMonitoringStatsAnomalies#FeatureHistoricStatsAnomalies)` )`
+`featureStats[]` `object ( `[`ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.modelDeploymentMonitoringJobs/searchModelDeploymentMonitoringStatsAnomalies#ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies)` )`
 
 A list of historical Stats and Anomalies generated for all Features.
 
@@ -161,13 +161,13 @@ A list of historical Stats and Anomalies generated for all Features.
   "anomalyCount": integer,
   "featureStats": [
     {
-      object (FeatureHistoricStatsAnomalies)
+      object (ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies)
     }
   ]
 }
 ```
 
-## FeatureHistoricStatsAnomalies
+## ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies
 
 Historical Stats (and Anomalies) for a specific feature.
 

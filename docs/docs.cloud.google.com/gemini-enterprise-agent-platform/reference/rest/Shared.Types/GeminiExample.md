@@ -116,7 +116,7 @@ Optional. Function tool type. One or more function declarations to be passed to 
 
 Optional. Retrieval tool type. System will always execute the provided retrieval tool(s) to get external knowledge to answer the prompt. Retrieval results are presented to the model for generation.
 
-`googleSearch` `object ( `[`GoogleSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#GoogleSearch)` )`
+`googleSearch` `object ( `[`Tool.GoogleSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#Tool.GoogleSearch)` )`
 
 Optional. GoogleSearch tool type. Tool to support Google Search in Model. Powered by Google.
 
@@ -134,15 +134,15 @@ Optional. GoogleMaps tool type. Tool to support Google Maps in Model.
 
 Optional. Tool to support searching public web data, powered by Agent Platform Search and Sec4 compliance.
 
-`parallelAiSearch` `object ( `[`ParallelAiSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#ParallelAiSearch)` )`
+`parallelAiSearch` `object ( `[`Tool.ParallelAiSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#Tool.ParallelAiSearch)` )`
 
 Optional. If specified, Agent Platform will use Parallel.ai to search for information to answer user queries. The search results will be grounded on Parallel.ai and presented to the model for response generation
 
-`exaAiSearch` `object ( `[`ExaAiSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#ExaAiSearch)` )`
+`exaAiSearch` `object ( `[`Tool.ExaAiSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#Tool.ExaAiSearch)` )`
 
 Optional. uses Exa.ai to search for information to answer user queries. The search results will be grounded on Exa.ai and presented to the model for response generation
 
-`codeExecution` `object ( `[`CodeExecution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#CodeExecution)` )`
+`codeExecution` `object ( `[`Tool.CodeExecution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#Tool.CodeExecution)` )`
 
 Optional. CodeExecution tool type. Enables the model to execute code as part of generation.
 
@@ -150,7 +150,7 @@ Optional. CodeExecution tool type. Enables the model to execute code as part of 
 
 Optional. Tool to support URL context retrieval.
 
-`computerUse` `object ( `[`ComputerUse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#ComputerUse)` )`
+`computerUse` `object ( `[`Tool.ComputerUse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#Tool.ComputerUse)` )`
 
 Optional. Tool to support the model interacting directly with the computer. If enabled, it automatically populates computer-use specific Function Declarations.
 
@@ -167,7 +167,7 @@ Optional. Tool to support the model interacting directly with the computer. If e
     object (Retrieval)
   },
   "googleSearch": {
-    object (GoogleSearch)
+    object (Tool.GoogleSearch)
   },
   "googleSearchRetrieval": {
     object (GoogleSearchRetrieval)
@@ -179,19 +179,19 @@ Optional. Tool to support the model interacting directly with the computer. If e
     object (EnterpriseWebSearch)
   },
   "parallelAiSearch": {
-    object (ParallelAiSearch)
+    object (Tool.ParallelAiSearch)
   },
   "exaAiSearch": {
-    object (ExaAiSearch)
+    object (Tool.ExaAiSearch)
   },
   "codeExecution": {
-    object (CodeExecution)
+    object (Tool.CodeExecution)
   },
   "urlContext": {
     object (UrlContext)
   },
   "computerUse": {
-    object (ComputerUse)
+    object (Tool.ComputerUse)
   }
 }
 ```
@@ -261,7 +261,7 @@ Optional. Number of search results to return per query. The default value is 10.
 
 Optional. Filter strings to be passed to the search API.
 
-`dataStoreSpecs[]` `object ( `[`DataStoreSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#DataStoreSpec)` )`
+`dataStoreSpecs[]` `object ( `[`VertexAISearch.DataStoreSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#VertexAISearch.DataStoreSpec)` )`
 
 Specifications that define the specific DataStores to be searched, along with configurations for those data stores. This is only considered for Engines with multiple data stores. It should only be set if engine is used.
 
@@ -275,13 +275,13 @@ Specifications that define the specific DataStores to be searched, along with co
   "filter": string,
   "dataStoreSpecs": [
     {
-      object (DataStoreSpec)
+      object (VertexAISearch.DataStoreSpec)
     }
   ]
 }
 ```
 
-## DataStoreSpec
+## VertexAISearch.DataStoreSpec
 
 Define data stores within engine to filter on in a search call and configurations for those data stores. For more information, see <https://cloud.google.com/generative-ai-app-builder/docs/reference/rpc/google.cloud.discoveryengine.v1#datastorespec>
 
@@ -316,7 +316,7 @@ Fields
 
 Optional. Deprecated. Please use ragResources instead.
 
-`ragResources[]` `object ( `[`RagResource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#RagResource)` )`
+`ragResources[]` `object ( `[`VertexRagStore.RagResource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#VertexRagStore.RagResource)` )`
 
 Optional. The representation of the rag source. It can be used to specify corpus only or ragfiles. Currently only support one corpus or multiple files from one corpus. In the future we may open up multiple corpora support.
 
@@ -351,7 +351,7 @@ Optional. Only return results with vector distance smaller than the threshold.
   ],
   "ragResources": [
     {
-      object (RagResource)
+      object (VertexRagStore.RagResource)
     }
   ],
   "ragRetrievalConfig": {
@@ -363,7 +363,7 @@ Optional. Only return results with vector distance smaller than the threshold.
 }
 ```
 
-## RagResource
+## VertexRagStore.RagResource
 
 The definition of the Rag resource.
 
@@ -398,15 +398,15 @@ Fields
 
 Optional. The number of contexts to retrieve.
 
-`hybridSearch` `object ( `[`HybridSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#HybridSearch)` )`
+`hybridSearch` `object ( `[`RagRetrievalConfig.HybridSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#RagRetrievalConfig.HybridSearch)` )`
 
 Optional. Config for Hybrid Search.
 
-`filter` `object ( `[`Filter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#Filter)` )`
+`filter` `object ( `[`RagRetrievalConfig.Filter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#RagRetrievalConfig.Filter)` )`
 
 Optional. Config for filters.
 
-`ranking` `object ( `[`Ranking`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#Ranking)` )`
+`ranking` `object ( `[`RagRetrievalConfig.Ranking`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#RagRetrievalConfig.Ranking)` )`
 
 Optional. Config for ranking and reranking.
 
@@ -416,18 +416,18 @@ Optional. Config for ranking and reranking.
 {
   "topK": integer,
   "hybridSearch": {
-    object (HybridSearch)
+    object (RagRetrievalConfig.HybridSearch)
   },
   "filter": {
-    object (Filter)
+    object (RagRetrievalConfig.Filter)
   },
   "ranking": {
-    object (Ranking)
+    object (RagRetrievalConfig.Ranking)
   }
 }
 ```
 
-## HybridSearch
+## RagRetrievalConfig.HybridSearch
 
 Config for Hybrid Search.
 
@@ -445,7 +445,7 @@ Optional. Alpha value controls the weight between dense and sparse vector search
 }
 ```
 
-## Filter
+## RagRetrievalConfig.Filter
 
 Config for filters.
 
@@ -482,7 +482,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## Ranking
+## RagRetrievalConfig.Ranking
 
 Config for ranking and reranking.
 
@@ -492,11 +492,11 @@ Fields
 
 Config options for ranking. Currently only Rank Service is supported. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`rankService` `object ( `[`RankService`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#RankService)` )`
+`rankService` `object ( `[`RagRetrievalConfig.Ranking.RankService`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#RagRetrievalConfig.Ranking.RankService)` )`
 
 Optional. Config for Rank service.
 
-`llmRanker` `object ( `[`LlmRanker`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#LlmRanker)` )`
+`llmRanker` `object ( `[`RagRetrievalConfig.Ranking.LlmRanker`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#RagRetrievalConfig.Ranking.LlmRanker)` )`
 
 Optional. Config for LlmRanker.
 
@@ -509,16 +509,16 @@ End of mutually exclusive fields.
 
   // ranking_config
   "rankService": {
-    object (RankService)
+    object (RagRetrievalConfig.Ranking.RankService)
   },
   "llmRanker": {
-    object (LlmRanker)
+    object (RagRetrievalConfig.Ranking.LlmRanker)
   }
   // Union type
 }
 ```
 
-## RankService
+## RagRetrievalConfig.Ranking.RankService
 
 Config for Rank service.
 
@@ -536,7 +536,7 @@ Optional. The model name of the rank service. Format: `semantic-ranker-512@lates
 }
 ```
 
-## LlmRanker
+## RagRetrievalConfig.Ranking.LlmRanker
 
 Config for LlmRanker.
 
@@ -554,7 +554,7 @@ Optional. The model name used for ranking. See [Supported models](https://cloud.
 }
 ```
 
-## GoogleSearch
+## Tool.GoogleSearch
 
 GoogleSearch tool type. Tool to support Google Search in Model. Powered by Google.
 
@@ -564,7 +564,7 @@ Fields
 
 Optional. List of domains to be excluded from the search results. The default limit is 2000 domains. Example: \["amazon.com", "facebook.com"\].
 
-`blockingConfidence` `enum ( `[`PhishBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/PhishBlockThreshold)` )`
+`blockingConfidence` `enum ( `[`Tool.PhishBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Tool.PhishBlockThreshold)` )`
 
 Optional. Sites with confidence level chosen & above this value will be blocked from the search results.
 
@@ -575,7 +575,7 @@ Optional. Sites with confidence level chosen & above this value will be blocked 
   "excludeDomains": [
     string
   ],
-  "blockingConfidence": enum (PhishBlockThreshold)
+  "blockingConfidence": enum (Tool.PhishBlockThreshold)
 }
 ```
 
@@ -621,7 +621,7 @@ If true, include the widget context token in the response.
 }
 ```
 
-## ParallelAiSearch
+## Tool.ParallelAiSearch
 
 ParallelAiSearch tool type. A tool that uses the Parallel.ai search engine for grounding.
 
@@ -646,7 +646,7 @@ Optional. Custom configs for ParallelAiSearch. This field can be used to pass an
 }
 ```
 
-## ExaAiSearch
+## Tool.ExaAiSearch
 
 ExaAiSearch tool type. A tool that uses the Exa.ai search engine for grounding.
 
@@ -671,7 +671,7 @@ Optional. This field can be used to pass any parameter from the Exa.ai Search AP
 }
 ```
 
-## CodeExecution
+## Tool.CodeExecution
 
 This type has no fields.
 
@@ -685,13 +685,13 @@ This type has no fields.
 
 Tool to support URL context.
 
-## ComputerUse
+## Tool.ComputerUse
 
 A tool that enables the model to interact directly with a computer environment.
 
 Fields
 
-`environment` `enum ( `[`Environment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Environment)` )`
+`environment` `enum ( `[`Tool.ComputerUse.Environment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Tool.ComputerUse.Environment)` )`
 
 Required. The target environment where the computer use tool operates.
 
@@ -707,7 +707,7 @@ Optional. Whether to enable the prompt injection detection check on the computer
 
 ```
 {
-  "environment": enum (Environment),
+  "environment": enum (Tool.ComputerUse.Environment),
   "excludedPredefinedFunctions": [
     string
   ],
@@ -807,11 +807,11 @@ Fields
 
 Required. The harm category to be blocked.
 
-`threshold` `enum ( `[`HarmBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/HarmBlockThreshold)` )`
+`threshold` `enum ( `[`SafetySetting.HarmBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/SafetySetting.HarmBlockThreshold)` )`
 
 Required. The threshold for blocking content. If the harm probability exceeds this threshold, the content will be blocked.
 
-`method` `enum ( `[`HarmBlockMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/HarmBlockMethod)` )`
+`method` `enum ( `[`SafetySetting.HarmBlockMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/SafetySetting.HarmBlockMethod)` )`
 
 Optional. The method for blocking content. If not specified, the default behavior is to use the probability score.
 
@@ -820,8 +820,8 @@ Optional. The method for blocking content. If not specified, the default behavio
 ```
 {
   "category": enum (HarmCategory),
-  "threshold": enum (HarmBlockThreshold),
-  "method": enum (HarmBlockMethod)
+  "threshold": enum (SafetySetting.HarmBlockThreshold),
+  "method": enum (SafetySetting.HarmBlockMethod)
 }
 ```
 
@@ -876,15 +876,15 @@ Optional. A list of character sequences that will stop the model from generating
 
 Optional. The IANA standard MIME type of the response. The model will generate output that conforms to this MIME type. Supported values include 'text/plain' (default) and 'application/json'. The model needs to be prompted to output the appropriate response type, otherwise the behavior is undefined. Deprecated: Use `responseFormat` instead.
 
-`responseModalities[]` `enum ( `[`Modality`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Modality)` )`
+`responseModalities[]` `enum ( `[`GenerationConfig.Modality`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GenerationConfig.Modality)` )`
 
 Optional. The modalities of the response. The model will generate a response that includes all the specified modalities. For example, if this is set to `[TEXT, IMAGE]` , the response will include both text and an image.
 
-`thinkingConfig` `object ( `[`ThinkingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#ThinkingConfig)` )`
+`thinkingConfig` `object ( `[`GenerationConfig.ThinkingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#GenerationConfig.ThinkingConfig)` )`
 
 Optional. Configuration for thinking features. An error will be returned if this field is set for models that don't support thinking.
 
-`modelConfig `**`(deprecated)`** `object ( `[`ModelConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#ModelConfig)` )`
+`modelConfig `**`(deprecated)`** `object ( `[`GenerationConfig.ModelConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#GenerationConfig.ModelConfig)` )`
 
 > Optional. The `model_config` field is deprecated and is not supported anymore. Use `routing_config` instead.
 
@@ -958,7 +958,7 @@ When this field is set, you must also set the `responseMimeType` to `application
 
 Optional. When this field is set, `responseSchema` must be omitted and `responseMimeType` must be set to `application/json` . Deprecated: Use `responseFormat` instead.
 
-`routingConfig` `object ( `[`RoutingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#RoutingConfig)` )`
+`routingConfig` `object ( `[`GenerationConfig.RoutingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#GenerationConfig.RoutingConfig)` )`
 
 Optional. Routing configuration.
 
@@ -966,7 +966,7 @@ Optional. Routing configuration.
 
 Optional. If enabled, audio timestamps will be included in the request to the model. This can be useful for synchronizing audio with other modalities in the response.
 
-`mediaResolution` `enum ( `[`MediaResolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/MediaResolution)` )`
+`mediaResolution` `enum ( `[`GenerationConfig.MediaResolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GenerationConfig.MediaResolution)` )`
 
 Optional. The token resolution at which input media content is sampled. This is used to control the trade-off between the quality of the response and the number of tokens used to represent the media. A higher resolution allows the model to perceive more detail, which can lead to a more nuanced response, but it will also use more tokens. This does not affect the image dimensions sent to the model.
 
@@ -993,13 +993,13 @@ Optional. Config for image generation features. Deprecated: Use `responseFormat.
   ],
   "responseMimeType": string,
   "responseModalities": [
-    enum (Modality)
+    enum (GenerationConfig.Modality)
   ],
   "thinkingConfig": {
-    object (ThinkingConfig)
+    object (GenerationConfig.ThinkingConfig)
   },
   "modelConfig": {
-    object (ModelConfig)
+    object (GenerationConfig.ModelConfig)
   },
   "responseFormat": [
     {
@@ -1021,10 +1021,10 @@ Optional. Config for image generation features. Deprecated: Use `responseFormat.
   },
   "responseJsonSchema": value,
   "routingConfig": {
-    object (RoutingConfig)
+    object (GenerationConfig.RoutingConfig)
   },
   "audioTimestamp": boolean,
-  "mediaResolution": enum (MediaResolution),
+  "mediaResolution": enum (GenerationConfig.MediaResolution),
   "speechConfig": {
     object (SpeechConfig)
   },
@@ -1035,7 +1035,7 @@ Optional. Config for image generation features. Deprecated: Use `responseFormat.
 }
 ```
 
-## RoutingConfig
+## GenerationConfig.RoutingConfig
 
 The configuration for routing the request to a specific model. This can be used to control which model is used for the generation, either automatically or by specifying a model name.
 
@@ -1045,11 +1045,11 @@ Fields
 
 The routing mode for the request. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`autoMode` `object ( `[`AutoRoutingMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#AutoRoutingMode)` )`
+`autoMode` `object ( `[`GenerationConfig.RoutingConfig.AutoRoutingMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#GenerationConfig.RoutingConfig.AutoRoutingMode)` )`
 
 In this mode, the model is selected automatically based on the content of the request.
 
-`manualMode` `object ( `[`ManualRoutingMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#ManualRoutingMode)` )`
+`manualMode` `object ( `[`GenerationConfig.RoutingConfig.ManualRoutingMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#GenerationConfig.RoutingConfig.ManualRoutingMode)` )`
 
 In this mode, the model is specified manually.
 
@@ -1062,16 +1062,16 @@ End of mutually exclusive fields.
 
   // routing_config
   "autoMode": {
-    object (AutoRoutingMode)
+    object (GenerationConfig.RoutingConfig.AutoRoutingMode)
   },
   "manualMode": {
-    object (ManualRoutingMode)
+    object (GenerationConfig.RoutingConfig.ManualRoutingMode)
   }
   // Union type
 }
 ```
 
-## AutoRoutingMode
+## GenerationConfig.RoutingConfig.AutoRoutingMode
 
 The configuration for automated routing.
 
@@ -1079,7 +1079,7 @@ When automated routing is specified, the routing will be determined by the pretr
 
 Fields
 
-`modelRoutingPreference` `enum ( `[`ModelRoutingPreference`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ModelRoutingPreference)` )`
+`modelRoutingPreference` `enum ( `[`GenerationConfig.RoutingConfig.AutoRoutingMode.ModelRoutingPreference`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GenerationConfig.RoutingConfig.AutoRoutingMode.ModelRoutingPreference)` )`
 
 The model routing preference.
 
@@ -1087,11 +1087,11 @@ The model routing preference.
 
 ```
 {
-  "modelRoutingPreference": enum (ModelRoutingPreference)
+  "modelRoutingPreference": enum (GenerationConfig.RoutingConfig.AutoRoutingMode.ModelRoutingPreference)
 }
 ```
 
-## ManualRoutingMode
+## GenerationConfig.RoutingConfig.ManualRoutingMode
 
 The configuration for manual routing.
 
@@ -1269,7 +1269,7 @@ Required. The configuration for the voice of this speaker.
 }
 ```
 
-## ThinkingConfig
+## GenerationConfig.ThinkingConfig
 
 Configuration for the model's thinking features.
 
@@ -1285,7 +1285,7 @@ Optional. If true, the model will include its thoughts in the response. "Thought
 
 Optional. The token budget for the model's thinking process. The model will make a best effort to stay within this budget. This can be used to control the trade-off between response quality and latency.
 
-`thinkingLevel` `enum ( `[`ThinkingLevel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ThinkingLevel)` )`
+`thinkingLevel` `enum ( `[`GenerationConfig.ThinkingConfig.ThinkingLevel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GenerationConfig.ThinkingConfig.ThinkingLevel)` )`
 
 Optional. The number of thoughts tokens that the model should generate.
 
@@ -1295,17 +1295,17 @@ Optional. The number of thoughts tokens that the model should generate.
 {
   "includeThoughts": boolean,
   "thinkingBudget": integer,
-  "thinkingLevel": enum (ThinkingLevel)
+  "thinkingLevel": enum (GenerationConfig.ThinkingConfig.ThinkingLevel)
 }
 ```
 
-## ModelConfig
+## GenerationConfig.ModelConfig
 
 Config for model selection.
 
 Fields
 
-`featureSelectionPreference` `enum ( `[`FeatureSelectionPreference`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/FeatureSelectionPreference)` )`
+`featureSelectionPreference` `enum ( `[`GenerationConfig.ModelConfig.FeatureSelectionPreference`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GenerationConfig.ModelConfig.FeatureSelectionPreference)` )`
 
 Required. feature selection preference.
 
@@ -1313,7 +1313,7 @@ Required. feature selection preference.
 
 ```
 {
-  "featureSelectionPreference": enum (FeatureSelectionPreference)
+  "featureSelectionPreference": enum (GenerationConfig.ModelConfig.FeatureSelectionPreference)
 }
 ```
 
@@ -1325,43 +1325,45 @@ This message allows you to control various aspects of image generation, such as 
 
 Fields
 
-`prominentPeople` `enum ( `[`ProminentPeople`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ProminentPeople)` )`
+`prominentPeople` `enum ( `[`ImageConfig.ProminentPeople`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ImageConfig.ProminentPeople)` )`
 
 Optional. Controls whether prominent people (celebrities) generation is allowed. If used with personGeneration, personGeneration enum would take precedence. For instance, if ALLOW_NONE is set, all person generation would be blocked. If this field is unspecified, the default behavior is to allow prominent people.
 
-`imageOutputOptions` `object ( `[`ImageOutputOptions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#ImageOutputOptions)` )`
+`imageOutputOptions` `object ( `[`ImageConfig.ImageOutputOptions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/GeminiExample#ImageConfig.ImageOutputOptions)` )`
 
 Optional. The image output format for generated images.
 
 `aspectRatio` `string`
 
-Optional. The desired aspect ratio for the generated images. The following aspect ratios are supported:
+Optional. The desired aspect ratio for the generated images. Supported aspect ratios depend on the model and include:
 
-"1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9"
+"1:1" "1:4", "4:1" "1:8", "8:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9"
 
-`personGeneration` `enum ( `[`PersonGeneration`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/PersonGeneration)` )`
+Cannot be specified when `imageSize` is set to custom pixel dimensions.
+
+`personGeneration` `enum ( `[`ImageConfig.PersonGeneration`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ImageConfig.PersonGeneration)` )`
 
 Optional. Controls whether the model can generate people.
 
 `imageSize` `string`
 
-Optional. Specifies the size of generated images. Supported values are `1K` , `2K` , `4K` . If not specified, the model will use default value `1K` .
+Optional. Specifies the size of generated images. Supported values depend on the model and include `512` , `1K` , `2K` , `4K` , `8K` , or custom pixel dimensions in `<width>x<height>` format (for example, `1024x1024` ). Custom pixel dimensions cannot be combined with `aspectRatio` . If not specified, the model uses its default size.
 
 **JSON representation**
 
 ```
 {
-  "prominentPeople": enum (ProminentPeople),
+  "prominentPeople": enum (ImageConfig.ProminentPeople),
   "imageOutputOptions": {
-    object (ImageOutputOptions)
+    object (ImageConfig.ImageOutputOptions)
   },
   "aspectRatio": string,
-  "personGeneration": enum (PersonGeneration),
+  "personGeneration": enum (ImageConfig.PersonGeneration),
   "imageSize": string
 }
 ```
 
-## ImageOutputOptions
+## ImageConfig.ImageOutputOptions
 
 The image output format for generated images.
 
@@ -1440,7 +1442,7 @@ Configuration for text-specific output formatting.
 
 Fields
 
-`mimeType` `enum ( ``MimeType`` )`
+`mimeType` `enum ( `[`TextResponseFormat.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TextResponseFormat.MimeType)` )`
 
 Optional. The IANA standard MIME type of the response.
 
@@ -1452,7 +1454,7 @@ Optional. The JSON schema that the output should conform to. Only applicable whe
 
 ```
 {
-  "mimeType": enum (MimeType),
+  "mimeType": enum (TextResponseFormat.MimeType),
   "schema": value
 }
 ```
@@ -1463,19 +1465,19 @@ Configuration for image-specific output formatting.
 
 Fields
 
-`delivery` `enum ( `[`DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/DeliveryMode)` )`
+`delivery` `enum ( `[`ResponseFormat.DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ResponseFormat.DeliveryMode)` )`
 
 Optional. Delivery mode for the generated content.
 
-`mimeType` `enum ( ``MimeType`` )`
+`mimeType` `enum ( `[`ImageResponseFormat.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ImageResponseFormat.MimeType)` )`
 
 Optional. The MIME type of the image output.
 
-`aspectRatio` `enum ( `[`AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/AspectRatio)` )`
+`aspectRatio` `enum ( `[`ImageResponseFormat.AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ImageResponseFormat.AspectRatio)` )`
 
 Optional. The aspect ratio for the image output.
 
-`imageSize` `enum ( `[`ImageSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ImageSize)` )`
+`imageSize` `enum ( `[`ImageResponseFormat.ImageSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ImageResponseFormat.ImageSize)` )`
 
 Optional. The size of the image output.
 
@@ -1483,10 +1485,10 @@ Optional. The size of the image output.
 
 ```
 {
-  "delivery": enum (DeliveryMode),
-  "mimeType": enum (MimeType),
-  "aspectRatio": enum (AspectRatio),
-  "imageSize": enum (ImageSize)
+  "delivery": enum (ResponseFormat.DeliveryMode),
+  "mimeType": enum (ImageResponseFormat.MimeType),
+  "aspectRatio": enum (ImageResponseFormat.AspectRatio),
+  "imageSize": enum (ImageResponseFormat.ImageSize)
 }
 ```
 
@@ -1496,7 +1498,7 @@ Configuration for video-specific output formatting.
 
 Fields
 
-`delivery` `enum ( `[`DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/DeliveryMode)` )`
+`delivery` `enum ( `[`ResponseFormat.DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ResponseFormat.DeliveryMode)` )`
 
 Optional. Delivery mode for the generated content.
 
@@ -1504,7 +1506,7 @@ Optional. Delivery mode for the generated content.
 
 Optional. The Google Cloud Storage URI to store the video output. Required for Vertex if delivery is URI.
 
-`aspectRatio` `enum ( ``AspectRatio`` )`
+`aspectRatio` `enum ( `[`VideoResponseFormat.AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoResponseFormat.AspectRatio)` )`
 
 The aspect ratio for the video output.
 
@@ -1522,9 +1524,9 @@ A duration in seconds with up to nine fractional digits, ending with ' `s` '. Ex
 
 ```
 {
-  "delivery": enum (DeliveryMode),
+  "delivery": enum (ResponseFormat.DeliveryMode),
   "gcsUri": string,
-  "aspectRatio": enum (AspectRatio),
+  "aspectRatio": enum (VideoResponseFormat.AspectRatio),
   "resolution": string,
   "duration": string
 }

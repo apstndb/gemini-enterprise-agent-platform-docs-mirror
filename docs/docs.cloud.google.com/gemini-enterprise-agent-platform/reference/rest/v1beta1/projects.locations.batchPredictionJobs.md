@@ -40,11 +40,11 @@ Contains model information necessary to perform batch prediction without requiri
 
 For Bring-Your-Own-Endpoint (BYOE), the name of the Endpoint resource that produces the predictions via this job, must share the same ancestor Location. Exactly one of model, unmanagedContainerModel, or endpoint must be set. Example: `projects/193595526740/locations/us-central1/endpoints/4203439000301600768`
 
-`inputConfig` `object ( `[`InputConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InputConfig)` )`
+`inputConfig` `object ( `[`BatchPredictionJob.InputConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InputConfig)` )`
 
 Required. Input configuration of the instances on which predictions are performed. The schema of any single instance may be specified via the [`Model's`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.FIELDS.model) [`PredictSchemata's`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models#Model.FIELDS.predict_schemata) [`instanceSchemaUri`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/PredictSchemata#FIELDS.instance_schema_uri) .
 
-`instanceConfig` `object ( `[`InstanceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InstanceConfig)` )`
+`instanceConfig` `object ( `[`BatchPredictionJob.InstanceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InstanceConfig)` )`
 
 Configuration for how to convert batch prediction input instances to the prediction instances that are sent to the Model.
 
@@ -52,7 +52,7 @@ Configuration for how to convert batch prediction input instances to the predict
 
 The parameters that govern the predictions. The schema of the parameters may be specified via the [`Model's`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.FIELDS.model) [`PredictSchemata's`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models#Model.FIELDS.predict_schemata) [`parametersSchemaUri`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/PredictSchemata#FIELDS.parameters_schema_uri) .
 
-`outputConfig` `object ( `[`OutputConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#OutputConfig)` )`
+`outputConfig` `object ( `[`BatchPredictionJob.OutputConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.OutputConfig)` )`
 
 Required. The Configuration specifying where output predictions should be written. The schema of any single prediction may be specified as a concatenation of [`Model's`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.FIELDS.model) [`PredictSchemata's`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models#Model.FIELDS.predict_schemata) [`instanceSchemaUri`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/PredictSchemata#FIELDS.instance_schema_uri) and [`predictionSchemaUri`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/PredictSchemata#FIELDS.prediction_schema_uri) .
 
@@ -88,7 +88,7 @@ Explanation configuration for this BatchPredictionJob. Can be specified only if 
 
 This value overrides the value of [`Model.explanation_spec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models#Model.FIELDS.explanation_spec) . All fields of [`explanationSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.FIELDS.explanation_spec) are optional in the request. If a field of the [`explanationSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.FIELDS.explanation_spec) object is not populated, the corresponding field of the [`Model.explanation_spec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models#Model.FIELDS.explanation_spec) object is inherited.
 
-`outputInfo` `object ( `[`OutputInfo`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#OutputInfo)` )`
+`outputInfo` `object ( `[`BatchPredictionJob.OutputInfo`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.OutputInfo)` )`
 
 Output only. Information further describing the output of this job.
 
@@ -189,14 +189,14 @@ Output only. reserved for future use.
   },
   "endpoint": string,
   "inputConfig": {
-    object (InputConfig)
+    object (BatchPredictionJob.InputConfig)
   },
   "instanceConfig": {
-    object (InstanceConfig)
+    object (BatchPredictionJob.InstanceConfig)
   },
   "modelParameters": value,
   "outputConfig": {
-    object (OutputConfig)
+    object (BatchPredictionJob.OutputConfig)
   },
   "dedicatedResources": {
     object (BatchDedicatedResources)
@@ -210,7 +210,7 @@ Output only. reserved for future use.
     object (ExplanationSpec)
   },
   "outputInfo": {
-    object (OutputInfo)
+    object (BatchPredictionJob.OutputInfo)
   },
   "state": enum (JobState),
   "error": {
@@ -287,7 +287,7 @@ Input only. The specification of the container that is to be used when deploying
 }
 ```
 
-## InputConfig
+## BatchPredictionJob.InputConfig
 
 Configures the input to [`BatchPredictionJob`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob) . See [`Model.supported_input_storage_formats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models#Model.FIELDS.supported_input_storage_formats) for Model's supported input formats, and how instances should be expressed via any of them.
 
@@ -353,7 +353,7 @@ Required. The resource name of the Vertex Dataset. Format: `projects/{project}/l
 }
 ```
 
-## InstanceConfig
+## BatchPredictionJob.InstanceConfig
 
 Configuration defining how to transform batch prediction input instances to the instances that the Model accepts.
 
@@ -361,7 +361,7 @@ Fields
 
 `instanceType` `string`
 
-The format of the instance that the Model accepts. Agent Platform will convert compatible [`batch prediction input instance formats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InputConfig.FIELDS.instances_format) to the specified format.
+The format of the instance that the Model accepts. Agent Platform will convert compatible [`batch prediction input instance formats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InputConfig.FIELDS.instances_format) to the specified format.
 
 Supported values are:
 
@@ -373,13 +373,13 @@ Supported values are:
 
 - `array` : Each input is converted to JSON array format.
 
-  - For `bigquery` , each row is converted to an array. The order of columns is determined by the BigQuery column order, unless [`includedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InstanceConfig.FIELDS.included_fields) is populated. [`includedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InstanceConfig.FIELDS.included_fields) must be populated for specifying field orders.
-  - For `jsonl` , if each line of the JSONL input is an object, [`includedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InstanceConfig.FIELDS.included_fields) must be populated for specifying field orders.
+  - For `bigquery` , each row is converted to an array. The order of columns is determined by the BigQuery column order, unless [`includedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InstanceConfig.FIELDS.included_fields) is populated. [`includedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InstanceConfig.FIELDS.included_fields) must be populated for specifying field orders.
+  - For `jsonl` , if each line of the JSONL input is an object, [`includedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InstanceConfig.FIELDS.included_fields) must be populated for specifying field orders.
   - Does not apply to `csv` , `file-list` , `tf-record` , or `tf-record-gzip` .
 
 If not specified, Agent Platform converts the batch prediction input as follows:
 
-- For `bigquery` and `csv` , the behavior is the same as `array` . The order of columns is the same as defined in the file or table, unless [`includedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InstanceConfig.FIELDS.included_fields) is populated.
+- For `bigquery` and `csv` , the behavior is the same as `array` . The order of columns is the same as defined in the file or table, unless [`includedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InstanceConfig.FIELDS.included_fields) is populated.
 - For `jsonl` , the prediction instance format is determined by each line of the input.
 - For `tf-record` / `tf-record-gzip` , each record will be converted to an object in the format of `{"b64": <value>}` , where `<value>` is the Base64-encoded string of the content of the record.
 - For `file-list` , each file in the list will be converted to an object in the format of `{"b64": <value>}` , where `<value>` is the Base64-encoded string of the content of the file.
@@ -388,7 +388,7 @@ If not specified, Agent Platform converts the batch prediction input as follows:
 
 The name of the field that is considered as a key.
 
-The values identified by the key field is not included in the transformed instances that is sent to the Model. This is similar to specifying this name of the field in [`excludedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InstanceConfig.FIELDS.excluded_fields) . In addition, the batch prediction output will not include the instances. Instead the output will only include the value of the key field, in a field named `key` in the output:
+The values identified by the key field is not included in the transformed instances that is sent to the Model. This is similar to specifying this name of the field in [`excludedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InstanceConfig.FIELDS.excluded_fields) . In addition, the batch prediction output will not include the instances. Instead the output will only include the value of the key field, in a field named `key` in the output:
 
 - For `jsonl` output format, the output will have a `key` field instead of the `instance` field.
 - For `csv` / `bigquery` output format, the output will have have a `key` column instead of the instance feature columns.
@@ -399,9 +399,9 @@ The input must be JSONL with objects at each line, CSV, BigQuery or TfRecord.
 
 Fields that will be included in the prediction instance that is sent to the Model.
 
-If [`instanceType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InstanceConfig.FIELDS.instance_type) is `array` , the order of field names in includedFields also determines the order of the values in the array.
+If [`instanceType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InstanceConfig.FIELDS.instance_type) is `array` , the order of field names in includedFields also determines the order of the values in the array.
 
-When includedFields is populated, [`excludedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InstanceConfig.FIELDS.excluded_fields) must be empty.
+When includedFields is populated, [`excludedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InstanceConfig.FIELDS.excluded_fields) must be empty.
 
 The input must be JSONL with objects at each line, BigQuery or TfRecord.
 
@@ -409,9 +409,9 @@ The input must be JSONL with objects at each line, BigQuery or TfRecord.
 
 Fields that will be excluded in the prediction instance that is sent to the Model.
 
-Excluded will be attached to the batch prediction output if [`keyField`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InstanceConfig.FIELDS.key_field) is not specified.
+Excluded will be attached to the batch prediction output if [`keyField`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InstanceConfig.FIELDS.key_field) is not specified.
 
-When excludedFields is populated, [`includedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#InstanceConfig.FIELDS.included_fields) must be empty.
+When excludedFields is populated, [`includedFields`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.InstanceConfig.FIELDS.included_fields) must be empty.
 
 The input must be JSONL with objects at each line, BigQuery or TfRecord.
 
@@ -430,7 +430,7 @@ The input must be JSONL with objects at each line, BigQuery or TfRecord.
 }
 ```
 
-## OutputConfig
+## BatchPredictionJob.OutputConfig
 
 Configures the output of [`BatchPredictionJob`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob) . See [`Model.supported_output_storage_formats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models#Model.FIELDS.supported_output_storage_formats) for supported output formats, and how predictions are expressed via any of them.
 
@@ -446,7 +446,7 @@ Required. The destination of the output. The following is a list of mutually exc
 
 `gcsDestination` `object ( ``GcsDestination`` )`
 
-The Cloud Storage location of the directory where the output is to be written to. In the given directory a new directory is created. Its name is `prediction-<model-display-name>-<job-create-time>` , where timestamp is in YYYY-MM-DDThh:mm:ss.sssZ ISO-8601 format. Inside of it files `predictions_0001.<extension>` , `predictions_0002.<extension>` , ..., `predictions_N.<extension>` are created where `<extension>` depends on chosen [`predictionsFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#OutputConfig.FIELDS.predictions_format) , and N may equal 0001 and depends on the total number of successfully predicted instances. If the Model has both [`instance`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/PredictSchemata#FIELDS.instance_schema_uri) and [`prediction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/PredictSchemata#FIELDS.parameters_schema_uri) schemata defined then each such file contains predictions as per the [`predictionsFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#OutputConfig.FIELDS.predictions_format) . If prediction for any instance failed (partially or completely), then an additional `errors_0001.<extension>` , `errors_0002.<extension>` ,..., `errors_N.<extension>` files are created (N depends on total number of failed predictions). These files contain the failed instances, as per their schema, followed by an additional `error` field which as value has [`google.rpc.Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ListOperationsResponse#Status) containing only `code` and `message` fields.
+The Cloud Storage location of the directory where the output is to be written to. In the given directory a new directory is created. Its name is `prediction-<model-display-name>-<job-create-time>` , where timestamp is in YYYY-MM-DDThh:mm:ss.sssZ ISO-8601 format. Inside of it files `predictions_0001.<extension>` , `predictions_0002.<extension>` , ..., `predictions_N.<extension>` are created where `<extension>` depends on chosen [`predictionsFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.OutputConfig.FIELDS.predictions_format) , and N may equal 0001 and depends on the total number of successfully predicted instances. If the Model has both [`instance`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/PredictSchemata#FIELDS.instance_schema_uri) and [`prediction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/PredictSchemata#FIELDS.parameters_schema_uri) schemata defined then each such file contains predictions as per the [`predictionsFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.OutputConfig.FIELDS.predictions_format) . If prediction for any instance failed (partially or completely), then an additional `errors_0001.<extension>` , `errors_0002.<extension>` ,..., `errors_N.<extension>` files are created (N depends on total number of failed predictions). These files contain the failed instances, as per their schema, followed by an additional `error` field which as value has [`google.rpc.Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/ListOperationsResponse#Status) containing only `code` and `message` fields.
 
 `bigqueryDestination` `object ( `[`BigQueryDestination`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/BigQueryDestination)` )`
 
@@ -521,7 +521,7 @@ Immutable. The number of the records (e.g. instances) of the operation given in 
 }
 ```
 
-## OutputInfo
+## BatchPredictionJob.OutputInfo
 
 Further describes this job's output. Supplements [`outputConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#BatchPredictionJob.FIELDS.output_config) .
 
@@ -675,7 +675,7 @@ Deployed Model id.
 
 Number of anomalies within all stats.
 
-`featureStats[]` `object ( `[`FeatureHistoricStatsAnomalies`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#FeatureHistoricStatsAnomalies)` )`
+`featureStats[]` `object ( `[`ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies)` )`
 
 A list of historical Stats and Anomalies generated for all Features.
 
@@ -688,7 +688,7 @@ A list of historical Stats and Anomalies generated for all Features.
   "anomalyCount": integer,
   "featureStats": [
     {
-      object (FeatureHistoricStatsAnomalies)
+      object (ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies)
     }
   ]
 }
@@ -706,7 +706,7 @@ The Model Monitoring Objective types.
 | `FEATURE_ATTRIBUTION_SKEW`                               | feature attribution scores to detect skew between Training-Prediction datasets.                                |
 | `FEATURE_ATTRIBUTION_DRIFT`                              | feature attribution scores to detect skew between Prediction datasets collected within different time windows. |
 
-## FeatureHistoricStatsAnomalies
+## ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies
 
 Historical Stats (and Anomalies) for a specific feature.
 

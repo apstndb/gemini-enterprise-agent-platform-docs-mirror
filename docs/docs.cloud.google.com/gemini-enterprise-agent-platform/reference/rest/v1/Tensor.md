@@ -10,7 +10,7 @@ A tensor value type.
 
 Fields
 
-`dtype` `enum ( `[`DataType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType)` )`
+`dtype` `enum ( `[`Tensor.DataType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType)` )`
 
 The data type of tensor.
 
@@ -22,41 +22,41 @@ Shape of the tensor.
 
 type specific representations that make it easy to create tensor protos in all languages. Only the representation corresponding to "dtype" can be set. The values hold the flattened representation of the tensor in row major order.
 
-[`BOOL`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.BOOL)
+[`BOOL`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.BOOL)
 
 `stringVal[]` `string`
 
-[`STRING`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.STRING)
+[`STRING`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.STRING)
 
 `bytesVal[]` `string ( `[`bytes`](https://developers.google.com/discovery/v1/type-format)` format)`
 
-[`STRING`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.STRING)
+[`STRING`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.STRING)
 
 A base64-encoded string.
 
 `floatVal[]` `number`
 
-[`FLOAT`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.FLOAT)
+[`FLOAT`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.FLOAT)
 
 `doubleVal[]` `number`
 
-[`DOUBLE`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.DOUBLE)
+[`DOUBLE`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.DOUBLE)
 
 `intVal[]` `integer`
 
-[`INT_8`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.INT8) [`INT_16`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.INT16) [`INT_32`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.INT32)
+[`INT_8`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.INT8) [`INT_16`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.INT16) [`INT_32`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.INT32)
 
 `int64Val[]` `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)`
 
-[`INT64`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.INT64)
+[`INT64`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.INT64)
 
 `uintVal[]` `integer ( `[`uint32`](https://developers.google.com/discovery/v1/type-format)` format)`
 
-[`UINT8`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.UINT8) [`UINT16`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.UINT16) [`UINT32`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.UINT32)
+[`UINT8`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.UINT8) [`UINT16`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.UINT16) [`UINT32`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.UINT32)
 
 `uint64Val[]` `string`
 
-[`UINT64`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#DataType.ENUM_VALUES.UINT64)
+[`UINT64`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor#Tensor.DataType.ENUM_VALUES.UINT64)
 
 `listVal[]` `object ( `[`Tensor`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Tensor)` )`
 
@@ -76,7 +76,7 @@ A base64-encoded string.
 
 ```
 {
-  "dtype": enum (DataType),
+  "dtype": enum (Tensor.DataType),
   "shape": [
     string
   ],
@@ -122,7 +122,7 @@ A base64-encoded string.
 }
 ```
 
-## DataType
+## Tensor.DataType
 
 data type of the tensor.
 

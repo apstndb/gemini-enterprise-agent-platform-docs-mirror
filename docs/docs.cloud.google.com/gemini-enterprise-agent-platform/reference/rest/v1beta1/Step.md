@@ -222,7 +222,7 @@ code execution call step.
 
 Fields
 
-`arguments` `object ( `[`CodeExecutionCallStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#CodeExecutionCallStepArguments)` )`
+`arguments` `object ( `[`CodeExecutionCallStep.CodeExecutionCallStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#CodeExecutionCallStep.CodeExecutionCallStepArguments)` )`
 
 Required. The arguments to pass to the code execution.
 
@@ -231,18 +231,18 @@ Required. The arguments to pass to the code execution.
 ```
 {
   "arguments": {
-    object (CodeExecutionCallStepArguments)
+    object (CodeExecutionCallStep.CodeExecutionCallStepArguments)
   }
 }
 ```
 
-## CodeExecutionCallStepArguments
+## CodeExecutionCallStep.CodeExecutionCallStepArguments
 
 The arguments to pass to the code execution.
 
 Fields
 
-`language` `enum ( `[`Language`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#Language)` )`
+`language` `enum ( `[`CodeExecutionCallStep.CodeExecutionCallStepArguments.Language`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#CodeExecutionCallStep.CodeExecutionCallStepArguments.Language)` )`
 
 Programming language of the `code` .
 
@@ -254,12 +254,12 @@ The code to be executed.
 
 ```
 {
-  "language": enum (Language),
+  "language": enum (CodeExecutionCallStep.CodeExecutionCallStepArguments.Language),
   "code": string
 }
 ```
 
-## Language
+## CodeExecutionCallStep.CodeExecutionCallStepArguments.Language
 
 Supported programming languages for the generated code.
 
@@ -274,7 +274,7 @@ URL context call step.
 
 Fields
 
-`arguments` `object ( `[`UrlContextCallStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#UrlContextCallStepArguments)` )`
+`arguments` `object ( `[`UrlContextCallStep.UrlContextCallStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#UrlContextCallStep.UrlContextCallStepArguments)` )`
 
 Required. The arguments to pass to the URL context.
 
@@ -283,12 +283,12 @@ Required. The arguments to pass to the URL context.
 ```
 {
   "arguments": {
-    object (UrlContextCallStepArguments)
+    object (UrlContextCallStep.UrlContextCallStepArguments)
   }
 }
 ```
 
-## UrlContextCallStepArguments
+## UrlContextCallStep.UrlContextCallStepArguments
 
 The arguments to pass to the URL context.
 
@@ -344,11 +344,11 @@ Google Search call step.
 
 Fields
 
-`arguments` `object ( `[`GoogleSearchCallStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#GoogleSearchCallStepArguments)` )`
+`arguments` `object ( `[`GoogleSearchCallStep.GoogleSearchCallStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#GoogleSearchCallStep.GoogleSearchCallStepArguments)` )`
 
 Required. The arguments to pass to Google Search.
 
-`searchType` `enum ( `[`SearchType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SearchType)` )`
+`searchType` `enum ( `[`GoogleSearch.SearchType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleSearch.SearchType)` )`
 
 The type of search grounding enabled.
 
@@ -357,13 +357,13 @@ The type of search grounding enabled.
 ```
 {
   "arguments": {
-    object (GoogleSearchCallStepArguments)
+    object (GoogleSearchCallStep.GoogleSearchCallStepArguments)
   },
-  "searchType": enum (SearchType)
+  "searchType": enum (GoogleSearch.SearchType)
 }
 ```
 
-## GoogleSearchCallStepArguments
+## GoogleSearchCallStep.GoogleSearchCallStepArguments
 
 The arguments to pass to Google Search.
 
@@ -395,7 +395,7 @@ Google Maps call step.
 
 Fields
 
-`arguments` `object ( `[`GoogleMapsCallStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#GoogleMapsCallStepArguments)` )`
+`arguments` `object ( `[`GoogleMapsCallStep.GoogleMapsCallStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#GoogleMapsCallStep.GoogleMapsCallStepArguments)` )`
 
 The arguments to pass to the Google Maps tool.
 
@@ -404,12 +404,12 @@ The arguments to pass to the Google Maps tool.
 ```
 {
   "arguments": {
-    object (GoogleMapsCallStepArguments)
+    object (GoogleMapsCallStep.GoogleMapsCallStepArguments)
   }
 }
 ```
 
-## GoogleMapsCallStepArguments
+## GoogleMapsCallStep.GoogleMapsCallStepArguments
 
 The arguments to pass to the Google Maps tool.
 
@@ -435,11 +435,11 @@ Retrieval call step. Used by Vertex Retrieval tools such as Parallel AI, Exa AI,
 
 Fields
 
-`arguments` `object ( `[`RetrievalStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RetrievalStepArguments)` )`
+`arguments` `object ( `[`RetrievalCallStep.RetrievalStepArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RetrievalCallStep.RetrievalStepArguments)` )`
 
 Required. The arguments to pass to the retrieval tool.
 
-`retrievalType` `enum ( `[`RetrievalType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RetrievalType)` )`
+`retrievalType` `enum ( `[`Retrieval.RetrievalType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Retrieval.RetrievalType)` )`
 
 The type of retrieval tools.
 
@@ -448,9 +448,9 @@ The type of retrieval tools.
 ```
 {
   "arguments": {
-    object (RetrievalStepArguments)
+    object (RetrievalCallStep.RetrievalStepArguments)
   },
-  "retrievalType": enum (RetrievalType)
+  "retrievalType": enum (Retrieval.RetrievalType)
 }
 ```
 
@@ -596,7 +596,7 @@ URL context result step.
 
 Fields
 
-`result[]` `object ( `[`UrlContextResultItem`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#UrlContextResultItem)` )`
+`result[]` `object ( `[`UrlContextResultStep.UrlContextResultItem`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#UrlContextResultStep.UrlContextResultItem)` )`
 
 Required. The results of the URL context.
 
@@ -610,14 +610,14 @@ Whether the URL context resulted in an error.
 {
   "result": [
     {
-      object (UrlContextResultItem)
+      object (UrlContextResultStep.UrlContextResultItem)
     }
   ],
   "isError": boolean
 }
 ```
 
-## UrlContextResultItem
+## UrlContextResultStep.UrlContextResultItem
 
 The result of the URL context.
 
@@ -627,7 +627,7 @@ Fields
 
 The URL that was fetched.
 
-`status` `enum ( `[`Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#Status)` )`
+`status` `enum ( `[`UrlContextResultStep.UrlContextResultItem.Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#UrlContextResultStep.UrlContextResultItem.Status)` )`
 
 The status of the URL retrieval.
 
@@ -636,11 +636,11 @@ The status of the URL retrieval.
 ```
 {
   "url": string,
-  "status": enum (Status)
+  "status": enum (UrlContextResultStep.UrlContextResultItem.Status)
 }
 ```
 
-## Status
+## UrlContextResultStep.UrlContextResultItem.Status
 
 The status of the URL retrieval.
 
@@ -658,7 +658,7 @@ Google Search result step.
 
 Fields
 
-`result[]` `object ( `[`GoogleSearchResultItem`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#GoogleSearchResultItem)` )`
+`result[]` `object ( `[`GoogleSearchResultStep.GoogleSearchResultItem`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#GoogleSearchResultStep.GoogleSearchResultItem)` )`
 
 Required. The results of the Google Search.
 
@@ -672,14 +672,14 @@ Whether the Google Search resulted in an error.
 {
   "result": [
     {
-      object (GoogleSearchResultItem)
+      object (GoogleSearchResultStep.GoogleSearchResultItem)
     }
   ],
   "isError": boolean
 }
 ```
 
-## GoogleSearchResultItem
+## GoogleSearchResultStep.GoogleSearchResultItem
 
 The result of the Google Search.
 
@@ -739,7 +739,7 @@ Google Maps result step.
 
 Fields
 
-`result[]` `object ( `[`GoogleMapsResultItem`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#GoogleMapsResultItem)` )`
+`result[]` `object ( `[`GoogleMapsResultStep.GoogleMapsResultItem`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#GoogleMapsResultStep.GoogleMapsResultItem)` )`
 
 **JSON representation**
 
@@ -747,19 +747,19 @@ Fields
 {
   "result": [
     {
-      object (GoogleMapsResultItem)
+      object (GoogleMapsResultStep.GoogleMapsResultItem)
     }
   ]
 }
 ```
 
-## GoogleMapsResultItem
+## GoogleMapsResultStep.GoogleMapsResultItem
 
 The result of the Google Maps.
 
 Fields
 
-`places[]` `object ( `[`GoogleMapsResultPlaces`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#GoogleMapsResultPlaces)` )`
+`places[]` `object ( `[`GoogleMapsResultStep.GoogleMapsResultItem.GoogleMapsResultPlaces`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#GoogleMapsResultStep.GoogleMapsResultItem.GoogleMapsResultPlaces)` )`
 
 `widgetContextToken` `string`
 
@@ -769,14 +769,14 @@ Fields
 {
   "places": [
     {
-      object (GoogleMapsResultPlaces)
+      object (GoogleMapsResultStep.GoogleMapsResultItem.GoogleMapsResultPlaces)
     }
   ],
   "widgetContextToken": string
 }
 ```
 
-## GoogleMapsResultPlaces
+## GoogleMapsResultStep.GoogleMapsResultItem.GoogleMapsResultPlaces
 
 Fields
 

@@ -66,7 +66,7 @@ The explanations of the Model's [`PredictResponse.predictions`](https://docs.clo
 
 It has the same number of elements as [`instances`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.endpoints/explain#body.request_body.FIELDS.instances) to be explained.
 
-`concurrentExplanations` `map (key: string, value: object ( `[`ConcurrentExplanation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.endpoints/explain#ConcurrentExplanation)` ))`
+`concurrentExplanations` `map (key: string, value: object ( `[`ExplainResponse.ConcurrentExplanation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.endpoints/explain#ExplainResponse.ConcurrentExplanation)` ))`
 
 This field stores the results of the explanations run in parallel with The default explanation strategy/method.
 
@@ -89,7 +89,7 @@ The predictions that are the output of the predictions call. Same as [`PredictRe
   ],
   "concurrentExplanations": {
     string: {
-      object (ConcurrentExplanation)
+      object (ExplainResponse.ConcurrentExplanation)
     },
     ...
   },
@@ -148,7 +148,7 @@ The [`ExplanationMetadata`](https://docs.cloud.google.com/gemini-enterprise-agen
 
 Fields
 
-`inputs` `map (key: string, value: object ( `[`InputMetadataOverride`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.endpoints/explain#InputMetadataOverride)` ))`
+`inputs` `map (key: string, value: object ( `[`ExplanationMetadataOverride.InputMetadataOverride`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.endpoints/explain#ExplanationMetadataOverride.InputMetadataOverride)` ))`
 
 Required. Overrides the [`input metadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ExplanationSpec#ExplanationMetadata.FIELDS.inputs) of the features. The key is the name of the feature to be overridden. The keys specified here must exist in the input metadata to be overridden. If a feature is not specified here, the corresponding feature's input metadata is not overridden.
 
@@ -158,16 +158,16 @@ Required. Overrides the [`input metadata`](https://docs.cloud.google.com/gemini-
 {
   "inputs": {
     string: {
-      object (InputMetadataOverride)
+      object (ExplanationMetadataOverride.InputMetadataOverride)
     },
     ...
   }
 }
 ```
 
-## InputMetadataOverride
+## ExplanationMetadataOverride.InputMetadataOverride
 
-The [`input metadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ExplanationSpec#InputMetadata) entries to be overridden.
+The [`input metadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ExplanationSpec#ExplanationMetadata.InputMetadata) entries to be overridden.
 
 Fields
 
@@ -175,7 +175,7 @@ Fields
 
 baseline inputs for this feature.
 
-This overrides the `input_baseline` field of the [`ExplanationMetadata.InputMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ExplanationSpec#InputMetadata) object of the corresponding feature's input metadata. If it's not specified, the original baselines are not overridden.
+This overrides the `input_baseline` field of the [`ExplanationMetadata.InputMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ExplanationSpec#ExplanationMetadata.InputMetadata) object of the corresponding feature's input metadata. If it's not specified, the original baselines are not overridden.
 
 **JSON representation**
 
@@ -209,7 +209,7 @@ Restrict the resulting nearest neighbors to respect these constraints.
 
 If true, return the embeddings instead of neighbors.
 
-`dataFormat` `enum ( `[`DataFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.endpoints/explain#DataFormat)` )`
+`dataFormat` `enum ( `[`ExamplesOverride.DataFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.endpoints/explain#ExamplesOverride.DataFormat)` )`
 
 The format of the data being provided with each call.
 
@@ -225,7 +225,7 @@ The format of the data being provided with each call.
     }
   ],
   "returnEmbeddings": boolean,
-  "dataFormat": enum (DataFormat)
+  "dataFormat": enum (ExamplesOverride.DataFormat)
 }
 ```
 
@@ -261,7 +261,7 @@ The list of deny tags.
 }
 ```
 
-## DataFormat
+## ExamplesOverride.DataFormat
 
 data format enum.
 
@@ -271,7 +271,7 @@ data format enum.
 | `INSTANCES`               | Provided data is a set of model inputs. |
 | `EMBEDDINGS`              | Provided data is a set of embeddings.   |
 
-## ConcurrentExplanation
+## ExplainResponse.ConcurrentExplanation
 
 This message is a wrapper grouping Concurrent Explanations.
 

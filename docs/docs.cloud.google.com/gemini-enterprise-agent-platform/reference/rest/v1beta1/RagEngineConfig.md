@@ -39,25 +39,25 @@ Fields
 
 The tier of the RagManagedDb. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`enterprise `**`(deprecated)`** `object ( `[`Enterprise`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#Enterprise)` )`
+`enterprise `**`(deprecated)`** `object ( `[`RagManagedDbConfig.Enterprise`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#RagManagedDbConfig.Enterprise)` )`
 
 > This item is deprecated!
 
 Sets the RagManagedDb to the Enterprise tier.
 
-`scaled `**`(deprecated)`** `object ( `[`Scaled`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#Scaled)` )`
+`scaled `**`(deprecated)`** `object ( `[`RagManagedDbConfig.Scaled`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#RagManagedDbConfig.Scaled)` )`
 
 > This item is deprecated!
 
 Deprecated: Use `mode` instead to set the tier under Spanner. Sets the RagManagedDb to the Scaled tier.
 
-`basic `**`(deprecated)`** `object ( `[`Basic`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#Basic)` )`
+`basic `**`(deprecated)`** `object ( `[`RagManagedDbConfig.Basic`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#RagManagedDbConfig.Basic)` )`
 
 > This item is deprecated!
 
 Deprecated: Use `mode` instead to set the tier under Spanner. Sets the RagManagedDb to the Basic tier.
 
-`unprovisioned `**`(deprecated)`** `object ( `[`Unprovisioned`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#Unprovisioned)` )`
+`unprovisioned `**`(deprecated)`** `object ( `[`RagManagedDbConfig.Unprovisioned`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#RagManagedDbConfig.Unprovisioned)` )`
 
 > This item is deprecated!
 
@@ -69,11 +69,11 @@ End of mutually exclusive fields.
 
 The choice of backend for your RagEngine. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`serverless` `object ( `[`Serverless`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#Serverless)` )`
+`serverless` `object ( `[`RagManagedDbConfig.Serverless`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#RagManagedDbConfig.Serverless)` )`
 
 Sets the backend to be the serverless mode offered by RAG Engine.
 
-`spanner` `object ( `[`Spanner`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#Spanner)` )`
+`spanner` `object ( `[`RagManagedDbConfig.Spanner`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#RagManagedDbConfig.Spanner)` )`
 
 Sets the RAG Engine backend to be RagManagedDb, built on top of Spanner.
 
@@ -88,31 +88,31 @@ End of mutually exclusive fields.
 
   // tier
   "enterprise": {
-    object (Enterprise)
+    object (RagManagedDbConfig.Enterprise)
   },
   "scaled": {
-    object (Scaled)
+    object (RagManagedDbConfig.Scaled)
   },
   "basic": {
-    object (Basic)
+    object (RagManagedDbConfig.Basic)
   },
   "unprovisioned": {
-    object (Unprovisioned)
+    object (RagManagedDbConfig.Unprovisioned)
   }
   // Union type
 
   // mode
   "serverless": {
-    object (Serverless)
+    object (RagManagedDbConfig.Serverless)
   },
   "spanner": {
-    object (Spanner)
+    object (RagManagedDbConfig.Spanner)
   }
   // Union type
 }
 ```
 
-## Enterprise
+## RagManagedDbConfig.Enterprise
 
 This type has no fields.
 
@@ -120,13 +120,13 @@ This type has no fields.
 
 Enterprise tier offers production grade performance along with autoscaling functionality. It is suitable for customers with large amounts of data or performance sensitive workloads.
 
-## Scaled
+## RagManagedDbConfig.Scaled
 
 This type has no fields.
 
 Scaled tier offers production grade performance along with autoscaling functionality. It is suitable for customers with large amounts of data or performance sensitive workloads.
 
-## Basic
+## RagManagedDbConfig.Basic
 
 This type has no fields.
 
@@ -134,7 +134,7 @@ Basic tier is a cost-effective and low compute tier suitable for the following c
 
 NOTE: This is the default tier under Spanner mode if not explicitly chosen.
 
-## Unprovisioned
+## RagManagedDbConfig.Unprovisioned
 
 This type has no fields.
 
@@ -142,13 +142,13 @@ Disables the RAG Engine service and deletes all your data held within this servi
 
 NOTE: Once deleted the data cannot be recovered. To start using RAG Engine again, you will need to update the tier by calling the UpdateRagEngineConfig API.
 
-## Serverless
+## RagManagedDbConfig.Serverless
 
 This type has no fields.
 
 message to configure the serverless mode offered by RAG Engine.
 
-## Spanner
+## RagManagedDbConfig.Spanner
 
 message to configure the Spanner database used by RagManagedDb.
 
@@ -158,15 +158,15 @@ Fields
 
 The tier of the RagManagedDb, built on top of Spanner. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`scaled` `object ( `[`Scaled`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#Scaled)` )`
+`scaled` `object ( `[`RagManagedDbConfig.Scaled`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#RagManagedDbConfig.Scaled)` )`
 
 Sets the RagManagedDb to the Scaled tier.
 
-`basic` `object ( `[`Basic`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#Basic)` )`
+`basic` `object ( `[`RagManagedDbConfig.Basic`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#RagManagedDbConfig.Basic)` )`
 
 Sets the RagManagedDb to the Basic tier. This is the default tier for Spanner mode if not explicitly chosen.
 
-`unprovisioned` `object ( `[`Unprovisioned`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#Unprovisioned)` )`
+`unprovisioned` `object ( `[`RagManagedDbConfig.Unprovisioned`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagEngineConfig#RagManagedDbConfig.Unprovisioned)` )`
 
 Sets the RagManagedDb to the Unprovisioned tier.
 
@@ -179,13 +179,13 @@ End of mutually exclusive fields.
 
   // tier
   "scaled": {
-    object (Scaled)
+    object (RagManagedDbConfig.Scaled)
   },
   "basic": {
-    object (Basic)
+    object (RagManagedDbConfig.Basic)
   },
   "unprovisioned": {
-    object (Unprovisioned)
+    object (RagManagedDbConfig.Unprovisioned)
   }
   // Union type
 }

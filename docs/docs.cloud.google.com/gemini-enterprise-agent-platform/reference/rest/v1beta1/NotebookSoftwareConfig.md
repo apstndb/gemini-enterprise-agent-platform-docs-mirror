@@ -86,7 +86,7 @@ Optional. Post startup script to run after runtime is started.
 
 Optional. Post startup script url to download. Example: `gs://bucket/script.sh`
 
-`postStartupScriptBehavior` `enum ( `[`PostStartupScriptBehavior`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/NotebookSoftwareConfig#PostStartupScriptBehavior)` )`
+`postStartupScriptBehavior` `enum ( `[`PostStartupScriptConfig.PostStartupScriptBehavior`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/NotebookSoftwareConfig#PostStartupScriptConfig.PostStartupScriptBehavior)` )`
 
 Optional. Post startup script behavior that defines download and execution behavior.
 
@@ -96,11 +96,11 @@ Optional. Post startup script behavior that defines download and execution behav
 {
   "postStartupScript": string,
   "postStartupScriptUrl": string,
-  "postStartupScriptBehavior": enum (PostStartupScriptBehavior)
+  "postStartupScriptBehavior": enum (PostStartupScriptConfig.PostStartupScriptBehavior)
 }
 ```
 
-## PostStartupScriptBehavior
+## PostStartupScriptConfig.PostStartupScriptBehavior
 
 Represents a notebook runtime post startup script behavior.
 

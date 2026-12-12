@@ -18,7 +18,7 @@ The following is a list of mutually exclusive fields. At most one of the fields 
 
 String key to use for lookup.
 
-`compositeKey` `object ( `[`CompositeKey`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeatureViewDataKey#CompositeKey)` )`
+`compositeKey` `object ( `[`FeatureViewDataKey.CompositeKey`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeatureViewDataKey#FeatureViewDataKey.CompositeKey)` )`
 
 The actual Entity id will be composed from this struct. This should match with the way id is defined in the FeatureView spec.
 
@@ -32,13 +32,13 @@ End of mutually exclusive fields.
   // key_oneof
   "key": string,
   "compositeKey": {
-    object (CompositeKey)
+    object (FeatureViewDataKey.CompositeKey)
   }
   // Union type
 }
 ```
 
-## CompositeKey
+## FeatureViewDataKey.CompositeKey
 
 id that is comprised from several parts (columns).
 

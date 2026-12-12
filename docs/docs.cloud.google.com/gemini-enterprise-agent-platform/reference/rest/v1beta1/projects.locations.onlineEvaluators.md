@@ -30,15 +30,15 @@ Every registered metric must have `displayName` (or `title` ) and `scoreRange` d
 
 The maximum number of `metricSources` is 25.
 
-`config` `object ( `[`Config`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#Config)` )`
+`config` `object ( `[`OnlineEvaluator.Config`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OnlineEvaluator.Config)` )`
 
 Required. Configuration for the OnlineEvaluator.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#State)` )`
+`state` `enum ( `[`OnlineEvaluator.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OnlineEvaluator.State)` )`
 
 Output only. The state of the OnlineEvaluator.
 
-`stateDetails[]` `object ( `[`StateDetails`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#StateDetails)` )`
+`stateDetails[]` `object ( `[`OnlineEvaluator.StateDetails`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OnlineEvaluator.StateDetails)` )`
 
 Output only. Contains additional information about the state of the OnlineEvaluator. This is used to provide more details in the event of a failure.
 
@@ -68,7 +68,7 @@ Required. The data source used to query samples for evaluations. More data sourc
 
 The data source type is immutable once set. Within `cloud_observability` , `log_view` and `trace_view` can be updated; the `eval_scope` and `convention` are immutable. Within `bigquery_agent_analytics` , `result_table` can be updated; `source_table` , `scope` and `multi_turn_config` are immutable. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`cloudObservability` `object ( `[`CloudObservability`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#CloudObservability)` )`
+`cloudObservability` `object ( `[`OnlineEvaluator.CloudObservability`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OnlineEvaluator.CloudObservability)` )`
 
 data source for the OnlineEvaluator, based on Google Cloud Observability stack (Cloud Trace & Cloud Logging).
 
@@ -86,12 +86,12 @@ End of mutually exclusive fields.
     }
   ],
   "config": {
-    object (Config)
+    object (OnlineEvaluator.Config)
   },
-  "state": enum (State),
+  "state": enum (OnlineEvaluator.State),
   "stateDetails": [
     {
-      object (StateDetails)
+      object (OnlineEvaluator.StateDetails)
     }
   ],
   "createTime": string,
@@ -100,13 +100,13 @@ End of mutually exclusive fields.
 
   // data_source
   "cloudObservability": {
-    object (CloudObservability)
+    object (OnlineEvaluator.CloudObservability)
   }
   // Union type
 }
 ```
 
-## CloudObservability
+## OnlineEvaluator.CloudObservability
 
 data source for the OnlineEvaluator, based on Google Cloud Observability stack (Cloud Trace & Cloud Logging).
 
@@ -126,7 +126,7 @@ Required. Defines the scope of data to be evaluated.
 
 This field is immutable. Once set, it cannot be changed. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`traceScope` `object ( `[`TraceScope`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#TraceScope)` )`
+`traceScope` `object ( `[`OnlineEvaluator.CloudObservability.TraceScope`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OnlineEvaluator.CloudObservability.TraceScope)` )`
 
 scope online evaluation to single traces.
 
@@ -138,7 +138,7 @@ Required. Defines which convention the data source follows.
 
 This field is immutable. Once set, it cannot be changed. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`openTelemetry` `object ( `[`OpenTelemetry`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OpenTelemetry)` )`
+`openTelemetry` `object ( `[`OnlineEvaluator.CloudObservability.OpenTelemetry`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OnlineEvaluator.CloudObservability.OpenTelemetry)` )`
 
 data source follows OpenTelemetry convention.
 
@@ -153,25 +153,25 @@ End of mutually exclusive fields.
 
   // eval_scope
   "traceScope": {
-    object (TraceScope)
+    object (OnlineEvaluator.CloudObservability.TraceScope)
   }
   // Union type
 
   // convention
   "openTelemetry": {
-    object (OpenTelemetry)
+    object (OnlineEvaluator.CloudObservability.OpenTelemetry)
   }
   // Union type
 }
 ```
 
-## TraceScope
+## OnlineEvaluator.CloudObservability.TraceScope
 
 If chosen, the online evaluator will evaluate single traces matching specified `filter` .
 
 Fields
 
-`filter[]` `object ( `[`Predicate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#Predicate)` )`
+`filter[]` `object ( `[`OnlineEvaluator.CloudObservability.TraceScope.Predicate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OnlineEvaluator.CloudObservability.TraceScope.Predicate)` )`
 
 Optional. A list of predicates to filter traces. Multiple predicates are combined using AND.
 
@@ -183,13 +183,13 @@ The maximum number of predicates is 10.
 {
   "filter": [
     {
-      object (Predicate)
+      object (OnlineEvaluator.CloudObservability.TraceScope.Predicate)
     }
   ]
 }
 ```
 
-## Predicate
+## OnlineEvaluator.CloudObservability.TraceScope.Predicate
 
 Defines a single filter predicate.
 
@@ -199,11 +199,11 @@ Fields
 
 The type of predicate. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`duration` `object ( `[`NumericPredicate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#NumericPredicate)` )`
+`duration` `object ( `[`OnlineEvaluator.CloudObservability.NumericPredicate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OnlineEvaluator.CloudObservability.NumericPredicate)` )`
 
 Filter on the duration of a trace (in seconds).
 
-`totalTokenUsage` `object ( `[`NumericPredicate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#NumericPredicate)` )`
+`totalTokenUsage` `object ( `[`OnlineEvaluator.CloudObservability.NumericPredicate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OnlineEvaluator.CloudObservability.NumericPredicate)` )`
 
 Filter on the total token usage within a trace.
 
@@ -216,22 +216,22 @@ End of mutually exclusive fields.
 
   // predicate
   "duration": {
-    object (NumericPredicate)
+    object (OnlineEvaluator.CloudObservability.NumericPredicate)
   },
   "totalTokenUsage": {
-    object (NumericPredicate)
+    object (OnlineEvaluator.CloudObservability.NumericPredicate)
   }
   // Union type
 }
 ```
 
-## NumericPredicate
+## OnlineEvaluator.CloudObservability.NumericPredicate
 
 Defines a predicate for filtering based on a numeric value.
 
 Fields
 
-`comparisonOperator` `enum ( `[`ComparisonOperator`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#ComparisonOperator)` )`
+`comparisonOperator` `enum ( `[`OnlineEvaluator.CloudObservability.NumericPredicate.ComparisonOperator`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OnlineEvaluator.CloudObservability.NumericPredicate.ComparisonOperator)` )`
 
 Required. The comparison operator to apply.
 
@@ -243,12 +243,12 @@ Required. The value to compare against.
 
 ```
 {
-  "comparisonOperator": enum (ComparisonOperator),
+  "comparisonOperator": enum (OnlineEvaluator.CloudObservability.NumericPredicate.ComparisonOperator),
   "value": number
 }
 ```
 
-## ComparisonOperator
+## OnlineEvaluator.CloudObservability.NumericPredicate.ComparisonOperator
 
 Comparison operators for numeric predicates.
 
@@ -262,7 +262,7 @@ Comparison operators for numeric predicates.
 | `GREATER_OR_EQUAL`                | Greater than or equal to.                                       |
 | `GREATER`                         | Greater than.                                                   |
 
-## OpenTelemetry
+## OnlineEvaluator.CloudObservability.OpenTelemetry
 
 Configuration for data source following OpenTelemetry.
 
@@ -314,7 +314,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## Config
+## OnlineEvaluator.Config
 
 Configuration for sampling behavior of the OnlineEvaluator. The OnlineEvaluator runs at a fixed interval of 10 minutes.
 
@@ -328,7 +328,7 @@ Optional. The maximum number of evaluations to perform per run. If set to 0, the
 
 Required. The sampling method used to select traces for evaluation. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`randomSampling` `object ( `[`RandomSampling`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#RandomSampling)` )`
+`randomSampling` `object ( `[`OnlineEvaluator.Config.RandomSampling`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.onlineEvaluators#OnlineEvaluator.Config.RandomSampling)` )`
 
 Random sampling method.
 
@@ -342,13 +342,13 @@ End of mutually exclusive fields.
 
   // sampling_method
   "randomSampling": {
-    object (RandomSampling)
+    object (OnlineEvaluator.Config.RandomSampling)
   }
   // Union type
 }
 ```
 
-## RandomSampling
+## OnlineEvaluator.Config.RandomSampling
 
 Configuration for random sampling.
 
@@ -366,7 +366,7 @@ Required. The percentage of traces to sample for evaluation. Must be an integer 
 }
 ```
 
-## State
+## OnlineEvaluator.State
 
 The state of the OnlineEvaluator.
 
@@ -378,7 +378,7 @@ The state of the OnlineEvaluator.
 | `FAILED`            | Indicates that the OnlineEvaluator is in a failed state. This can happen if, for example, the `logView` or `traceView` set on the `CloudObservability` does not exist.                                         |
 | `WARNING`           | Indicates that the OnlineEvaluator is in a warning state. This can happen if, for example, some of the metrics in the `metricSources` are invalid. Evaluation will still run with the remaining valid metrics. |
 
-## StateDetails
+## OnlineEvaluator.StateDetails
 
 Contains additional information about the state of the OnlineEvaluator.
 

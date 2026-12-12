@@ -22,7 +22,7 @@ Resource names of the NotificationChannels to send alert. Must be of the format 
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`emailAlertConfig` `object ( `[`EmailAlertConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringAlertConfig#EmailAlertConfig)` )`
+`emailAlertConfig` `object ( `[`ModelMonitoringAlertConfig.EmailAlertConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringAlertConfig#ModelMonitoringAlertConfig.EmailAlertConfig)` )`
 
 email alert config.
 
@@ -39,13 +39,13 @@ End of mutually exclusive fields.
 
   // alert
   "emailAlertConfig": {
-    object (EmailAlertConfig)
+    object (ModelMonitoringAlertConfig.EmailAlertConfig)
   }
   // Union type
 }
 ```
 
-## EmailAlertConfig
+## ModelMonitoringAlertConfig.EmailAlertConfig
 
 The config for email alert.
 

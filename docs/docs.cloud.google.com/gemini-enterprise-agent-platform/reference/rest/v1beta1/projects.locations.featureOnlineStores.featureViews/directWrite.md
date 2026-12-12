@@ -28,7 +28,7 @@ The request body contains data with the following structure:
 
 Fields
 
-`dataKeyAndFeatureValues[]` `object ( `[`DataKeyAndFeatureValues`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#DataKeyAndFeatureValues)` )`
+`dataKeyAndFeatureValues[]` `object ( `[`FeatureViewDirectWriteRequest.DataKeyAndFeatureValues`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#FeatureViewDirectWriteRequest.DataKeyAndFeatureValues)` )`
 
 Required. The data keys and associated feature values.
 
@@ -48,9 +48,9 @@ The error only applies to the listed data keys - the stream will remain open for
 
 Partial failures (e.g. if the first 10 keys of a request fail, but the rest succeed) from a single request may result in multiple responses - there will be one response for the successful request keys and one response for the failing request keys.
 
-`writeResponses[]` `object ( `[`WriteResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#WriteResponse)` )`
+`writeResponses[]` `object ( `[`FeatureViewDirectWriteResponse.WriteResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#FeatureViewDirectWriteResponse.WriteResponse)` )`
 
-Details about write for each key. If status is not OK, [`WriteResponse.data_key`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#WriteResponse.FIELDS.data_key) will have the key with error, but [`WriteResponse.online_store_write_time`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#WriteResponse.FIELDS.online_store_write_time) will not be present.
+Details about write for each key. If status is not OK, [`WriteResponse.data_key`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#FeatureViewDirectWriteResponse.WriteResponse.FIELDS.data_key) will have the key with error, but [`WriteResponse.online_store_write_time`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#FeatureViewDirectWriteResponse.WriteResponse.FIELDS.online_store_write_time) will not be present.
 
 **JSON representation**
 
@@ -61,7 +61,7 @@ Details about write for each key. If status is not OK, [`WriteResponse.data_key`
   },
   "writeResponses": [
     {
-      object (WriteResponse)
+      object (FeatureViewDirectWriteResponse.WriteResponse)
     }
   ]
 }
@@ -75,7 +75,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## DataKeyAndFeatureValues
+## FeatureViewDirectWriteRequest.DataKeyAndFeatureValues
 
 A data key and associated feature values to write to the feature view.
 
@@ -85,7 +85,7 @@ Fields
 
 The data key.
 
-`features[]` `object ( `[`Feature`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#Feature)` )`
+`features[]` `object ( `[`FeatureViewDirectWriteRequest.DataKeyAndFeatureValues.Feature`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#FeatureViewDirectWriteRequest.DataKeyAndFeatureValues.Feature)` )`
 
 List of features to write.
 
@@ -98,13 +98,13 @@ List of features to write.
   },
   "features": [
     {
-      object (Feature)
+      object (FeatureViewDirectWriteRequest.DataKeyAndFeatureValues.Feature)
     }
   ]
 }
 ```
 
-## Feature
+## FeatureViewDirectWriteRequest.DataKeyAndFeatureValues.Feature
 
 feature name & value pair.
 
@@ -122,7 +122,7 @@ Feature value data to write. The following is a list of mutually exclusive field
 
 feature value. A user provided timestamp may be set in the `FeatureValue.metadata.generate_time` field.
 
-`valueAndTimestamp` `object ( `[`FeatureValueAndTimestamp`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#FeatureValueAndTimestamp)` )`
+`valueAndTimestamp` `object ( `[`FeatureViewDirectWriteRequest.DataKeyAndFeatureValues.Feature.FeatureValueAndTimestamp`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/directWrite#FeatureViewDirectWriteRequest.DataKeyAndFeatureValues.Feature.FeatureValueAndTimestamp)` )`
 
 feature value and timestamp.
 
@@ -139,13 +139,13 @@ End of mutually exclusive fields.
     object (FeatureValue)
   },
   "valueAndTimestamp": {
-    object (FeatureValueAndTimestamp)
+    object (FeatureViewDirectWriteRequest.DataKeyAndFeatureValues.Feature.FeatureValueAndTimestamp)
   }
   // Union type
 }
 ```
 
-## FeatureValueAndTimestamp
+## FeatureViewDirectWriteRequest.DataKeyAndFeatureValues.Feature.FeatureValueAndTimestamp
 
 feature value and timestamp.
 
@@ -172,7 +172,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 }
 ```
 
-## WriteResponse
+## FeatureViewDirectWriteResponse.WriteResponse
 
 Details about the write for each key.
 

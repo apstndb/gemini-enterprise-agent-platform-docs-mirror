@@ -10,7 +10,7 @@ The metric used for running evaluations.
 
 Fields
 
-`aggregationMetrics[]` `enum ( `[`AggregationMetric`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/AggregationMetric)` )`
+`aggregationMetrics[]` `enum ( `[`Metric.AggregationMetric`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Metric.AggregationMetric)` )`
 
 Optional. The aggregation metrics to use.
 
@@ -65,7 +65,7 @@ End of mutually exclusive fields.
 ```
 {
   "aggregationMetrics": [
-    enum (AggregationMetric)
+    enum (Metric.AggregationMetric)
   ],
   "metadata": {
     object (MetricMetadata)
@@ -134,7 +134,7 @@ Specification for a computation based metric.
 
 Fields
 
-`type` `enum ( `[`ComputationBasedMetricType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Metric#ComputationBasedMetricType)` )`
+`type` `enum ( `[`ComputationBasedMetricSpec.ComputationBasedMetricType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Metric#ComputationBasedMetricSpec.ComputationBasedMetricType)` )`
 
 Required. The type of the computation based metric.
 
@@ -146,14 +146,14 @@ Optional. A map of parameters for the metric, e.g. {"rougeType": "rougeL"}.
 
 ```
 {
-  "type": enum (ComputationBasedMetricType),
+  "type": enum (ComputationBasedMetricSpec.ComputationBasedMetricType),
   "parameters": {
     object
   }
 }
 ```
 
-## ComputationBasedMetricType
+## ComputationBasedMetricSpec.ComputationBasedMetricType
 
 Types of computation based metrics.
 
@@ -246,7 +246,7 @@ Fields
 
 Template for the prompt used to generate rubrics. The details should be updated based on the most-recent recipe requirements.
 
-`rubricContentType` `enum ( `[`RubricContentType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Metric#RubricContentType)` )`
+`rubricContentType` `enum ( `[`RubricGenerationSpec.RubricContentType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Metric#RubricGenerationSpec.RubricContentType)` )`
 
 The type of rubric content to be generated.
 
@@ -263,7 +263,7 @@ Configuration for the model used in rubric generation. Configs including samplin
 ```
 {
   "promptTemplate": string,
-  "rubricContentType": enum (RubricContentType),
+  "rubricContentType": enum (RubricGenerationSpec.RubricContentType),
   "rubricTypeOntology": [
     string
   ],
@@ -273,7 +273,7 @@ Configuration for the model used in rubric generation. Configs including samplin
 }
 ```
 
-## RubricContentType
+## RubricGenerationSpec.RubricContentType
 
 Specifies the type of rubric content to generate.
 
@@ -294,7 +294,7 @@ Fields
 
 The parser to use. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`customCodeParserConfig` `object ( `[`CustomCodeParserConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Metric#CustomCodeParserConfig)` )`
+`customCodeParserConfig` `object ( `[`EvaluationParserConfig.CustomCodeParserConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Metric#EvaluationParserConfig.CustomCodeParserConfig)` )`
 
 Optional. Use custom code to parse the LLM response.
 
@@ -307,13 +307,13 @@ End of mutually exclusive fields.
 
   // parser
   "customCodeParserConfig": {
-    object (CustomCodeParserConfig)
+    object (EvaluationParserConfig.CustomCodeParserConfig)
   }
   // Union type
 }
 ```
 
-## CustomCodeParserConfig
+## EvaluationParserConfig.CustomCodeParserConfig
 
 Configuration for parsing the LLM response using custom code.
 
@@ -321,7 +321,7 @@ Fields
 
 `codeExecutionRegion` `string`
 
-Optional. The region to use for code execution. If set, the code Execution Sandbox will be invoked in the specified region regardless of the request's originating region. Must be a region where the code Execution Sandbox is available. For the current list of [supported regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations) . If unset, the request's originating region is used.
+Optional. The region to use for code execution. If set, the code Execution Sandbox will be invoked in the specified region regardless of the request's originating region. Must be a region where the code Execution Sandbox is available. For the current list of [supported regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations) . An unsupported region fails with INVALID_ARGUMENT. If unset, the request's originating region is used. Requests to the global location run in us-central1, and requests from other regions where the sandbox is unavailable fail with FAILED_PRECONDITION.
 
 `parsingFunction` `string`
 
@@ -354,7 +354,7 @@ Fields
 
 `codeExecutionRegion` `string`
 
-Optional. The region to use for code execution. If set, the code Execution Sandbox will be invoked in the specified region regardless of the request's originating region. Must be a region where the code Execution Sandbox is available. For the current list of [supported regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations) . If unset, the request's originating region is used; requests from regions where the sandbox is unavailable will fail with UNIMPLEMENTED.
+Optional. The region to use for code execution. If set, the code Execution Sandbox will be invoked in the specified region regardless of the request's originating region. Must be a region where the code Execution Sandbox is available. For the current list of [supported regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations) . An unsupported region fails with INVALID_ARGUMENT. If unset, the request's originating region is used. Requests to the global location run in us-central1, and requests from other regions where the sandbox is unavailable fail with FAILED_PRECONDITION.
 
 `evaluationFunction` `string`
 
@@ -542,7 +542,7 @@ Fields
 
 Optional. The user-friendly name for the metric. If not set for a registered metric, it will default to the metric's display name.
 
-`scoreRange` `object ( `[`ScoreRange`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Metric#ScoreRange)` )`
+`scoreRange` `object ( `[`MetricMetadata.ScoreRange`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Metric#MetricMetadata.ScoreRange)` )`
 
 Optional. The range of possible scores for this metric, used for plotting.
 
@@ -556,7 +556,7 @@ Optional. Flexible metadata for user-defined attributes.
 {
   "title": string,
   "scoreRange": {
-    object (ScoreRange)
+    object (MetricMetadata.ScoreRange)
   },
   "otherMetadata": {
     object
@@ -564,7 +564,7 @@ Optional. Flexible metadata for user-defined attributes.
 }
 ```
 
-## ScoreRange
+## MetricMetadata.ScoreRange
 
 The range of possible scores for this metric, used for plotting.
 

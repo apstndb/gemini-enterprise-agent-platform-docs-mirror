@@ -266,19 +266,19 @@ Maps to Kubernetes probe argument 'initialDelaySeconds'.
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`exec` `object ( `[`ExecAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelContainerSpec#ExecAction)` )`
+`exec` `object ( `[`Probe.ExecAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelContainerSpec#Probe.ExecAction)` )`
 
 ExecAction probes the health of a container by executing a command.
 
-`httpGet` `object ( `[`HttpGetAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelContainerSpec#HttpGetAction)` )`
+`httpGet` `object ( `[`Probe.HttpGetAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelContainerSpec#Probe.HttpGetAction)` )`
 
 HttpGetAction probes the health of a container by sending an HTTP GET request.
 
-`grpc` `object ( `[`GrpcAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelContainerSpec#GrpcAction)` )`
+`grpc` `object ( `[`Probe.GrpcAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelContainerSpec#Probe.GrpcAction)` )`
 
 GrpcAction probes the health of a container by sending a gRPC request.
 
-`tcpSocket` `object ( `[`TcpSocketAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelContainerSpec#TcpSocketAction)` )`
+`tcpSocket` `object ( `[`Probe.TcpSocketAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelContainerSpec#Probe.TcpSocketAction)` )`
 
 TcpSocketAction probes the health of a container by opening a TCP socket connection.
 
@@ -296,22 +296,22 @@ End of mutually exclusive fields.
 
   // probe_type
   "exec": {
-    object (ExecAction)
+    object (Probe.ExecAction)
   },
   "httpGet": {
-    object (HttpGetAction)
+    object (Probe.HttpGetAction)
   },
   "grpc": {
-    object (GrpcAction)
+    object (Probe.GrpcAction)
   },
   "tcpSocket": {
-    object (TcpSocketAction)
+    object (Probe.TcpSocketAction)
   }
   // Union type
 }
 ```
 
-## ExecAction
+## Probe.ExecAction
 
 ExecAction specifies a command to execute.
 
@@ -331,7 +331,7 @@ Command is the command line to execute inside the container, the working directo
 }
 ```
 
-## HttpGetAction
+## Probe.HttpGetAction
 
 HttpGetAction describes an action based on HTTP Get requests.
 
@@ -353,7 +353,7 @@ host name to connect to, defaults to the model serving container's IP. You proba
 
 Scheme to use for connecting to the host. Defaults to HTTP. Acceptable values are "HTTP" or "HTTPS".
 
-`httpHeaders[]` `object ( `[`HttpHeader`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelContainerSpec#HttpHeader)` )`
+`httpHeaders[]` `object ( `[`Probe.HttpHeader`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelContainerSpec#Probe.HttpHeader)` )`
 
 Custom headers to set in the request. HTTP allows repeated headers.
 
@@ -367,13 +367,13 @@ Custom headers to set in the request. HTTP allows repeated headers.
   "scheme": string,
   "httpHeaders": [
     {
-      object (HttpHeader)
+      object (Probe.HttpHeader)
     }
   ]
 }
 ```
 
-## HttpHeader
+## Probe.HttpHeader
 
 HttpHeader describes a custom header to be used in HTTP probes
 
@@ -396,7 +396,7 @@ The header field value
 }
 ```
 
-## GrpcAction
+## Probe.GrpcAction
 
 GrpcAction checks the health of a container using a gRPC service.
 
@@ -421,7 +421,7 @@ If this is not specified, the default behavior is defined by gRPC.
 }
 ```
 
-## TcpSocketAction
+## Probe.TcpSocketAction
 
 TcpSocketAction probes the health of a container by opening a TCP socket connection.
 

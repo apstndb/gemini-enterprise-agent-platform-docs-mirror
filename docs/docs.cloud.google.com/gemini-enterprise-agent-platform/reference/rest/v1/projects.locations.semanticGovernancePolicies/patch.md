@@ -32,6 +32,10 @@ Optional. `updateMask` is used to specify the fields to be overwritten in the Se
 
 This is a comma-separated list of fully qualified names of fields. Example: `"user.displayName,photo"` .
 
+`ignoreConflicts` `boolean`
+
+Optional. Optional. If true, the policy is updated without running the conflict check, even if the result conflicts with other policies on its agent. `policyAnalysis.state` is then SKIPPED, because the check didn't run. If false, the check runs when it's enabled for the project and the update changes `naturalLanguageConstraint` , `mcpTools` or `agent` , and a conflict fails the operation. The check compares only policies that set `naturalLanguageConstraint` . Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+
 ### Request body
 
 The request body contains an instance of [`SemanticGovernancePolicy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.semanticGovernancePolicies#SemanticGovernancePolicy) .

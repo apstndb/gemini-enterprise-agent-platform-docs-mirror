@@ -48,7 +48,7 @@ Optional. Output only. Size of the snapshot data in bytes.
 
 Optional. owner information for this sandbox snapshot. Different owners will have isolations on snapshot storage and identity. If not set, snapshot will be created as the default owner.
 
-`postSnapshotAction` `enum ( `[`PostSnapshotAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines.sandboxEnvironmentSnapshots#PostSnapshotAction)` )`
+`postSnapshotAction` `enum ( `[`SandboxEnvironmentSnapshot.PostSnapshotAction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines.sandboxEnvironmentSnapshots#SandboxEnvironmentSnapshot.PostSnapshotAction)` )`
 
 Optional. Input only. Action to take on the source SandboxEnvironment after the snapshot is taken. This field is only used in CreateSandboxEnvironmentSnapshotRequest and it is not stored in the resource.
 
@@ -82,7 +82,7 @@ End of mutually exclusive fields.
   "parentSnapshot": string,
   "sizeBytes": string,
   "owner": string,
-  "postSnapshotAction": enum (PostSnapshotAction),
+  "postSnapshotAction": enum (SandboxEnvironmentSnapshot.PostSnapshotAction),
 
   // expiration
   "expireTime": string,
@@ -91,7 +91,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## PostSnapshotAction
+## SandboxEnvironmentSnapshot.PostSnapshotAction
 
 Action to take on the source SandboxEnvironment after the snapshot is taken.
 

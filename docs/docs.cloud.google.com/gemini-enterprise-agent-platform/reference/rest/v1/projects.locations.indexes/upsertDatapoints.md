@@ -68,19 +68,19 @@ Required. Unique identifier of the datapoint.
 
 Required. feature embedding vector for dense index. An array of numbers with the length of \[NearestNeighborSearchConfig.dimensions\].
 
-`sparseEmbedding` `object ( `[`SparseEmbedding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes/upsertDatapoints#SparseEmbedding)` )`
+`sparseEmbedding` `object ( `[`IndexDatapoint.SparseEmbedding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes/upsertDatapoints#IndexDatapoint.SparseEmbedding)` )`
 
 Optional. feature embedding vector for sparse index.
 
-`restricts[]` `object ( `[`Restriction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes/upsertDatapoints#Restriction)` )`
+`restricts[]` `object ( `[`IndexDatapoint.Restriction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes/upsertDatapoints#IndexDatapoint.Restriction)` )`
 
 Optional. List of Restrict of the datapoint, used to perform "restricted searches" where boolean rule are used to filter the subset of the database eligible for matching. This uses categorical tokens. See: <https://cloud.google.com/vertex-ai/docs/matching-engine/filtering>
 
-`numericRestricts[]` `object ( `[`NumericRestriction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes/upsertDatapoints#NumericRestriction)` )`
+`numericRestricts[]` `object ( `[`IndexDatapoint.NumericRestriction`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes/upsertDatapoints#IndexDatapoint.NumericRestriction)` )`
 
 Optional. List of Restrict of the datapoint, used to perform "restricted searches" where boolean rule are used to filter the subset of the database eligible for matching. This uses numeric comparisons.
 
-`crowdingTag` `object ( `[`CrowdingTag`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes/upsertDatapoints#CrowdingTag)` )`
+`crowdingTag` `object ( `[`IndexDatapoint.CrowdingTag`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes/upsertDatapoints#IndexDatapoint.CrowdingTag)` )`
 
 Optional. CrowdingTag of the datapoint, the number of neighbors to return in each crowding can be configured during query.
 
@@ -97,20 +97,20 @@ Optional. The key-value map of additional metadata for the datapoint.
     number
   ],
   "sparseEmbedding": {
-    object (SparseEmbedding)
+    object (IndexDatapoint.SparseEmbedding)
   },
   "restricts": [
     {
-      object (Restriction)
+      object (IndexDatapoint.Restriction)
     }
   ],
   "numericRestricts": [
     {
-      object (NumericRestriction)
+      object (IndexDatapoint.NumericRestriction)
     }
   ],
   "crowdingTag": {
-    object (CrowdingTag)
+    object (IndexDatapoint.CrowdingTag)
   },
   "embeddingMetadata": {
     object
@@ -118,7 +118,7 @@ Optional. The key-value map of additional metadata for the datapoint.
 }
 ```
 
-## SparseEmbedding
+## IndexDatapoint.SparseEmbedding
 
 feature embedding vector for sparse index. An array of numbers whose values are located in the specified dimensions.
 
@@ -145,7 +145,7 @@ Required. The list of indexes for the embedding values of the sparse vector.
 }
 ```
 
-## Restriction
+## IndexDatapoint.Restriction
 
 Restriction of a datapoint which describe its attributes(tokens) from each of several attribute categories(namespaces).
 
@@ -177,7 +177,7 @@ The attributes to deny in this namespace. e.g.: 'blue'
 }
 ```
 
-## NumericRestriction
+## IndexDatapoint.NumericRestriction
 
 This field allows restricts to be based on numeric comparisons rather than categorical tokens.
 
@@ -187,7 +187,7 @@ Fields
 
 The namespace of this restriction. e.g.: cost.
 
-`op` `enum ( `[`Operator`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes/upsertDatapoints#Operator)` )`
+`op` `enum ( `[`IndexDatapoint.NumericRestriction.Operator`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes/upsertDatapoints#IndexDatapoint.NumericRestriction.Operator)` )`
 
 This MUST be specified for queries and must NOT be specified for datapoints.
 
@@ -214,7 +214,7 @@ End of mutually exclusive fields.
 ```
 {
   "namespace": string,
-  "op": enum (Operator),
+  "op": enum (IndexDatapoint.NumericRestriction.Operator),
 
   // Value
   "valueInt": string,
@@ -224,7 +224,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## Operator
+## IndexDatapoint.NumericRestriction.Operator
 
 Which comparison operator to use. Should be specified for queries only; specifying this for a datapoint is an error.
 
@@ -240,7 +240,7 @@ Datapoints for which Operator is true relative to the query's value field will b
 | `GREATER`              | Datapoints are eligible iff their value is \> the query's.  |
 | `NOT_EQUAL`            | Datapoints are eligible iff their value is != the query's.  |
 
-## CrowdingTag
+## IndexDatapoint.CrowdingTag
 
 Crowding tag is a constraint on a neighbor list produced by nearest neighbor search requiring that no more than some value k' of the k neighbors returned have the same value of crowdingAttribute.
 

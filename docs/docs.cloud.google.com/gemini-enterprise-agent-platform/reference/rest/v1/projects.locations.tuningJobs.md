@@ -262,7 +262,7 @@ Optional. Number of complete passes the model makes over the entire training dat
 
 Optional. Multiplier for adjusting the default learning rate. Mutually exclusive with `learningRate` . This feature is only available for 1P models.
 
-`adapterSize` `enum ( `[`AdapterSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#AdapterSize)` )`
+`adapterSize` `enum ( `[`SupervisedHyperParameters.AdapterSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#SupervisedHyperParameters.AdapterSize)` )`
 
 Optional. Adapter size for tuning.
 
@@ -272,11 +272,11 @@ Optional. Adapter size for tuning.
 {
   "epochCount": string,
   "learningRateMultiplier": number,
-  "adapterSize": enum (AdapterSize)
+  "adapterSize": enum (SupervisedHyperParameters.AdapterSize)
 }
 ```
 
-## AdapterSize
+## SupervisedHyperParameters.AdapterSize
 
 Supported adapter sizes for tuning.
 
@@ -339,7 +339,7 @@ The metric used for running evaluations.
 
 Fields
 
-`aggregationMetrics[]` `enum ( `[`AggregationMetric`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#AggregationMetric)` )`
+`aggregationMetrics[]` `enum ( `[`Metric.AggregationMetric`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#Metric.AggregationMetric)` )`
 
 Optional. The aggregation metrics to use.
 
@@ -386,7 +386,7 @@ End of mutually exclusive fields.
 ```
 {
   "aggregationMetrics": [
-    enum (AggregationMetric)
+    enum (Metric.AggregationMetric)
   ],
 
   // metric_spec
@@ -449,7 +449,7 @@ Specification for a computation based metric.
 
 Fields
 
-`type` `enum ( `[`ComputationBasedMetricType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ComputationBasedMetricType)` )`
+`type` `enum ( `[`ComputationBasedMetricSpec.ComputationBasedMetricType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ComputationBasedMetricSpec.ComputationBasedMetricType)` )`
 
 Required. The type of the computation based metric.
 
@@ -461,14 +461,14 @@ Optional. A map of parameters for the metric, e.g. {"rougeType": "rougeL"}.
 
 ```
 {
-  "type": enum (ComputationBasedMetricType),
+  "type": enum (ComputationBasedMetricSpec.ComputationBasedMetricType),
   "parameters": {
     object
   }
 }
 ```
 
-## ComputationBasedMetricType
+## ComputationBasedMetricSpec.ComputationBasedMetricType
 
 Types of computation based metrics.
 
@@ -601,11 +601,11 @@ Optional. A list of character sequences that will stop the model from generating
 
 Optional. The IANA standard MIME type of the response. The model will generate output that conforms to this MIME type. Supported values include 'text/plain' (default) and 'application/json'. The model needs to be prompted to output the appropriate response type, otherwise the behavior is undefined. Deprecated: Use `responseFormat` instead.
 
-`responseModalities[]` `enum ( `[`Modality`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#Modality)` )`
+`responseModalities[]` `enum ( `[`GenerationConfig.Modality`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#GenerationConfig.Modality)` )`
 
 Optional. The modalities of the response. The model will generate a response that includes all the specified modalities. For example, if this is set to `[TEXT, IMAGE]` , the response will include both text and an image.
 
-`thinkingConfig` `object ( `[`ThinkingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ThinkingConfig)` )`
+`thinkingConfig` `object ( `[`GenerationConfig.ThinkingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#GenerationConfig.ThinkingConfig)` )`
 
 Optional. Configuration for thinking features. An error will be returned if this field is set for models that don't support thinking.
 
@@ -677,7 +677,7 @@ When this field is set, you must also set the `responseMimeType` to `application
 
 Optional. When this field is set, `responseSchema` must be omitted and `responseMimeType` must be set to `application/json` . Deprecated: Use `responseFormat` instead.
 
-`routingConfig` `object ( `[`RoutingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#RoutingConfig)` )`
+`routingConfig` `object ( `[`GenerationConfig.RoutingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#GenerationConfig.RoutingConfig)` )`
 
 Optional. Routing configuration.
 
@@ -685,7 +685,7 @@ Optional. Routing configuration.
 
 Optional. If enabled, audio timestamps will be included in the request to the model. This can be useful for synchronizing audio with other modalities in the response.
 
-`mediaResolution` `enum ( `[`MediaResolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#MediaResolution)` )`
+`mediaResolution` `enum ( `[`GenerationConfig.MediaResolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#GenerationConfig.MediaResolution)` )`
 
 Optional. The token resolution at which input media content is sampled. This is used to control the trade-off between the quality of the response and the number of tokens used to represent the media. A higher resolution allows the model to perceive more detail, which can lead to a more nuanced response, but it will also use more tokens. This does not affect the image dimensions sent to the model.
 
@@ -712,10 +712,10 @@ Optional. Config for image generation features. Deprecated: Use `responseFormat.
   ],
   "responseMimeType": string,
   "responseModalities": [
-    enum (Modality)
+    enum (GenerationConfig.Modality)
   ],
   "thinkingConfig": {
-    object (ThinkingConfig)
+    object (GenerationConfig.ThinkingConfig)
   },
   "responseFormat": [
     {
@@ -737,10 +737,10 @@ Optional. Config for image generation features. Deprecated: Use `responseFormat.
   },
   "responseJsonSchema": value,
   "routingConfig": {
-    object (RoutingConfig)
+    object (GenerationConfig.RoutingConfig)
   },
   "audioTimestamp": boolean,
-  "mediaResolution": enum (MediaResolution),
+  "mediaResolution": enum (GenerationConfig.MediaResolution),
   "speechConfig": {
     object (SpeechConfig)
   },
@@ -751,7 +751,7 @@ Optional. Config for image generation features. Deprecated: Use `responseFormat.
 }
 ```
 
-## RoutingConfig
+## GenerationConfig.RoutingConfig
 
 The configuration for routing the request to a specific model. This can be used to control which model is used for the generation, either automatically or by specifying a model name.
 
@@ -761,11 +761,11 @@ Fields
 
 The routing mode for the request. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`autoMode` `object ( `[`AutoRoutingMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#AutoRoutingMode)` )`
+`autoMode` `object ( `[`GenerationConfig.RoutingConfig.AutoRoutingMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#GenerationConfig.RoutingConfig.AutoRoutingMode)` )`
 
 In this mode, the model is selected automatically based on the content of the request.
 
-`manualMode` `object ( `[`ManualRoutingMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ManualRoutingMode)` )`
+`manualMode` `object ( `[`GenerationConfig.RoutingConfig.ManualRoutingMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#GenerationConfig.RoutingConfig.ManualRoutingMode)` )`
 
 In this mode, the model is specified manually.
 
@@ -778,16 +778,16 @@ End of mutually exclusive fields.
 
   // routing_config
   "autoMode": {
-    object (AutoRoutingMode)
+    object (GenerationConfig.RoutingConfig.AutoRoutingMode)
   },
   "manualMode": {
-    object (ManualRoutingMode)
+    object (GenerationConfig.RoutingConfig.ManualRoutingMode)
   }
   // Union type
 }
 ```
 
-## AutoRoutingMode
+## GenerationConfig.RoutingConfig.AutoRoutingMode
 
 The configuration for automated routing.
 
@@ -795,7 +795,7 @@ When automated routing is specified, the routing will be determined by the pretr
 
 Fields
 
-`modelRoutingPreference` `enum ( `[`ModelRoutingPreference`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ModelRoutingPreference)` )`
+`modelRoutingPreference` `enum ( `[`GenerationConfig.RoutingConfig.AutoRoutingMode.ModelRoutingPreference`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#GenerationConfig.RoutingConfig.AutoRoutingMode.ModelRoutingPreference)` )`
 
 The model routing preference.
 
@@ -803,11 +803,11 @@ The model routing preference.
 
 ```
 {
-  "modelRoutingPreference": enum (ModelRoutingPreference)
+  "modelRoutingPreference": enum (GenerationConfig.RoutingConfig.AutoRoutingMode.ModelRoutingPreference)
 }
 ```
 
-## ModelRoutingPreference
+## GenerationConfig.RoutingConfig.AutoRoutingMode.ModelRoutingPreference
 
 The model routing preference.
 
@@ -818,7 +818,7 @@ The model routing preference.
 | `BALANCED`           | The model will be selected to balance quality and cost.               |
 | `PRIORITIZE_COST`    | The model will be selected to prioritize the cost of the request.     |
 
-## ManualRoutingMode
+## GenerationConfig.RoutingConfig.ManualRoutingMode
 
 The configuration for manual routing.
 
@@ -838,7 +838,7 @@ The name of the model to use. Only public LLM models are accepted.
 }
 ```
 
-## Modality
+## GenerationConfig.Modality
 
 The modalities of the response.
 
@@ -850,7 +850,7 @@ The modalities of the response.
 | `AUDIO`                | Audio modality.                                  |
 | `VIDEO`                | Video modality.                                  |
 
-## MediaResolution
+## GenerationConfig.MediaResolution
 
 Media resolution for the input media.
 
@@ -1019,7 +1019,7 @@ Required. The configuration for the voice of this speaker.
 }
 ```
 
-## ThinkingConfig
+## GenerationConfig.ThinkingConfig
 
 Configuration for the model's thinking features.
 
@@ -1035,7 +1035,7 @@ Optional. If true, the model will include its thoughts in the response. "Thought
 
 Optional. The token budget for the model's thinking process. The model will make a best effort to stay within this budget. This can be used to control the trade-off between response quality and latency.
 
-`thinkingLevel` `enum ( `[`ThinkingLevel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ThinkingLevel)` )`
+`thinkingLevel` `enum ( `[`GenerationConfig.ThinkingConfig.ThinkingLevel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#GenerationConfig.ThinkingConfig.ThinkingLevel)` )`
 
 Optional. The number of thoughts tokens that the model should generate.
 
@@ -1045,11 +1045,11 @@ Optional. The number of thoughts tokens that the model should generate.
 {
   "includeThoughts": boolean,
   "thinkingBudget": integer,
-  "thinkingLevel": enum (ThinkingLevel)
+  "thinkingLevel": enum (GenerationConfig.ThinkingConfig.ThinkingLevel)
 }
 ```
 
-## ThinkingLevel
+## GenerationConfig.ThinkingConfig.ThinkingLevel
 
 The thinking level for the model.
 
@@ -1070,43 +1070,45 @@ This message allows you to control various aspects of image generation, such as 
 
 Fields
 
-`prominentPeople` `enum ( `[`ProminentPeople`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ProminentPeople)` )`
+`prominentPeople` `enum ( `[`ImageConfig.ProminentPeople`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ImageConfig.ProminentPeople)` )`
 
 Optional. Controls whether prominent people (celebrities) generation is allowed. If used with personGeneration, personGeneration enum would take precedence. For instance, if ALLOW_NONE is set, all person generation would be blocked. If this field is unspecified, the default behavior is to allow prominent people.
 
-`imageOutputOptions` `object ( `[`ImageOutputOptions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ImageOutputOptions)` )`
+`imageOutputOptions` `object ( `[`ImageConfig.ImageOutputOptions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ImageConfig.ImageOutputOptions)` )`
 
 Optional. The image output format for generated images.
 
 `aspectRatio` `string`
 
-Optional. The desired aspect ratio for the generated images. The following aspect ratios are supported:
+Optional. The desired aspect ratio for the generated images. Supported aspect ratios depend on the model and include:
 
-"1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9"
+"1:1" "1:4", "4:1" "1:8", "8:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9"
 
-`personGeneration` `enum ( `[`PersonGeneration`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#PersonGeneration)` )`
+Cannot be specified when `imageSize` is set to custom pixel dimensions.
+
+`personGeneration` `enum ( `[`ImageConfig.PersonGeneration`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ImageConfig.PersonGeneration)` )`
 
 Optional. Controls whether the model can generate people.
 
 `imageSize` `string`
 
-Optional. Specifies the size of generated images. Supported values are `1K` , `2K` , `4K` . If not specified, the model will use default value `1K` .
+Optional. Specifies the size of generated images. Supported values depend on the model and include `512` , `1K` , `2K` , `4K` , `8K` , or custom pixel dimensions in `<width>x<height>` format (for example, `1024x1024` ). Custom pixel dimensions cannot be combined with `aspectRatio` . If not specified, the model uses its default size.
 
 **JSON representation**
 
 ```
 {
-  "prominentPeople": enum (ProminentPeople),
+  "prominentPeople": enum (ImageConfig.ProminentPeople),
   "imageOutputOptions": {
-    object (ImageOutputOptions)
+    object (ImageConfig.ImageOutputOptions)
   },
   "aspectRatio": string,
-  "personGeneration": enum (PersonGeneration),
+  "personGeneration": enum (ImageConfig.PersonGeneration),
   "imageSize": string
 }
 ```
 
-## ImageOutputOptions
+## ImageConfig.ImageOutputOptions
 
 The image output format for generated images.
 
@@ -1129,7 +1131,7 @@ Optional. The compression quality of the output image.
 }
 ```
 
-## PersonGeneration
+## ImageConfig.PersonGeneration
 
 Enum for controlling the generation of people in images.
 
@@ -1140,7 +1142,7 @@ Enum for controlling the generation of people in images.
 | `ALLOW_ADULT`                   | Allows the model to generate images of adults, but not children.                                 |
 | `ALLOW_NONE`                    | Prevents the model from generating images of people.                                             |
 
-## ProminentPeople
+## ImageConfig.ProminentPeople
 
 Enum for controlling whether the model can generate images of prominent people (celebrities).
 
@@ -1206,7 +1208,7 @@ Configuration for text-specific output formatting.
 
 Fields
 
-`mimeType` `enum ( `[`MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#MimeType)` )`
+`mimeType` `enum ( `[`TextResponseFormat.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#TextResponseFormat.MimeType)` )`
 
 Optional. The IANA standard MIME type of the response.
 
@@ -1218,12 +1220,12 @@ Optional. The JSON schema that the output should conform to. Only applicable whe
 
 ```
 {
-  "mimeType": enum (MimeType),
+  "mimeType": enum (TextResponseFormat.MimeType),
   "schema": value
 }
 ```
 
-## MimeType
+## TextResponseFormat.MimeType
 
 Supported MIME types for text output.
 
@@ -1239,11 +1241,11 @@ Configuration for audio-specific output formatting.
 
 Fields
 
-`delivery` `enum ( `[`DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#DeliveryMode)` )`
+`delivery` `enum ( `[`ResponseFormat.DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ResponseFormat.DeliveryMode)` )`
 
 Optional. Delivery mode for the generated content.
 
-`mimeType` `enum ( `[`MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#MimeType_1)` )`
+`mimeType` `enum ( `[`AudioResponseFormat.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#AudioResponseFormat.MimeType)` )`
 
 Optional. The MIME type of the audio output.
 
@@ -1259,14 +1261,14 @@ Optional. Bit rate in bits per second (bps). Only applicable for compressed form
 
 ```
 {
-  "delivery": enum (DeliveryMode),
-  "mimeType": enum (MimeType),
+  "delivery": enum (ResponseFormat.DeliveryMode),
+  "mimeType": enum (AudioResponseFormat.MimeType),
   "sampleRate": integer,
   "bitRate": integer
 }
 ```
 
-## MimeType
+## AudioResponseFormat.MimeType
 
 Supported MIME types for audio output.
 
@@ -1280,7 +1282,7 @@ Supported MIME types for audio output.
 | `AUDIO_ALAW`            | A-law audio format.                  |
 | `AUDIO_MULAW`           | Mu-law audio format.                 |
 
-## DeliveryMode
+## ResponseFormat.DeliveryMode
 
 The delivery mode for the output content.
 
@@ -1296,19 +1298,19 @@ Configuration for image-specific output formatting.
 
 Fields
 
-`delivery` `enum ( `[`DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#DeliveryMode)` )`
+`delivery` `enum ( `[`ResponseFormat.DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ResponseFormat.DeliveryMode)` )`
 
 Optional. Delivery mode for the generated content.
 
-`mimeType` `enum ( `[`MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#MimeType_2)` )`
+`mimeType` `enum ( `[`ImageResponseFormat.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ImageResponseFormat.MimeType)` )`
 
 Optional. The MIME type of the image output.
 
-`aspectRatio` `enum ( `[`AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#AspectRatio)` )`
+`aspectRatio` `enum ( `[`ImageResponseFormat.AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ImageResponseFormat.AspectRatio)` )`
 
 Optional. The aspect ratio for the image output.
 
-`imageSize` `enum ( `[`ImageSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ImageSize)` )`
+`imageSize` `enum ( `[`ImageResponseFormat.ImageSize`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ImageResponseFormat.ImageSize)` )`
 
 Optional. The size of the image output.
 
@@ -1316,14 +1318,14 @@ Optional. The size of the image output.
 
 ```
 {
-  "delivery": enum (DeliveryMode),
-  "mimeType": enum (MimeType),
-  "aspectRatio": enum (AspectRatio),
-  "imageSize": enum (ImageSize)
+  "delivery": enum (ResponseFormat.DeliveryMode),
+  "mimeType": enum (ImageResponseFormat.MimeType),
+  "aspectRatio": enum (ImageResponseFormat.AspectRatio),
+  "imageSize": enum (ImageResponseFormat.ImageSize)
 }
 ```
 
-## MimeType
+## ImageResponseFormat.MimeType
 
 Supported MIME types for image output.
 
@@ -1332,7 +1334,7 @@ Supported MIME types for image output.
 | `MIME_TYPE_UNSPECIFIED` | Default value. This value is unused. |
 | `IMAGE_JPEG`            | JPEG image format.                   |
 
-## AspectRatio
+## ImageResponseFormat.AspectRatio
 
 Supported aspect ratios for image output.
 
@@ -1354,7 +1356,7 @@ Supported aspect ratios for image output.
 | `ASPECT_RATIO_ONE_BY_FOUR`        | 1:4 aspect ratio.                    |
 | `ASPECT_RATIO_FOUR_BY_ONE`        | 4:1 aspect ratio.                    |
 
-## ImageSize
+## ImageResponseFormat.ImageSize
 
 Supported image sizes for image output.
 
@@ -1372,7 +1374,7 @@ Configuration for video-specific output formatting.
 
 Fields
 
-`delivery` `enum ( `[`DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#DeliveryMode)` )`
+`delivery` `enum ( `[`ResponseFormat.DeliveryMode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#ResponseFormat.DeliveryMode)` )`
 
 Optional. Delivery mode for the generated content.
 
@@ -1380,7 +1382,7 @@ Optional. Delivery mode for the generated content.
 
 Optional. The Google Cloud Storage URI to store the video output. Required for Vertex if delivery is URI.
 
-`aspectRatio` `enum ( `[`AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#AspectRatio_1)` )`
+`aspectRatio` `enum ( `[`VideoResponseFormat.AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#VideoResponseFormat.AspectRatio)` )`
 
 The aspect ratio for the video output.
 
@@ -1398,15 +1400,15 @@ A duration in seconds with up to nine fractional digits, ending with ' `s` '. Ex
 
 ```
 {
-  "delivery": enum (DeliveryMode),
+  "delivery": enum (ResponseFormat.DeliveryMode),
   "gcsUri": string,
-  "aspectRatio": enum (AspectRatio),
+  "aspectRatio": enum (VideoResponseFormat.AspectRatio),
   "resolution": string,
   "duration": string
 }
 ```
 
-## AspectRatio
+## VideoResponseFormat.AspectRatio
 
 Supported aspect ratios for video output.
 
@@ -1426,7 +1428,7 @@ Fields
 
 The parser to use. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`customCodeParserConfig` `object ( `[`CustomCodeParserConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#CustomCodeParserConfig)` )`
+`customCodeParserConfig` `object ( `[`EvaluationParserConfig.CustomCodeParserConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#EvaluationParserConfig.CustomCodeParserConfig)` )`
 
 Optional. Use custom code to parse the LLM response.
 
@@ -1439,13 +1441,13 @@ End of mutually exclusive fields.
 
   // parser
   "customCodeParserConfig": {
-    object (CustomCodeParserConfig)
+    object (EvaluationParserConfig.CustomCodeParserConfig)
   }
   // Union type
 }
 ```
 
-## CustomCodeParserConfig
+## EvaluationParserConfig.CustomCodeParserConfig
 
 Configuration for parsing the LLM response using custom code.
 
@@ -1622,7 +1624,7 @@ Optional. Whether to split summaries while using rougeLsum.
 }
 ```
 
-## AggregationMetric
+## Metric.AggregationMetric
 
 The per-metric statistics on evaluation results supported by `EvaluationService.EvaluateDataset` .
 
@@ -1898,7 +1900,7 @@ Output only. The 5th percentile of the values in the population.
 
 Output only. The 95th percentile of the values in the population.
 
-`buckets[]` `object ( `[`DatasetBucket`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#DatasetBucket)` )`
+`buckets[]` `object ( `[`SupervisedTuningDatasetDistribution.DatasetBucket`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#SupervisedTuningDatasetDistribution.DatasetBucket)` )`
 
 Output only. Defines the histogram bucket.
 
@@ -1916,13 +1918,13 @@ Output only. Defines the histogram bucket.
   "p95": number,
   "buckets": [
     {
-      object (DatasetBucket)
+      object (SupervisedTuningDatasetDistribution.DatasetBucket)
     }
   ]
 }
 ```
 
-## DatasetBucket
+## SupervisedTuningDatasetDistribution.DatasetBucket
 
 Dataset bucket used to create a histogram for the distribution given a population of values.
 

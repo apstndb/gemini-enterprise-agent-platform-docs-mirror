@@ -10,7 +10,7 @@ Notification spec(email, notification channel) for model monitoring statistics/a
 
 Fields
 
-`emailConfig` `object ( `[`EmailConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringNotificationSpec#EmailConfig)` )`
+`emailConfig` `object ( `[`ModelMonitoringNotificationSpec.EmailConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringNotificationSpec#ModelMonitoringNotificationSpec.EmailConfig)` )`
 
 email alert config.
 
@@ -18,7 +18,7 @@ email alert config.
 
 Dump the anomalies to Cloud Logging. The anomalies will be put to json payload encoded from proto \[google.cloud.aiplatform.logging.ModelMonitoringAnomaliesLogEntry\]\[\]. This can be further sinked to Pub/Sub or any other services supported by Cloud Logging.
 
-`notificationChannelConfigs[]` `object ( `[`NotificationChannelConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringNotificationSpec#NotificationChannelConfig)` )`
+`notificationChannelConfigs[]` `object ( `[`ModelMonitoringNotificationSpec.NotificationChannelConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringNotificationSpec#ModelMonitoringNotificationSpec.NotificationChannelConfig)` )`
 
 Notification channel config.
 
@@ -27,18 +27,18 @@ Notification channel config.
 ```
 {
   "emailConfig": {
-    object (EmailConfig)
+    object (ModelMonitoringNotificationSpec.EmailConfig)
   },
   "enableCloudLogging": boolean,
   "notificationChannelConfigs": [
     {
-      object (NotificationChannelConfig)
+      object (ModelMonitoringNotificationSpec.NotificationChannelConfig)
     }
   ]
 }
 ```
 
-## EmailConfig
+## ModelMonitoringNotificationSpec.EmailConfig
 
 The config for email alerts.
 
@@ -58,7 +58,7 @@ The email addresses to send the alerts.
 }
 ```
 
-## NotificationChannelConfig
+## ModelMonitoringNotificationSpec.NotificationChannelConfig
 
 Google Cloud Notification channel config.
 

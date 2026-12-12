@@ -40,7 +40,7 @@ Optional. Specification for using the rubric generation configs of a pre-defined
 
 Optional. Specification for how the rubrics should be generated.
 
-`agentConfig` `object ( `[`DeprecatedAgentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/DeprecatedAgentConfig)` )`
+`agentConfig` `object ( `[`EvaluationInstance.DeprecatedAgentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/EvaluationInstance.DeprecatedAgentConfig)` )`
 
 Optional. Agent configuration, required for agent-based rubric generation.
 

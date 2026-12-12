@@ -42,7 +42,7 @@ Fields
 
 Source column that holds entity IDs. If not provided, entity IDs are extracted from the column named entity_id.
 
-`featureSpecs[]` `object ( `[`FeatureSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/importFeatureValues#FeatureSpec)` )`
+`featureSpecs[]` `object ( `[`ImportFeatureValuesRequest.FeatureSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/importFeatureValues#ImportFeatureValuesRequest.FeatureSpec)` )`
 
 Required. Specifications defining which feature values to import from the entity. The request fails if no featureSpecs are provided, and having multiple featureSpecs for one feature is not allowed.
 
@@ -118,7 +118,7 @@ Required. Google Cloud Storage location.
 }
 ```
 
-## FeatureSpec
+## ImportFeatureValuesRequest.FeatureSpec
 
 Defines the feature value(s) to import.
 

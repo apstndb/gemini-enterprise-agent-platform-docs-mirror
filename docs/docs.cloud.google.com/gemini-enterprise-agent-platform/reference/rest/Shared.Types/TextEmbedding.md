@@ -14,7 +14,7 @@ Fields
 
 The embedding vector. The size of the vector is fixed and determined by the model used for embedding generation.
 
-`statistics` `object ( `[`Statistics`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TextEmbedding#Statistics)` )`
+`statistics` `object ( `[`TextEmbedding.Statistics`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/TextEmbedding#TextEmbedding.Statistics)` )`
 
 Statistics about the input text.
 
@@ -26,12 +26,12 @@ Statistics about the input text.
     number
   ],
   "statistics": {
-    object (Statistics)
+    object (TextEmbedding.Statistics)
   }
 }
 ```
 
-## Statistics
+## TextEmbedding.Statistics
 
 Statistics about the input text.
 

@@ -36,11 +36,11 @@ Fields
 
 Defines options to select feature values to be deleted. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`selectEntity` `object ( `[`SelectEntity`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/deleteFeatureValues#SelectEntity)` )`
+`selectEntity` `object ( `[`DeleteFeatureValuesRequest.SelectEntity`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/deleteFeatureValues#DeleteFeatureValuesRequest.SelectEntity)` )`
 
 Select feature values to be deleted by specifying entities.
 
-`selectTimeRangeAndFeature` `object ( `[`SelectTimeRangeAndFeature`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/deleteFeatureValues#SelectTimeRangeAndFeature)` )`
+`selectTimeRangeAndFeature` `object ( `[`DeleteFeatureValuesRequest.SelectTimeRangeAndFeature`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/deleteFeatureValues#DeleteFeatureValuesRequest.SelectTimeRangeAndFeature)` )`
 
 Select feature values to be deleted by specifying time range and features.
 
@@ -58,7 +58,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## SelectEntity
+## DeleteFeatureValuesRequest.SelectEntity
 
 message to select entity. If an entity id is selected, all the feature values corresponding to the entity id will be deleted, including the entityId.
 
@@ -112,7 +112,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## SelectTimeRangeAndFeature
+## DeleteFeatureValuesRequest.SelectTimeRangeAndFeature
 
 message to select time range and feature. Values of the selected feature generated within an inclusive time range will be deleted. Using this option permanently deletes the feature values from the specified feature IDs within the specified time range. This might include data from the online storage. If you want to retain any deleted historical data in the online storage, you must re-ingest it.
 

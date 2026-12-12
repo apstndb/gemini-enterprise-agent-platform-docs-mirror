@@ -10,7 +10,7 @@ Ingest events directly from the request.
 
 Fields
 
-`events[]` `object ( `[`Event`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/IngestionDirectContentsSource#Event)` )`
+`events[]` `object ( `[`IngestionDirectContentsSource.Event`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/IngestionDirectContentsSource#IngestionDirectContentsSource.Event)` )`
 
 Required. The events to ingest.
 
@@ -20,13 +20,13 @@ Required. The events to ingest.
 {
   "events": [
     {
-      object (Event)
+      object (IngestionDirectContentsSource.Event)
     }
   ]
 }
 ```
 
-## Event
+## IngestionDirectContentsSource.Event
 
 A single event to ingest.
 

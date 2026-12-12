@@ -36,7 +36,7 @@ Optional. The request key to fetch feature values for.
 
 Optional. Response data format. If not set, [`FeatureViewDataFormat.KEY_VALUE`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeatureViewDataFormat#ENUM_VALUES.KEY_VALUE) will be used.
 
-`format `**`(deprecated)`** `enum ( `[`Format`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/fetchFeatureValues#Format)` )`
+`format `**`(deprecated)`** `enum ( `[`FetchFeatureValuesRequest.Format`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/fetchFeatureValues#FetchFeatureValuesRequest.Format)` )`
 
 Specify response data format. If not set, keyvalue format will be used. Deprecated. Use [`FetchFeatureValuesRequest.data_format`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/fetchFeatureValues#body.request_body.FIELDS.data_format) .
 
@@ -62,7 +62,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## Format
+## FetchFeatureValuesRequest.Format
 
 > This item is deprecated!
 

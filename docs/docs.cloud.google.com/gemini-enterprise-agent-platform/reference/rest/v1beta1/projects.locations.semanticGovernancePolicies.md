@@ -42,13 +42,13 @@ Optional. The description of the SemanticGovernancePolicy.
 
 `naturalLanguageConstraint` `string`
 
-Required. The natural language constraint of the SemanticGovernancePolicy.
+Optional. The natural language constraint of the SemanticGovernancePolicy.
 
 `agent` `string`
 
 Required. The name of the agent in Agent Registry that is affected by this policy. Format: `projects/{project}/locations/{location}/agents/{agent}`
 
-`mcpTools[]` `object ( `[`McpTool`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.semanticGovernancePolicies#McpTool)` )`
+`mcpTools[]` `object ( `[`SemanticGovernancePolicy.McpTool`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.semanticGovernancePolicies#SemanticGovernancePolicy.McpTool)` )`
 
 Optional. The McpTools that are affected by this policy.
 
@@ -64,6 +64,12 @@ Example: `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources
 
 Optional. Settings for customizing the agent's response to end users when this policy is evaluated, such as messages displayed when the policy denies a request.
 
+`dryRun` `boolean`
+
+Optional. If true, this policy is evaluated and its result is reported, but the policy is not enforced: a violation does not block the agent's action. Use this to validate a policy against real traffic before turning enforcement on. Defaults to `false` , meaning the policy is enforced.
+
+This setting applies only to this policy. If the SemanticGovernancePolicyEngine for the project is itself in dry run, every policy behaves as dry run regardless of this field.
+
 **JSON representation**
 
 ```
@@ -78,17 +84,18 @@ Optional. Settings for customizing the agent's response to end users when this p
   "agent": string,
   "mcpTools": [
     {
-      object (McpTool)
+      object (SemanticGovernancePolicy.McpTool)
     }
   ],
   "agentIdentity": string,
   "agentResponseCustomization": {
     object (AgentResponseCustomization)
-  }
+  },
+  "dryRun": boolean
 }
 ```
 
-## McpTool
+## SemanticGovernancePolicy.McpTool
 
 Represents a governance policy applied to MCP tools used by an Agent.
 

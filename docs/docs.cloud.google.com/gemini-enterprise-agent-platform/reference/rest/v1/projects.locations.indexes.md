@@ -64,7 +64,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 
 Output only. Stats of the index resource.
 
-`indexUpdateMethod` `enum ( `[`IndexUpdateMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes#IndexUpdateMethod)` )`
+`indexUpdateMethod` `enum ( `[`Index.IndexUpdateMethod`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.indexes#Index.IndexUpdateMethod)` )`
 
 Immutable. The update method to use with this Index. If not set, BATCH_UPDATE will be used by default.
 
@@ -104,7 +104,7 @@ Output only. reserved for future use.
   "indexStats": {
     object (IndexStats)
   },
-  "indexUpdateMethod": enum (IndexUpdateMethod),
+  "indexUpdateMethod": enum (Index.IndexUpdateMethod),
   "encryptionSpec": {
     object (EncryptionSpec)
   },
@@ -169,7 +169,7 @@ Output only. The number of shards in the Index.
 }
 ```
 
-## IndexUpdateMethod
+## Index.IndexUpdateMethod
 
 The update method of an Index.
 

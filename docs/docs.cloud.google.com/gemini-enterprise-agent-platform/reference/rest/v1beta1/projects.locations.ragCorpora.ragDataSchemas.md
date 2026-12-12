@@ -42,19 +42,19 @@ data schema details indicates the data type and the data struct corresponding to
 
 Fields
 
-`listConfig` `object ( `[`ListConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora.ragDataSchemas#ListConfig)` )`
+`listConfig` `object ( `[`RagMetadataSchemaDetails.ListConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora.ragDataSchemas#RagMetadataSchemaDetails.ListConfig)` )`
 
 Config for List data type.
 
-`type` `enum ( `[`DataType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora.ragDataSchemas#DataType)` )`
+`type` `enum ( `[`RagMetadataSchemaDetails.DataType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora.ragDataSchemas#RagMetadataSchemaDetails.DataType)` )`
 
 type of the metadata.
 
-`granularity` `enum ( `[`Granularity`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora.ragDataSchemas#Granularity)` )`
+`granularity` `enum ( `[`RagMetadataSchemaDetails.Granularity`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora.ragDataSchemas#RagMetadataSchemaDetails.Granularity)` )`
 
 The granularity associated with this RagMetadataSchema.
 
-`searchStrategy` `object ( `[`SearchStrategy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora.ragDataSchemas#SearchStrategy)` )`
+`searchStrategy` `object ( `[`RagMetadataSchemaDetails.SearchStrategy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora.ragDataSchemas#RagMetadataSchemaDetails.SearchStrategy)` )`
 
 The search strategy for the metadata value of the `key` .
 
@@ -63,17 +63,17 @@ The search strategy for the metadata value of the `key` .
 ```
 {
   "listConfig": {
-    object (ListConfig)
+    object (RagMetadataSchemaDetails.ListConfig)
   },
-  "type": enum (DataType),
-  "granularity": enum (Granularity),
+  "type": enum (RagMetadataSchemaDetails.DataType),
+  "granularity": enum (RagMetadataSchemaDetails.Granularity),
   "searchStrategy": {
-    object (SearchStrategy)
+    object (RagMetadataSchemaDetails.SearchStrategy)
   }
 }
 ```
 
-## DataType
+## RagMetadataSchemaDetails.DataType
 
 data type of the metadata.
 
@@ -87,7 +87,7 @@ data type of the metadata.
 | `BOOLEAN`               | Boolean type.                                                                                                                                                                          |
 | `LIST`                  | List type. - Each element in the list must be of the exact same data schema; otherwise, they are invalid arguments. - Elements cannot be another list (no list of list).               |
 
-## ListConfig
+## RagMetadataSchemaDetails.ListConfig
 
 Config for List data type.
 
@@ -107,7 +107,7 @@ The value's data type in the list.
 }
 ```
 
-## Granularity
+## RagMetadataSchemaDetails.Granularity
 
 The granularity of metadata under this DataSchema.
 
@@ -116,13 +116,13 @@ The granularity of metadata under this DataSchema.
 | `GRANULARITY_UNSPECIFIED` | Unspecified granularity.   |
 | `GRANULARITY_FILE_LEVEL`  | RagFile-level granularity. |
 
-## SearchStrategy
+## RagMetadataSchemaDetails.SearchStrategy
 
 The search strategy for the metadata value of the `key` .
 
 Fields
 
-`searchStrategyType` `enum ( `[`SearchStrategyType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora.ragDataSchemas#SearchStrategyType)` )`
+`searchStrategyType` `enum ( `[`RagMetadataSchemaDetails.SearchStrategy.SearchStrategyType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora.ragDataSchemas#RagMetadataSchemaDetails.SearchStrategy.SearchStrategyType)` )`
 
 The search strategy type to be applied on the metadata key.
 
@@ -130,11 +130,11 @@ The search strategy type to be applied on the metadata key.
 
 ```
 {
-  "searchStrategyType": enum (SearchStrategyType)
+  "searchStrategyType": enum (RagMetadataSchemaDetails.SearchStrategy.SearchStrategyType)
 }
 ```
 
-## SearchStrategyType
+## RagMetadataSchemaDetails.SearchStrategy.SearchStrategyType
 
 The types of search strategies to be applied on the metadata key.
 

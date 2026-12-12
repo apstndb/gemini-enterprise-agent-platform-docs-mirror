@@ -46,11 +46,11 @@ Optional. Specifies the types of memories to retrieve. If this field is empty or
 
 Parameters for retrieval. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`similaritySearchParams` `object ( `[`SimilaritySearchParams`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SimilaritySearchParams)` )`
+`similaritySearchParams` `object ( `[`RetrieveMemoriesRequest.SimilaritySearchParams`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RetrieveMemoriesRequest.SimilaritySearchParams)` )`
 
 Parameters for semantic similarity search based retrieval.
 
-`simpleRetrievalParams` `object ( `[`SimpleRetrievalParams`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SimpleRetrievalParams)` )`
+`simpleRetrievalParams` `object ( `[`RetrieveMemoriesRequest.SimpleRetrievalParams`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RetrieveMemoriesRequest.SimpleRetrievalParams)` )`
 
 Parameters for simple (non-similarity search) retrieval.
 

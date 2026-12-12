@@ -58,7 +58,9 @@ To get the permissions that you need to set up CI/CD integrations for CodeMender
 - Create Cloud Build triggers:
   - [Cloud Build Editor](https://docs.cloud.google.com/iam/docs/roles-permissions/cloudbuild#cloudbuild.builds.editor) ( `roles/cloudbuild.builds.editor` )
   - [Service Account User](https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.serviceAccountUser) ( `roles/iam.serviceAccountUser` )
-- Run the Git pre-commit hook locally: [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` )
+- Run the Git pre-commit hook locally:
+  - [Agent Platform User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` )
+  - [Service Usage Consumer](https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage#serviceusage.serviceUsageConsumer) ( `roles/serviceusage.serviceUsageConsumer` )
 
 For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
@@ -1140,7 +1142,7 @@ A Git pre-commit hook can scan your staged changes and block the commit when Cod
 Each developer who uses the hook needs the following:
 
 - The CodeMender CLI, installed and set up as described in [Install and configure the CLI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment) , including `gcloud auth application-default login` and `cm init` . The hook needs `cm` on the `PATH` .
-- The Agent Platform User role ( `roles/aiplatform.user` ) in a project with access to CodeMender. CodeMender uses the project in the `GOOGLE_CLOUD_PROJECT` environment variable. If that variable isn't set, CodeMender uses the project from your Application Default Credentials or your gcloud CLI default project.
+- The Agent Platform User ( `roles/aiplatform.user` ) and Service Usage Consumer ( `roles/serviceusage.serviceUsageConsumer` ) roles in a project with access to CodeMender. CodeMender uses the project in the `GOOGLE_CLOUD_PROJECT` environment variable. If that variable isn't set, CodeMender uses the project from your Application Default Credentials or your gcloud CLI default project.
 
 To add the hook, save the following script as `.git/hooks/pre-commit` in your repository:
 
@@ -1264,8 +1266,8 @@ The log shows a line like the following:
 The message can also include `Permission 'aiplatform.interactions.create' denied` . Check the following:
 
 - The project has access to CodeMender.
-- The service account or user has the Agent Platform User role ( `roles/aiplatform.user` ) in the project.
-- The Agent Platform API is enabled in the project.
+- The service account or user has the Agent Platform User role ( `roles/aiplatform.user` ) in the project, and local users authenticating with Application Default Credentials also have the Service Usage Consumer role ( `roles/serviceusage.serviceUsageConsumer` ).
+- The Agent Platform API, Cloud Resource Manager API, and Service Usage API are enabled in the project.
 - CodeMender uses the right project. In GitHub Actions, check the `GCP_PROJECT_ID` secret. Cloud Build uses the project that runs the build. Locally, check the `GOOGLE_CLOUD_PROJECT` environment variable, or your default project if the variable isn't set.
 
 To isolate whether a failure is caused by credentials (exit code `10` ), configuration (exit code `20` ), network reachability (exit code `30` ), or project IAM permissions (exit code `40` ), run `cm health --strict` in your pipeline step. For more information, see [Check service connectivity and permissions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#check-health) .

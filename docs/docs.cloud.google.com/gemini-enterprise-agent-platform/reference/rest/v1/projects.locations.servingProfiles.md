@@ -24,7 +24,7 @@ Required. The display name of the ServingProfile. The name can be up to 128 char
 
 Optional. The description of the ServingProfile.
 
-`scope` `enum ( `[`ServingProfileScope`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.servingProfiles#ServingProfileScope)` )`
+`scope` `enum ( `[`ServingProfile.ServingProfileScope`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.servingProfiles#ServingProfile.ServingProfileScope)` )`
 
 Required. The specific API this ServingProfile applies to.
 
@@ -44,7 +44,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 
 The profile spec for the ServingProfile. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`cmekConfig` `object ( `[`CmekConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.servingProfiles#CmekConfig)` )`
+`cmekConfig` `object ( `[`ServingProfile.CmekConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.servingProfiles#ServingProfile.CmekConfig)` )`
 
 CMEK configuration for the ServingProfile.
 
@@ -57,19 +57,19 @@ End of mutually exclusive fields.
   "name": string,
   "displayName": string,
   "description": string,
-  "scope": enum (ServingProfileScope),
+  "scope": enum (ServingProfile.ServingProfileScope),
   "createTime": string,
   "updateTime": string,
 
   // profile_spec
   "cmekConfig": {
-    object (CmekConfig)
+    object (ServingProfile.CmekConfig)
   }
   // Union type
 }
 ```
 
-## CmekConfig
+## ServingProfile.CmekConfig
 
 Configuration for Customer-Managed Encryption Keys (CMEK).
 
@@ -89,7 +89,7 @@ Required. The customer-managed encryption key spec for the Serving Profile.
 }
 ```
 
-## ServingProfileScope
+## ServingProfile.ServingProfileScope
 
 The specific API this ServingProfile applies to.
 

@@ -155,6 +155,12 @@ See [Feature availability](https://docs.cloud.google.com/gemini-enterprise-agent
 | [`updateRagEngineConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/updateRagEngineConfig)                               | `PATCH /v1/{ragEngineConfig.name}` Updates a RagEngineConfig.                                                                                                  |
 | [`updateSemanticGovernancePolicyEngine`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/updateSemanticGovernancePolicyEngine) | `PATCH /v1/{semanticGovernancePolicyEngine.name}` Updates a SemanticGovernancePolicyEngine.                                                                    |
 
+## REST Resource: [v1.projects.locations.agents.interactions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.agents.interactions)
+
+| Methods                                                                                                                                                         |                                             |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|
+| [`delete`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.agents.interactions/delete)` `**`(deprecated)`** | `DELETE /v1/{name}` Deletes an interaction. |
+
 ## REST Resource: [v1.projects.locations.batchPredictionJobs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.batchPredictionJobs)
 
 | Methods                                                                                                                                    |                                                                                 |
@@ -955,6 +961,12 @@ See [Feature availability](https://docs.cloud.google.com/gemini-enterprise-agent
 | [`get`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.agents/get)       | `GET /v1beta1/{name}` Retrieves an agent.                                                |
 | [`list`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.agents/list)     | `GET /v1beta1/{parent}/agents` Lists the agents in a location that belong to the caller. |
 | [`patch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.agents/patch)   | `PATCH /v1beta1/{agent.name}` Updates an agent.                                          |
+
+## REST Resource: [v1beta1.projects.locations.agents.interactions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.agents.interactions)
+
+| Methods                                                                                                                                                              |                                                  |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------|
+| [`delete`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.agents.interactions/delete)` `**`(deprecated)`** | `DELETE /v1beta1/{name}` Deletes an interaction. |
 
 ## REST Resource: [v1beta1.projects.locations.batchPredictionJobs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs)
 

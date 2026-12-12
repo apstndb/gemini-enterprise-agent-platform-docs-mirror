@@ -10,7 +10,7 @@ Sampling Strategy for logging, can be for both training and prediction dataset.
 
 Fields
 
-`randomSampleConfig` `object ( `[`RandomSampleConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SamplingStrategy#RandomSampleConfig)` )`
+`randomSampleConfig` `object ( `[`SamplingStrategy.RandomSampleConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SamplingStrategy#SamplingStrategy.RandomSampleConfig)` )`
 
 Random sample config. Will support more sampling strategies later.
 
@@ -19,12 +19,12 @@ Random sample config. Will support more sampling strategies later.
 ```
 {
   "randomSampleConfig": {
-    object (RandomSampleConfig)
+    object (SamplingStrategy.RandomSampleConfig)
   }
 }
 ```
 
-## RandomSampleConfig
+## SamplingStrategy.RandomSampleConfig
 
 Requests are randomly selected.
 

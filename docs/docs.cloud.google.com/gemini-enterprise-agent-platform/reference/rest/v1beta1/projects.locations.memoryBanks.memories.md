@@ -52,7 +52,7 @@ Optional. Input only. Represents the labels to apply to the Memory Revision crea
 
 Optional. Represents the type of the memory. If not set, the `NATURAL_LANGUAGE_COLLECTION` type is used. If `STRUCTURED_COLLECTION` or `STRUCTURED_PROFILE` is used, then `structuredData` must be provided.
 
-`structuredContent` `object ( `[`StructuredContent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.memoryBanks.memories#Memory.StructuredContent)` )`
+`structuredContent` `object ( `[`Memory.StructuredContent`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.memoryBanks.memories#Memory.Memory.StructuredContent)` )`
 
 Optional. Represents the structured content of the memory.
 
@@ -116,7 +116,7 @@ End of mutually exclusive fields.
   },
   "memoryType": enum (MemoryType),
   "structuredContent": {
-    object (StructuredContent)
+    object (Memory.StructuredContent)
   },
 
   // expiration
@@ -132,7 +132,7 @@ End of mutually exclusive fields.
 }
 ```
 
-### StructuredContent
+### Memory.StructuredContent
 
 Represents the structured value of the memory.
 

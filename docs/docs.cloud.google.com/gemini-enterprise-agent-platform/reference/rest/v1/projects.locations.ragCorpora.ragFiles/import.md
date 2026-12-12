@@ -187,11 +187,11 @@ Fields
 
 The parser to use for RagFiles. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`layoutParser` `object ( `[`LayoutParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles/import#LayoutParser)` )`
+`layoutParser` `object ( `[`RagFileParsingConfig.LayoutParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles/import#RagFileParsingConfig.LayoutParser)` )`
 
 The Layout Parser to use for RagFiles.
 
-`llmParser` `object ( `[`LlmParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles/import#LlmParser)` )`
+`llmParser` `object ( `[`RagFileParsingConfig.LlmParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles/import#RagFileParsingConfig.LlmParser)` )`
 
 The LLM Parser to use for RagFiles.
 
@@ -204,16 +204,16 @@ End of mutually exclusive fields.
 
   // parser
   "layoutParser": {
-    object (LayoutParser)
+    object (RagFileParsingConfig.LayoutParser)
   },
   "llmParser": {
-    object (LlmParser)
+    object (RagFileParsingConfig.LlmParser)
   }
   // Union type
 }
 ```
 
-## LayoutParser
+## RagFileParsingConfig.LayoutParser
 
 Document AI Layout Parser config.
 
@@ -236,7 +236,7 @@ The maximum number of requests the job is allowed to make to the Document AI pro
 }
 ```
 
-## LlmParser
+## RagFileParsingConfig.LlmParser
 
 Specifies the LLM parsing for RagFiles.
 

@@ -108,19 +108,19 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`mlEngineModelVersion` `object ( `[`MlEngineModelVersion`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/search#MlEngineModelVersion)` )`
+`mlEngineModelVersion` `object ( `[`MigratableResource.MlEngineModelVersion`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/search#MigratableResource.MlEngineModelVersion)` )`
 
 Output only. Represents one version in ml.googleapis.com.
 
-`automlModel` `object ( `[`AutomlModel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/search#AutomlModel)` )`
+`automlModel` `object ( `[`MigratableResource.AutomlModel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/search#MigratableResource.AutomlModel)` )`
 
 Output only. Represents one Model in automl.googleapis.com.
 
-`automlDataset` `object ( `[`AutomlDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/search#AutomlDataset)` )`
+`automlDataset` `object ( `[`MigratableResource.AutomlDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/search#MigratableResource.AutomlDataset)` )`
 
 Output only. Represents one Dataset in automl.googleapis.com.
 
-`dataLabelingDataset `**`(deprecated)`** `object ( `[`DataLabelingDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/search#DataLabelingDataset)` )`
+`dataLabelingDataset `**`(deprecated)`** `object ( `[`MigratableResource.DataLabelingDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/search#MigratableResource.DataLabelingDataset)` )`
 
 > This item is deprecated!
 
@@ -137,22 +137,22 @@ End of mutually exclusive fields.
 
   // resource
   "mlEngineModelVersion": {
-    object (MlEngineModelVersion)
+    object (MigratableResource.MlEngineModelVersion)
   },
   "automlModel": {
-    object (AutomlModel)
+    object (MigratableResource.AutomlModel)
   },
   "automlDataset": {
-    object (AutomlDataset)
+    object (MigratableResource.AutomlDataset)
   },
   "dataLabelingDataset": {
-    object (DataLabelingDataset)
+    object (MigratableResource.DataLabelingDataset)
   }
   // Union type
 }
 ```
 
-## MlEngineModelVersion
+## MigratableResource.MlEngineModelVersion
 
 Represents one model version in ml.googleapis.com.
 
@@ -180,7 +180,7 @@ Full resource name of ml engine model version. Format: `projects/{project}/model
 }
 ```
 
-## AutomlModel
+## MigratableResource.AutomlModel
 
 Represents one Model in automl.googleapis.com.
 
@@ -203,7 +203,7 @@ The Model's display name in automl.googleapis.com.
 }
 ```
 
-## AutomlDataset
+## MigratableResource.AutomlDataset
 
 Represents one Dataset in automl.googleapis.com.
 
@@ -226,7 +226,7 @@ The Dataset's display name in automl.googleapis.com.
 }
 ```
 
-## DataLabelingDataset
+## MigratableResource.DataLabelingDataset
 
 Represents one Dataset in datalabeling.googleapis.com.
 
@@ -240,7 +240,7 @@ Full resource name of data labeling Dataset. Format: `projects/{project}/dataset
 
 The Dataset's display name in datalabeling.googleapis.com.
 
-`dataLabelingAnnotatedDatasets[]` `object ( `[`DataLabelingAnnotatedDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/search#DataLabelingAnnotatedDataset)` )`
+`dataLabelingAnnotatedDatasets[]` `object ( `[`MigratableResource.DataLabelingDataset.DataLabelingAnnotatedDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.migratableResources/search#MigratableResource.DataLabelingDataset.DataLabelingAnnotatedDataset)` )`
 
 The migratable AnnotatedDataset in datalabeling.googleapis.com belongs to the data labeling Dataset.
 
@@ -252,13 +252,13 @@ The migratable AnnotatedDataset in datalabeling.googleapis.com belongs to the da
   "datasetDisplayName": string,
   "dataLabelingAnnotatedDatasets": [
     {
-      object (DataLabelingAnnotatedDataset)
+      object (MigratableResource.DataLabelingDataset.DataLabelingAnnotatedDataset)
     }
   ]
 }
 ```
 
-## DataLabelingAnnotatedDataset
+## MigratableResource.DataLabelingDataset.DataLabelingAnnotatedDataset
 
 Represents one AnnotatedDataset in datalabeling.googleapis.com.
 

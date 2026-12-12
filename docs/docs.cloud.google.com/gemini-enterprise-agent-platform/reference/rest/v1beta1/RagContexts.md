@@ -10,7 +10,7 @@ Relevant contexts for one query.
 
 Fields
 
-`contexts[]` `object ( `[`Context`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagContexts#Context)` )`
+`contexts[]` `object ( `[`RagContexts.Context`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/RagContexts#RagContexts.Context)` )`
 
 All its contexts.
 
@@ -20,13 +20,13 @@ All its contexts.
 {
   "contexts": [
     {
-      object (Context)
+      object (RagContexts.Context)
     }
   ]
 }
 ```
 
-## Context
+## RagContexts.Context
 
 A context of the query.
 

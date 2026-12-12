@@ -14,7 +14,7 @@ Fields
 
 Required. The values by which to filter examples.
 
-`arrayOperator` `enum ( `[`ArrayOperator`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ExamplesArrayFilter#ArrayOperator)` )`
+`arrayOperator` `enum ( `[`ExamplesArrayFilter.ArrayOperator`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ExamplesArrayFilter#ExamplesArrayFilter.ArrayOperator)` )`
 
 Required. The operator logic to use for filtering.
 
@@ -25,11 +25,11 @@ Required. The operator logic to use for filtering.
   "values": [
     string
   ],
-  "arrayOperator": enum (ArrayOperator)
+  "arrayOperator": enum (ExamplesArrayFilter.ArrayOperator)
 }
 ```
 
-## ArrayOperator
+## ExamplesArrayFilter.ArrayOperator
 
 The logic to use for filtering.
 

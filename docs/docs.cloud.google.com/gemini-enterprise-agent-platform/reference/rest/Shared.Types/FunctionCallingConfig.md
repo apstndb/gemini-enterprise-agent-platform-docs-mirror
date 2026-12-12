@@ -10,7 +10,7 @@ Function calling config.
 
 Fields
 
-`mode` `enum ( ``Mode`` )`
+`mode` `enum ( `[`FunctionCallingConfig.Mode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/FunctionCallingConfig.Mode)` )`
 
 Optional. Function calling mode.
 
@@ -26,7 +26,7 @@ Optional. When set to true, arguments of a single function call will be streamed
 
 ```
 {
-  "mode": enum (Mode),
+  "mode": enum (FunctionCallingConfig.Mode),
   "allowedFunctionNames": [
     string
   ],

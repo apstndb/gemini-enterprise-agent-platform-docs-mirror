@@ -1725,7 +1725,7 @@ Map of placeholder in metric prompt template to contents of model input.
 
 Fields
 
-`values` `map (key: string, value: object ( `[`Contents`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/evaluateInstances#Contents)` ))`
+`values` `map (key: string, value: object ( `[`ContentMap.Contents`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/evaluateInstances#ContentMap.Contents)` ))`
 
 Optional. Map of placeholder to contents.
 
@@ -1735,14 +1735,14 @@ Optional. Map of placeholder to contents.
 {
   "values": {
     string: {
-      object (Contents)
+      object (ContentMap.Contents)
     },
     ...
   }
 }
 ```
 
-## Contents
+## ContentMap.Contents
 
 Repeated Content type.
 
@@ -2110,7 +2110,7 @@ Optional. Source language in BCP-47 format.
 
 Optional. Target language in BCP-47 format. Covers both prediction and reference.
 
-`version` `enum ( `[`CometVersion`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/evaluateInstances#CometVersion)` )`
+`version` `enum ( `[`CometSpec.CometVersion`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/evaluateInstances#CometSpec.CometVersion)` )`
 
 Required. Which version to use for evaluation.
 
@@ -2120,11 +2120,11 @@ Required. Which version to use for evaluation.
 {
   "sourceLanguage": string,
   "targetLanguage": string,
-  "version": enum (CometVersion)
+  "version": enum (CometSpec.CometVersion)
 }
 ```
 
-## CometVersion
+## CometSpec.CometVersion
 
 Comet version options.
 
@@ -2202,7 +2202,7 @@ Optional. Source language in BCP-47 format.
 
 Optional. Target language in BCP-47 format. Covers both prediction and reference.
 
-`version` `enum ( `[`MetricxVersion`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/evaluateInstances#MetricxVersion)` )`
+`version` `enum ( `[`MetricxSpec.MetricxVersion`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/evaluateInstances#MetricxSpec.MetricxVersion)` )`
 
 Required. Which version to use for evaluation.
 
@@ -2212,11 +2212,11 @@ Required. Which version to use for evaluation.
 {
   "sourceLanguage": string,
   "targetLanguage": string,
-  "version": enum (MetricxVersion)
+  "version": enum (MetricxSpec.MetricxVersion)
 }
 ```
 
-## MetricxVersion
+## MetricxSpec.MetricxVersion
 
 MetricX version options.
 

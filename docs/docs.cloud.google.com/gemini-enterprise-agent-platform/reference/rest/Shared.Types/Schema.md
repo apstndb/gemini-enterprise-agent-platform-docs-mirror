@@ -10,7 +10,7 @@ Defines the schema of input and output data. This is a subset of the [OpenAPI 3.
 
 Fields
 
-`type` `enum ( ``Type`` )`
+`type` `enum ( `[`Type`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Type)` )`
 
 Optional. data type of the schema field.
 

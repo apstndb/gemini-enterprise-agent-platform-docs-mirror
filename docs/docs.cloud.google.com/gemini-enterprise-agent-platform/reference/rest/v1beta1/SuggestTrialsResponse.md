@@ -14,7 +14,7 @@ Fields
 
 A list of Trials.
 
-`studyState` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.studies#State)` )`
+`studyState` `enum ( `[`Study.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.studies#Study.State)` )`
 
 The state of the Study.
 
@@ -39,7 +39,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
       object (Trial)
     }
   ],
-  "studyState": enum (State),
+  "studyState": enum (Study.State),
   "startTime": string,
   "endTime": string
 }

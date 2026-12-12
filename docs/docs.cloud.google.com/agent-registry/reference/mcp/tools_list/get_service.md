@@ -1,0 +1,397 @@
+---
+name: documents/docs.cloud.google.com/agent-registry/reference/mcp/tools_list/get_service
+uri: https://docs.cloud.google.com/agent-registry/reference/mcp/tools_list/get_service
+title: 'MCP Tools Reference: agentregistry.googleapis.com'
+description: A centralized catalog for discovering and registering agents and MCP servers.
+data_source: docs.cloud.google.com
+---
+
+## Tool: `get_service`
+
+Retrieve a specific service record. A service can represent a manually onboarded MCP server, agent or REST endpoint. This shows the underlying registration specification used to manually onboard a resource.
+
+The following code sample shows how to use `curl` to call the `get_service` MCP tool.
+
+**Curl Request**
+
+```
+curl --location 'https://agentregistry.googleapis.com/mcp' \
+--header 'content-type: application/json' \
+--header 'accept: application/json, text/event-stream' \
+--data '{
+  "method": "tools/call",
+  "params": {
+    "name": "get_service",
+    "arguments": {
+      // Provide these details according to the MCP tool specification.
+    }
+  },
+  "jsonrpc": "2.0",
+  "id": 1
+}'
+```
+
+## Input Schema
+
+Message for getting a Service
+
+### GetServiceRequest
+
+**JSON representation**
+
+```
+{
+  "name": string
+}
+```
+
+| Fields |                                                                                                                    |
+|--------|--------------------------------------------------------------------------------------------------------------------|
+| `name` | `string` Required. The name of the Service. Format: `projects/{project}/locations/{location}/services/{service}` . |
+
+## Output Schema
+
+Represents a user-defined Service.
+
+### Service
+
+**JSON representation**
+
+```
+{
+  "name": string,
+  "displayName": string,
+  "description": string,
+  "interfaces": [
+    {
+      object (Interface)
+    }
+  ],
+  "registryResource": string,
+  "createTime": string,
+  "updateTime": string,
+
+  // Union field spec can be only one of the following:
+  "agentSpec": {
+    object (AgentSpec)
+  },
+  "mcpServerSpec": {
+    object (McpServerSpec)
+  },
+  "endpointSpec": {
+    object (EndpointSpec)
+  }
+  // End of list of possible types for union field spec.
+}
+```
+
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fields</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>name</code></td>
+<td><p><code>string</code></p>
+<p>Identifier. The resource name of the Service. Format: <code>projects/{project}/locations/{location}/services/{service}</code> .</p></td>
+</tr>
+<tr class="even">
+<td><code>displayName</code></td>
+<td><p><code>string</code></p>
+<p>Optional. User-defined display name for the Service. Can have a maximum length of <code>63</code> characters.</p></td>
+</tr>
+<tr class="odd">
+<td><code>description</code></td>
+<td><p><code>string</code></p>
+<p>Optional. User-defined description of an Service. Can have a maximum length of <code>2048</code> characters.</p></td>
+</tr>
+<tr class="even">
+<td><code>interfaces[]</code></td>
+<td><p><code>object ( </code><a href="https://docs.cloud.google.com/agent-registry/reference/mcp/tools_list/list_agents#Output.Schema.Interface"><code>Interface</code></a><code> )</code></p>
+<p>Optional. The connection details for the Service.</p></td>
+</tr>
+<tr class="odd">
+<td><code>registryResource</code></td>
+<td><p><code>string</code></p>
+<p>Output only. The resource name of the resulting Agent, MCP Server, or Endpoint. Format:</p>
+<ul>
+<li><code>projects/{project}/locations/{location}/mcpServers/{mcp_server}</code></li>
+<li><code>projects/{project}/locations/{location}/agents/{agent}</code></li>
+<li><code>projects/{project}/locations/{location}/endpoints/{endpoint}</code></li>
+</ul></td>
+</tr>
+<tr class="even">
+<td><code>createTime</code></td>
+<td><p><code>string ( </code><a href="https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp"><code>Timestamp</code></a><code> format)</code></p>
+<p>Output only. Create time.</p>
+<p>Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: <code>"2014-10-02T15:01:23Z"</code> , <code>"2014-10-02T15:01:23.045123456Z"</code> or <code>"2014-10-02T15:01:23+05:30"</code> .</p></td>
+</tr>
+<tr class="odd">
+<td><code>updateTime</code></td>
+<td><p><code>string ( </code><a href="https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp"><code>Timestamp</code></a><code> format)</code></p>
+<p>Output only. Update time.</p>
+<p>Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: <code>"2014-10-02T15:01:23Z"</code> , <code>"2014-10-02T15:01:23.045123456Z"</code> or <code>"2014-10-02T15:01:23+05:30"</code> .</p></td>
+</tr>
+<tr class="even">
+<td>Union field <code>spec</code> . The spec of the service. At least one of the specs must be set. <code>spec</code> can be only one of the following:</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>agentSpec</code></td>
+<td><p><code>object ( </code><a href="https://docs.cloud.google.com/agent-registry/reference/mcp/tools_list/list_services#Output.Schema.AgentSpec"><code>AgentSpec</code></a><code> )</code></p>
+<p>Optional. The spec of the Agent. When <code>agent_spec</code> is set, the type of the service is Agent.</p></td>
+</tr>
+<tr class="even">
+<td><code>mcpServerSpec</code></td>
+<td><p><code>object ( </code><a href="https://docs.cloud.google.com/agent-registry/reference/mcp/tools_list/list_services#Output.Schema.McpServerSpec"><code>McpServerSpec</code></a><code> )</code></p>
+<p>Optional. The spec of the MCP Server. When <code>mcp_server_spec</code> is set, the type of the service is MCP Server.</p></td>
+</tr>
+<tr class="odd">
+<td><code>endpointSpec</code></td>
+<td><p><code>object ( </code><a href="https://docs.cloud.google.com/agent-registry/reference/mcp/tools_list/list_services#Output.Schema.EndpointSpec"><code>EndpointSpec</code></a><code> )</code></p>
+<p>Optional. The spec of the Endpoint. When <code>endpoint_spec</code> is set, the type of the service is Endpoint.</p></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+### AgentSpec
+
+**JSON representation**
+
+```
+{
+  "type": enum (Type),
+  "content": {
+    object
+  }
+}
+```
+
+| Fields    |                                                                                                                                                                                                                                                                           |
+|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `type`    | `enum ( `[`Type`](https://docs.cloud.google.com/agent-registry/reference/mcp/tools_list/list_services#Output.Schema.Type)` )` Required. Immutable. The type of the agent spec content.                                                                                    |
+| `content` | `object ( `[`Struct`](https://protobuf.dev/reference/protobuf/google.protobuf/#struct)` format)` Optional. The content of the Agent spec in the JSON format. This payload is validated against the schema for the specified type. The content size is limited to `10KB` . |
+
+### Struct
+
+**JSON representation**
+
+```
+{
+  "fields": {
+    string: value,
+    ...
+  }
+}
+```
+
+| Fields   |                                                                                                                                                                                                                                                                                          |
+|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `fields` | `map (key: string, value: value ( `[`Value`](https://protobuf.dev/reference/protobuf/google.protobuf/#value)` format))` Unordered map of dynamically typed values. An object containing a list of `"key": value` pairs. Example: `{ "name": "wrench", "mass": "1.3kg", "count": "3" }` . |
+
+### FieldsEntry
+
+**JSON representation**
+
+```
+{
+  "key": string,
+  "value": value
+}
+```
+
+| Fields  |                                                                                               |
+|---------|-----------------------------------------------------------------------------------------------|
+| `key`   | `string`                                                                                      |
+| `value` | `value ( `[`Value`](https://protobuf.dev/reference/protobuf/google.protobuf/#value)` format)` |
+
+### Value
+
+**JSON representation**
+
+```
+{
+
+  // Union field kind can be only one of the following:
+  "nullValue": null,
+  "numberValue": number,
+  "stringValue": string,
+  "boolValue": boolean,
+  "structValue": {
+    object
+  },
+  "listValue": array
+  // End of list of possible types for union field kind.
+}
+```
+
+| Fields                                                                           |                                                                                                                                                                                                                                                |
+|----------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Union field `kind` . The kind of value. `kind` can be only one of the following: |                                                                                                                                                                                                                                                |
+| `nullValue`                                                                      | `null` Represents a JSON `null` .                                                                                                                                                                                                              |
+| `numberValue`                                                                    | `number` Represents a JSON number. Must not be `NaN` , `Infinity` or `-Infinity` , since those are not supported in JSON. This also cannot represent large Int64 values, since JSON format generally does not support them in its number type. |
+| `stringValue`                                                                    | `string` Represents a JSON string.                                                                                                                                                                                                             |
+| `boolValue`                                                                      | `boolean` Represents a JSON boolean ( `true` or `false` literal in JSON).                                                                                                                                                                      |
+| `structValue`                                                                    | `object ( `[`Struct`](https://protobuf.dev/reference/protobuf/google.protobuf/#struct)` format)` Represents a JSON object.                                                                                                                     |
+| `listValue`                                                                      | `array ( `[`ListValue`](https://protobuf.dev/reference/protobuf/google.protobuf/#list-value)` format)` Represents a JSON array.                                                                                                                |
+|                                                                                  |                                                                                                                                                                                                                                                |
+
+### ListValue
+
+**JSON representation**
+
+```
+{
+  "values": [
+    value
+  ]
+}
+```
+
+| Fields     |                                                                                                                                           |
+|------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| `values[]` | `value ( `[`Value`](https://protobuf.dev/reference/protobuf/google.protobuf/#value)` format)` Repeated field of dynamically typed values. |
+
+### McpServerSpec
+
+**JSON representation**
+
+```
+{
+  "type": enum (Type),
+  "content": {
+    object
+  }
+}
+```
+
+| Fields    |                                                                                                                                                                                                                                                             |
+|-----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `type`    | `enum ( `[`Type`](https://docs.cloud.google.com/agent-registry/reference/mcp/tools_list/list_services#Output.Schema.Type_1)` )` Required. Immutable. The type of the MCP Server spec content.                                                               |
+| `content` | `object ( `[`Struct`](https://protobuf.dev/reference/protobuf/google.protobuf/#struct)` format)` Optional. The content of the MCP Server spec. This payload is validated against the schema for the specified type. The content size is limited to `10KB` . |
+
+### EndpointSpec
+
+**JSON representation**
+
+```
+{
+  "type": enum (Type),
+  "content": {
+    object
+  }
+}
+```
+
+| Fields    |                                                                                                                                                                                             |
+|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `type`    | `enum ( `[`Type`](https://docs.cloud.google.com/agent-registry/reference/mcp/tools_list/list_services#Output.Schema.Type_2)` )` Required. Immutable. The type of the endpoint spec content. |
+| `content` | `object ( `[`Struct`](https://protobuf.dev/reference/protobuf/google.protobuf/#struct)` format)` Optional. The content of the endpoint spec. Reserved for future use.                       |
+
+### Interface
+
+**JSON representation**
+
+```
+{
+  "url": string,
+  "protocolBinding": enum (ProtocolBinding)
+}
+```
+
+| Fields            |                                                                                                                                                                                                    |
+|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `url`             | `string` Required. The destination URL.                                                                                                                                                            |
+| `protocolBinding` | `enum ( `[`ProtocolBinding`](https://docs.cloud.google.com/agent-registry/reference/mcp/tools_list/list_agents#Output.Schema.ProtocolBinding)` )` Required. The protocol binding of the interface. |
+
+### Timestamp
+
+**JSON representation**
+
+```
+{
+  "seconds": string,
+  "nanos": integer
+}
+```
+
+| Fields    |                                                                                                                                                                                                                                                                                                                      |
+|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `seconds` | `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)` Represents seconds of UTC time since Unix epoch 1970-01-01T00:00:00Z. Must be between -62135596800 and 253402300799 inclusive (which corresponds to 0001-01-01T00:00:00Z to 9999-12-31T23:59:59Z).                            |
+| `nanos`   | `integer` Non-negative fractions of a second at nanosecond resolution. This field is the nanosecond portion of the duration, not an alternative to seconds. Negative second values with fractions must still have non-negative nanos values that count forward in time. Must be between 0 and 999,999,999 inclusive. |
+
+### Type
+
+The type of the agent spec.
+
+| Enums              |                                                                                                         |
+|--------------------|---------------------------------------------------------------------------------------------------------|
+| `TYPE_UNSPECIFIED` | Unspecified type.                                                                                       |
+| `NO_SPEC`          | There is no spec for the Agent. The `content` field must be empty.                                      |
+| `A2A_AGENT_CARD`   | The content is an A2A Agent Card following the A2A specification. The `interfaces` field must be empty. |
+
+### NullValue
+
+Represents a JSON `null` .
+
+`NullValue` is a sentinel, using an enum with only one value to represent the null value for the `Value` type union.
+
+A field of type `NullValue` with any value other than `0` is considered invalid. Most ProtoJSON serializers will emit a `Value` with a `null_value` set as a JSON `null` regardless of the integer value, and so will round trip to a `0` value.
+
+| Enums        |             |
+|--------------|-------------|
+| `NULL_VALUE` | Null value. |
+
+### Type
+
+The type of the MCP Server spec. Additional values may be added in the future.
+
+| Enums              |                                                                                                                           |
+|--------------------|---------------------------------------------------------------------------------------------------------------------------|
+| `TYPE_UNSPECIFIED` | Unspecified type.                                                                                                         |
+| `NO_SPEC`          | There is no spec for the MCP Server. The `content` field must be empty.                                                   |
+| `TOOL_SPEC`        | The content is a MCP Tool Spec following the One MCP specification. The payload is the same as the `tools/list` response. |
+
+### Type
+
+The type of the endpoint spec. Additional values may be added in the future.
+
+| Enums              |                                                                       |
+|--------------------|-----------------------------------------------------------------------|
+| `TYPE_UNSPECIFIED` | Unspecified type.                                                     |
+| `NO_SPEC`          | There is no spec for the Endpoint. The `content` field must be empty. |
+
+### ProtocolBinding
+
+The protocol binding of the interface.
+
+| Enums                          |                                 |
+|--------------------------------|---------------------------------|
+| `PROTOCOL_BINDING_UNSPECIFIED` | Unspecified transport protocol. |
+| `JSONRPC`                      | JSON-RPC specification.         |
+| `GRPC`                         | gRPC specification.             |
+| `HTTP_JSON`                    | HTTP+JSON specification.        |
+
+### Tool Annotations
+
+[Tool annotations](https://modelcontextprotocol.io/specification/latest/schema#toolannotations) are sent to MCP clients to describe the basic risk of a given tool. Most clients treat these hints as untrusted, but they can be used to decide when a confirmation prompt might be sent to a user.
+
+Along with the title string, the following boolean hints are defined as follows:
+
+- `readOnlyHint` : If true, the tool doesn't modify its environment. Default: false.
+- `destructiveHint` : If true, then the tool can perform destructive actions. If false, then the tool can only perform additive actions. Default: true.
+- `idempotentHint` : If true, then calling the tool repeatedly with the same arguments will have no additional effect on its environment. Default: false.
+- `openWorldHint` : If true, then the tool can interact with an 'open world' of external entities. If false, then the tool can only interact with internal entities. For example, a web search tool would be open world, while a memory tool would not be open world.
+
+Destructive Hint: ❌ \| Idempotent Hint: ✅ \| Read Only Hint: ✅ \| Open World Hint: ❌

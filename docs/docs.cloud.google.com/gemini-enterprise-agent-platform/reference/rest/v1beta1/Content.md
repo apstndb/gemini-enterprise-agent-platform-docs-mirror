@@ -82,7 +82,7 @@ Fields
 
 Required. The text content.
 
-`annotations[]` `object ( `[`Annotation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Annotation)` )`
+`annotations[]` `object ( `[`TextContent.Annotation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/TextContent.Annotation)` )`
 
 Citation information for model-generated content.
 
@@ -93,7 +93,7 @@ Citation information for model-generated content.
   "text": string,
   "annotations": [
     {
-      object (Annotation)
+      object (TextContent.Annotation)
     }
   ]
 }
@@ -269,9 +269,9 @@ End of mutually exclusive fields.
 
 How the model processes this video for understanding. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`processingType` `enum ( `[`Processing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Processing)` )`
+`processingType` `enum ( `[`VideoContent.Processing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/VideoContent.Processing)` )`
 
-`processingConfig` `object ( `[`MediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/MediaProcessing)` )`
+`processingConfig` `object ( `[`VideoContent.MediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/VideoContent.MediaProcessing)` )`
 
 End of mutually exclusive fields.
 
@@ -289,9 +289,9 @@ End of mutually exclusive fields.
   // Union type
 
   // processing
-  "processingType": enum (Processing),
+  "processingType": enum (VideoContent.Processing),
   "processingConfig": {
-    object (MediaProcessing)
+    object (VideoContent.MediaProcessing)
   }
   // Union type
 }
@@ -332,7 +332,7 @@ code execution content.
 
 Fields
 
-`arguments` `object ( `[`CodeExecutionCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/CodeExecutionCallArguments)` )`
+`arguments` `object ( `[`CodeExecutionCallContent.CodeExecutionCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/CodeExecutionCallContent.CodeExecutionCallArguments)` )`
 
 Required. The arguments to pass to the code execution.
 
@@ -341,7 +341,7 @@ Required. The arguments to pass to the code execution.
 ```
 {
   "arguments": {
-    object (CodeExecutionCallArguments)
+    object (CodeExecutionCallContent.CodeExecutionCallArguments)
   }
 }
 ```
@@ -354,7 +354,7 @@ URL context content.
 
 Fields
 
-`arguments` `object ( `[`UrlContextCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/UrlContextCallArguments)` )`
+`arguments` `object ( `[`UrlContextCallContent.UrlContextCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/UrlContextCallContent.UrlContextCallArguments)` )`
 
 Required. The arguments to pass to the URL context.
 
@@ -363,7 +363,7 @@ Required. The arguments to pass to the URL context.
 ```
 {
   "arguments": {
-    object (UrlContextCallArguments)
+    object (UrlContextCallContent.UrlContextCallArguments)
   }
 }
 ```
@@ -406,11 +406,11 @@ Google Search content.
 
 Fields
 
-`arguments` `object ( `[`GoogleSearchCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleSearchCallArguments)` )`
+`arguments` `object ( `[`GoogleSearchCallContent.GoogleSearchCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleSearchCallContent.GoogleSearchCallArguments)` )`
 
 Required. The arguments to pass to Google Search.
 
-`searchType` `enum ( `[`SearchType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/SearchType)` )`
+`searchType` `enum ( `[`GoogleSearch.SearchType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleSearch.SearchType)` )`
 
 The type of search grounding enabled.
 
@@ -419,9 +419,9 @@ The type of search grounding enabled.
 ```
 {
   "arguments": {
-    object (GoogleSearchCallArguments)
+    object (GoogleSearchCallContent.GoogleSearchCallArguments)
   },
-  "searchType": enum (SearchType)
+  "searchType": enum (GoogleSearch.SearchType)
 }
 ```
 
@@ -441,7 +441,7 @@ Google Maps content.
 
 Fields
 
-`arguments` `object ( `[`GoogleMapsCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleMapsCallArguments)` )`
+`arguments` `object ( `[`GoogleMapsCallContent.GoogleMapsCallArguments`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleMapsCallContent.GoogleMapsCallArguments)` )`
 
 The arguments to pass to the Google Maps tool.
 
@@ -450,7 +450,7 @@ The arguments to pass to the Google Maps tool.
 ```
 {
   "arguments": {
-    object (GoogleMapsCallArguments)
+    object (GoogleMapsCallContent.GoogleMapsCallArguments)
   }
 }
 ```
@@ -583,7 +583,7 @@ URL context result content.
 
 Fields
 
-`result[]` `object ( `[`UrlContextResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/UrlContextResult)` )`
+`result[]` `object ( `[`UrlContextResultContent.UrlContextResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/UrlContextResultContent.UrlContextResult)` )`
 
 Required. The results of the URL context.
 
@@ -597,7 +597,7 @@ Whether the URL context resulted in an error.
 {
   "result": [
     {
-      object (UrlContextResult)
+      object (UrlContextResultContent.UrlContextResult)
     }
   ],
   "isError": boolean
@@ -612,7 +612,7 @@ Google Search result content.
 
 Fields
 
-`result[]` `object ( `[`GoogleSearchResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleSearchResult)` )`
+`result[]` `object ( `[`GoogleSearchResultContent.GoogleSearchResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleSearchResultContent.GoogleSearchResult)` )`
 
 Required. The results of the Google Search.
 
@@ -626,7 +626,7 @@ Whether the Google Search resulted in an error.
 {
   "result": [
     {
-      object (GoogleSearchResult)
+      object (GoogleSearchResultContent.GoogleSearchResult)
     }
   ],
   "isError": boolean
@@ -686,7 +686,7 @@ File Search result content.
 
 Fields
 
-`result[]` `object ( `[`FileSearchResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FileSearchResult)` )`
+`result[]` `object ( `[`FileSearchResultContent.FileSearchResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FileSearchResultContent.FileSearchResult)` )`
 
 The results of the File Search.
 
@@ -696,7 +696,7 @@ The results of the File Search.
 {
   "result": [
     {
-      object (FileSearchResult)
+      object (FileSearchResultContent.FileSearchResult)
     }
   ]
 }
@@ -710,7 +710,7 @@ Google Maps result content.
 
 Fields
 
-`result[]` `object ( `[`GoogleMapsResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleMapsResult)` )`
+`result[]` `object ( `[`GoogleMapsResultContent.GoogleMapsResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/GoogleMapsResultContent.GoogleMapsResult)` )`
 
 Required. The results of the Google Maps.
 
@@ -720,7 +720,7 @@ Required. The results of the Google Maps.
 {
   "result": [
     {
-      object (GoogleMapsResult)
+      object (GoogleMapsResultContent.GoogleMapsResult)
     }
   ]
 }

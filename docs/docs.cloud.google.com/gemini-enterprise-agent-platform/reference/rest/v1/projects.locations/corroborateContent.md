@@ -32,7 +32,7 @@ Fields
 
 Optional. Facts used to generate the text can also be used to corroborate the text.
 
-`parameters` `object ( `[`Parameters`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/corroborateContent#Parameters)` )`
+`parameters` `object ( `[`CorroborateContentRequest.Parameters`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/corroborateContent#CorroborateContentRequest.Parameters)` )`
 
 Optional. Parameters that can be set to override default settings per request.
 
@@ -77,7 +77,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## Parameters
+## CorroborateContentRequest.Parameters
 
 Parameters that can be overrided per request.
 

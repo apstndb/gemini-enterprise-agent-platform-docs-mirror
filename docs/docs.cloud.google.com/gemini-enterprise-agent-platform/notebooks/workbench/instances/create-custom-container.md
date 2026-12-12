@@ -124,7 +124,7 @@ To create a Agent Platform Workbench instance based on a custom container, do th
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `INSTANCE_NAME` : the name of your Agent Platform Workbench instance; must start with a letter followed by up to 62 lowercase letters, numbers, or hyphens (-), and cannot end with a hyphen
 - `PROJECT_ID` : your project ID
@@ -428,7 +428,7 @@ You can access your instance through a proxy URL.
 
 After your instance has been created and is active, you can get the proxy URL by using the gcloud CLI.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `INSTANCE_NAME` : the name of your Agent Platform Workbench instance
 - `PROJECT_ID` : your project ID

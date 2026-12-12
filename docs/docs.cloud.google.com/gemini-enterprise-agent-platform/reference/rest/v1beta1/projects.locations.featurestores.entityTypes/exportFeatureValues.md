@@ -44,11 +44,11 @@ Per-feature export settings.
 
 Required. The mode in which Feature values are exported. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`snapshotExport` `object ( `[`SnapshotExport`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/exportFeatureValues#SnapshotExport)` )`
+`snapshotExport` `object ( `[`ExportFeatureValuesRequest.SnapshotExport`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/exportFeatureValues#ExportFeatureValuesRequest.SnapshotExport)` )`
 
 Exports the latest feature values of all entities of the EntityType within a time range.
 
-`fullExport` `object ( `[`FullExport`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/exportFeatureValues#FullExport)` )`
+`fullExport` `object ( `[`ExportFeatureValuesRequest.FullExport`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featurestores.entityTypes/exportFeatureValues#ExportFeatureValuesRequest.FullExport)` )`
 
 Exports all historical values of all entities of the EntityType within a time range
 
@@ -66,7 +66,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## SnapshotExport
+## ExportFeatureValuesRequest.SnapshotExport
 
 Describes exporting the latest feature values of all entities of the EntityType between \[startTime, snapshotTime\].
 
@@ -93,7 +93,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 }
 ```
 
-## FullExport
+## ExportFeatureValuesRequest.FullExport
 
 Describes exporting all historical feature values of all entities of the EntityType between \[startTime, endTime\].
 

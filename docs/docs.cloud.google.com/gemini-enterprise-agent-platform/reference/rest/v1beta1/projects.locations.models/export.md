@@ -28,7 +28,7 @@ The request body contains data with the following structure:
 
 Fields
 
-`outputConfig` `object ( `[`OutputConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models/export#OutputConfig)` )`
+`outputConfig` `object ( `[`ExportModelRequest.OutputConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models/export#ExportModelRequest.OutputConfig)` )`
 
 Required. The desired output location and configuration.
 
@@ -44,7 +44,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## OutputConfig
+## ExportModelRequest.OutputConfig
 
 Output configuration for the Model export.
 

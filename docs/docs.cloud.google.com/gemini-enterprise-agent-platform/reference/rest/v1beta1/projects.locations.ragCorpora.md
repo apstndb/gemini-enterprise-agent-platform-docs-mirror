@@ -62,7 +62,7 @@ NOTE: This field is not populated in the response of [`VertexRagDataService.List
 
 Optional. Immutable. The CMEK key name used to encrypt at-rest data related to this Corpus. Only applicable to RagManagedDb option for Vector DB. This field can only be set at corpus creation time, and cannot be updated or deleted.
 
-`corpusTypeConfig` `object ( `[`CorpusTypeConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#CorpusTypeConfig)` )`
+`corpusTypeConfig` `object ( `[`RagCorpus.CorpusTypeConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagCorpus.CorpusTypeConfig)` )`
 
 Optional. The corpus type config of the RagCorpus.
 
@@ -111,7 +111,7 @@ End of mutually exclusive fields.
     object (EncryptionSpec)
   },
   "corpusTypeConfig": {
-    object (CorpusTypeConfig)
+    object (RagCorpus.CorpusTypeConfig)
   },
   "satisfiesPzs": boolean,
   "satisfiesPzi": boolean,
@@ -145,27 +145,27 @@ Optional. Immutable. The embedding model config of the Vector DB.
 
 The config for the Vector DB. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`ragManagedDb` `object ( `[`RagManagedDb`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagManagedDb)` )`
+`ragManagedDb` `object ( `[`RagVectorDbConfig.RagManagedDb`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagVectorDbConfig.RagManagedDb)` )`
 
 The config for the RAG-managed Vector DB.
 
-`weaviate` `object ( `[`Weaviate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#Weaviate)` )`
+`weaviate` `object ( `[`RagVectorDbConfig.Weaviate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagVectorDbConfig.Weaviate)` )`
 
 The config for the Weaviate.
 
-`pinecone` `object ( `[`Pinecone`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#Pinecone)` )`
+`pinecone` `object ( `[`RagVectorDbConfig.Pinecone`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagVectorDbConfig.Pinecone)` )`
 
 The config for the Pinecone.
 
-`vertexFeatureStore` `object ( `[`VertexFeatureStore`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#VertexFeatureStore)` )`
+`vertexFeatureStore` `object ( `[`RagVectorDbConfig.VertexFeatureStore`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagVectorDbConfig.VertexFeatureStore)` )`
 
 The config for the Vertex feature Store.
 
-`vertexVectorSearch` `object ( `[`VertexVectorSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#VertexVectorSearch)` )`
+`vertexVectorSearch` `object ( `[`RagVectorDbConfig.VertexVectorSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagVectorDbConfig.VertexVectorSearch)` )`
 
 The config for the Vertex Vector Search.
 
-`ragManagedVertexVectorSearch` `object ( `[`RagManagedVertexVectorSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagManagedVertexVectorSearch)` )`
+`ragManagedVertexVectorSearch` `object ( `[`RagVectorDbConfig.RagManagedVertexVectorSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagVectorDbConfig.RagManagedVertexVectorSearch)` )`
 
 The config for the RAG-managed Vertex Vector Search 2.0.
 
@@ -184,28 +184,28 @@ End of mutually exclusive fields.
 
   // vector_db
   "ragManagedDb": {
-    object (RagManagedDb)
+    object (RagVectorDbConfig.RagManagedDb)
   },
   "weaviate": {
-    object (Weaviate)
+    object (RagVectorDbConfig.Weaviate)
   },
   "pinecone": {
-    object (Pinecone)
+    object (RagVectorDbConfig.Pinecone)
   },
   "vertexFeatureStore": {
-    object (VertexFeatureStore)
+    object (RagVectorDbConfig.VertexFeatureStore)
   },
   "vertexVectorSearch": {
-    object (VertexVectorSearch)
+    object (RagVectorDbConfig.VertexVectorSearch)
   },
   "ragManagedVertexVectorSearch": {
-    object (RagManagedVertexVectorSearch)
+    object (RagVectorDbConfig.RagManagedVertexVectorSearch)
   }
   // Union type
 }
 ```
 
-## RagManagedDb
+## RagVectorDbConfig.RagManagedDb
 
 The config for the default RAG-managed Vector DB.
 
@@ -215,11 +215,11 @@ Fields
 
 Choice of retrieval strategy. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`knn` `object ( `[`KNN`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#KNN)` )`
+`knn` `object ( `[`RagVectorDbConfig.RagManagedDb.KNN`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagVectorDbConfig.RagManagedDb.KNN)` )`
 
 Performs a KNN search on RagCorpus. Default choice if not specified.
 
-`ann` `object ( `[`ANN`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#ANN)` )`
+`ann` `object ( `[`RagVectorDbConfig.RagManagedDb.ANN`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagVectorDbConfig.RagManagedDb.ANN)` )`
 
 Performs an ANN search on RagCorpus. Use this if you have a lot of files (\> 10K) in your RagCorpus and want to reduce the search latency.
 
@@ -232,22 +232,22 @@ End of mutually exclusive fields.
 
   // retrieval_strategy
   "knn": {
-    object (KNN)
+    object (RagVectorDbConfig.RagManagedDb.KNN)
   },
   "ann": {
-    object (ANN)
+    object (RagVectorDbConfig.RagManagedDb.ANN)
   }
   // Union type
 }
 ```
 
-## KNN
+## RagVectorDbConfig.RagManagedDb.KNN
 
 This type has no fields.
 
 Config for KNN search.
 
-## ANN
+## RagVectorDbConfig.RagManagedDb.ANN
 
 Config for ANN search.
 
@@ -280,7 +280,7 @@ Default value is 500.
 }
 ```
 
-## Weaviate
+## RagVectorDbConfig.Weaviate
 
 The config for the Weaviate.
 
@@ -303,7 +303,7 @@ The corresponding collection this corpus maps to. This value cannot be changed a
 }
 ```
 
-## Pinecone
+## RagVectorDbConfig.Pinecone
 
 The config for the Pinecone.
 
@@ -321,7 +321,7 @@ Pinecone index name. This value cannot be changed after it's set.
 }
 ```
 
-## VertexFeatureStore
+## RagVectorDbConfig.VertexFeatureStore
 
 The config for the Vertex feature Store.
 
@@ -339,7 +339,7 @@ The resource name of the FeatureView. Format: `projects/{project}/locations/{loc
 }
 ```
 
-## VertexVectorSearch
+## RagVectorDbConfig.VertexVectorSearch
 
 The config for the Vertex Vector Search.
 
@@ -362,7 +362,7 @@ The resource name of the Index. Format: `projects/{project}/locations/{location}
 }
 ```
 
-## RagManagedVertexVectorSearch
+## RagVectorDbConfig.RagManagedVertexVectorSearch
 
 The config for the RAG-managed Vertex Vector Search 2.0.
 
@@ -390,7 +390,7 @@ Fields
 
 The auth config. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`apiKeyConfig` `object ( `[`ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ApiKeyConfig)` )`
+`apiKeyConfig` `object ( `[`ApiAuth.ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ApiAuth.ApiKeyConfig)` )`
 
 The API secret.
 
@@ -403,7 +403,7 @@ End of mutually exclusive fields.
 
   // auth_config
   "apiKeyConfig": {
-    object (ApiKeyConfig)
+    object (ApiAuth.ApiKeyConfig)
   }
   // Union type
 }
@@ -419,11 +419,11 @@ Fields
 
 The model config to use. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`vertexPredictionEndpoint` `object ( `[`VertexPredictionEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#VertexPredictionEndpoint)` )`
+`vertexPredictionEndpoint` `object ( `[`RagEmbeddingModelConfig.VertexPredictionEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagEmbeddingModelConfig.VertexPredictionEndpoint)` )`
 
 The Agent Platform Prediction Endpoint that either refers to a publisher model or an endpoint that is hosting a 1P fine-tuned text embedding model. endpoints hosting non-1P fine-tuned text embedding models are currently not supported. This is used for dense vector search.
 
-`hybridSearchConfig` `object ( `[`HybridSearchConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#HybridSearchConfig)` )`
+`hybridSearchConfig` `object ( `[`RagEmbeddingModelConfig.HybridSearchConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagEmbeddingModelConfig.HybridSearchConfig)` )`
 
 Configuration for hybrid search.
 
@@ -436,16 +436,16 @@ End of mutually exclusive fields.
 
   // model_config
   "vertexPredictionEndpoint": {
-    object (VertexPredictionEndpoint)
+    object (RagEmbeddingModelConfig.VertexPredictionEndpoint)
   },
   "hybridSearchConfig": {
-    object (HybridSearchConfig)
+    object (RagEmbeddingModelConfig.HybridSearchConfig)
   }
   // Union type
 }
 ```
 
-## VertexPredictionEndpoint
+## RagEmbeddingModelConfig.VertexPredictionEndpoint
 
 Config representing a model hosted on Vertex Prediction Endpoint.
 
@@ -473,17 +473,17 @@ Output only. version id of the model that is deployed on the endpoint. Present o
 }
 ```
 
-## HybridSearchConfig
+## RagEmbeddingModelConfig.HybridSearchConfig
 
 Config for hybrid search.
 
 Fields
 
-`sparseEmbeddingConfig` `object ( `[`SparseEmbeddingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#SparseEmbeddingConfig)` )`
+`sparseEmbeddingConfig` `object ( `[`RagEmbeddingModelConfig.SparseEmbeddingConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagEmbeddingModelConfig.SparseEmbeddingConfig)` )`
 
 Optional. The configuration for sparse embedding generation. This field is optional the default behavior depends on the vector database choice on the RagCorpus.
 
-`denseEmbeddingModelPredictionEndpoint` `object ( `[`VertexPredictionEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#VertexPredictionEndpoint)` )`
+`denseEmbeddingModelPredictionEndpoint` `object ( `[`RagEmbeddingModelConfig.VertexPredictionEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagEmbeddingModelConfig.VertexPredictionEndpoint)` )`
 
 Required. The Agent Platform Prediction Endpoint that hosts the embedding model for dense embedding generations.
 
@@ -492,15 +492,15 @@ Required. The Agent Platform Prediction Endpoint that hosts the embedding model 
 ```
 {
   "sparseEmbeddingConfig": {
-    object (SparseEmbeddingConfig)
+    object (RagEmbeddingModelConfig.SparseEmbeddingConfig)
   },
   "denseEmbeddingModelPredictionEndpoint": {
-    object (VertexPredictionEndpoint)
+    object (RagEmbeddingModelConfig.VertexPredictionEndpoint)
   }
 }
 ```
 
-## SparseEmbeddingConfig
+## RagEmbeddingModelConfig.SparseEmbeddingConfig
 
 Configuration for sparse emebdding generation.
 
@@ -510,7 +510,7 @@ Fields
 
 The model to use for sparse embedding generation. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`bm25` `object ( `[`Bm25`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#Bm25)` )`
+`bm25` `object ( `[`RagEmbeddingModelConfig.SparseEmbeddingConfig.Bm25`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagEmbeddingModelConfig.SparseEmbeddingConfig.Bm25)` )`
 
 Use BM25 scoring algorithm.
 
@@ -523,13 +523,13 @@ End of mutually exclusive fields.
 
   // model
   "bm25": {
-    object (Bm25)
+    object (RagEmbeddingModelConfig.SparseEmbeddingConfig.Bm25)
   }
   // Union type
 }
 ```
 
-## Bm25
+## RagEmbeddingModelConfig.SparseEmbeddingConfig.Bm25
 
 message for BM25 parameters.
 
@@ -581,7 +581,7 @@ RagCorpus status.
 
 Fields
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#State)` )`
+`state` `enum ( `[`CorpusStatus.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#CorpusStatus.State)` )`
 
 Output only. RagCorpus life state.
 
@@ -593,12 +593,12 @@ Output only. Only when the `state` field is ERROR.
 
 ```
 {
-  "state": enum (State),
+  "state": enum (CorpusStatus.State),
   "errorStatus": string
 }
 ```
 
-## State
+## CorpusStatus.State
 
 RagCorpus life state.
 
@@ -609,7 +609,7 @@ RagCorpus life state.
 | `ACTIVE`      | RagCorpus is provisioned successfully and is ready to serve.                   |
 | `ERROR`       | RagCorpus is in a problematic situation. See `errorMessage` field for details. |
 
-## CorpusTypeConfig
+## RagCorpus.CorpusTypeConfig
 
 The config for the corpus type of the RagCorpus.
 
@@ -619,11 +619,11 @@ Fields
 
 Optional. Whether the RagCorpus is used as document store or memory store. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`documentCorpus` `object ( `[`DocumentCorpus`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#DocumentCorpus)` )`
+`documentCorpus` `object ( `[`RagCorpus.CorpusTypeConfig.DocumentCorpus`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagCorpus.CorpusTypeConfig.DocumentCorpus)` )`
 
 Optional. Config for the document corpus.
 
-`memoryCorpus` `object ( `[`MemoryCorpus`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#MemoryCorpus)` )`
+`memoryCorpus` `object ( `[`RagCorpus.CorpusTypeConfig.MemoryCorpus`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagCorpus.CorpusTypeConfig.MemoryCorpus)` )`
 
 Optional. Config for the memory corpus.
 
@@ -636,28 +636,28 @@ End of mutually exclusive fields.
 
   // corpus_type_config
   "documentCorpus": {
-    object (DocumentCorpus)
+    object (RagCorpus.CorpusTypeConfig.DocumentCorpus)
   },
   "memoryCorpus": {
-    object (MemoryCorpus)
+    object (RagCorpus.CorpusTypeConfig.MemoryCorpus)
   }
   // Union type
 }
 ```
 
-## DocumentCorpus
+## RagCorpus.CorpusTypeConfig.DocumentCorpus
 
 This type has no fields.
 
 Config for the document corpus.
 
-## MemoryCorpus
+## RagCorpus.CorpusTypeConfig.MemoryCorpus
 
 Config for the memory corpus.
 
 Fields
 
-`llmParser` `object ( `[`LlmParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#LlmParser)` )`
+`llmParser` `object ( `[`RagFileParsingConfig.LlmParser`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora#RagFileParsingConfig.LlmParser)` )`
 
 The LLM parser to use for the memory corpus.
 
@@ -666,12 +666,12 @@ The LLM parser to use for the memory corpus.
 ```
 {
   "llmParser": {
-    object (LlmParser)
+    object (RagFileParsingConfig.LlmParser)
   }
 }
 ```
 
-## LlmParser
+## RagFileParsingConfig.LlmParser
 
 Specifies the LLM parsing for RagFiles.
 

@@ -36,7 +36,7 @@ Required. The content to be embedded.
 
 Optional. Deprecated: Please use EmbedContentConfig.title instead. The title for the text.
 
-`taskType `**`(deprecated)`** `enum ( `[`EmbeddingTaskType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/embedContent#EmbeddingTaskType)` )`
+`taskType `**`(deprecated)`** `enum ( `[`EmbedContentRequest.EmbeddingTaskType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/embedContent#EmbedContentRequest.EmbeddingTaskType)` )`
 
 Optional. Deprecated: Please use EmbedContentConfig.task_type instead. The task type of the embedding.
 
@@ -48,7 +48,7 @@ Optional. Deprecated: Please use EmbedContentConfig.output_dimensionality instea
 
 Optional. Deprecated: Please use EmbedContentConfig.auto_truncate instead. Whether to silently truncate the input content if it's longer than the maximum sequence length.
 
-`embedContentConfig` `object ( `[`EmbedContentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/embedContent#EmbedContentConfig)` )`
+`embedContentConfig` `object ( `[`EmbedContentRequest.EmbedContentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/embedContent#EmbedContentRequest.EmbedContentConfig)` )`
 
 Optional. Configuration for the models.embedContent request.
 
@@ -60,7 +60,7 @@ If successful, the response body contains data with the following structure:
 
 Fields
 
-`embedding` `object ( `[`Embedding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/embedContent#Embedding)` )`
+`embedding` `object ( `[`EmbedContentResponse.Embedding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/embedContent#EmbedContentResponse.Embedding)` )`
 
 The embedding generated from the input content.
 
@@ -77,7 +77,7 @@ Whether the input content was truncated before generating the embedding.
 ```
 {
   "embedding": {
-    object (Embedding)
+    object (EmbedContentResponse.Embedding)
   },
   "usageMetadata": {
     object (UsageMetadata)
@@ -94,7 +94,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## EmbeddingTaskType
+## EmbedContentRequest.EmbeddingTaskType
 
 Represents a downstream task the embeddings will be used for.
 
@@ -110,7 +110,7 @@ Represents a downstream task the embeddings will be used for.
 | `FACT_VERIFICATION`    | Specifies that the embeddings will be used for fact verification.      |
 | `CODE_RETRIEVAL_QUERY` | Specifies that the embeddings will be used for code retrieval.         |
 
-## EmbedContentConfig
+## EmbedContentRequest.EmbedContentConfig
 
 Configurations for the models.embedContent API.
 
@@ -122,7 +122,7 @@ Optional. The title for the text.
 
 Only applicable to text-only embedding models.
 
-`taskType` `enum ( `[`EmbeddingTaskType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/embedContent#EmbeddingTaskType)` )`
+`taskType` `enum ( `[`EmbedContentRequest.EmbeddingTaskType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/embedContent#EmbedContentRequest.EmbeddingTaskType)` )`
 
 Optional. The task type of the embedding.
 
@@ -151,7 +151,7 @@ Optional. Whether to extract audio from video content.
 ```
 {
   "title": string,
-  "taskType": enum (EmbeddingTaskType),
+  "taskType": enum (EmbedContentRequest.EmbeddingTaskType),
   "autoTruncate": boolean,
   "outputDimensionality": integer,
   "documentOcr": boolean,
@@ -159,7 +159,7 @@ Optional. Whether to extract audio from video content.
 }
 ```
 
-## Embedding
+## EmbedContentResponse.Embedding
 
 A list of floats representing an embedding.
 
@@ -225,7 +225,7 @@ Output only. A detailed breakdown of the token count for each modality in the ge
 
 Output only. A detailed breakdown by modality of the token counts from the results of tool executions, which are provided back to the model as input.
 
-`trafficType` `enum ( `[`TrafficType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/embedContent#TrafficType)` )`
+`trafficType` `enum ( `[`UsageMetadata.TrafficType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/embedContent#UsageMetadata.TrafficType)` )`
 
 Output only. The traffic type for this request.
 
@@ -259,11 +259,11 @@ Output only. The traffic type for this request.
       object (ModalityTokenCount)
     }
   ],
-  "trafficType": enum (TrafficType)
+  "trafficType": enum (UsageMetadata.TrafficType)
 }
 ```
 
-## TrafficType
+## UsageMetadata.TrafficType
 
 The type of traffic that this request was processed with, indicating which quota gets consumed.
 

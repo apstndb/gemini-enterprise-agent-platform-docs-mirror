@@ -46,7 +46,7 @@ Output only. timestamp when this Artifact was last updated.
 
 Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` .
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.metadataStores.artifacts#Artifact.State)` )`
+`state` `enum ( `[`Artifact.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.metadataStores.artifacts#Artifact.Artifact.State)` )`
 
 The state of this Artifact. This is a property of the Artifact, and does not imply or capture any ongoing process. This property is managed by clients (such as Agent Platform Pipelines), and the system does not prescribe or check the validity of state transitions.
 
@@ -84,7 +84,7 @@ description of the Artifact
   },
   "createTime": string,
   "updateTime": string,
-  "state": enum (State),
+  "state": enum (Artifact.State),
   "schemaTitle": string,
   "schemaVersion": string,
   "metadata": {
@@ -94,7 +94,7 @@ description of the Artifact
 }
 ```
 
-### State
+### Artifact.State
 
 Describes the state of the Artifact.
 

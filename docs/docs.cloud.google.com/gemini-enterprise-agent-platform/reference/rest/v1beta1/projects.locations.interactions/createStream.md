@@ -34,7 +34,7 @@ Input only. Whether to store the response and request for later retrieval.
 
 Required. Output only. A unique identifier for the interaction completion.
 
-`interaction.status` `enum ( `[`Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Status)` )`
+`interaction.status` `enum ( `[`Interaction.Status`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Interaction.Status)` )`
 
 Required. Output only. The status of the interaction.
 
@@ -76,7 +76,7 @@ Required. The name of the tool to call.
 
 Required. The arguments to pass to the function.
 
-`interaction.stepList.steps[].toolCall.codeExecutionCall.arguments.language` `enum ( `[`Language`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#Language)` )`
+`interaction.stepList.steps[].toolCall.codeExecutionCall.arguments.language` `enum ( `[`CodeExecutionCallStep.CodeExecutionCallStepArguments.Language`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Step#CodeExecutionCallStep.CodeExecutionCallStepArguments.Language)` )`
 
 Programming language of the `code` .
 
@@ -84,7 +84,7 @@ Programming language of the `code` .
 
 The code to be executed.
 
-`interaction.usage` `object ( `[`Usage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Usage)` )`
+`interaction.usage` `object ( `[`Interaction.Usage`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Interaction.Usage)` )`
 
 Output only. Statistics on the interaction request's token usage.
 

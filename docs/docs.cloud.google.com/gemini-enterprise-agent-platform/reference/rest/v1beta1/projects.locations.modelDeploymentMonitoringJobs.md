@@ -28,11 +28,11 @@ Required. Endpoint resource name. Format: `projects/{project}/locations/{locatio
 
 Output only. The detailed state of the monitoring job. When the job is still creating, the state will be 'PENDING'. Once the job is successfully created, the state will be 'RUNNING'. Pause the job, the state will be 'PAUSED'. Resume the job, the state will return to 'RUNNING'.
 
-`scheduleState` `enum ( `[`MonitoringScheduleState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelDeploymentMonitoringJobs#MonitoringScheduleState)` )`
+`scheduleState` `enum ( `[`ModelDeploymentMonitoringJob.MonitoringScheduleState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelDeploymentMonitoringJobs#ModelDeploymentMonitoringJob.MonitoringScheduleState)` )`
 
 Output only. Schedule state when the monitoring job is in Running state.
 
-`latestMonitoringPipelineMetadata` `object ( `[`LatestMonitoringPipelineMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelDeploymentMonitoringJobs#LatestMonitoringPipelineMetadata)` )`
+`latestMonitoringPipelineMetadata` `object ( `[`ModelDeploymentMonitoringJob.LatestMonitoringPipelineMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelDeploymentMonitoringJobs#ModelDeploymentMonitoringJob.LatestMonitoringPipelineMetadata)` )`
 
 Output only. Latest triggered monitoring pipeline metadata.
 
@@ -134,9 +134,9 @@ Output only. reserved for future use.
   "displayName": string,
   "endpoint": string,
   "state": enum (JobState),
-  "scheduleState": enum (MonitoringScheduleState),
+  "scheduleState": enum (ModelDeploymentMonitoringJob.MonitoringScheduleState),
   "latestMonitoringPipelineMetadata": {
-    object (LatestMonitoringPipelineMetadata)
+    object (ModelDeploymentMonitoringJob.LatestMonitoringPipelineMetadata)
   },
   "modelDeploymentMonitoringObjectiveConfigs": [
     {
@@ -183,7 +183,7 @@ Output only. reserved for future use.
 }
 ```
 
-## MonitoringScheduleState
+## ModelDeploymentMonitoringJob.MonitoringScheduleState
 
 The state to Specify the monitoring pipeline.
 
@@ -194,7 +194,7 @@ The state to Specify the monitoring pipeline.
 | `OFFLINE`                               | The pipeline is offline and will be scheduled for next run. |
 | `RUNNING`                               | The pipeline is running.                                    |
 
-## LatestMonitoringPipelineMetadata
+## ModelDeploymentMonitoringJob.LatestMonitoringPipelineMetadata
 
 All metadata of most recent monitoring pipelines.
 
@@ -279,11 +279,11 @@ ModelDeploymentMonitoringBigQueryTable specifies the BigQuery table name as well
 
 Fields
 
-`logSource` `enum ( `[`LogSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelDeploymentMonitoringJobs#LogSource)` )`
+`logSource` `enum ( `[`ModelDeploymentMonitoringBigQueryTable.LogSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelDeploymentMonitoringJobs#ModelDeploymentMonitoringBigQueryTable.LogSource)` )`
 
 The source of log.
 
-`logType` `enum ( `[`LogType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelDeploymentMonitoringJobs#LogType)` )`
+`logType` `enum ( `[`ModelDeploymentMonitoringBigQueryTable.LogType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelDeploymentMonitoringJobs#ModelDeploymentMonitoringBigQueryTable.LogType)` )`
 
 The type of log.
 
@@ -299,14 +299,14 @@ Output only. The schema version of the request/response logging BigQuery table. 
 
 ```
 {
-  "logSource": enum (LogSource),
-  "logType": enum (LogType),
+  "logSource": enum (ModelDeploymentMonitoringBigQueryTable.LogSource),
+  "logType": enum (ModelDeploymentMonitoringBigQueryTable.LogType),
   "bigqueryTablePath": string,
   "requestResponseLoggingSchemaVersion": string
 }
 ```
 
-## LogSource
+## ModelDeploymentMonitoringBigQueryTable.LogSource
 
 Indicates where does the log come from.
 
@@ -316,7 +316,7 @@ Indicates where does the log come from.
 | `TRAINING`               | Logs coming from Training dataset. |
 | `SERVING`                | Logs coming from Serving traffic.  |
 
-## LogType
+## ModelDeploymentMonitoringBigQueryTable.LogType
 
 Indicates what type of traffic does the log belong to.
 

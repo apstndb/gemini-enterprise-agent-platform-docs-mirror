@@ -40,7 +40,7 @@ Optional. Maximum run count of the schedule. If specified, The schedule will be 
 
 Output only. The number of runs started by this schedule.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.schedules#State)` )`
+`state` `enum ( `[`Schedule.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.schedules#Schedule.State)` )`
 
 Output only. The state of this Schedule.
 
@@ -90,7 +90,7 @@ Optional. Whether new scheduled runs can be queued when max_concurrent_runs limi
 
 Output only. Whether to backfill missed runs when the schedule is resumed from PAUSED state. If set to true, all missed runs will be scheduled. New runs will be scheduled after the backfill is complete. Default to false.
 
-`lastScheduledRunResponse` `object ( `[`RunResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.schedules#RunResponse)` )`
+`lastScheduledRunResponse` `object ( `[`Schedule.RunResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.schedules#Schedule.RunResponse)` )`
 
 Output only. Response of the last scheduled run. This is the response for starting the scheduled requests and not the execution of the operations/jobs created by the requests (if applicable). Unset if no run has been scheduled yet.
 
@@ -132,7 +132,7 @@ End of mutually exclusive fields.
   "endTime": string,
   "maxRunCount": string,
   "startedRunCount": string,
-  "state": enum (State),
+  "state": enum (Schedule.State),
   "createTime": string,
   "updateTime": string,
   "nextRunTime": string,
@@ -143,7 +143,7 @@ End of mutually exclusive fields.
   "allowQueueing": boolean,
   "catchUp": boolean,
   "lastScheduledRunResponse": {
-    object (RunResponse)
+    object (Schedule.RunResponse)
   },
 
   // time_specification
@@ -258,7 +258,7 @@ Optional. user specified id for the NotebookExecutionJob.
 }
 ```
 
-## State
+## Schedule.State
 
 Possible state of the schedule.
 
@@ -269,7 +269,7 @@ Possible state of the schedule.
 | `PAUSED`            | The schedule is paused. No new runs will be created until the schedule is resumed. Already started runs will be allowed to complete.                                  |
 | `COMPLETED`         | The Schedule is completed. No new runs will be scheduled. Already started runs will be allowed to complete. Schedules in completed state cannot be paused or resumed. |
 
-## RunResponse
+## Schedule.RunResponse
 
 status of a scheduled run.
 

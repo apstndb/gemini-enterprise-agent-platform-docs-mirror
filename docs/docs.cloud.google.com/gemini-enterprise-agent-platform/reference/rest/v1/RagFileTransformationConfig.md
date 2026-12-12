@@ -34,7 +34,7 @@ Fields
 
 Specifies the chunking config for RagFiles. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`fixedLengthChunking` `object ( `[`FixedLengthChunking`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/RagFileTransformationConfig#FixedLengthChunking)` )`
+`fixedLengthChunking` `object ( `[`RagFileChunkingConfig.FixedLengthChunking`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/RagFileTransformationConfig#RagFileChunkingConfig.FixedLengthChunking)` )`
 
 Specifies the fixed length chunking config.
 
@@ -47,13 +47,13 @@ End of mutually exclusive fields.
 
   // chunking_config
   "fixedLengthChunking": {
-    object (FixedLengthChunking)
+    object (RagFileChunkingConfig.FixedLengthChunking)
   }
   // Union type
 }
 ```
 
-## FixedLengthChunking
+## RagFileChunkingConfig.FixedLengthChunking
 
 Specifies the fixed length chunking config.
 

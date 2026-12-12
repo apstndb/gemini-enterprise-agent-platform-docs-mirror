@@ -44,7 +44,7 @@ If successful, the response body contains data with the following structure:
 
 Fields
 
-`results[]` `object ( `[`UpsertResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.exampleStores/upsertExamples#UpsertResult)` )`
+`results[]` `object ( `[`UpsertExamplesResponse.UpsertResult`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.exampleStores/upsertExamples#UpsertExamplesResponse.UpsertResult)` )`
 
 A list of results for creating/updating. It's either a successfully created/updated example or a status with an error message.
 
@@ -54,7 +54,7 @@ A list of results for creating/updating. It's either a successfully created/upda
 {
   "results": [
     {
-      object (UpsertResult)
+      object (UpsertExamplesResponse.UpsertResult)
     }
   ]
 }
@@ -68,7 +68,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## UpsertResult
+## UpsertExamplesResponse.UpsertResult
 
 The result for creating/updating a single example.
 

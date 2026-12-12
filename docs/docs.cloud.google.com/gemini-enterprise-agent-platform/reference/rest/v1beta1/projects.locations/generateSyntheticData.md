@@ -106,7 +106,7 @@ Required. The name of this field in the generated synthetic data, such as "email
 
 Optional. Specific instructions for the large language model on how to generate content for this particular field. While the LLM can sometimes infer content from the field name, providing explicit guidance is preferred. For example, for a field named "review", the guidance could be "A positive review about a coffee maker."
 
-`fieldType` `enum ( `[`FieldType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/generateSyntheticData#FieldType)` )`
+`fieldType` `enum ( `[`OutputFieldSpec.FieldType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/generateSyntheticData#OutputFieldSpec.FieldType)` )`
 
 Optional. The data type of the field. Defaults to CONTENT if not set.
 
@@ -116,11 +116,11 @@ Optional. The data type of the field. Defaults to CONTENT if not set.
 {
   "fieldName": string,
   "guidance": string,
-  "fieldType": enum (FieldType)
+  "fieldType": enum (OutputFieldSpec.FieldType)
 }
 ```
 
-## FieldType
+## OutputFieldSpec.FieldType
 
 The type of data expected for this field. This helps the model generate content in the correct format.
 

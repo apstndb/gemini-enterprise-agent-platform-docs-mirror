@@ -130,7 +130,7 @@ Target dataset.
 
 The monitoring objective. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`tabularObjective` `object ( `[`TabularObjective`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/TabularObjective)` )`
+`tabularObjective` `object ( `[`ModelMonitoringObjectiveSpec.TabularObjective`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringObjectiveSpec.TabularObjective)` )`
 
 Tabular monitoring objective.
 
@@ -152,7 +152,7 @@ End of mutually exclusive fields.
 
   // objective
   "tabularObjective": {
-    object (TabularObjective)
+    object (ModelMonitoringObjectiveSpec.TabularObjective)
   }
   // Union type
 }
@@ -164,11 +164,11 @@ Represent the execution details of the job.
 
 Fields
 
-`baselineDatasets[]` `object ( `[`ProcessedDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors.modelMonitoringJobs#ModelMonitoringJob.ProcessedDataset)` )`
+`baselineDatasets[]` `object ( `[`ModelMonitoringJobExecutionDetail.ProcessedDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors.modelMonitoringJobs#ModelMonitoringJob.ModelMonitoringJobExecutionDetail.ProcessedDataset)` )`
 
 Processed baseline datasets.
 
-`targetDatasets[]` `object ( `[`ProcessedDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors.modelMonitoringJobs#ModelMonitoringJob.ProcessedDataset)` )`
+`targetDatasets[]` `object ( `[`ModelMonitoringJobExecutionDetail.ProcessedDataset`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors.modelMonitoringJobs#ModelMonitoringJob.ModelMonitoringJobExecutionDetail.ProcessedDataset)` )`
 
 Processed target datasets.
 
@@ -186,12 +186,12 @@ Additional job error status.
 {
   "baselineDatasets": [
     {
-      object (ProcessedDataset)
+      object (ModelMonitoringJobExecutionDetail.ProcessedDataset)
     }
   ],
   "targetDatasets": [
     {
-      object (ProcessedDataset)
+      object (ModelMonitoringJobExecutionDetail.ProcessedDataset)
     }
   ],
   "objectiveStatus": {
@@ -206,7 +206,7 @@ Additional job error status.
 }
 ```
 
-### ProcessedDataset
+### ModelMonitoringJobExecutionDetail.ProcessedDataset
 
 Processed dataset information.
 

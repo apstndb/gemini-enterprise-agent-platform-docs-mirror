@@ -113,15 +113,15 @@ Optional. Immutable. The embedding model config of the Vector DB.
 
 The config for the Vector DB. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`ragManagedDb` `object ( `[`RagManagedDb`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#RagManagedDb)` )`
+`ragManagedDb` `object ( `[`RagVectorDbConfig.RagManagedDb`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#RagVectorDbConfig.RagManagedDb)` )`
 
 The config for the RAG-managed Vector DB.
 
-`pinecone` `object ( `[`Pinecone`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#Pinecone)` )`
+`pinecone` `object ( `[`RagVectorDbConfig.Pinecone`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#RagVectorDbConfig.Pinecone)` )`
 
 The config for the Pinecone.
 
-`vertexVectorSearch` `object ( `[`VertexVectorSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#VertexVectorSearch)` )`
+`vertexVectorSearch` `object ( `[`RagVectorDbConfig.VertexVectorSearch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#RagVectorDbConfig.VertexVectorSearch)` )`
 
 The config for the Vertex Vector Search.
 
@@ -140,19 +140,19 @@ End of mutually exclusive fields.
 
   // vector_db
   "ragManagedDb": {
-    object (RagManagedDb)
+    object (RagVectorDbConfig.RagManagedDb)
   },
   "pinecone": {
-    object (Pinecone)
+    object (RagVectorDbConfig.Pinecone)
   },
   "vertexVectorSearch": {
-    object (VertexVectorSearch)
+    object (RagVectorDbConfig.VertexVectorSearch)
   }
   // Union type
 }
 ```
 
-## RagManagedDb
+## RagVectorDbConfig.RagManagedDb
 
 The config for the default RAG-managed Vector DB.
 
@@ -162,11 +162,11 @@ Fields
 
 Choice of retrieval strategy. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`knn` `object ( `[`KNN`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#KNN)` )`
+`knn` `object ( `[`RagVectorDbConfig.RagManagedDb.KNN`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#RagVectorDbConfig.RagManagedDb.KNN)` )`
 
 Performs a KNN search on RagCorpus. Default choice if not specified.
 
-`ann` `object ( `[`ANN`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#ANN)` )`
+`ann` `object ( `[`RagVectorDbConfig.RagManagedDb.ANN`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#RagVectorDbConfig.RagManagedDb.ANN)` )`
 
 Performs an ANN search on RagCorpus. Use this if you have a lot of files (\> 10K) in your RagCorpus and want to reduce the search latency.
 
@@ -179,22 +179,22 @@ End of mutually exclusive fields.
 
   // retrieval_strategy
   "knn": {
-    object (KNN)
+    object (RagVectorDbConfig.RagManagedDb.KNN)
   },
   "ann": {
-    object (ANN)
+    object (RagVectorDbConfig.RagManagedDb.ANN)
   }
   // Union type
 }
 ```
 
-## KNN
+## RagVectorDbConfig.RagManagedDb.KNN
 
 This type has no fields.
 
 Config for KNN search.
 
-## ANN
+## RagVectorDbConfig.RagManagedDb.ANN
 
 Config for ANN search.
 
@@ -227,7 +227,7 @@ Default value is 500.
 }
 ```
 
-## Pinecone
+## RagVectorDbConfig.Pinecone
 
 The config for the Pinecone.
 
@@ -245,7 +245,7 @@ Pinecone index name. This value cannot be changed after it's set.
 }
 ```
 
-## VertexVectorSearch
+## RagVectorDbConfig.VertexVectorSearch
 
 The config for the Vertex Vector Search.
 
@@ -278,7 +278,7 @@ Fields
 
 The auth config. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`apiKeyConfig` `object ( `[`ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ApiKeyConfig)` )`
+`apiKeyConfig` `object ( `[`ApiAuth.ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ApiAuth.ApiKeyConfig)` )`
 
 The API secret.
 
@@ -291,7 +291,7 @@ End of mutually exclusive fields.
 
   // auth_config
   "apiKeyConfig": {
-    object (ApiKeyConfig)
+    object (ApiAuth.ApiKeyConfig)
   }
   // Union type
 }
@@ -307,7 +307,7 @@ Fields
 
 The model config to use. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`vertexPredictionEndpoint` `object ( `[`VertexPredictionEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#VertexPredictionEndpoint)` )`
+`vertexPredictionEndpoint` `object ( `[`RagEmbeddingModelConfig.VertexPredictionEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#RagEmbeddingModelConfig.VertexPredictionEndpoint)` )`
 
 The Agent Platform Prediction Endpoint that either refers to a publisher model or an endpoint that is hosting a 1P fine-tuned text embedding model. endpoints hosting non-1P fine-tuned text embedding models are currently not supported. This is used for dense vector search.
 
@@ -320,13 +320,13 @@ End of mutually exclusive fields.
 
   // model_config
   "vertexPredictionEndpoint": {
-    object (VertexPredictionEndpoint)
+    object (RagEmbeddingModelConfig.VertexPredictionEndpoint)
   }
   // Union type
 }
 ```
 
-## VertexPredictionEndpoint
+## RagEmbeddingModelConfig.VertexPredictionEndpoint
 
 Config representing a model hosted on Vertex Prediction Endpoint.
 
@@ -378,7 +378,7 @@ RagCorpus status.
 
 Fields
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#State)` )`
+`state` `enum ( `[`CorpusStatus.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora#CorpusStatus.State)` )`
 
 Output only. RagCorpus life state.
 
@@ -390,12 +390,12 @@ Output only. Only when the `state` field is ERROR.
 
 ```
 {
-  "state": enum (State),
+  "state": enum (CorpusStatus.State),
   "errorStatus": string
 }
 ```
 
-## State
+## CorpusStatus.State
 
 RagCorpus life state.
 

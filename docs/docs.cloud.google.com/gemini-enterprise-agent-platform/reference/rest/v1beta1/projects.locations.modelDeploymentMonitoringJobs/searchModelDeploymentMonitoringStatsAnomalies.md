@@ -34,9 +34,9 @@ Required. The DeployedModel id of the \[ModelDeploymentMonitoringObjectiveConfig
 
 `featureDisplayName` `string`
 
-The feature display name. If specified, only return the stats belonging to this feature. Format: [`ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.feature_display_name`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#FeatureHistoricStatsAnomalies.FIELDS.feature_display_name) , example: "user_destination".
+The feature display name. If specified, only return the stats belonging to this feature. Format: [`ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.feature_display_name`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.FIELDS.feature_display_name) , example: "user_destination".
 
-`objectives[]` `object ( `[`StatsAnomaliesObjective`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelDeploymentMonitoringJobs/searchModelDeploymentMonitoringStatsAnomalies#StatsAnomaliesObjective)` )`
+`objectives[]` `object ( `[`SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelDeploymentMonitoringJobs/searchModelDeploymentMonitoringStatsAnomalies#SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective)` )`
 
 Required. Objectives of the stats to retrieve.
 
@@ -70,7 +70,7 @@ Fields
 
 `monitoringStats[]` `object ( `[`ModelMonitoringStatsAnomalies`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#ModelMonitoringStatsAnomalies)` )`
 
-Stats retrieved for requested objectives. There are at most 1000 [`ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.prediction_stats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#FeatureHistoricStatsAnomalies.FIELDS.prediction_stats) in the response.
+Stats retrieved for requested objectives. There are at most 1000 [`ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.prediction_stats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.batchPredictionJobs#ModelMonitoringStatsAnomalies.FeatureHistoricStatsAnomalies.FIELDS.prediction_stats) in the response.
 
 `nextPageToken` `string`
 
@@ -97,7 +97,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## StatsAnomaliesObjective
+## SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective
 
 Stats requested for specific objective.
 

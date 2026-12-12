@@ -10,7 +10,7 @@ Input format for requesting embeddings from vision models. An embedding is a lis
 
 Fields
 
-`image` `object ( `[`Image`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VisionEmbeddingModelInstance#Image)` )`
+`image` `object ( `[`VisionEmbeddingModelInstance.Image`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VisionEmbeddingModelInstance#VisionEmbeddingModelInstance.Image)` )`
 
 An image to generate embeddings for.
 
@@ -18,7 +18,7 @@ An image to generate embeddings for.
 
 Text to generate embeddings for.
 
-`video` `object ( `[`Video`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VisionEmbeddingModelInstance#Video)` )`
+`video` `object ( `[`VisionEmbeddingModelInstance.Video`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VisionEmbeddingModelInstance#VisionEmbeddingModelInstance.Video)` )`
 
 A video to generate embeddings for.
 
@@ -27,16 +27,16 @@ A video to generate embeddings for.
 ```
 {
   "image": {
-    object (Image)
+    object (VisionEmbeddingModelInstance.Image)
   },
   "text": string,
   "video": {
-    object (Video)
+    object (VisionEmbeddingModelInstance.Video)
   }
 }
 ```
 
-## Image
+## VisionEmbeddingModelInstance.Image
 
 Represents an image input for embedding generation.
 
@@ -78,13 +78,13 @@ End of mutually exclusive fields.
 }
 ```
 
-## Video
+## VisionEmbeddingModelInstance.Video
 
 Represents a video input for embedding generation.
 
 Fields
 
-`videoSegmentConfig` `object ( `[`VideoSegmentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VisionEmbeddingModelInstance#VideoSegmentConfig)` )`
+`videoSegmentConfig` `object ( `[`VisionEmbeddingModelInstance.Video.VideoSegmentConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VisionEmbeddingModelInstance#VisionEmbeddingModelInstance.Video.VideoSegmentConfig)` )`
 
 Configuration for processing a video segment. If specified, embeddings are generated for the segment. If not specified, embeddings are generated for the entire video.
 
@@ -107,7 +107,7 @@ End of mutually exclusive fields.
 ```
 {
   "videoSegmentConfig": {
-    object (VideoSegmentConfig)
+    object (VisionEmbeddingModelInstance.Video.VideoSegmentConfig)
   },
 
   // data
@@ -117,7 +117,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## VideoSegmentConfig
+## VisionEmbeddingModelInstance.Video.VideoSegmentConfig
 
 Configuration for processing a segment of a video.
 

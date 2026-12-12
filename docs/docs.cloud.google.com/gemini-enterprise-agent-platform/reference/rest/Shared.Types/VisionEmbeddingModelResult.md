@@ -18,7 +18,7 @@ The embedding generated from the input image. This field is populated if the pre
 
 The embedding generated from the input text. This field is populated if the prediction request contained text.
 
-`videoEmbeddings[]` `object ( `[`VideoEmbedding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VisionEmbeddingModelResult#VideoEmbedding)` )`
+`videoEmbeddings[]` `object ( `[`VisionEmbeddingModelResult.VideoEmbedding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VisionEmbeddingModelResult#VisionEmbeddingModelResult.VideoEmbedding)` )`
 
 The embeddings generated from the input video. This field is populated if the prediction request contained a video. The video is divided into 1-second segments, and an embedding is generated for each segment.
 
@@ -30,13 +30,13 @@ The embeddings generated from the input video. This field is populated if the pr
   "textEmbedding": array,
   "videoEmbeddings": [
     {
-      object (VideoEmbedding)
+      object (VisionEmbeddingModelResult.VideoEmbedding)
     }
   ]
 }
 ```
 
-## VideoEmbedding
+## VisionEmbeddingModelResult.VideoEmbedding
 
 Contains embedding data for a specific time segment of a video.
 

@@ -101,6 +101,14 @@ When routing egress traffic over HTTPS, Agent Gateway validates the destination 
 
 If Agent Gateway is unable to [validate the certificate chain](https://docs.cloud.google.com/load-balancing/docs/backend-authenticated-tls-backend-mtls#validation-steps) , the connection fails.
 
+### Interaction with Runtime Private Service Connect interface egress
+
+When you govern an agent with an Agent-to-Anywhere (egress) Agent Gateway ( `agentGatewayConfig` ), all outbound traffic from the Runtime tenant environment is proxied through Agent Gateway over an authenticated mTLS tunnel. To enable private VPC or on-premises connectivity for a gateway-governed agent, attach an `AgentConnectivityTemplate` ( `egressNetworkConfig.networkAttachment` ) to the Agent Gateway rather than configuring a runtime-level Private Service Connect interface on the agent.
+
+On a single Runtime agent ( `ReasoningEngine` ), `pscInterfaceConfig` ( `psc_interface_config` ) and `agentGatewayConfig` ( `agent_gateway_config` ) are mutually exclusive on `spec.deploymentSpec` . Attempting to configure both fields on the same agent returns an `INVALID_ARGUMENT` error.
+
+For a detailed architectural and feature comparison between gateway VPC egress and runtime Private Service Connect interface egress, see [Compare VPC egress options](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/compare-vpc-egress-options) .
+
 ## Required roles and permissions
 
 To configure VPC connectivity for Agent Gateway, ensure that the identity used for provisioning and the gateway service agent have the required roles.
@@ -111,7 +119,7 @@ In a standalone project where the gateway, network attachment, and VPC network r
 
 If you configure a network attachment, the identity that creates or updates the gateway or agent connectivity template (your user account or deployment service account) must also hold the `compute.networkAttachments.use` permission on the network attachment, for example through the Compute Network Admin role ( `roles/compute.networkAdmin` ) on the project that contains the network attachment. Compute Network User isn't sufficient. Without this permission, the request fails with a `PERMISSION_DENIED` error that names the network attachment.
 
-In addition, if you configure DNS peering, Agent Gateway validates the DNS peering configuration (and any network attachment and its subnetwork) by using the Agent Gateway service agent ( `service- `` AGENT_GATEWAY_PROJECT_NUMBER `` @gcp-sa-agentgateway.iam.gserviceaccount.com` ). Grant the service agent the following roles on your project:
+In addition, if you configure DNS peering, Agent Gateway validates the DNS peering configuration (and any network attachment and its subnetwork) by using the Agent Gateway service agent ( `service- `` AGENT_GATEWAY_PROJECT_NUMBER `` @gcp-sa-agentgateway.iam.gserviceaccount.com` ). If you haven't created an Agent Gateway or agent connectivity template in the project yet, [create the Agent Gateway service agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity#create-service-agent) first. Then grant the service agent the following roles on your project:
 
 - Compute Network Viewer ( `roles/compute.networkViewer` )
 - DNS Reader ( `roles/dns.reader` )
@@ -236,9 +244,17 @@ If you provision the Agent Gateway in a service project while the Shared VPC net
 
 <sup>1</sup> For the provisioning identity, basic project-level roles such as Viewer ( `roles/viewer` ) or Editor ( `roles/editor` ) on the host project are also sufficient.
 
-<sup>2</sup> The Agent Gateway Service Agent is formatted as: `service- `` AGENT_GATEWAY_PROJECT_NUMBER `` @gcp-sa-agentgateway.iam.gserviceaccount.com` , where `AGENT_GATEWAY_PROJECT_NUMBER` is the project number of the project where you provision the Agent Gateway. For Shared VPC deployments, this project can be either a service project or the host project.
+<sup>2</sup> The Agent Gateway Service Agent is formatted as: `service- `` AGENT_GATEWAY_PROJECT_NUMBER `` @gcp-sa-agentgateway.iam.gserviceaccount.com` , where `AGENT_GATEWAY_PROJECT_NUMBER` is the project number of the project where you provision the Agent Gateway. For Shared VPC deployments, this project can be either a service project or the host project. If the service agent doesn't exist in your project yet, see [Create the Agent Gateway service agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity#create-service-agent) .
 
 If you connect multiple Agent Runtime service projects to an Agent Gateway host project, you must also grant cross-project access on the gateway project to each Agent Runtime service agent. For large-scale deployments, see [Scale Agent Runtime service projects with a Google group](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity#scale-runtime-service-projects) .
+
+### Create the Agent Gateway service agent
+
+Google Cloud creates the Agent Gateway service agent ( `service- `` AGENT_GATEWAY_PROJECT_NUMBER `` @gcp-sa-agentgateway.iam.gserviceaccount.com` ) automatically when you create your first Agent Gateway or agent connectivity template in a project. Until then, granting roles to the service agent fails with a `Service account ... does not exist` error. If you use Terraform or grant IAM roles beforehand, follow [Create and grant roles to service agents](https://docs.cloud.google.com/iam/docs/create-service-agents) for the `networkservices.googleapis.com` endpoint. Generating service agents for that endpoint creates all `networkservices.googleapis.com` service agents in the project, which is expected. When you configure the service agent, follow these guidelines:
+
+- Don't use `gcloud beta services identity create` or the `google_project_service_identity` Terraform resource for `networkservices.googleapis.com` . Neither returns the Agent Gateway service agent.
+- Grant the [Agent Gateway Service Agent role](https://docs.cloud.google.com/iam/docs/roles-permissions/agentgateway#agentgateway.serviceAgent) ( `roles/agentgateway.serviceAgent` ) on your gateway project along with any applicable network and Cloud DNS roles from the preceding sections, because user-requested service agents aren't granted default roles automatically.
+- Wait for [access change propagation](https://docs.cloud.google.com/iam/docs/access-change-propagation) before you create your gateway or connectivity template. In Terraform, add a `time_sleep` resource of at least 150 seconds between the IAM role bindings and the gateway or connectivity template resource. If creation still fails with an `INVALID_ARGUMENT` error naming a role you already granted or a permission in that role, wait and retry the request (or run `terraform apply` again). Validation isn't retried automatically.
 
 ## Configure VPC connectivity
 
@@ -264,7 +280,7 @@ Note the complete resource URI of the network attachment (for example, `projects
 
 ### Optional: Set up DNS peering
 
-Complete this section only if your agents need to resolve private internal domain names (such as `corp.internal.` ) or enforce VPC Service Controls for Google APIs ( `googleapis.com.` ). If you're configuring cross-project DNS peering, read [Private DNS resolution and traffic routing](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity#dns-resolution-traffic-routing) and grant the cross-project service agent roles in [Shared VPC or cross-project deployments](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity#shared-vpc-permissions) .
+Complete this section only if your agents need to resolve private internal domain names (such as `corp.internal.` ) or enforce VPC Service Controls for Google APIs ( `googleapis.com.` ). If you haven't created an Agent Gateway or agent connectivity template in the project yet, [create the Agent Gateway service agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity#create-service-agent) and grant the required IAM roles before deploying with DNS peering. If you're configuring cross-project DNS peering, read [Private DNS resolution and traffic routing](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity#dns-resolution-traffic-routing) and grant the cross-project service agent roles in [Shared VPC or cross-project deployments](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-vpc-connectivity#shared-vpc-permissions) .
 
 To set up DNS peering, perform the following steps:
 

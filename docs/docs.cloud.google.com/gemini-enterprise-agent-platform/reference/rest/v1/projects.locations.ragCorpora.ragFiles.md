@@ -117,7 +117,7 @@ The Google Drive location for the input content.
 
 Fields
 
-`resourceIds[]` `object ( `[`ResourceId`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#ResourceId)` )`
+`resourceIds[]` `object ( `[`GoogleDriveSource.ResourceId`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#GoogleDriveSource.ResourceId)` )`
 
 Required. Google Drive resource IDs.
 
@@ -127,19 +127,19 @@ Required. Google Drive resource IDs.
 {
   "resourceIds": [
     {
-      object (ResourceId)
+      object (GoogleDriveSource.ResourceId)
     }
   ]
 }
 ```
 
-## ResourceId
+## GoogleDriveSource.ResourceId
 
 The type and id of the Google Drive resource.
 
 Fields
 
-`resourceType` `enum ( `[`ResourceType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#ResourceType)` )`
+`resourceType` `enum ( `[`GoogleDriveSource.ResourceId.ResourceType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#GoogleDriveSource.ResourceId.ResourceType)` )`
 
 Required. The type of the Google Drive resource.
 
@@ -151,12 +151,12 @@ Required. The id of the Google Drive resource.
 
 ```
 {
-  "resourceType": enum (ResourceType),
+  "resourceType": enum (GoogleDriveSource.ResourceId.ResourceType),
   "resourceId": string
 }
 ```
 
-## ResourceType
+## GoogleDriveSource.ResourceId.ResourceType
 
 The type of the Google Drive resource.
 
@@ -178,7 +178,7 @@ The Slack source for the ImportRagFilesRequest.
 
 Fields
 
-`channels[]` `object ( `[`SlackChannels`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#SlackChannels)` )`
+`channels[]` `object ( `[`SlackSource.SlackChannels`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#SlackSource.SlackChannels)` )`
 
 Required. The Slack channels.
 
@@ -188,23 +188,23 @@ Required. The Slack channels.
 {
   "channels": [
     {
-      object (SlackChannels)
+      object (SlackSource.SlackChannels)
     }
   ]
 }
 ```
 
-## SlackChannels
+## SlackSource.SlackChannels
 
 SlackChannels contains the Slack channels and corresponding access token.
 
 Fields
 
-`channels[]` `object ( `[`SlackChannel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#SlackChannel)` )`
+`channels[]` `object ( `[`SlackSource.SlackChannels.SlackChannel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#SlackSource.SlackChannels.SlackChannel)` )`
 
 Required. The Slack channel IDs.
 
-`apiKeyConfig` `object ( `[`ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ApiKeyConfig)` )`
+`apiKeyConfig` `object ( `[`ApiAuth.ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ApiAuth.ApiKeyConfig)` )`
 
 Required. The SecretManager secret version resource name (e.g. projects/{project}/secrets/{secret}/versions/{version}) storing the Slack channel access token that has access to the slack channel IDs. See: <https://api.slack.com/tutorials/tracks/getting-a-token> .
 
@@ -214,16 +214,16 @@ Required. The SecretManager secret version resource name (e.g. projects/{project
 {
   "channels": [
     {
-      object (SlackChannel)
+      object (SlackSource.SlackChannels.SlackChannel)
     }
   ],
   "apiKeyConfig": {
-    object (ApiKeyConfig)
+    object (ApiAuth.ApiKeyConfig)
   }
 }
 ```
 
-## SlackChannel
+## SlackSource.SlackChannels.SlackChannel
 
 SlackChannel contains the Slack channel id and the time range to import.
 
@@ -261,7 +261,7 @@ The Jira source for the ImportRagFilesRequest.
 
 Fields
 
-`jiraQueries[]` `object ( `[`JiraQueries`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#JiraQueries)` )`
+`jiraQueries[]` `object ( `[`JiraSource.JiraQueries`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#JiraSource.JiraQueries)` )`
 
 Required. The Jira queries.
 
@@ -271,13 +271,13 @@ Required. The Jira queries.
 {
   "jiraQueries": [
     {
-      object (JiraQueries)
+      object (JiraSource.JiraQueries)
     }
   ]
 }
 ```
 
-## JiraQueries
+## JiraSource.JiraQueries
 
 JiraQueries contains the Jira queries and corresponding authentication.
 
@@ -299,7 +299,7 @@ Required. The Jira email address.
 
 Required. The Jira server URI.
 
-`apiKeyConfig` `object ( `[`ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ApiKeyConfig)` )`
+`apiKeyConfig` `object ( `[`ApiAuth.ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ApiAuth.ApiKeyConfig)` )`
 
 Required. The SecretManager secret version resource name (e.g. projects/{project}/secrets/{secret}/versions/{version}) storing the Jira API key. See [Manage API tokens for your Atlassian account](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/) .
 
@@ -316,7 +316,7 @@ Required. The SecretManager secret version resource name (e.g. projects/{project
   "email": string,
   "serverUri": string,
   "apiKeyConfig": {
-    object (ApiKeyConfig)
+    object (ApiAuth.ApiKeyConfig)
   }
 }
 ```
@@ -327,7 +327,7 @@ The SharePointSources to pass to ragFiles.import.
 
 Fields
 
-`sharePointSources[]` `object ( `[`SharePointSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#SharePointSource)` )`
+`sharePointSources[]` `object ( `[`SharePointSources.SharePointSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#SharePointSources.SharePointSource)` )`
 
 The SharePoint sources.
 
@@ -337,13 +337,13 @@ The SharePoint sources.
 {
   "sharePointSources": [
     {
-      object (SharePointSource)
+      object (SharePointSources.SharePointSource)
     }
   ]
 }
 ```
 
-## SharePointSource
+## SharePointSources.SharePointSource
 
 An individual SharePointSource.
 
@@ -353,7 +353,7 @@ Fields
 
 The Application id for the app registered in Microsoft Azure Portal. The application must also be configured with MS Graph permissions "Files.ReadAll", "Sites.ReadAll" and BrowserSiteLists.Read.All.
 
-`clientSecret` `object ( `[`ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ApiKeyConfig)` )`
+`clientSecret` `object ( `[`ApiAuth.ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ApiAuth.ApiKeyConfig)` )`
 
 The application secret for the app registered in Azure.
 
@@ -403,7 +403,7 @@ End of mutually exclusive fields.
 {
   "clientId": string,
   "clientSecret": {
-    object (ApiKeyConfig)
+    object (ApiAuth.ApiKeyConfig)
   },
   "tenantId": string,
   "sharepointSiteName": string,
@@ -427,7 +427,7 @@ RagFile status.
 
 Fields
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#State)` )`
+`state` `enum ( `[`FileStatus.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.ragFiles#FileStatus.State)` )`
 
 Output only. RagFile state.
 
@@ -439,12 +439,12 @@ Output only. Only when the `state` field is ERROR.
 
 ```
 {
-  "state": enum (State),
+  "state": enum (FileStatus.State),
   "errorStatus": string
 }
 ```
 
-## State
+## FileStatus.State
 
 RagFile state.
 

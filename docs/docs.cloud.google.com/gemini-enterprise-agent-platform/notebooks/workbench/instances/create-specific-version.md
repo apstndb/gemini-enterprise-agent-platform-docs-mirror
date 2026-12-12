@@ -38,7 +38,7 @@ To create a specific version of a Agent Platform Workbench instance, do the foll
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `INSTANCE_NAME` : the name of your Agent Platform Workbench instance; must start with a letter followed by up to 62 lowercase letters, numbers, or hyphens (-), and cannot end with a hyphen
 

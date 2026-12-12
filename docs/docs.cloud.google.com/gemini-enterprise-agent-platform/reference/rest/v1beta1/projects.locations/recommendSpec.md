@@ -52,11 +52,11 @@ Fields
 
 Output only. The base model used to finetune the custom model.
 
-`recommendations[]` `object ( `[`Recommendation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/recommendSpec#Recommendation)` )`
+`recommendations[]` `object ( `[`RecommendSpecResponse.Recommendation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/recommendSpec#RecommendSpecResponse.Recommendation)` )`
 
 Output only. Recommendations of deployment options for the given custom weights model.
 
-`specs[]` `object ( `[`MachineAndModelContainerSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/recommendSpec#MachineAndModelContainerSpec)` )`
+`specs[]` `object ( `[`RecommendSpecResponse.MachineAndModelContainerSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/recommendSpec#RecommendSpecResponse.MachineAndModelContainerSpec)` )`
 
 Output only. The machine and model container specs.
 
@@ -67,12 +67,12 @@ Output only. The machine and model container specs.
   "baseModel": string,
   "recommendations": [
     {
-      object (Recommendation)
+      object (RecommendSpecResponse.Recommendation)
     }
   ],
   "specs": [
     {
-      object (MachineAndModelContainerSpec)
+      object (RecommendSpecResponse.MachineAndModelContainerSpec)
     }
   ]
 }
@@ -86,7 +86,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## Recommendation
+## RecommendSpecResponse.Recommendation
 
 Recommendation of one deployment option for the given custom weights model in one region. Contains the machine and container spec, and user accelerator quota state.
 
@@ -96,11 +96,11 @@ Fields
 
 The region for the deployment spec (machine).
 
-`spec` `object ( `[`MachineAndModelContainerSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/recommendSpec#MachineAndModelContainerSpec)` )`
+`spec` `object ( `[`RecommendSpecResponse.MachineAndModelContainerSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/recommendSpec#RecommendSpecResponse.MachineAndModelContainerSpec)` )`
 
 Output only. The machine and model container specs.
 
-`userQuotaState` `enum ( `[`QuotaState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/recommendSpec#QuotaState)` )`
+`userQuotaState` `enum ( `[`RecommendSpecResponse.Recommendation.QuotaState`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/recommendSpec#RecommendSpecResponse.Recommendation.QuotaState)` )`
 
 Output only. The user accelerator quota state.
 
@@ -110,13 +110,13 @@ Output only. The user accelerator quota state.
 {
   "region": string,
   "spec": {
-    object (MachineAndModelContainerSpec)
+    object (RecommendSpecResponse.MachineAndModelContainerSpec)
   },
-  "userQuotaState": enum (QuotaState)
+  "userQuotaState": enum (RecommendSpecResponse.Recommendation.QuotaState)
 }
 ```
 
-## MachineAndModelContainerSpec
+## RecommendSpecResponse.MachineAndModelContainerSpec
 
 A machine and model container spec.
 
@@ -143,7 +143,7 @@ Output only. The model container spec.
 }
 ```
 
-## QuotaState
+## RecommendSpecResponse.Recommendation.QuotaState
 
 The user accelerator quota state.
 

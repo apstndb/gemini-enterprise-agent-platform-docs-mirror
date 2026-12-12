@@ -239,7 +239,7 @@ You should receive a JSON response similar to the following:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - ` SEARCH_VECTOR_FILE ` : The local path to a JSON file containing the dense or sparse vector to search with.
 

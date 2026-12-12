@@ -22,7 +22,7 @@ The last part feature is assigned by the client. The feature can be up to 64 cha
 
 description of the feature.
 
-`valueType` `enum ( `[`ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.ValueType)` )`
+`valueType` `enum ( `[`Feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.Feature.ValueType)` )`
 
 Immutable. Only applicable for Agent Platform feature Store (Legacy). type of feature value.
 
@@ -54,21 +54,21 @@ Used to perform a consistent read-modify-write updates. If not set, a blind "ove
 
 > This item is deprecated!
 
-Optional. Only applicable for Agent Platform feature Store (Legacy). Deprecated: The custom monitoring configuration for this feature, if not set, use the monitoringConfig defined for the EntityType this feature belongs to. Only Features with type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.ValueType) ) BOOL, STRING, DOUBLE or INT64 can enable monitoring.
+Optional. Only applicable for Agent Platform feature Store (Legacy). Deprecated: The custom monitoring configuration for this feature, if not set, use the monitoringConfig defined for the EntityType this feature belongs to. Only Features with type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.Feature.ValueType) ) BOOL, STRING, DOUBLE or INT64 can enable monitoring.
 
 If this is populated with \[FeaturestoreMonitoringConfig.disabled\]\[\] = true, snapshot analysis monitoring is disabled; if \[FeaturestoreMonitoringConfig.monitoring_interval\]\[\] specified, snapshot analysis monitoring is enabled. Otherwise, snapshot analysis monitoring config is same as the EntityType's this feature belongs to.
 
 `disableMonitoring` `boolean`
 
-Optional. Only applicable for Agent Platform feature Store (Legacy). If not set, use the monitoringConfig defined for the EntityType this feature belongs to. Only Features with type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.ValueType) ) BOOL, STRING, DOUBLE or INT64 can enable monitoring.
+Optional. Only applicable for Agent Platform feature Store (Legacy). If not set, use the monitoringConfig defined for the EntityType this feature belongs to. Only Features with type ( [`feature.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.Feature.ValueType) ) BOOL, STRING, DOUBLE or INT64 can enable monitoring.
 
 If set to true, all types of data monitoring are disabled despite the config on EntityType.
 
 `monitoringStats[]` `object ( `[`FeatureStatsAnomaly`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeatureStatsAnomaly)` )`
 
-Output only. Only applicable for Agent Platform feature Store (Legacy). A list of historical [`SnapshotAnalysis`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#SnapshotAnalysis) stats requested by user, sorted by [`FeatureStatsAnomaly.start_time`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeatureStatsAnomaly#FIELDS.start_time) descending.
+Output only. Only applicable for Agent Platform feature Store (Legacy). A list of historical [`SnapshotAnalysis`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeaturestoreMonitoringConfig#FeaturestoreMonitoringConfig.SnapshotAnalysis) stats requested by user, sorted by [`FeatureStatsAnomaly.start_time`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/FeatureStatsAnomaly#FIELDS.start_time) descending.
 
-`monitoringStatsAnomalies[]` `object ( `[`MonitoringStatsAnomaly`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.MonitoringStatsAnomaly)` )`
+`monitoringStatsAnomalies[]` `object ( `[`Feature.MonitoringStatsAnomaly`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.features#Feature.Feature.MonitoringStatsAnomaly)` )`
 
 Output only. Only applicable for Agent Platform feature Store (Legacy). The list of historical stats and anomalies with specified objectives.
 
@@ -90,7 +90,7 @@ Entity responsible for maintaining this feature. Can be comma separated list of 
 {
   "name": string,
   "description": string,
-  "valueType": enum (ValueType),
+  "valueType": enum (Feature.ValueType),
   "createTime": string,
   "updateTime": string,
   "labels": {
@@ -109,7 +109,7 @@ Entity responsible for maintaining this feature. Can be comma separated list of 
   ],
   "monitoringStatsAnomalies": [
     {
-      object (MonitoringStatsAnomaly)
+      object (Feature.MonitoringStatsAnomaly)
     }
   ],
   "featureStatsAndAnomaly": [

@@ -118,7 +118,7 @@ Required. Extension name shown to the LLM. The name can be up to 128 characters 
 
 Required. The natural language description shown to the LLM. It should describe the usage of the extension, and is essential for the LLM to perform reasoning. e.g., if the extension is a data store, you can let the LLM know what data it contains.
 
-`apiSpec` `object ( `[`ApiSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#ApiSpec)` )`
+`apiSpec` `object ( `[`ExtensionManifest.ApiSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#ExtensionManifest.ApiSpec)` )`
 
 Required. Immutable. The API specification shown to the LLM.
 
@@ -133,7 +133,7 @@ Required. Immutable. type of auth supported by this extension.
   "name": string,
   "description": string,
   "apiSpec": {
-    object (ApiSpec)
+    object (ExtensionManifest.ApiSpec)
   },
   "authConfig": {
     object (AuthConfig)
@@ -141,7 +141,7 @@ Required. Immutable. type of auth supported by this extension.
 }
 ```
 
-## ApiSpec
+## ExtensionManifest.ApiSpec
 
 The API specification shown to the LLM.
 
@@ -187,23 +187,23 @@ type of auth scheme.
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`apiKeyConfig` `object ( `[`ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#ApiKeyConfig)` )`
+`apiKeyConfig` `object ( `[`AuthConfig.ApiKeyConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#AuthConfig.ApiKeyConfig)` )`
 
 Config for API key auth.
 
-`httpBasicAuthConfig` `object ( `[`HttpBasicAuthConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#HttpBasicAuthConfig)` )`
+`httpBasicAuthConfig` `object ( `[`AuthConfig.HttpBasicAuthConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#AuthConfig.HttpBasicAuthConfig)` )`
 
 Config for HTTP Basic auth.
 
-`googleServiceAccountConfig` `object ( `[`GoogleServiceAccountConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#GoogleServiceAccountConfig)` )`
+`googleServiceAccountConfig` `object ( `[`AuthConfig.GoogleServiceAccountConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#AuthConfig.GoogleServiceAccountConfig)` )`
 
 Config for Google service Account auth.
 
-`oauthConfig` `object ( `[`OauthConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#OauthConfig)` )`
+`oauthConfig` `object ( `[`AuthConfig.OauthConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#AuthConfig.OauthConfig)` )`
 
 Config for user oauth.
 
-`oidcConfig` `object ( `[`OidcConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#OidcConfig)` )`
+`oidcConfig` `object ( `[`AuthConfig.OidcConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#AuthConfig.OidcConfig)` )`
 
 Config for user OIDC auth.
 
@@ -217,25 +217,25 @@ End of mutually exclusive fields.
 
   // auth_config
   "apiKeyConfig": {
-    object (ApiKeyConfig)
+    object (AuthConfig.ApiKeyConfig)
   },
   "httpBasicAuthConfig": {
-    object (HttpBasicAuthConfig)
+    object (AuthConfig.HttpBasicAuthConfig)
   },
   "googleServiceAccountConfig": {
-    object (GoogleServiceAccountConfig)
+    object (AuthConfig.GoogleServiceAccountConfig)
   },
   "oauthConfig": {
-    object (OauthConfig)
+    object (AuthConfig.OauthConfig)
   },
   "oidcConfig": {
-    object (OidcConfig)
+    object (AuthConfig.OidcConfig)
   }
   // Union type
 }
 ```
 
-## ApiKeyConfig
+## AuthConfig.ApiKeyConfig
 
 Config for authentication with API key.
 
@@ -280,7 +280,7 @@ Enum of location an HTTP element can be.
 | `HTTP_IN_BODY`        | Element is in the HTTP request body.   |
 | `HTTP_IN_COOKIE`      | Element is in the HTTP request cookie. |
 
-## HttpBasicAuthConfig
+## AuthConfig.HttpBasicAuthConfig
 
 Config for HTTP Basic Authentication.
 
@@ -300,7 +300,7 @@ Required. The name of the SecretManager secret version resource storing the base
 }
 ```
 
-## GoogleServiceAccountConfig
+## AuthConfig.GoogleServiceAccountConfig
 
 Config for Google service Account Authentication.
 
@@ -322,7 +322,7 @@ Optional. The service account that the extension execution service runs as.
 }
 ```
 
-## OauthConfig
+## AuthConfig.OauthConfig
 
 Config for user oauth.
 
@@ -356,7 +356,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## OidcConfig
+## AuthConfig.OidcConfig
 
 Config for user OIDC auth.
 
@@ -449,11 +449,11 @@ The struct should be in a form of map with param name as the key and actual para
 
 Runtime configurations for Google first party extensions. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`codeInterpreterRuntimeConfig` `object ( `[`CodeInterpreterRuntimeConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#CodeInterpreterRuntimeConfig)` )`
+`codeInterpreterRuntimeConfig` `object ( `[`RuntimeConfig.CodeInterpreterRuntimeConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#RuntimeConfig.CodeInterpreterRuntimeConfig)` )`
 
 code execution runtime configurations for code interpreter extension.
 
-`vertexAiSearchRuntimeConfig` `object ( `[`VertexAISearchRuntimeConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#VertexAISearchRuntimeConfig)` )`
+`vertexAiSearchRuntimeConfig` `object ( `[`RuntimeConfig.VertexAISearchRuntimeConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#RuntimeConfig.VertexAISearchRuntimeConfig)` )`
 
 Runtime configuration for Agent Platform Search extension.
 
@@ -469,16 +469,16 @@ End of mutually exclusive fields.
 
   // GoogleFirstPartyExtensionConfig
   "codeInterpreterRuntimeConfig": {
-    object (CodeInterpreterRuntimeConfig)
+    object (RuntimeConfig.CodeInterpreterRuntimeConfig)
   },
   "vertexAiSearchRuntimeConfig": {
-    object (VertexAISearchRuntimeConfig)
+    object (RuntimeConfig.VertexAISearchRuntimeConfig)
   }
   // Union type
 }
 ```
 
-## CodeInterpreterRuntimeConfig
+## RuntimeConfig.CodeInterpreterRuntimeConfig
 
 Fields
 
@@ -499,7 +499,7 @@ Optional. The Cloud Storage bucket for file output of this Extension. If specifi
 }
 ```
 
-## VertexAISearchRuntimeConfig
+## RuntimeConfig.VertexAISearchRuntimeConfig
 
 Fields
 
@@ -550,7 +550,7 @@ Summary of the tool response to the user query.
 
 Target tool to use. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`extensionOperation` `object ( `[`ExtensionOperation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#ExtensionOperation_1)` )`
+`extensionOperation` `object ( `[`ToolUseExample.ExtensionOperation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.extensions#ToolUseExample.ExtensionOperation)` )`
 
 Extension operation to call.
 
@@ -576,14 +576,14 @@ End of mutually exclusive fields.
 
   // Target
   "extensionOperation": {
-    object (ExtensionOperation)
+    object (ToolUseExample.ExtensionOperation)
   },
   "functionName": string
   // Union type
 }
 ```
 
-## ExtensionOperation
+## ToolUseExample.ExtensionOperation
 
 Identifies one operation of the extension.
 

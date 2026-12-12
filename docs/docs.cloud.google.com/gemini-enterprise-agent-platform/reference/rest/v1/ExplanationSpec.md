@@ -206,7 +206,7 @@ Noise sigma by features. Noise sigma represents the standard deviation of the ga
 
 Fields
 
-`noiseSigma[]` `object ( `[`NoiseSigmaForFeature`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#NoiseSigmaForFeature)` )`
+`noiseSigma[]` `object ( `[`FeatureNoiseSigma.NoiseSigmaForFeature`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#FeatureNoiseSigma.NoiseSigmaForFeature)` )`
 
 Noise sigma per feature. No noise is added to features that are not set.
 
@@ -216,13 +216,13 @@ Noise sigma per feature. No noise is added to features that are not set.
 {
   "noiseSigma": [
     {
-      object (NoiseSigmaForFeature)
+      object (FeatureNoiseSigma.NoiseSigmaForFeature)
     }
   ]
 }
 ```
 
-## NoiseSigmaForFeature
+## FeatureNoiseSigma.NoiseSigmaForFeature
 
 Noise sigma for a single feature.
 
@@ -319,7 +319,7 @@ The number of neighbors to return when querying for examples.
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`exampleGcsSource` `object ( `[`ExampleGcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExampleGcsSource)` )`
+`exampleGcsSource` `object ( `[`Examples.ExampleGcsSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#Examples.ExampleGcsSource)` )`
 
 The Cloud Storage input instances.
 
@@ -347,7 +347,7 @@ End of mutually exclusive fields.
 
   // source
   "exampleGcsSource": {
-    object (ExampleGcsSource)
+    object (Examples.ExampleGcsSource)
   }
   // Union type
 
@@ -360,13 +360,13 @@ End of mutually exclusive fields.
 }
 ```
 
-## ExampleGcsSource
+## Examples.ExampleGcsSource
 
 The Cloud Storage input instances.
 
 Fields
 
-`dataFormat` `enum ( `[`DataFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#DataFormat)` )`
+`dataFormat` `enum ( `[`Examples.ExampleGcsSource.DataFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#Examples.ExampleGcsSource.DataFormat)` )`
 
 The format in which instances are given, if not specified, assume it's JSONL format. Currently only JSONL format is supported.
 
@@ -378,14 +378,14 @@ The Cloud Storage location for the input instances.
 
 ```
 {
-  "dataFormat": enum (DataFormat),
+  "dataFormat": enum (Examples.ExampleGcsSource.DataFormat),
   "gcsSource": {
     object (GcsSource)
   }
 }
 ```
 
-## DataFormat
+## Examples.ExampleGcsSource.DataFormat
 
 The format of the input example instances.
 
@@ -400,11 +400,11 @@ Preset configuration for example-based explanations
 
 Fields
 
-`modality` `enum ( `[`Modality`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#Modality)` )`
+`modality` `enum ( `[`Presets.Modality`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#Presets.Modality)` )`
 
 The modality of the uploaded model, which automatically configures the distance measurement and feature normalization for the underlying example index and queries. If your model does not precisely fit one of these types, it is okay to choose the closest type.
 
-`query` `enum ( `[`Query`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#Query)` )`
+`query` `enum ( `[`Presets.Query`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#Presets.Query)` )`
 
 Preset option controlling parameters for speed-precision trade-off when querying for examples. If omitted, defaults to `PRECISE` .
 
@@ -412,12 +412,12 @@ Preset option controlling parameters for speed-precision trade-off when querying
 
 ```
 {
-  "modality": enum (Modality),
-  "query": enum (Query)
+  "modality": enum (Presets.Modality),
+  "query": enum (Presets.Query)
 }
 ```
 
-## Query
+## Presets.Query
 
 Preset option controlling parameters for query speed-precision trade-off
 
@@ -426,7 +426,7 @@ Preset option controlling parameters for query speed-precision trade-off
 | `PRECISE` | More precise neighbors as a trade-off against slower response. |
 | `FAST`    | Faster response as a trade-off against less precise neighbors. |
 
-## Modality
+## Presets.Modality
 
 Preset option controlling parameters for different modalities
 
@@ -443,7 +443,7 @@ metadata describing the Model's input and output for explanation.
 
 Fields
 
-`inputs` `map (key: string, value: object ( `[`InputMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#InputMetadata)` ))`
+`inputs` `map (key: string, value: object ( `[`ExplanationMetadata.InputMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata)` ))`
 
 Required. Map from feature names to feature input metadata. Keys are the name of the features. Values are the specification of the feature.
 
@@ -453,7 +453,7 @@ For Agent Platform-provided Tensorflow images, the key can be any friendly name 
 
 For custom images, the key must match with the key in [`instance`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints/explain#body.request_body.FIELDS.instances) .
 
-`outputs` `map (key: string, value: object ( `[`OutputMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#OutputMetadata)` ))`
+`outputs` `map (key: string, value: object ( `[`ExplanationMetadata.OutputMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.OutputMetadata)` ))`
 
 Required. Map from output names to output metadata.
 
@@ -477,13 +477,13 @@ name of the source to generate embeddings for example based explanations.
 {
   "inputs": {
     string: {
-      object (InputMetadata)
+      object (ExplanationMetadata.InputMetadata)
     },
     ...
   },
   "outputs": {
     string: {
-      object (OutputMetadata)
+      object (ExplanationMetadata.OutputMetadata)
     },
     ...
   },
@@ -492,11 +492,11 @@ name of the source to generate embeddings for example based explanations.
 }
 ```
 
-## InputMetadata
+## ExplanationMetadata.InputMetadata
 
 metadata of the input of a feature.
 
-Fields other than [`InputMetadata.input_baselines`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#InputMetadata.FIELDS.input_baselines) are applicable only for Models that are using Agent Platform-provided images for Tensorflow.
+Fields other than [`InputMetadata.input_baselines`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.FIELDS.input_baselines) are applicable only for Models that are using Agent Platform-provided images for Tensorflow.
 
 Fields
 
@@ -514,7 +514,7 @@ For custom images, the element of the baselines must be in the same format as th
 
 name of the input tensor for this feature. Required and is only applicable to Agent Platform-provided images for Tensorflow.
 
-`encoding` `enum ( `[`Encoding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#Encoding)` )`
+`encoding` `enum ( `[`ExplanationMetadata.InputMetadata.Encoding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.Encoding)` )`
 
 Defines how the feature is encoded into the input tensor. Defaults to IDENTITY.
 
@@ -522,7 +522,7 @@ Defines how the feature is encoded into the input tensor. Defaults to IDENTITY.
 
 Modality of the feature. Valid values are: numeric, image. Defaults to numeric.
 
-`featureValueDomain` `object ( `[`FeatureValueDomain`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#FeatureValueDomain)` )`
+`featureValueDomain` `object ( `[`ExplanationMetadata.InputMetadata.FeatureValueDomain`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.FeatureValueDomain)` )`
 
 The domain details of the input feature value. Like min/max, original mean or standard deviation if normalized.
 
@@ -536,7 +536,7 @@ Specifies the shape of the values of the input if the input is a sparse represen
 
 `indexFeatureMapping[]` `string`
 
-A list of feature names for each index in the input tensor. Required when the input [`InputMetadata.encoding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#InputMetadata.FIELDS.encoding) is BAG_OF_FEATURES, BAG_OF_FEATURES_SPARSE, INDICATOR.
+A list of feature names for each index in the input tensor. Required when the input [`InputMetadata.encoding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.FIELDS.encoding) is BAG_OF_FEATURES, BAG_OF_FEATURES_SPARSE, INDICATOR.
 
 `encodedTensorName` `string`
 
@@ -550,7 +550,7 @@ A list of baselines for the encoded tensor.
 
 The shape of each baseline should match the shape of the encoded tensor. If a scalar is provided, Agent Platform broadcasts to the same shape as the encoded tensor.
 
-`visualization` `object ( `[`Visualization`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#Visualization)` )`
+`visualization` `object ( `[`ExplanationMetadata.InputMetadata.Visualization`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.Visualization)` )`
 
 Visualization configurations for image explanation.
 
@@ -566,10 +566,10 @@ name of the group that the input belongs to. Features with the same group name w
     value
   ],
   "inputTensorName": string,
-  "encoding": enum (Encoding),
+  "encoding": enum (ExplanationMetadata.InputMetadata.Encoding),
   "modality": string,
   "featureValueDomain": {
-    object (FeatureValueDomain)
+    object (ExplanationMetadata.InputMetadata.FeatureValueDomain)
   },
   "indicesTensorName": string,
   "denseShapeTensorName": string,
@@ -581,13 +581,13 @@ name of the group that the input belongs to. Features with the same group name w
     value
   ],
   "visualization": {
-    object (Visualization)
+    object (ExplanationMetadata.InputMetadata.Visualization)
   },
   "groupName": string
 }
 ```
 
-## Encoding
+## ExplanationMetadata.InputMetadata.Encoding
 
 Defines how a feature is encoded. Defaults to IDENTITY.
 
@@ -613,31 +613,31 @@ Defines how a feature is encoded. Defaults to IDENTITY.
 </tr>
 <tr class="odd">
 <td><code>BAG_OF_FEATURES</code></td>
-<td><p>The tensor represents a bag of features where each index maps to a feature. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#InputMetadata.FIELDS.index_feature_mapping"><code>InputMetadata.index_feature_mapping</code></a> must be provided for this encoding. For example:</p>
+<td><p>The tensor represents a bag of features where each index maps to a feature. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.FIELDS.index_feature_mapping"><code>InputMetadata.index_feature_mapping</code></a> must be provided for this encoding. For example:</p>
 <pre data-fenced=""><code>input = [27, 6.0, 150]
 indexFeatureMapping = [&quot;age&quot;, &quot;height&quot;, &quot;weight&quot;]</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>BAG_OF_FEATURES_SPARSE</code></td>
-<td><p>The tensor represents a bag of features where each index maps to a feature. Zero values in the tensor indicates feature being non-existent. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#InputMetadata.FIELDS.index_feature_mapping"><code>InputMetadata.index_feature_mapping</code></a> must be provided for this encoding. For example:</p>
+<td><p>The tensor represents a bag of features where each index maps to a feature. Zero values in the tensor indicates feature being non-existent. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.FIELDS.index_feature_mapping"><code>InputMetadata.index_feature_mapping</code></a> must be provided for this encoding. For example:</p>
 <pre data-fenced=""><code>input = [2, 0, 5, 0, 1]
 indexFeatureMapping = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, &quot;e&quot;]</code></pre></td>
 </tr>
 <tr class="odd">
 <td><code>INDICATOR</code></td>
-<td><p>The tensor is a list of binaries representing whether a feature exists or not (1 indicates existence). <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#InputMetadata.FIELDS.index_feature_mapping"><code>InputMetadata.index_feature_mapping</code></a> must be provided for this encoding. For example:</p>
+<td><p>The tensor is a list of binaries representing whether a feature exists or not (1 indicates existence). <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.FIELDS.index_feature_mapping"><code>InputMetadata.index_feature_mapping</code></a> must be provided for this encoding. For example:</p>
 <pre data-fenced=""><code>input = [1, 0, 1, 0, 1]
 indexFeatureMapping = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, &quot;e&quot;]</code></pre></td>
 </tr>
 <tr class="even">
 <td><code>COMBINED_EMBEDDING</code></td>
-<td><p>The tensor is encoded into a 1-dimensional array represented by an encoded tensor. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#InputMetadata.FIELDS.encoded_tensor_name"><code>InputMetadata.encoded_tensor_name</code></a> must be provided for this encoding. For example:</p>
+<td><p>The tensor is encoded into a 1-dimensional array represented by an encoded tensor. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.FIELDS.encoded_tensor_name"><code>InputMetadata.encoded_tensor_name</code></a> must be provided for this encoding. For example:</p>
 <pre data-fenced=""><code>input = [&quot;This&quot;, &quot;is&quot;, &quot;a&quot;, &quot;test&quot;, &quot;.&quot;]
 encoded = [0.1, 0.2, 0.3, 0.4, 0.5]</code></pre></td>
 </tr>
 <tr class="odd">
 <td><code>CONCAT_EMBEDDING</code></td>
-<td><p>Select this encoding when the input tensor is encoded into a 2-dimensional array represented by an encoded tensor. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#InputMetadata.FIELDS.encoded_tensor_name"><code>InputMetadata.encoded_tensor_name</code></a> must be provided for this encoding. The first dimension of the encoded tensor's shape is the same as the input tensor's shape. For example:</p>
+<td><p>Select this encoding when the input tensor is encoded into a 2-dimensional array represented by an encoded tensor. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.FIELDS.encoded_tensor_name"><code>InputMetadata.encoded_tensor_name</code></a> must be provided for this encoding. The first dimension of the encoded tensor's shape is the same as the input tensor's shape. For example:</p>
 <pre data-fenced=""><code>input = [&quot;This&quot;, &quot;is&quot;, &quot;a&quot;, &quot;test&quot;, &quot;.&quot;]
 encoded = [[0.1, 0.2, 0.3, 0.4, 0.5],
            [0.2, 0.1, 0.4, 0.3, 0.5],
@@ -648,7 +648,7 @@ encoded = [[0.1, 0.2, 0.3, 0.4, 0.5],
 </tbody>
 </table>
 
-## FeatureValueDomain
+## ExplanationMetadata.InputMetadata.FeatureValueDomain
 
 domain details of the input feature value. Provides numeric information about the feature, such as its range (min, max). If the feature has been pre-processed, for example with z-scoring, then it provides information about how to recover the original feature. For example, if the input feature is an image and it has been pre-processed to obtain 0-mean and stddev = 1 values, then originalMean, and originalStddev refer to the mean and stddev of the original feature (e.g. image tensor) from which input feature (with mean = 0 and stddev = 1) was obtained.
 
@@ -681,21 +681,21 @@ If this input feature has been normalized to a standard deviation of 1.0, the or
 }
 ```
 
-## Visualization
+## ExplanationMetadata.InputMetadata.Visualization
 
 Visualization configurations for image explanation.
 
 Fields
 
-`type` `enum ( `[`Type`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#Type)` )`
+`type` `enum ( `[`ExplanationMetadata.InputMetadata.Visualization.Type`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.Visualization.Type)` )`
 
 type of the image visualization. Only applicable to [`Integrated Gradients attribution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationParameters.FIELDS.integrated_gradients_attribution) . OUTLINES shows regions of attribution, while PIXELS shows per-pixel attribution. Defaults to OUTLINES.
 
-`polarity` `enum ( `[`Polarity`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#Polarity)` )`
+`polarity` `enum ( `[`ExplanationMetadata.InputMetadata.Visualization.Polarity`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.Visualization.Polarity)` )`
 
 Whether to only highlight pixels with positive contributions, negative or both. Defaults to POSITIVE.
 
-`colorMap` `enum ( `[`ColorMap`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ColorMap)` )`
+`colorMap` `enum ( `[`ExplanationMetadata.InputMetadata.Visualization.ColorMap`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.Visualization.ColorMap)` )`
 
 The color scheme used for the highlighted areas.
 
@@ -711,7 +711,7 @@ Excludes attributions above the specified percentile from the highlighted areas.
 
 Excludes attributions below the specified percentile, from the highlighted areas. Defaults to 62.
 
-`overlayType` `enum ( `[`OverlayType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#OverlayType)` )`
+`overlayType` `enum ( `[`ExplanationMetadata.InputMetadata.Visualization.OverlayType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationMetadata.InputMetadata.Visualization.OverlayType)` )`
 
 How the original image is displayed in the visualization. Adjusting the overlay can help increase visual clarity if the original image makes it difficult to view the visualization. Defaults to NONE.
 
@@ -719,16 +719,16 @@ How the original image is displayed in the visualization. Adjusting the overlay 
 
 ```
 {
-  "type": enum (Type),
-  "polarity": enum (Polarity),
-  "colorMap": enum (ColorMap),
+  "type": enum (ExplanationMetadata.InputMetadata.Visualization.Type),
+  "polarity": enum (ExplanationMetadata.InputMetadata.Visualization.Polarity),
+  "colorMap": enum (ExplanationMetadata.InputMetadata.Visualization.ColorMap),
   "clipPercentUpperbound": number,
   "clipPercentLowerbound": number,
-  "overlayType": enum (OverlayType)
+  "overlayType": enum (ExplanationMetadata.InputMetadata.Visualization.OverlayType)
 }
 ```
 
-## Type
+## ExplanationMetadata.InputMetadata.Visualization.Type
 
 type of the image visualization. Only applicable to [`Integrated Gradients attribution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ExplanationSpec#ExplanationParameters.FIELDS.integrated_gradients_attribution) .
 
@@ -738,7 +738,7 @@ type of the image visualization. Only applicable to [`Integrated Gradients attri
 | `PIXELS`           | Shows which pixel contributed to the image prediction.                          |
 | `OUTLINES`         | Shows which region contributed to the image prediction by outlining the region. |
 
-## Polarity
+## ExplanationMetadata.InputMetadata.Visualization.Polarity
 
 Whether to only highlight pixels with positive contributions, negative or both. Defaults to POSITIVE.
 
@@ -749,7 +749,7 @@ Whether to only highlight pixels with positive contributions, negative or both. 
 | `NEGATIVE`             | Setting polarity to negative highlights areas that does not lead to the models's current prediction. |
 | `BOTH`                 | Shows both positive and negative attributions.                                                       |
 
-## ColorMap
+## ExplanationMetadata.InputMetadata.Visualization.ColorMap
 
 The color scheme used for highlighting areas.
 
@@ -763,7 +763,7 @@ The color scheme used for highlighting areas.
 | `RED_GREEN`             | Positive: green. Negative: red.                                                                                                                                                            |
 | `PINK_WHITE_GREEN`      | PiYG palette.                                                                                                                                                                              |
 
-## OverlayType
+## ExplanationMetadata.InputMetadata.Visualization.OverlayType
 
 How the original image is displayed in the visualization.
 
@@ -775,7 +775,7 @@ How the original image is displayed in the visualization.
 | `GRAYSCALE`                | The attributions are shown on top of grayscaled version of the original image.                                |
 | `MASK_BLACK`               | The attributions are used as a mask to reveal predictive parts of the image and hide the un-predictive parts. |
 
-## OutputMetadata
+## ExplanationMetadata.OutputMetadata
 
 metadata of the prediction output to be explained.
 

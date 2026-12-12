@@ -14,7 +14,7 @@ Fields
 
 Output only. The identifier of the NasTrial assigned by the service.
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/NasTrial#State)` )`
+`state` `enum ( `[`NasTrial.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/NasTrial#NasTrial.State)` )`
 
 Output only. The detailed state of the NasTrial.
 
@@ -39,7 +39,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 ```
 {
   "id": string,
-  "state": enum (State),
+  "state": enum (NasTrial.State),
   "finalMeasurement": {
     object (Measurement)
   },
@@ -48,7 +48,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 }
 ```
 
-## State
+## NasTrial.State
 
 Describes a NasTrial state.
 

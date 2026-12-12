@@ -26,7 +26,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 
 Output only. Final status of the FeatureMonitorJob.
 
-`jobSummary` `object ( `[`JobSummary`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.featureMonitors.featureMonitorJobs#JobSummary)` )`
+`jobSummary` `object ( `[`FeatureMonitorJob.JobSummary`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.featureMonitors.featureMonitorJobs#FeatureMonitorJob.JobSummary)` )`
 
 Output only. Summary from the FeatureMonitorJob.
 
@@ -56,7 +56,7 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 
 Output only. feature selection config used when creating FeatureMonitorJob.
 
-`triggerType` `enum ( `[`FeatureMonitorJobTrigger`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.featureMonitors.featureMonitorJobs#FeatureMonitorJobTrigger)` )`
+`triggerType` `enum ( `[`FeatureMonitorJob.FeatureMonitorJobTrigger`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureGroups.featureMonitors.featureMonitorJobs#FeatureMonitorJob.FeatureMonitorJobTrigger)` )`
 
 Output only. Trigger type of the feature Monitor Job.
 
@@ -70,7 +70,7 @@ Output only. Trigger type of the feature Monitor Job.
     object (Status)
   },
   "jobSummary": {
-    object (JobSummary)
+    object (FeatureMonitorJob.JobSummary)
   },
   "labels": {
     string: string,
@@ -82,11 +82,11 @@ Output only. Trigger type of the feature Monitor Job.
   "featureSelectionConfig": {
     object (FeatureSelectionConfig)
   },
-  "triggerType": enum (FeatureMonitorJobTrigger)
+  "triggerType": enum (FeatureMonitorJob.FeatureMonitorJobTrigger)
 }
 ```
 
-## JobSummary
+## FeatureMonitorJob.JobSummary
 
 Summary from the FeatureMonitorJob.
 
@@ -113,7 +113,7 @@ Output only. Features and their stats and anomalies
 }
 ```
 
-## FeatureMonitorJobTrigger
+## FeatureMonitorJob.FeatureMonitorJobTrigger
 
 Choices of the trigger type.
 

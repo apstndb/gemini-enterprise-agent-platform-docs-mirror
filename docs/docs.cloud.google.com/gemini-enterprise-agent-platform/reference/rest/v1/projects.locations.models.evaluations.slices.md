@@ -16,7 +16,7 @@ Fields
 
 Output only. The resource name of the ModelEvaluationSlice.
 
-`slice` `object ( `[`Slice`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#Slice)` )`
+`slice` `object ( `[`ModelEvaluationSlice.Slice`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#ModelEvaluationSlice.Slice)` )`
 
 Output only. The slice of the test data that is used to evaluate the Model.
 
@@ -44,7 +44,7 @@ Output only. Aggregated explanation metrics for the Model's prediction output ov
 {
   "name": string,
   "slice": {
-    object (Slice)
+    object (ModelEvaluationSlice.Slice)
   },
   "metricsSchemaUri": string,
   "metrics": value,
@@ -55,7 +55,7 @@ Output only. Aggregated explanation metrics for the Model's prediction output ov
 }
 ```
 
-## Slice
+## ModelEvaluationSlice.Slice
 
 Definition of a slice.
 
@@ -63,13 +63,13 @@ Fields
 
 `dimension` `string`
 
-Output only. The dimension of the slice. Well-known dimensions are: \* `annotationSpec` : This slice is on the test data that has either ground truth or prediction with [`AnnotationSpec.display_name`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.datasets.annotationSpecs#AnnotationSpec.FIELDS.display_name) equals to [`value`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#Slice.FIELDS.value) . \* `slice` : This slice is a user customized slice defined by its SliceSpec.
+Output only. The dimension of the slice. Well-known dimensions are: \* `annotationSpec` : This slice is on the test data that has either ground truth or prediction with [`AnnotationSpec.display_name`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.datasets.annotationSpecs#AnnotationSpec.FIELDS.display_name) equals to [`value`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#ModelEvaluationSlice.Slice.FIELDS.value) . \* `slice` : This slice is a user customized slice defined by its SliceSpec.
 
 `value` `string`
 
 Output only. The value of the dimension in this slice.
 
-`sliceSpec` `object ( `[`SliceSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#SliceSpec)` )`
+`sliceSpec` `object ( `[`ModelEvaluationSlice.Slice.SliceSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#ModelEvaluationSlice.Slice.SliceSpec)` )`
 
 Output only. Specification for how the data was sliced.
 
@@ -80,18 +80,18 @@ Output only. Specification for how the data was sliced.
   "dimension": string,
   "value": string,
   "sliceSpec": {
-    object (SliceSpec)
+    object (ModelEvaluationSlice.Slice.SliceSpec)
   }
 }
 ```
 
-## SliceSpec
+## ModelEvaluationSlice.Slice.SliceSpec
 
 Specification for how the data should be sliced.
 
 Fields
 
-`configs` `map (key: string, value: object ( `[`SliceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#SliceConfig)` ))`
+`configs` `map (key: string, value: object ( `[`ModelEvaluationSlice.Slice.SliceSpec.SliceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#ModelEvaluationSlice.Slice.SliceSpec.SliceConfig)` ))`
 
 Mapping configuration for this SliceSpec. The key is the name of the feature. By default, the key will be prefixed by "instance" as a dictionary prefix for Vertex Batch Predictions output format.
 
@@ -101,14 +101,14 @@ Mapping configuration for this SliceSpec. The key is the name of the feature. By
 {
   "configs": {
     string: {
-      object (SliceConfig)
+      object (ModelEvaluationSlice.Slice.SliceSpec.SliceConfig)
     },
     ...
   }
 }
 ```
 
-## SliceConfig
+## ModelEvaluationSlice.Slice.SliceSpec.SliceConfig
 
 Specification message containing the config for this SliceSpec. When `kind` is selected as `value` and/or `range` , only a single slice will be computed. When `allValues` is present, a separate slice will be computed for each possible label/value for the corresponding key in `config` . Examples, with feature zip_code with values 12345, 23334, 88888 and feature country with values "US", "Canada", "Mexico" in the dataset:
 
@@ -168,11 +168,11 @@ Fields
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`value` `object ( `[`Value`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#Value)` )`
+`value` `object ( `[`ModelEvaluationSlice.Slice.SliceSpec.Value`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#ModelEvaluationSlice.Slice.SliceSpec.Value)` )`
 
 A unique specific value for a given feature. Example: `{ "value": { "stringValue": "12345" } }`
 
-`range` `object ( `[`Range`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#Range)` )`
+`range` `object ( `[`ModelEvaluationSlice.Slice.SliceSpec.Range`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.models.evaluations.slices#ModelEvaluationSlice.Slice.SliceSpec.Range)` )`
 
 A range of values for a numerical feature. Example: `{"range":{"low":10000.0,"high":50000.0}}` will capture 12345 and 23334 in the slice.
 
@@ -189,17 +189,17 @@ End of mutually exclusive fields.
 
   // kind
   "value": {
-    object (Value)
+    object (ModelEvaluationSlice.Slice.SliceSpec.Value)
   },
   "range": {
-    object (Range)
+    object (ModelEvaluationSlice.Slice.SliceSpec.Range)
   },
   "allValues": boolean
   // Union type
 }
 ```
 
-## Value
+## ModelEvaluationSlice.Slice.SliceSpec.Value
 
 Single value that supports strings and floats.
 
@@ -231,7 +231,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## Range
+## ModelEvaluationSlice.Slice.SliceSpec.Range
 
 A range of values for slice(s). `low` is inclusive, `high` is exclusive.
 

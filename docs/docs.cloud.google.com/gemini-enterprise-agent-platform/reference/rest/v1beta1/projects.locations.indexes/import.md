@@ -32,7 +32,7 @@ Fields
 
 Optional. If true, completely replace existing index data. Must be true for streaming update indexes.
 
-`config` `object ( `[`ConnectorConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#ConnectorConfig)` )`
+`config` `object ( `[`ImportIndexRequest.ConnectorConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#ImportIndexRequest.ConnectorConfig)` )`
 
 Required. Configuration for importing data from an external source.
 
@@ -48,7 +48,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## ConnectorConfig
+## ImportIndexRequest.ConnectorConfig
 
 Configuration for importing data from an external source.
 
@@ -58,7 +58,7 @@ Fields
 
 The source of the data to import. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`bigQuerySourceConfig` `object ( `[`BigQuerySourceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#BigQuerySourceConfig)` )`
+`bigQuerySourceConfig` `object ( `[`ImportIndexRequest.ConnectorConfig.BigQuerySourceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#ImportIndexRequest.ConnectorConfig.BigQuerySourceConfig)` )`
 
 Configuration for importing data from a BigQuery table.
 
@@ -71,13 +71,13 @@ End of mutually exclusive fields.
 
   // source
   "bigQuerySourceConfig": {
-    object (BigQuerySourceConfig)
+    object (ImportIndexRequest.ConnectorConfig.BigQuerySourceConfig)
   }
   // Union type
 }
 ```
 
-## BigQuerySourceConfig
+## ImportIndexRequest.ConnectorConfig.BigQuerySourceConfig
 
 Configuration for importing data from a BigQuery table.
 
@@ -87,7 +87,7 @@ Fields
 
 Required. The path to the BigQuery table containing the index data, in the format of `bq://<projectId>.<datasetId>.<table>` .
 
-`datapointFieldMapping` `object ( `[`DatapointFieldMapping`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#DatapointFieldMapping)` )`
+`datapointFieldMapping` `object ( `[`ImportIndexRequest.ConnectorConfig.DatapointFieldMapping`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#ImportIndexRequest.ConnectorConfig.DatapointFieldMapping)` )`
 
 Required. Mapping of datapoint fields to BigQuery column names.
 
@@ -97,12 +97,12 @@ Required. Mapping of datapoint fields to BigQuery column names.
 {
   "tablePath": string,
   "datapointFieldMapping": {
-    object (DatapointFieldMapping)
+    object (ImportIndexRequest.ConnectorConfig.DatapointFieldMapping)
   }
 }
 ```
 
-## DatapointFieldMapping
+## ImportIndexRequest.ConnectorConfig.DatapointFieldMapping
 
 Mapping of datapoint fields to column names for columnar data sources.
 
@@ -116,11 +116,11 @@ Required. The column with unique identifiers for each data point.
 
 Required. The column with the vector embeddings for each data point.
 
-`restricts[]` `object ( `[`Restrict`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#Restrict)` )`
+`restricts[]` `object ( `[`ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.Restrict`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.Restrict)` )`
 
 Optional. List of restricts for string values.
 
-`numericRestricts[]` `object ( `[`NumericRestrict`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#NumericRestrict)` )`
+`numericRestricts[]` `object ( `[`ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.NumericRestrict`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.NumericRestrict)` )`
 
 Optional. List of restricts for numeric values.
 
@@ -136,12 +136,12 @@ Optional. List of columns containing metadata to be included in the index.
   "embeddingColumn": string,
   "restricts": [
     {
-      object (Restrict)
+      object (ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.Restrict)
     }
   ],
   "numericRestricts": [
     {
-      object (NumericRestrict)
+      object (ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.NumericRestrict)
     }
   ],
   "metadataColumns": [
@@ -150,7 +150,7 @@ Optional. List of columns containing metadata to be included in the index.
 }
 ```
 
-## Restrict
+## ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.Restrict
 
 Restrictions on string values.
 
@@ -182,7 +182,7 @@ Optional. The columns containing the deny values.
 }
 ```
 
-## NumericRestrict
+## ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.NumericRestrict
 
 Restrictions on numeric values.
 
@@ -196,7 +196,7 @@ Required. The namespace of the restrict.
 
 Optional. The column containing the numeric value.
 
-`valueType` `enum ( `[`ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#ValueType)` )`
+`valueType` `enum ( `[`ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.NumericRestrict.ValueType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.indexes/import#ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.NumericRestrict.ValueType)` )`
 
 Required. Numeric type of the restrict. Must be consistent for all datapoints within the namespace.
 
@@ -206,11 +206,11 @@ Required. Numeric type of the restrict. Must be consistent for all datapoints wi
 {
   "namespace": string,
   "valueColumn": string,
-  "valueType": enum (ValueType)
+  "valueType": enum (ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.NumericRestrict.ValueType)
 }
 ```
 
-## ValueType
+## ImportIndexRequest.ConnectorConfig.DatapointFieldMapping.NumericRestrict.ValueType
 
 The type of numeric value for the restrict.
 

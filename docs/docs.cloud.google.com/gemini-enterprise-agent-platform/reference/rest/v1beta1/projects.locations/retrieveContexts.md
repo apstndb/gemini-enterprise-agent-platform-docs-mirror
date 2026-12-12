@@ -36,7 +36,7 @@ Required. Single RAG retrieve query.
 
 Data Source to retrieve contexts. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`vertexRagStore` `object ( `[`VertexRagStore`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/retrieveContexts#VertexRagStore)` )`
+`vertexRagStore` `object ( `[`RetrieveContextsRequest.VertexRagStore`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/retrieveContexts#RetrieveContextsRequest.VertexRagStore)` )`
 
 The data source for Vertex RagStore.
 
@@ -72,7 +72,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permission on th
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## VertexRagStore
+## RetrieveContextsRequest.VertexRagStore
 
 The data source for Vertex RagStore.
 
@@ -84,7 +84,7 @@ Fields
 
 Optional. Deprecated. Please use ragResources to specify the data source.
 
-`ragResources[]` `object ( `[`RagResource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/retrieveContexts#RagResource)` )`
+`ragResources[]` `object ( `[`RetrieveContextsRequest.VertexRagStore.RagResource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/retrieveContexts#RetrieveContextsRequest.VertexRagStore.RagResource)` )`
 
 Optional. The representation of the rag source. It can be used to specify corpus only or ragfiles. Currently only support one corpus or multiple files from one corpus. In the future we may open up multiple corpora support.
 
@@ -103,14 +103,14 @@ Optional. Only return contexts with vector distance smaller than the threshold.
   ],
   "ragResources": [
     {
-      object (RagResource)
+      object (RetrieveContextsRequest.VertexRagStore.RagResource)
     }
   ],
   "vectorDistanceThreshold": number
 }
 ```
 
-## RagResource
+## RetrieveContextsRequest.VertexRagStore.RagResource
 
 The definition of the Rag resource.
 

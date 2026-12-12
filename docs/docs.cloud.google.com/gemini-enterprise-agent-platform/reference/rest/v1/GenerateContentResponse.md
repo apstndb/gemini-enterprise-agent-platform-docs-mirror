@@ -28,11 +28,11 @@ Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 
 
 Output only. responseId is used to identify each response. It is the encoding of the eventId.
 
-`promptFeedback` `object ( `[`PromptFeedback`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#PromptFeedback)` )`
+`promptFeedback` `object ( `[`GenerateContentResponse.PromptFeedback`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#GenerateContentResponse.PromptFeedback)` )`
 
 Output only. Content filter results for a prompt sent in the request. Note: Sent only in the first stream chunk. Only happens when no candidates were generated due to content violations.
 
-`usageMetadata` `object ( `[`UsageMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#UsageMetadata)` )`
+`usageMetadata` `object ( `[`GenerateContentResponse.UsageMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#GenerateContentResponse.UsageMetadata)` )`
 
 Usage metadata about the response(s).
 
@@ -49,10 +49,10 @@ Usage metadata about the response(s).
   "createTime": string,
   "responseId": string,
   "promptFeedback": {
-    object (PromptFeedback)
+    object (GenerateContentResponse.PromptFeedback)
   },
   "usageMetadata": {
-    object (UsageMetadata)
+    object (GenerateContentResponse.UsageMetadata)
   }
 }
 ```
@@ -79,7 +79,7 @@ Output only. The average log probability of the tokens in this candidate. This i
 
 Output only. The detailed log probability information for the tokens in this candidate. This is useful for debugging, understanding model uncertainty, and identifying potential "hallucinations".
 
-`finishReason` `enum ( `[`FinishReason`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#FinishReason)` )`
+`finishReason` `enum ( `[`Candidate.FinishReason`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#Candidate.FinishReason)` )`
 
 Output only. The reason why the model stopped generating tokens. If empty, the model has not stopped generating.
 
@@ -117,7 +117,7 @@ Output only. Describes the reason the model stopped generating tokens in more de
   "logprobsResult": {
     object (LogprobsResult)
   },
-  "finishReason": enum (FinishReason),
+  "finishReason": enum (Candidate.FinishReason),
   "safetyRatings": [
     {
       object (SafetyRating)
@@ -144,11 +144,11 @@ This is useful for understanding the model's confidence in its predictions and f
 
 Fields
 
-`topCandidates[]` `object ( `[`TopCandidates`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#TopCandidates)` )`
+`topCandidates[]` `object ( `[`LogprobsResult.TopCandidates`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#LogprobsResult.TopCandidates)` )`
 
 A list of the top candidate tokens at each decoding step. The length of this list is equal to the total number of decoding steps.
 
-`chosenCandidates[]` `object ( `[`Candidate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#Candidate_1)` )`
+`chosenCandidates[]` `object ( `[`LogprobsResult.Candidate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#LogprobsResult.Candidate)` )`
 
 A list of the chosen candidate tokens at each decoding step. The length of this list is equal to the total number of decoding steps. Note that the chosen candidate might not be in `topCandidates` .
 
@@ -158,24 +158,24 @@ A list of the chosen candidate tokens at each decoding step. The length of this 
 {
   "topCandidates": [
     {
-      object (TopCandidates)
+      object (LogprobsResult.TopCandidates)
     }
   ],
   "chosenCandidates": [
     {
-      object (Candidate)
+      object (LogprobsResult.Candidate)
     }
   ]
 }
 ```
 
-## TopCandidates
+## LogprobsResult.TopCandidates
 
 A list of the top candidate tokens and their log probabilities at each decoding step. This can be used to see what other tokens the model considered.
 
 Fields
 
-`candidates[]` `object ( `[`Candidate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#Candidate_1)` )`
+`candidates[]` `object ( `[`LogprobsResult.Candidate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#LogprobsResult.Candidate)` )`
 
 The list of candidate tokens, sorted by log probability in descending order.
 
@@ -185,13 +185,13 @@ The list of candidate tokens, sorted by log probability in descending order.
 {
   "candidates": [
     {
-      object (Candidate)
+      object (LogprobsResult.Candidate)
     }
   ]
 }
 ```
 
-## Candidate
+## LogprobsResult.Candidate
 
 A single token and its associated log probability.
 
@@ -219,7 +219,7 @@ The log probability of this token. A higher value indicates that the model was m
 }
 ```
 
-## FinishReason
+## Candidate.FinishReason
 
 The reason why the model stopped generating tokens. If this field is empty, the model has not stopped generating.
 
@@ -258,7 +258,7 @@ Fields
 
 Output only. The harm category of this rating.
 
-`probability` `enum ( `[`HarmProbability`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#HarmProbability)` )`
+`probability` `enum ( `[`SafetyRating.HarmProbability`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#SafetyRating.HarmProbability)` )`
 
 Output only. The probability of harm for this category.
 
@@ -266,7 +266,7 @@ Output only. The probability of harm for this category.
 
 Output only. The probability score of harm for this category.
 
-`severity` `enum ( `[`HarmSeverity`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#HarmSeverity)` )`
+`severity` `enum ( `[`SafetyRating.HarmSeverity`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#SafetyRating.HarmSeverity)` )`
 
 Output only. The severity of harm for this category.
 
@@ -278,7 +278,7 @@ Output only. The severity score of harm for this category.
 
 Output only. Indicates whether the content was blocked because of this rating.
 
-`overwrittenThreshold` `enum ( `[`HarmBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/HarmBlockThreshold)` )`
+`overwrittenThreshold` `enum ( `[`SafetySetting.HarmBlockThreshold`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/SafetySetting.HarmBlockThreshold)` )`
 
 Output only. The overwritten threshold for the safety category of Gemini 2.0 image out. If minors are detected in the output image, the threshold of each safety category will be overwritten if user sets a lower threshold.
 
@@ -287,16 +287,16 @@ Output only. The overwritten threshold for the safety category of Gemini 2.0 ima
 ```
 {
   "category": enum (HarmCategory),
-  "probability": enum (HarmProbability),
+  "probability": enum (SafetyRating.HarmProbability),
   "probabilityScore": number,
-  "severity": enum (HarmSeverity),
+  "severity": enum (SafetyRating.HarmSeverity),
   "severityScore": number,
   "blocked": boolean,
-  "overwrittenThreshold": enum (HarmBlockThreshold)
+  "overwrittenThreshold": enum (SafetySetting.HarmBlockThreshold)
 }
 ```
 
-## HarmProbability
+## SafetyRating.HarmProbability
 
 The probability of harm for a given category.
 
@@ -308,7 +308,7 @@ The probability of harm for a given category.
 | `MEDIUM`                       | The harm probability is medium.      |
 | `HIGH`                         | The harm probability is high.        |
 
-## HarmSeverity
+## SafetyRating.HarmSeverity
 
 The severity of harm for a given category.
 
@@ -419,7 +419,7 @@ Fields
 
 The URL retrieved by the tool.
 
-`urlRetrievalStatus` `enum ( `[`UrlRetrievalStatus`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#UrlRetrievalStatus)` )`
+`urlRetrievalStatus` `enum ( `[`UrlMetadata.UrlRetrievalStatus`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#UrlMetadata.UrlRetrievalStatus)` )`
 
 The status of the URL retrieval.
 
@@ -428,11 +428,11 @@ The status of the URL retrieval.
 ```
 {
   "retrievedUrl": string,
-  "urlRetrievalStatus": enum (UrlRetrievalStatus)
+  "urlRetrievalStatus": enum (UrlMetadata.UrlRetrievalStatus)
 }
 ```
 
-## UrlRetrievalStatus
+## UrlMetadata.UrlRetrievalStatus
 
 The status of a URL retrieval.
 
@@ -442,13 +442,13 @@ The status of a URL retrieval.
 | `URL_RETRIEVAL_STATUS_SUCCESS`     | The URL was retrieved successfully.  |
 | `URL_RETRIEVAL_STATUS_ERROR`       | The URL retrieval failed.            |
 
-## PromptFeedback
+## GenerateContentResponse.PromptFeedback
 
 Content filter results for a prompt sent in the request. Note: This is sent only in the first stream chunk and only if no candidates were generated due to content violations.
 
 Fields
 
-`blockReason` `enum ( `[`BlockedReason`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#BlockedReason)` )`
+`blockReason` `enum ( `[`GenerateContentResponse.PromptFeedback.BlockedReason`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#GenerateContentResponse.PromptFeedback.BlockedReason)` )`
 
 Output only. The reason why the prompt was blocked.
 
@@ -464,7 +464,7 @@ Output only. A readable message that explains the reason why the prompt was bloc
 
 ```
 {
-  "blockReason": enum (BlockedReason),
+  "blockReason": enum (GenerateContentResponse.PromptFeedback.BlockedReason),
   "safetyRatings": [
     {
       object (SafetyRating)
@@ -474,7 +474,7 @@ Output only. A readable message that explains the reason why the prompt was bloc
 }
 ```
 
-## BlockedReason
+## GenerateContentResponse.PromptFeedback.BlockedReason
 
 The reason why the prompt was blocked.
 
@@ -489,7 +489,7 @@ The reason why the prompt was blocked.
 | `IMAGE_SAFETY`               | The prompt was blocked because it contains content that is unsafe for image generation.                                                      |
 | `JAILBREAK`                  | The prompt was blocked as a jailbreak attempt.                                                                                               |
 
-## UsageMetadata
+## GenerateContentResponse.UsageMetadata
 
 Usage metadata about the content generation request and response. This message provides a detailed breakdown of token usage and other relevant metrics.
 
@@ -535,7 +535,7 @@ Output only. A detailed breakdown of the token count for each modality in the ge
 
 Output only. A detailed breakdown by modality of the token counts from the results of tool executions, which are provided back to the model as input.
 
-`trafficType` `enum ( `[`TrafficType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#TrafficType)` )`
+`trafficType` `enum ( `[`GenerateContentResponse.UsageMetadata.TrafficType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/GenerateContentResponse#GenerateContentResponse.UsageMetadata.TrafficType)` )`
 
 Output only. The traffic type for this request.
 
@@ -569,11 +569,11 @@ Output only. The traffic type for this request.
       object (ModalityTokenCount)
     }
   ],
-  "trafficType": enum (TrafficType)
+  "trafficType": enum (GenerateContentResponse.UsageMetadata.TrafficType)
 }
 ```
 
-## TrafficType
+## GenerateContentResponse.UsageMetadata.TrafficType
 
 The type of traffic that this request was processed with, indicating which quota is consumed.
 

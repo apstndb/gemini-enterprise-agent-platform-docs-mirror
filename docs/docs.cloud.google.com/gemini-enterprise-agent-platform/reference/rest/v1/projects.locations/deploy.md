@@ -28,15 +28,15 @@ The request body contains data with the following structure:
 
 Fields
 
-`modelConfig` `object ( `[`ModelConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/deploy#ModelConfig)` )`
+`modelConfig` `object ( `[`DeployRequest.ModelConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/deploy#DeployRequest.ModelConfig)` )`
 
 Optional. The model config to use for the deployment. If not specified, the default model config will be used.
 
-`endpointConfig` `object ( `[`EndpointConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/deploy#EndpointConfig)` )`
+`endpointConfig` `object ( `[`DeployRequest.EndpointConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/deploy#DeployRequest.EndpointConfig)` )`
 
 Optional. The endpoint config to use for the deployment. If not specified, the default endpoint config will be used.
 
-`deployConfig` `object ( `[`DeployConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/deploy#DeployConfig)` )`
+`deployConfig` `object ( `[`DeployRequest.DeployConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/deploy#DeployRequest.DeployConfig)` )`
 
 Optional. The deploy config to use for the deployment. If not specified, the default deploy config will be used.
 
@@ -68,7 +68,7 @@ Requires the following [IAM](https://cloud.google.com/iam/docs) permissions on t
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
-## ModelConfig
+## DeployRequest.ModelConfig
 
 The model config to use for the deployment.
 
@@ -115,7 +115,7 @@ This value may be up to 63 characters, and valid characters are `[a-z0-9_-]` . T
 }
 ```
 
-## EndpointConfig
+## DeployRequest.EndpointConfig
 
 The endpoint config to use for the deployment.
 
@@ -177,7 +177,7 @@ When using HTTP/JSON, this field is populated based on a query string argument, 
 }
 ```
 
-## DeployConfig
+## DeployRequest.DeployConfig
 
 The deploy config to use for the deployment.
 

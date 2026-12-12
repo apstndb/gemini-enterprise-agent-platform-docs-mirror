@@ -32,7 +32,7 @@ To grant a role to a principal on a Agent Platform Workbench instance, use the [
 
 ### Retrieve the current policy
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `INSTANCE_NAME` : the name of your instance
 - `PROJECT_ID` : your Google Cloud project ID
@@ -129,7 +129,7 @@ The response is the text of your instance's IAM policy. See the following for an
 
 In the body of the request, provide the updated IAM policy from the previous step, nested inside a `"policy"` section.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `INSTANCE_NAME` : the name of your instance
 - `PROJECT_ID` : your Google Cloud project ID

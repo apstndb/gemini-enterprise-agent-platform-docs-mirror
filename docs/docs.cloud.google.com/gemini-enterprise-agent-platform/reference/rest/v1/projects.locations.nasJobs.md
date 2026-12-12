@@ -137,7 +137,7 @@ It defines the search space for Neural Architecture Search (NAS).
 
 The Neural Architecture Search (NAS) algorithm specification. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`multiTrialAlgorithmSpec` `object ( `[`MultiTrialAlgorithmSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#MultiTrialAlgorithmSpec)` )`
+`multiTrialAlgorithmSpec` `object ( `[`NasJobSpec.MultiTrialAlgorithmSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#NasJobSpec.MultiTrialAlgorithmSpec)` )`
 
 The spec of multi-trial algorithms.
 
@@ -152,31 +152,31 @@ End of mutually exclusive fields.
 
   // nas_algorithm_spec
   "multiTrialAlgorithmSpec": {
-    object (MultiTrialAlgorithmSpec)
+    object (NasJobSpec.MultiTrialAlgorithmSpec)
   }
   // Union type
 }
 ```
 
-## MultiTrialAlgorithmSpec
+## NasJobSpec.MultiTrialAlgorithmSpec
 
 The spec of multi-trial Neural Architecture Search (NAS).
 
 Fields
 
-`multiTrialAlgorithm` `enum ( `[`MultiTrialAlgorithm`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#MultiTrialAlgorithm)` )`
+`multiTrialAlgorithm` `enum ( `[`NasJobSpec.MultiTrialAlgorithmSpec.MultiTrialAlgorithm`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#NasJobSpec.MultiTrialAlgorithmSpec.MultiTrialAlgorithm)` )`
 
 The multi-trial Neural Architecture Search (NAS) algorithm type. Defaults to `REINFORCEMENT_LEARNING` .
 
-`metric` `object ( `[`MetricSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#MetricSpec)` )`
+`metric` `object ( `[`NasJobSpec.MultiTrialAlgorithmSpec.MetricSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#NasJobSpec.MultiTrialAlgorithmSpec.MetricSpec)` )`
 
 Metric specs for the NAS job. Validation for this field is done at `multiTrialAlgorithmSpec` field.
 
-`searchTrialSpec` `object ( `[`SearchTrialSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#SearchTrialSpec)` )`
+`searchTrialSpec` `object ( `[`NasJobSpec.MultiTrialAlgorithmSpec.SearchTrialSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#NasJobSpec.MultiTrialAlgorithmSpec.SearchTrialSpec)` )`
 
 Required. Spec for search trials.
 
-`trainTrialSpec` `object ( `[`TrainTrialSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#TrainTrialSpec)` )`
+`trainTrialSpec` `object ( `[`NasJobSpec.MultiTrialAlgorithmSpec.TrainTrialSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#NasJobSpec.MultiTrialAlgorithmSpec.TrainTrialSpec)` )`
 
 Spec for train trials. top N \[TrainTrialSpec.max_parallel_trial_count\] search trials will be trained for every M \[TrainTrialSpec.frequency\] trials searched.
 
@@ -184,20 +184,20 @@ Spec for train trials. top N \[TrainTrialSpec.max_parallel_trial_count\] search 
 
 ```
 {
-  "multiTrialAlgorithm": enum (MultiTrialAlgorithm),
+  "multiTrialAlgorithm": enum (NasJobSpec.MultiTrialAlgorithmSpec.MultiTrialAlgorithm),
   "metric": {
-    object (MetricSpec)
+    object (NasJobSpec.MultiTrialAlgorithmSpec.MetricSpec)
   },
   "searchTrialSpec": {
-    object (SearchTrialSpec)
+    object (NasJobSpec.MultiTrialAlgorithmSpec.SearchTrialSpec)
   },
   "trainTrialSpec": {
-    object (TrainTrialSpec)
+    object (NasJobSpec.MultiTrialAlgorithmSpec.TrainTrialSpec)
   }
 }
 ```
 
-## MultiTrialAlgorithm
+## NasJobSpec.MultiTrialAlgorithmSpec.MultiTrialAlgorithm
 
 The available types of multi-trial algorithms.
 
@@ -207,7 +207,7 @@ The available types of multi-trial algorithms.
 | `REINFORCEMENT_LEARNING`            | The Reinforcement Learning algorithm for Multi-trial Neural Architecture Search (NAS). |
 | `GRID_SEARCH`                       | The Grid Search algorithm for Multi-trial Neural Architecture Search (NAS).            |
 
-## MetricSpec
+## NasJobSpec.MultiTrialAlgorithmSpec.MetricSpec
 
 Represents a metric to optimize.
 
@@ -217,7 +217,7 @@ Fields
 
 Required. The id of the metric. Must not contain whitespaces.
 
-`goal` `enum ( `[`GoalType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#GoalType)` )`
+`goal` `enum ( `[`NasJobSpec.MultiTrialAlgorithmSpec.MetricSpec.GoalType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#NasJobSpec.MultiTrialAlgorithmSpec.MetricSpec.GoalType)` )`
 
 Required. The optimization goal of the metric.
 
@@ -226,11 +226,11 @@ Required. The optimization goal of the metric.
 ```
 {
   "metricId": string,
-  "goal": enum (GoalType)
+  "goal": enum (NasJobSpec.MultiTrialAlgorithmSpec.MetricSpec.GoalType)
 }
 ```
 
-## GoalType
+## NasJobSpec.MultiTrialAlgorithmSpec.MetricSpec.GoalType
 
 The available types of optimization goals.
 
@@ -240,7 +240,7 @@ The available types of optimization goals.
 | `MAXIMIZE`              | Maximize the goal metric.           |
 | `MINIMIZE`              | Minimize the goal metric.           |
 
-## SearchTrialSpec
+## NasJobSpec.MultiTrialAlgorithmSpec.SearchTrialSpec
 
 Represent spec for search trials.
 
@@ -277,7 +277,7 @@ If set to 0, Agent Platform decides how many trials must fail before the whole j
 }
 ```
 
-## TrainTrialSpec
+## NasJobSpec.MultiTrialAlgorithmSpec.TrainTrialSpec
 
 Represent spec for train trials.
 
@@ -317,7 +317,7 @@ Fields
 
 The output of this Neural Architecture Search (NAS) job. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`multiTrialJobOutput` `object ( `[`MultiTrialJobOutput`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#MultiTrialJobOutput)` )`
+`multiTrialJobOutput` `object ( `[`NasJobOutput.MultiTrialJobOutput`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.nasJobs#NasJobOutput.MultiTrialJobOutput)` )`
 
 Output only. The output of this multi-trial Neural Architecture Search (NAS) job.
 
@@ -330,13 +330,13 @@ End of mutually exclusive fields.
 
   // output
   "multiTrialJobOutput": {
-    object (MultiTrialJobOutput)
+    object (NasJobOutput.MultiTrialJobOutput)
   }
   // Union type
 }
 ```
 
-## MultiTrialJobOutput
+## NasJobOutput.MultiTrialJobOutput
 
 The output of a multi-trial Neural Architecture Search (NAS) jobs.
 

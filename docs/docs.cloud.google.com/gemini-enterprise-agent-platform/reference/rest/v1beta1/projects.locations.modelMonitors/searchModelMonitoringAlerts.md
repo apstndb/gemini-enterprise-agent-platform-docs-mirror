@@ -149,7 +149,7 @@ algorithm used to calculated the metrics, eg: jensen_shannon_divergence, l_infin
 
 The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`tabularAnomaly` `object ( `[`TabularAnomaly`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors/searchModelMonitoringAlerts#TabularAnomaly)` )`
+`tabularAnomaly` `object ( `[`ModelMonitoringAnomaly.TabularAnomaly`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.modelMonitors/searchModelMonitoringAlerts#ModelMonitoringAnomaly.TabularAnomaly)` )`
 
 Tabular anomaly.
 
@@ -164,13 +164,13 @@ End of mutually exclusive fields.
 
   // anomaly
   "tabularAnomaly": {
-    object (TabularAnomaly)
+    object (ModelMonitoringAnomaly.TabularAnomaly)
   }
   // Union type
 }
 ```
 
-## TabularAnomaly
+## ModelMonitoringAnomaly.TabularAnomaly
 
 Tabular anomaly details.
 
@@ -194,7 +194,7 @@ The time the anomaly was triggered.
 
 Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` .
 
-`condition` `object ( `[`ModelMonitoringAlertCondition`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/TabularObjective#ModelMonitoringAlertCondition)` )`
+`condition` `object ( `[`ModelMonitoringAlertCondition`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/ModelMonitoringObjectiveSpec.TabularObjective#ModelMonitoringAlertCondition)` )`
 
 The alert condition associated with this anomaly.
 

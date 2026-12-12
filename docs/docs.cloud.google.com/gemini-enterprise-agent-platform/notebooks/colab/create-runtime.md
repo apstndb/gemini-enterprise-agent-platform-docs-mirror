@@ -48,7 +48,7 @@ By default, when you create a runtime, you automatically have the required permi
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `DISPLAY_NAME` : the display name for your runtime.
 - `RUNTIME_TEMPLATE_ID` : the ID of the runtime template. The runtime template specifies your runtime's compute configuration.
@@ -112,7 +112,7 @@ To start a runtime:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RUNTIME_ID` : the ID of your runtime.
 - `PROJECT_ID` : your project ID.
@@ -172,7 +172,7 @@ To delete a runtime:
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RUNTIME_ID` : the ID of your runtime.
 - `PROJECT_ID` : your project ID.

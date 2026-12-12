@@ -14,7 +14,7 @@ Fields
 
 Unique identifier for the rubric. This id is used to refer to this rubric, e.g., in RubricVerdict.
 
-`content` `object ( `[`Content`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Rubric#Content)` )`
+`content` `object ( `[`Rubric.Content`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Rubric#Rubric.Content)` )`
 
 Required. The actual testable criteria for the rubric.
 
@@ -22,7 +22,7 @@ Required. The actual testable criteria for the rubric.
 
 Optional. A type designator for the rubric, which can inform how it's evaluated or interpreted by systems or users. It's recommended to use consistent, well-defined, upper snake_case strings. Examples: "SUMMARIZATION_QUALITY", "SAFETY_HARMFUL_CONTENT", "INSTRUCTION_ADHERENCE".
 
-`importance` `enum ( `[`Importance`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Rubric#Importance)` )`
+`importance` `enum ( `[`Rubric.Importance`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Rubric#Rubric.Importance)` )`
 
 Optional. The relative importance of this rubric.
 
@@ -32,14 +32,14 @@ Optional. The relative importance of this rubric.
 {
   "rubricId": string,
   "content": {
-    object (Content)
+    object (Rubric.Content)
   },
   "type": string,
-  "importance": enum (Importance)
+  "importance": enum (Rubric.Importance)
 }
 ```
 
-## Content
+## Rubric.Content
 
 Content of the rubric, defining the testable criteria.
 
@@ -49,7 +49,7 @@ Fields
 
 The specific type of content that defines the rubric. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`property` `object ( `[`Property`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Rubric#Property)` )`
+`property` `object ( `[`Rubric.Content.Property`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Rubric#Rubric.Content.Property)` )`
 
 Evaluation criteria based on a specific property.
 
@@ -62,13 +62,13 @@ End of mutually exclusive fields.
 
   // content_type
   "property": {
-    object (Property)
+    object (Rubric.Content.Property)
   }
   // Union type
 }
 ```
 
-## Property
+## Rubric.Content.Property
 
 Defines criteria based on a specific property.
 
@@ -86,7 +86,7 @@ description of the property being evaluated. Example: "The model's response is g
 }
 ```
 
-## Importance
+## Rubric.Importance
 
 Importance level of the rubric.
 

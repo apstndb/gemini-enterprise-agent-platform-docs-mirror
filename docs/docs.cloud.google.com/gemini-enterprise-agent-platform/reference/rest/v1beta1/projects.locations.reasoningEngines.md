@@ -56,7 +56,7 @@ Customer-managed encryption key spec for a ReasoningEngine. If set, this Reasoni
 
 Labels for the ReasoningEngine.
 
-`trafficConfig` `object ( `[`TrafficConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#TrafficConfig)` )`
+`trafficConfig` `object ( `[`ReasoningEngine.TrafficConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#ReasoningEngine.TrafficConfig)` )`
 
 Optional. Traffic distribution configuration for the Reasoning Engine.
 
@@ -84,7 +84,7 @@ Optional. Traffic distribution configuration for the Reasoning Engine.
     ...
   },
   "trafficConfig": {
-    object (TrafficConfig)
+    object (ReasoningEngine.TrafficConfig)
   }
 }
 ```
@@ -95,7 +95,7 @@ Configuration for how Agent Engine sub-resources should manage context.
 
 Fields
 
-`memoryBankConfig` `object ( `[`MemoryBankConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#MemoryBankConfig)` )`
+`memoryBankConfig` `object ( `[`ReasoningEngineContextSpec.MemoryBankConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#ReasoningEngineContextSpec.MemoryBankConfig)` )`
 
 Optional. Specification for a Memory Bank, which manages memories for the Agent Engine.
 
@@ -104,26 +104,26 @@ Optional. Specification for a Memory Bank, which manages memories for the Agent 
 ```
 {
   "memoryBankConfig": {
-    object (MemoryBankConfig)
+    object (ReasoningEngineContextSpec.MemoryBankConfig)
   }
 }
 ```
 
-## MemoryBankConfig
+## ReasoningEngineContextSpec.MemoryBankConfig
 
 Specification for a Memory Bank.
 
 Fields
 
-`generationConfig` `object ( `[`GenerationConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#GenerationConfig)` )`
+`generationConfig` `object ( `[`ReasoningEngineContextSpec.MemoryBankConfig.GenerationConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#ReasoningEngineContextSpec.MemoryBankConfig.GenerationConfig)` )`
 
 Optional. Configuration for how to generate memories for the Memory Bank.
 
-`similaritySearchConfig` `object ( `[`SimilaritySearchConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#SimilaritySearchConfig)` )`
+`similaritySearchConfig` `object ( `[`ReasoningEngineContextSpec.MemoryBankConfig.SimilaritySearchConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#ReasoningEngineContextSpec.MemoryBankConfig.SimilaritySearchConfig)` )`
 
 Optional. Configuration for how to perform similarity search on memories. If not set, the Memory Bank will use the default embedding model `text-embedding-005` .
 
-`ttlConfig` `object ( `[`TtlConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#TtlConfig)` )`
+`ttlConfig` `object ( `[`ReasoningEngineContextSpec.MemoryBankConfig.TtlConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#ReasoningEngineContextSpec.MemoryBankConfig.TtlConfig)` )`
 
 Optional. Configuration for automatic TTL ("time-to-live") of the memories in the Memory Bank. If not set, TTL will not be applied automatically. The TTL can be explicitly set by modifying the `expireTime` of each Memory resource.
 
@@ -140,13 +140,13 @@ Optional. Configuration for organizing structured memories for a particular scop
 ```
 {
   "generationConfig": {
-    object (GenerationConfig)
+    object (ReasoningEngineContextSpec.MemoryBankConfig.GenerationConfig)
   },
   "similaritySearchConfig": {
-    object (SimilaritySearchConfig)
+    object (ReasoningEngineContextSpec.MemoryBankConfig.SimilaritySearchConfig)
   },
   "ttlConfig": {
-    object (TtlConfig)
+    object (ReasoningEngineContextSpec.MemoryBankConfig.TtlConfig)
   },
   "disableMemoryRevisions": boolean,
   "structuredMemoryConfigs": [
@@ -157,7 +157,7 @@ Optional. Configuration for organizing structured memories for a particular scop
 }
 ```
 
-## GenerationConfig
+## ReasoningEngineContextSpec.MemoryBankConfig.GenerationConfig
 
 Configuration for how to generate memories.
 
@@ -188,7 +188,7 @@ Represents configuration for triggering generation.
 
 Fields
 
-`generationRule` `object ( `[`GenerationTriggerRule`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#GenerationTriggerRule)` )`
+`generationRule` `object ( `[`MemoryGenerationTriggerConfig.GenerationTriggerRule`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#MemoryGenerationTriggerConfig.GenerationTriggerRule)` )`
 
 Optional. Represents the active rule that determines when to flush the buffer. If not set, then the stream will be force flushed immediately.
 
@@ -197,12 +197,12 @@ Optional. Represents the active rule that determines when to flush the buffer. I
 ```
 {
   "generationRule": {
-    object (GenerationTriggerRule)
+    object (MemoryGenerationTriggerConfig.GenerationTriggerRule)
   }
 }
 ```
 
-## GenerationTriggerRule
+## MemoryGenerationTriggerConfig.GenerationTriggerRule
 
 Represents the active rule that determines when to flush the buffer.
 
@@ -257,7 +257,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## SimilaritySearchConfig
+## ReasoningEngineContextSpec.MemoryBankConfig.SimilaritySearchConfig
 
 Configuration for how to perform similarity search on memories.
 
@@ -275,7 +275,7 @@ Required. The model used to generate embeddings to lookup similar memories. Form
 }
 ```
 
-## TtlConfig
+## ReasoningEngineContextSpec.MemoryBankConfig.TtlConfig
 
 Configuration for automatically setting the TTL ("time-to-live") of the memories in the Memory Bank.
 
@@ -291,7 +291,7 @@ Optional. The default TTL duration of the memories in the Memory Bank. This appl
 
 A duration in seconds with up to nine fractional digits, ending with ' `s` '. Example: `"3.5s"` .
 
-`granularTtlConfig` `object ( `[`GranularTtlConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#GranularTtlConfig)` )`
+`granularTtlConfig` `object ( `[`ReasoningEngineContextSpec.MemoryBankConfig.TtlConfig.GranularTtlConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#ReasoningEngineContextSpec.MemoryBankConfig.TtlConfig.GranularTtlConfig)` )`
 
 Optional. The granular TTL configuration of the memories in the Memory Bank.
 
@@ -317,7 +317,7 @@ End of mutually exclusive fields.
   // ttl
   "defaultTtl": string,
   "granularTtlConfig": {
-    object (GranularTtlConfig)
+    object (ReasoningEngineContextSpec.MemoryBankConfig.TtlConfig.GranularTtlConfig)
   }
   // Union type
 
@@ -327,7 +327,7 @@ End of mutually exclusive fields.
 }
 ```
 
-## GranularTtlConfig
+## ReasoningEngineContextSpec.MemoryBankConfig.TtlConfig.GranularTtlConfig
 
 Configuration for TTL of the memories in the Memory Bank based on the action that created or updated the memory.
 
@@ -371,7 +371,7 @@ Fields
 
 Optional. Represents the scope keys (i.e. 'userId') for which to use this config. A request's scope must include all of the provided keys for the config to be used (order does not matter). If empty, then the config will be used for all requests that do not have a more specific config. Only one default config is allowed per Memory Bank.
 
-`schemaConfigs[]` `object ( `[`SchemaConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#SchemaConfig)` )`
+`schemaConfigs[]` `object ( `[`StructuredMemoryConfig.SchemaConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#StructuredMemoryConfig.SchemaConfig)` )`
 
 Optional. Represents configuration of the structured memories' schemas.
 
@@ -384,13 +384,13 @@ Optional. Represents configuration of the structured memories' schemas.
   ],
   "schemaConfigs": [
     {
-      object (SchemaConfig)
+      object (StructuredMemoryConfig.SchemaConfig)
     }
   ]
 }
 ```
 
-## SchemaConfig
+## StructuredMemoryConfig.SchemaConfig
 
 Schema configuration for structured memories.
 
@@ -425,7 +425,7 @@ Optional. Represents the JSON Schema of the structured memories.
 }
 ```
 
-## TrafficConfig
+## ReasoningEngine.TrafficConfig
 
 Traffic distribution configuration.
 
@@ -435,11 +435,11 @@ Fields
 
 Traffic distribution configuration. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`trafficSplitManual` `object ( `[`TrafficSplitManual`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#TrafficSplitManual)` )`
+`trafficSplitManual` `object ( `[`ReasoningEngine.TrafficConfig.TrafficSplitManual`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#ReasoningEngine.TrafficConfig.TrafficSplitManual)` )`
 
 Optional. Manual traffic distribution configuration, where the user specifies the Runtime Revision IDs and the percentage of traffic to send to each.
 
-`trafficSplitAlwaysLatest` `object ( `[`TrafficSplitAlwaysLatest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#TrafficSplitAlwaysLatest)` )`
+`trafficSplitAlwaysLatest` `object ( `[`ReasoningEngine.TrafficConfig.TrafficSplitAlwaysLatest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#ReasoningEngine.TrafficConfig.TrafficSplitAlwaysLatest)` )`
 
 Optional. Traffic distribution configuration, where all traffic is sent to the latest Runtime Revision.
 
@@ -452,22 +452,22 @@ End of mutually exclusive fields.
 
   // traffic_split
   "trafficSplitManual": {
-    object (TrafficSplitManual)
+    object (ReasoningEngine.TrafficConfig.TrafficSplitManual)
   },
   "trafficSplitAlwaysLatest": {
-    object (TrafficSplitAlwaysLatest)
+    object (ReasoningEngine.TrafficConfig.TrafficSplitAlwaysLatest)
   }
   // Union type
 }
 ```
 
-## TrafficSplitManual
+## ReasoningEngine.TrafficConfig.TrafficSplitManual
 
 Manual traffic distribution configuration, where the user specifies the Runtime Revision IDs and the percentage of traffic to send to each.
 
 Fields
 
-`targets[]` `object ( `[`Target`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#Target)` )`
+`targets[]` `object ( `[`ReasoningEngine.TrafficConfig.TrafficSplitManual.Target`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#ReasoningEngine.TrafficConfig.TrafficSplitManual.Target)` )`
 
 A list of traffic targets for the Runtimes Revisions. The sum of percentages must equal to 100.
 
@@ -477,13 +477,13 @@ A list of traffic targets for the Runtimes Revisions. The sum of percentages mus
 {
   "targets": [
     {
-      object (Target)
+      object (ReasoningEngine.TrafficConfig.TrafficSplitManual.Target)
     }
   ]
 }
 ```
 
-## Target
+## ReasoningEngine.TrafficConfig.TrafficSplitManual.Target
 
 A single target for the traffic split, specifying a Runtime Revision and the percentage of traffic to send to it.
 
@@ -506,7 +506,7 @@ Required. Specifies percent of the traffic to this Runtime Revision.
 }
 ```
 
-## TrafficSplitAlwaysLatest
+## ReasoningEngine.TrafficConfig.TrafficSplitAlwaysLatest
 
 This type has no fields.
 

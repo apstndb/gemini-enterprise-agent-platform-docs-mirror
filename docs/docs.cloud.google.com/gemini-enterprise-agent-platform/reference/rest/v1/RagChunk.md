@@ -22,7 +22,7 @@ The id of the file that the chunk belongs to.
 
 The id of the chunk.
 
-`pageSpan` `object ( `[`PageSpan`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/RagChunk#PageSpan)` )`
+`pageSpan` `object ( `[`RagChunk.PageSpan`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/RagChunk#RagChunk.PageSpan)` )`
 
 If populated, represents where the chunk starts and ends in the document.
 
@@ -34,12 +34,12 @@ If populated, represents where the chunk starts and ends in the document.
   "fileId": string,
   "chunkId": string,
   "pageSpan": {
-    object (PageSpan)
+    object (RagChunk.PageSpan)
   }
 }
 ```
 
-## PageSpan
+## RagChunk.PageSpan
 
 Represents where the chunk starts and ends in the document.
 

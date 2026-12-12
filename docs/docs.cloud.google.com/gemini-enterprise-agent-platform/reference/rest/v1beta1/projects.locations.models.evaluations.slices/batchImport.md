@@ -68,7 +68,7 @@ EvaluatedAnnotation is only available under ModelEvaluationSlice with slice of `
 
 Fields
 
-`type` `enum ( `[`EvaluatedAnnotationType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices/batchImport#EvaluatedAnnotationType)` )`
+`type` `enum ( `[`EvaluatedAnnotation.EvaluatedAnnotationType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices/batchImport#EvaluatedAnnotation.EvaluatedAnnotationType)` )`
 
 Output only. type of the EvaluatedAnnotation.
 
@@ -118,7 +118,7 @@ Annotations of model error analysis results.
 
 ```
 {
-  "type": enum (EvaluatedAnnotationType),
+  "type": enum (EvaluatedAnnotation.EvaluatedAnnotationType),
   "predictions": [
     value
   ],
@@ -140,7 +140,7 @@ Annotations of model error analysis results.
 }
 ```
 
-## EvaluatedAnnotationType
+## EvaluatedAnnotation.EvaluatedAnnotationType
 
 Describes the type of the EvaluatedAnnotation. The type is determined
 
@@ -187,11 +187,11 @@ Model error analysis for each annotation.
 
 Fields
 
-`attributedItems[]` `object ( `[`AttributedItem`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices/batchImport#AttributedItem)` )`
+`attributedItems[]` `object ( `[`ErrorAnalysisAnnotation.AttributedItem`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices/batchImport#ErrorAnalysisAnnotation.AttributedItem)` )`
 
 Attributed items for a given annotation, typically representing neighbors from the training sets constrained by the query type.
 
-`queryType` `enum ( `[`QueryType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices/batchImport#QueryType)` )`
+`queryType` `enum ( `[`ErrorAnalysisAnnotation.QueryType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.models.evaluations.slices/batchImport#ErrorAnalysisAnnotation.QueryType)` )`
 
 The query type used for finding the attributed items.
 
@@ -209,16 +209,16 @@ The threshold used to determine if this annotation is an outlier or not.
 {
   "attributedItems": [
     {
-      object (AttributedItem)
+      object (ErrorAnalysisAnnotation.AttributedItem)
     }
   ],
-  "queryType": enum (QueryType),
+  "queryType": enum (ErrorAnalysisAnnotation.QueryType),
   "outlierScore": number,
   "outlierThreshold": number
 }
 ```
 
-## AttributedItem
+## ErrorAnalysisAnnotation.AttributedItem
 
 Attributed items for a given annotation, typically representing neighbors from the training sets constrained by the query type.
 
@@ -241,7 +241,7 @@ The distance of this item to the annotation.
 }
 ```
 
-## QueryType
+## ErrorAnalysisAnnotation.QueryType
 
 The query type used for finding the attributed items.
 

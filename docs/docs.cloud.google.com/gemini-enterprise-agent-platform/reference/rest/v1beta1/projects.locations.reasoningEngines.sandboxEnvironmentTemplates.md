@@ -32,11 +32,11 @@ Output only. The timestamp when this SandboxEnvironmentTemplate was most recentl
 
 Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` .
 
-`state` `enum ( `[`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#State)` )`
+`state` `enum ( `[`SandboxEnvironmentTemplate.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#SandboxEnvironmentTemplate.State)` )`
 
 Output only. The state of the sandbox environment template.
 
-`egressControlConfig` `object ( `[`EgressControlConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#EgressControlConfig)` )`
+`egressControlConfig` `object ( `[`SandboxEnvironmentTemplate.EgressControlConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#SandboxEnvironmentTemplate.EgressControlConfig)` )`
 
 Optional. The configuration for egress control of this template.
 
@@ -54,11 +54,11 @@ Optional. Immutable. Whether to provision the SandboxEnvironmentTemplate via the
 
 The supported sandbox environment template categories. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
 
-`customContainerEnvironment` `object ( `[`CustomContainerEnvironment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#CustomContainerEnvironment)` )`
+`customContainerEnvironment` `object ( `[`SandboxEnvironmentTemplate.CustomContainerEnvironment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#SandboxEnvironmentTemplate.CustomContainerEnvironment)` )`
 
 The sandbox environment for custom container workloads.
 
-`defaultContainerEnvironment` `object ( `[`DefaultContainerEnvironment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#DefaultContainerEnvironment)` )`
+`defaultContainerEnvironment` `object ( `[`SandboxEnvironmentTemplate.DefaultContainerEnvironment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#SandboxEnvironmentTemplate.DefaultContainerEnvironment)` )`
 
 The sandbox environment for default container workloads.
 
@@ -72,9 +72,9 @@ End of mutually exclusive fields.
   "displayName": string,
   "createTime": string,
   "updateTime": string,
-  "state": enum (State),
+  "state": enum (SandboxEnvironmentTemplate.State),
   "egressControlConfig": {
-    object (EgressControlConfig)
+    object (SandboxEnvironmentTemplate.EgressControlConfig)
   },
   "ingressControlConfig": {
     object (PrivateServiceConnectConfig)
@@ -83,30 +83,30 @@ End of mutually exclusive fields.
 
   // sandbox_environment_category
   "customContainerEnvironment": {
-    object (CustomContainerEnvironment)
+    object (SandboxEnvironmentTemplate.CustomContainerEnvironment)
   },
   "defaultContainerEnvironment": {
-    object (DefaultContainerEnvironment)
+    object (SandboxEnvironmentTemplate.DefaultContainerEnvironment)
   }
   // Union type
 }
 ```
 
-## CustomContainerEnvironment
+## SandboxEnvironmentTemplate.CustomContainerEnvironment
 
 The customized sandbox runtime environment for BYOC.
 
 Fields
 
-`customContainerSpec` `object ( `[`CustomContainerSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#CustomContainerSpec)` )`
+`customContainerSpec` `object ( `[`SandboxEnvironmentTemplate.CustomContainerSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#SandboxEnvironmentTemplate.CustomContainerSpec)` )`
 
 The specification of the custom container environment.
 
-`ports[]` `object ( `[`NetworkPort`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#NetworkPort)` )`
+`ports[]` `object ( `[`SandboxEnvironmentTemplate.NetworkPort`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#SandboxEnvironmentTemplate.NetworkPort)` )`
 
 Ports to expose from the container.
 
-`resources` `object ( `[`ResourceRequirements`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#ResourceRequirements)` )`
+`resources` `object ( `[`SandboxEnvironmentTemplate.ResourceRequirements`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#SandboxEnvironmentTemplate.ResourceRequirements)` )`
 
 Resource requests and limits for the container.
 
@@ -115,20 +115,20 @@ Resource requests and limits for the container.
 ```
 {
   "customContainerSpec": {
-    object (CustomContainerSpec)
+    object (SandboxEnvironmentTemplate.CustomContainerSpec)
   },
   "ports": [
     {
-      object (NetworkPort)
+      object (SandboxEnvironmentTemplate.NetworkPort)
     }
   ],
   "resources": {
-    object (ResourceRequirements)
+    object (SandboxEnvironmentTemplate.ResourceRequirements)
   }
 }
 ```
 
-## CustomContainerSpec
+## SandboxEnvironmentTemplate.CustomContainerSpec
 
 Specification for deploying from a custom container image.
 
@@ -146,7 +146,7 @@ Required. The Artifact Registry Docker image URI (e.g., us-central1-docker.pkg.d
 }
 ```
 
-## NetworkPort
+## SandboxEnvironmentTemplate.NetworkPort
 
 Represents a network port in a container.
 
@@ -156,7 +156,7 @@ Fields
 
 Optional. Port number to expose. This must be a valid port number, between 1 and 65535.
 
-`protocol` `enum ( `[`Protocol`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#Protocol)` )`
+`protocol` `enum ( `[`SandboxEnvironmentTemplate.NetworkPort.Protocol`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#SandboxEnvironmentTemplate.NetworkPort.Protocol)` )`
 
 Optional. protocol for port. Defaults to TCP if not specified.
 
@@ -165,11 +165,11 @@ Optional. protocol for port. Defaults to TCP if not specified.
 ```
 {
   "port": integer,
-  "protocol": enum (Protocol)
+  "protocol": enum (SandboxEnvironmentTemplate.NetworkPort.Protocol)
 }
 ```
 
-## Protocol
+## SandboxEnvironmentTemplate.NetworkPort.Protocol
 
 The protocol for the port.
 
@@ -179,7 +179,7 @@ The protocol for the port.
 | `TCP`                  | TCP protocol.                          |
 | `UDP`                  | UDP protocol.                          |
 
-## ResourceRequirements
+## SandboxEnvironmentTemplate.ResourceRequirements
 
 message to define resource requests and limits (mirroring Kubernetes) for each sandbox instance created from this template.
 
@@ -208,17 +208,17 @@ Optional. The maximum amounts of compute resources allowed. Keys are resource na
 }
 ```
 
-## DefaultContainerEnvironment
+## SandboxEnvironmentTemplate.DefaultContainerEnvironment
 
 The default sandbox runtime environment for default container workloads.
 
 Fields
 
-`defaultContainerCategory` `enum ( `[`DefaultContainerCategory`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#DefaultContainerCategory)` )`
+`defaultContainerCategory` `enum ( `[`SandboxEnvironmentTemplate.DefaultContainerEnvironment.DefaultContainerCategory`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#SandboxEnvironmentTemplate.DefaultContainerEnvironment.DefaultContainerCategory)` )`
 
 Required. The category of the default container image.
 
-`resources` `object ( `[`ResourceRequirements`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#ResourceRequirements)` )`
+`resources` `object ( `[`SandboxEnvironmentTemplate.ResourceRequirements`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#SandboxEnvironmentTemplate.ResourceRequirements)` )`
 
 Optional. Resource requests and limits for the default container.
 
@@ -226,14 +226,14 @@ Optional. Resource requests and limits for the default container.
 
 ```
 {
-  "defaultContainerCategory": enum (DefaultContainerCategory),
+  "defaultContainerCategory": enum (SandboxEnvironmentTemplate.DefaultContainerEnvironment.DefaultContainerCategory),
   "resources": {
-    object (ResourceRequirements)
+    object (SandboxEnvironmentTemplate.ResourceRequirements)
   }
 }
 ```
 
-## DefaultContainerCategory
+## SandboxEnvironmentTemplate.DefaultContainerEnvironment.DefaultContainerCategory
 
 The category of the default container image.
 
@@ -243,7 +243,7 @@ The category of the default container image.
 | `DEFAULT_CONTAINER_CATEGORY_COMPUTER_USE`  | The default container image for Computer Use.  |
 | `DEFAULT_CONTAINER_CATEGORY_SHELL_SANDBOX` | The default container image for Shell Sandbox. |
 
-## State
+## SandboxEnvironmentTemplate.State
 
 Represents the state of a sandbox environment template.
 
@@ -256,7 +256,7 @@ Represents the state of a sandbox environment template.
 | `DELETED`        | Sandbox has terminated with underlying runtime failure.            |
 | `FAILED`         | Sandbox has failed to provision.                                   |
 
-## EgressControlConfig
+## SandboxEnvironmentTemplate.EgressControlConfig
 
 Configuration for egress control of sandbox instances.
 
@@ -270,7 +270,7 @@ Optional. Whether to allow internet access.
 
 Optional. The name of the customer VPC `NetworkAttachment` used to draw a PSC interface IP into the customer VPC for sandbox egress.
 
-`dnsPeeringConfigs[]` `object ( `[`DnsPeeringConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#DnsPeeringConfig)` )`
+`dnsPeeringConfigs[]` `object ( `[`SandboxEnvironmentTemplate.EgressControlConfig.DnsPeeringConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.sandboxEnvironmentTemplates#SandboxEnvironmentTemplate.EgressControlConfig.DnsPeeringConfig)` )`
 
 Optional. DNS peering configurations that allow sandbox egress to resolve customer-internal domains via the customer VPC.
 
@@ -282,13 +282,13 @@ Optional. DNS peering configurations that allow sandbox egress to resolve custom
   "networkAttachment": string,
   "dnsPeeringConfigs": [
     {
-      object (DnsPeeringConfig)
+      object (SandboxEnvironmentTemplate.EgressControlConfig.DnsPeeringConfig)
     }
   ]
 }
 ```
 
-## DnsPeeringConfig
+## SandboxEnvironmentTemplate.EgressControlConfig.DnsPeeringConfig
 
 Configuration for peering a customer's private DNS zone so that sandbox egress can resolve customer-internal domains via the customer VPC.
 
