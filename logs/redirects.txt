@@ -4,8 +4,6 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio http
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt https://docs.cloud.google.com/gemini/platform/studio/deploy-prompt
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/design-agents https://docs.cloud.google.com/gemini/platform/studio/design-agents
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/quickstart https://docs.cloud.google.com/gemini/platform/studio/quickstart
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/overview https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/overview
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/governance/agent-gateway-cross-cloud/setup https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/setup
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/apis https://docs.cloud.google.com/gemini/platform/apis
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build https://docs.cloud.google.com/gemini/platform/build
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk https://docs.cloud.google.com/gemini/platform/build/adk

@@ -58,7 +58,7 @@ To grant a single role to a principal on a project, folder, or organization, do 
 
 2.  The [`add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding) command lets you quickly grant a role to a principal.
 
-    Before using any of the command data below, make the following replacements:
+    Before using any of the command data, make the following replacements:
 
     - `RESOURCE_TYPE` : The resource type that you want to manage access to. Use `projects` , `resource-manager folders` , or `organizations` .
 
