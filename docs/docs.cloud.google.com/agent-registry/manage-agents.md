@@ -52,7 +52,7 @@ To list agents, follow these steps:
 
 To list all agents in a specific location, run the [`gcloud agent-registry agents list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/agents/list) command:
 
-```
+```bash
 gcloud agent-registry agents list \
     --project=PROJECT_ID \
     --location=REGION
@@ -89,7 +89,7 @@ If you have multiple agents, or if you want to confirm the registration of a spe
 
 Filter your agent list to only return resources matching specific metadata by passing the `--filter` flag to the [`gcloud agent-registry agents list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/agents/list) command:
 
-```
+```bash
 gcloud agent-registry agents list \
     --project=PROJECT_ID \
     --location=REGION \
@@ -110,7 +110,7 @@ Replace the following:
 
 To retrieve a specific registered agent by filtering against its metadata, configure the `google_agent_registry_agent` data source with the `filter` argument:
 
-```
+```terraform
 data "google_agent_registry_agent" "filtered_agent" {
   location = "REGION"
   filter   = "displayName=\"DISPLAY_NAME\""
@@ -160,7 +160,7 @@ View details from a specific agent, including its protocols, A2A skills, and ide
 
 To view the detailed metadata of a specific agent, run the [`gcloud agent-registry agents describe`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/agents/describe) command:
 
-```
+```bash
 gcloud agent-registry agents describe AGENT_NAME \
     --project=PROJECT_ID \
     --location=REGION
@@ -176,7 +176,7 @@ Replace the following:
 
 To retrieve details about a specific registered agent using its ID, configure the `google_agent_registry_agent` data source:
 
-```
+```terraform
 data "google_agent_registry_agent" "my_agent" {
   location = "REGION"
   agent_id = "AGENT_ID"
@@ -230,7 +230,7 @@ Run the [`gcloud agent-registry services update`](https://docs.cloud.google.com/
 
 - **Update the display name and description** : use the `--display-name` and `--description` flags, for example:
 
-  ```
+  ```bash
   gcloud agent-registry services update AGENT_NAME \
       --project=PROJECT_ID \
       --location=REGION \
@@ -246,7 +246,7 @@ Run the [`gcloud agent-registry services update`](https://docs.cloud.google.com/
 
 - **Update the endpoint URL** : use the `--interfaces` flag to specify the new endpoint, for example:
 
-  ```
+  ```bash
   gcloud agent-registry services update AGENT_NAME \
       --project=PROJECT_ID \
       --location=REGION \
@@ -263,7 +263,7 @@ Run the [`gcloud agent-registry services update`](https://docs.cloud.google.com/
 
 - **Update the agent's specification** : use the `--agent-spec-content` flag, for example, if you have a new [Agent Card](https://agent2agent.info/docs/concepts/agentcard/) :
 
-  ```
+  ```bash
   gcloud agent-registry services update AGENT_NAME \
       --project=PROJECT_ID \
       --location=REGION \
@@ -281,7 +281,7 @@ Run the [`gcloud agent-registry services update`](https://docs.cloud.google.com/
 
 To update your registered agent's metadata, endpoint URL, or specification, modify the parameters of the existing `google_agent_registry_service` resource in your configuration, and then run `terraform apply` :
 
-```
+```terraform
 resource "google_agent_registry_service" "rest_agent" {
   location     = "REGION"
   service_id   = "AGENT_NAME"
@@ -334,7 +334,7 @@ To remove a manually registered agent from the registry, you must delete its `Se
 
 Run the [`gcloud agent-registry services delete`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/delete) command:
 
-```
+```bash
 gcloud agent-registry services delete AGENT_NAME \
     --project=PROJECT_ID \
     --location=REGION

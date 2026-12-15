@@ -122,7 +122,7 @@ The following examples show how to specify container-related API fields when you
 
 The following example uses the [`gcloud ai models upload` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/models/upload) :
 
-```
+```bash
 gcloud ai models upload \
   --region=LOCATION \
   --display-name=MODEL_NAME \

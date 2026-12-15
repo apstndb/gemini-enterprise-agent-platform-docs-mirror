@@ -369,7 +369,7 @@ You control how your training data is split between the training, validation, an
 
 ` DATA_SPLIT_COLUMN ` is the column containing the data split values ( `TRAIN` , `VALIDATION` , `TEST` ).
 
-```
+```json
 "predefinedSplit": {
   "key": DATA_SPLIT_COLUMN
 },
@@ -383,7 +383,7 @@ Provide a `windowConfig` object to configure a rolling window strategy for forec
 
 - To use the `maxCount` option, add the following to `trainingTaskInputs` of the JSON request. ` MAX_COUNT_VALUE ` refers to the maximum number of windows.
 
-  ````
+  ```` json
     "windowConfig": {
       "maxCount": MAX_COUNT_VALUE
     },
@@ -392,7 +392,7 @@ Provide a `windowConfig` object to configure a rolling window strategy for forec
 
 - To use the `strideLength` option, add the following to `trainingTaskInputs` of the JSON request. ` STRIDE_LENGTH_VALUE ` refers to the value of the stride length.
 
-  ````
+  ```` json
     "windowConfig": {
       "strideLength": STRIDE_LENGTH_VALUE
     },
@@ -401,7 +401,7 @@ Provide a `windowConfig` object to configure a rolling window strategy for forec
 
 - To use the `column` option, add the following to `trainingTaskInputs` of the JSON request. ` COLUMN_NAME ` refers to the name of the column with `True` or `False` values.
 
-  ````
+  ```` json
     "windowConfig": {
       "column": "COLUMN_NAME"
     },

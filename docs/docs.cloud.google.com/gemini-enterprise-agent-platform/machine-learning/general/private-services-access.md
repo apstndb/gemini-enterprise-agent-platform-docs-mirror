@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 Note: Use Private Service Connect (PSC) for Gemini platform services that support it, as it's the recommended connection method. Only use private services access for services where PSC is not an option.
 
-Gemini platform services that have a checkmark in the **Private services access** column of the [Private access options for Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/netsec-overview#private-access) table require you to connect to their services through [private services access](https://docs.cloud.google.com/vpc/docs/configure-private-services-access) .
+Gemini platform services that have a checkmark ✓ in the **Private services access** column of the [Private access options for Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/netsec-overview#private-access) table require you to connect to their services through [private services access](https://docs.cloud.google.com/vpc/docs/configure-private-services-access) .
 
 These Google-managed Gemini platform services support bidirectional communication with a service consumer's on-premises, multicloud, and VPC workloads.
 

@@ -27,14 +27,14 @@ Serverless training jobs can access your Cloud Storage buckets as subdirectories
 
 **Read to the bucket**
 
-```
+```python
 with open('/gcs/example-bucket/data.csv', 'r') as f:
   lines = f.readlines()
 ```
 
 **Write to the bucket**
 
-```
+```python
 with open('/gcs/example-bucket/epoch3.log', 'a') as f:
   f.write('success!\n')
 ```

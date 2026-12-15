@@ -18,7 +18,7 @@ The following failure policy configurations are supported in Gemini Enterprise A
 
 Use the following code sample to configure the failure policy for a pipeline using the Agent Platform SDK for Python:
 
-```
+```python
 job = aiplatform.PipelineJob(display_name = 'DISPLAY_NAME',
                              template_path = 'COMPILED_PIPELINE_PATH',
                              pipeline_root = 'PIPELINE_ROOT',

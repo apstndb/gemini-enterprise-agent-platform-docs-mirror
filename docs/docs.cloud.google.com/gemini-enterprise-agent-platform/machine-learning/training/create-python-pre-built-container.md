@@ -90,7 +90,7 @@ Building Python source distributions is an expansive topic that is largely beyon
 
     The following example shows a basic `setup.py` file for a training application:
 
-    ```
+    ```python
     from setuptools import find_packages
     from setuptools import setup
 
@@ -105,7 +105,7 @@ Building Python source distributions is an expansive topic that is largely beyon
 
 2.  Run the following command to create a source distribution, `dist/trainer-0.1.tar.gz` :
 
-    ```
+    ```bash
     python setup.py sdist --formats=gztar
     ```
 
@@ -128,7 +128,7 @@ You can specify your application's standard dependencies as part of its `setup.p
 
 The following example shows a `setup.py` similar to the one from a previous section. However, this `setup.py` tells Gemini platform to install `some_PyPI_package` when it installs the training application:
 
-```
+```python
 from setuptools import find_packages
 from setuptools import setup
 
@@ -164,7 +164,7 @@ Refer to the [Python guide to packages](https://docs.python.org/3/tutorial/modul
 
 You can use the [gcloud CLI](https://docs.cloud.google.com/sdk/gcloud) to upload your source distribution and any custom dependencies to a Cloud Storage bucket. For example:
 
-```
+```bash
 gcloud storage cp dist/trainer-0.1.tar.gz CLOUD_STORAGE_DIRECTORY
 ```
 
@@ -184,7 +184,7 @@ To migrate your workload to `container_spec` , choose one of the following appro
 
   For example, in your container's entrypoint script:
 
-  ```
+  ```bash
   #!/usr/bin/env bash
   set -e
 

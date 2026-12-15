@@ -42,7 +42,7 @@ The steps in this section assume that you use the Ray on Gemini platform SDK in 
 
 If you're already connected to your Ray cluster on Gemini platform, restart your kernel and run the following code. The `runtime_env` variable is necessary at connection time to run online inference commands.
 
-```
+```python
 import ray
 import vertexai
 
@@ -68,7 +68,7 @@ Export the Gemini platform model from the Ray checkpoint and upload the model to
 
 ### TensorFlow
 
-```
+```python
 import numpy as np
 from ray.air import session, CheckpointConfig, ScalingConfig
 from ray.air.config import RunConfig
@@ -144,7 +144,7 @@ vertex_model = tensorflow.register_tensorflow(
 
 ### sklearn
 
-```
+```python
 from vertex_ray.predict import sklearn
 from ray.train.sklearn import SklearnCheckpoint
 
@@ -155,7 +155,7 @@ vertex_model = sklearn.register_sklearn(
 
 ### XGBoost
 
-```
+```python
 from vertex_ray.predict import xgboost
 from ray.train.xgboost import XGBoostTrainer
 
@@ -208,7 +208,7 @@ result.checkpoint,
 
 Deploy the model to the online endpoint. For more information, see [Deploy the model to an endpoint](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/deployment) .
 
-```
+```python
 DEPLOYED_NAME = model.display_name + "-endpoint"
 TRAFFIC_SPLIT = {"0": 100}
 MACHINE_TYPE = "n1-standard-4"
@@ -232,7 +232,7 @@ Where:
 
 Send an inference request to the endpoint. For more information, see [Get online inferences from a custom trained model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions) .
 
-```
+```python
 pred_request = [
     [ 1.7076793 , 0.23412449, 0.95170785, -0.10901471],
     [-0.81881499, 0.43874669, -0.25108584, 1.75536031]
@@ -243,7 +243,7 @@ endpoint.predict(pred_request)
 
 You should get output like the following:
 
-```
+```python
 Prediction(predictions=[0.7891440987586975, 0.5843208432197571],
  deployed_model_id='3829557218101952512',
  model_version_id='1',

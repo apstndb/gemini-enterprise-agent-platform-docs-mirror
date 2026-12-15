@@ -29,7 +29,7 @@ alias gcurl='curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -
 
 For example, to update the node count of a pool of a [CPU-only cluster](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/create-cluster#cpu-only-cluster) , use the following JSON payload:
 
-```
+```json
 {
   "display_name": "DISPLAY_NAME",
   "network": {
@@ -47,7 +47,7 @@ For example, to update the node count of a pool of a [CPU-only cluster](https://
         "max_node_count": UPDATED_MAX_NODE_COUNT
       },
       "zone": "ZONE",
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "boot_disk": {
         "boot_disk_type": "pd-standard",
         "boot_disk_size_gb": 120
@@ -63,7 +63,7 @@ For example, to update the node count of a pool of a [CPU-only cluster](https://
         "max_node_count": 1
       },
       "zone": "ZONE",
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "boot_disk": {
         "boot_disk_type": "pd-standard",
         "boot_disk_size_gb": 120
@@ -153,7 +153,7 @@ gcurl -X PATCH -d @update-payload.json \
 
 Where `update-payload.json` contains, in part:
 
-```
+```json
 {
   ...,
   "orchestrator_spec": {

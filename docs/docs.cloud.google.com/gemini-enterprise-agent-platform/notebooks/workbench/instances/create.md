@@ -166,7 +166,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME \
     --project=PROJECT_ID \
     --location=LOCATION \
@@ -180,7 +180,7 @@ gcloud workbench instances create INSTANCE_NAME \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME `
     --project=PROJECT_ID `
     --location=LOCATION `
@@ -194,7 +194,7 @@ gcloud workbench instances create INSTANCE_NAME `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME ^
     --project=PROJECT_ID ^
     --location=LOCATION ^
@@ -261,7 +261,7 @@ To change the JupyterLab version on an existing instance, do the following:
 
 You can change the JupyterLab version on an existing instance by using the following command:
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME \
     --project="PROJECT_ID" \
     --location="LOCATION" \

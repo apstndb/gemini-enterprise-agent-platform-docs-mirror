@@ -36,28 +36,28 @@ The following are examples of dense, sparse, and hybrid embeddings:
 
 - Dense embeddings:
 
-  ```
+  ```json
   {"id": "1", "embedding": [1,1,1]}
   {"id": "2", "embedding": [2,2,2]}
   ```
 
 - Sparse embeddings:
 
-  ```
+  ```json
   {"id": "3", "sparse_embedding": {"values": [0.1, 0.2], "dimensions": [1, 4]}}
   {"id": "4", "sparse_embedding": {"values": [-0.4, 0.2, -1.3], "dimensions": [10, 20, 20]}}
   ```
 
 - Hybrid embeddings:
 
-  ```
+  ```json
   {"id": "5", "embedding": [5, 5, -5], "sparse_embedding": {"values": [0.1], "dimensions": [500]}}
   {"id": "6", "embedding": [6, 7, -8.1], "sparse_embedding": {"values": [0.1, -0.2], "dimensions": [40, 901]}}
   ```
 
 The following is an example of a valid input data file organization:
 
-```
+```json
 batch_root/
   feature_file_1.csv
   feature_file_2.csv

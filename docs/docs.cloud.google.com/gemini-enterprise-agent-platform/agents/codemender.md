@@ -54,7 +54,7 @@ You can configure CodeMender to scan for programming languages that aren't in it
 
 For example, to scan additional languages or script formats:
 
-```
+```yaml
 scan:
   extensions:
     include:
@@ -139,13 +139,13 @@ CodeMender surfaces token consumption in two places: a live status line while a 
 
 While `cm find` , `cm fix` , `cm verify` , or `cm session resume` is running, pass the `--compact` flag to display a rolling status line that updates as the agent works:
 
-```
+```bash
 cm find ./src/auth/ --compact
 ```
 
 The status line reports cumulative session totals:
 
-```
+```bash
 Tokens: 40k in / 12k out / 60k total
 ```
 
@@ -155,7 +155,7 @@ Resumed sessions continue counting from where the prior run left off. The `total
 
 When a command finishes successfully and at least one tool step was executed, CodeMender prints a one-line summary with elapsed time and token totals:
 
-```
+```bash
 ✅ Completed 14 tool steps in 3m 42s | Tokens: 40k in / 12k out / 60k total
 ```
 
@@ -206,7 +206,7 @@ The following commands support the `--model` flag:
 
 To specify a model when running any of these commands, use the following syntax:
 
-```
+```bash
 cm COMMAND TARGET --model MODEL_NAME
 ```
 

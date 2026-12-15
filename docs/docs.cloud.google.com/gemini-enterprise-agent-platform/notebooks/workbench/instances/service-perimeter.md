@@ -32,7 +32,7 @@ In [Cloud Shell](https://console.cloud.google.com/?cloudshell=true) or any envir
 
 1.  To create a private managed zone for one of the domains that your VPC network needs to handle:
 
-    ```
+    ```bash
     gcloud dns managed-zones create ZONE_NAME \
             --visibility=private \
             --networks=https://www.googleapis.com/compute/v1/projects/PROJECT_ID/global/networks/NETWORK_NAME \
@@ -49,13 +49,13 @@ In [Cloud Shell](https://console.cloud.google.com/?cloudshell=true) or any envir
 
 2.  Start a transaction.
 
-    ```
+    ```bash
     gcloud dns record-sets transaction start --zone=ZONE_NAME
     ```
 
 3.  Add the following DNS A record. This reroutes traffic to Google's restricted IP addresses.
 
-    ```
+    ```bash
     gcloud dns record-sets transaction add \
             --name=DNS_NAME. \
             --type=A 199.36.153.4 199.36.153.5 199.36.153.6 199.36.153.7 \
@@ -65,7 +65,7 @@ In [Cloud Shell](https://console.cloud.google.com/?cloudshell=true) or any envir
 
 4.  Add the following DNS CNAME record to point to the A record that you just added. This redirects all traffic matching the domain to the IP addresses listed in the previous step.
 
-    ```
+    ```bash
     gcloud dns record-sets transaction add \
             --name=\*.DNS_NAME. \
             --type=CNAME DNS_NAME. \
@@ -75,7 +75,7 @@ In [Cloud Shell](https://console.cloud.google.com/?cloudshell=true) or any envir
 
 5.  Execute the transaction.
 
-    ```
+    ```bash
     gcloud dns record-sets transaction execute --zone=ZONE_NAME
     ```
 

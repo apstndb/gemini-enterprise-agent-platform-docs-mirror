@@ -20,13 +20,13 @@ Before you authenticate to tools and resources, complete the following:
 
     ### pip
 
-    ```
+    ```bash
     pip install --upgrade "google-adk[a2a,agent-identity,mcp]"
     ```
 
     ### uv
 
-    ```
+    ```bash
     uv add "google-adk[a2a,agent-identity,mcp]"
     ```
 
@@ -34,7 +34,7 @@ Before you authenticate to tools and resources, complete the following:
 
 4.  To use [Application Default Credentials (ADC)](https://docs.cloud.google.com/docs/authentication/provide-credentials-adc) for authentication, configure them:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -42,7 +42,7 @@ Before you authenticate to tools and resources, complete the following:
 
 5.  If you use [custom headers](https://docs.cloud.google.com/agent-registry/authenticate-toolsets#custom-headers) , set the `API_KEY` environment variable:
 
-    ```
+    ```bash
     export API_KEY=EXTERNAL_API_KEY
     ```
 
@@ -74,7 +74,7 @@ To prevent exceeding the default HTTP client timeout limits, define a custom tim
 
 The following example shows how to configure the `httpx.AsyncClient` with ADC and a custom timeout:
 
-```
+```python
 from collections.abc import Iterator
 
 from google.adk.agents.remote_a2a_agent import RemoteA2aAgent
@@ -133,7 +133,7 @@ Replace the following:
 
 If your orchestrator agent uses its own identity to access an MCP toolset, you can initialize the registry client using your ADC and the `get_mcp_toolset()` method:
 
-```
+```python
 from google.adk.integrations.agent_registry import AgentRegistry
 from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
 
@@ -186,7 +186,7 @@ If you want your agent to connect to external or custom tools using its own cred
 
     Create a binding to explicitly link your agent to the target resource and auth provider by running the [`gcloud agent-registry bindings create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/bindings/create) command. When specifying the `--auth-provider-binding` resource name, you must use the project ID of your governance project:
 
-    ```
+    ```bash
     gcloud agent-registry bindings create BINDING_NAME \
         --project=PROJECT_ID \
         --location=LOCATION \
@@ -200,7 +200,7 @@ If you want your agent to connect to external or custom tools using its own cred
 
     Configure the `google_agent_registry_binding` resource to link your agent and target resource to the auth provider:
 
-    ```
+    ```terraform
     resource "google_agent_registry_binding" "custom_tool_binding" {
       project      = "PROJECT_ID"
       location     = "LOCATION"
@@ -249,7 +249,7 @@ The auth manager provides a fully Google-managed service for handling OAuth toke
 
     Create a binding to explicitly link your agent to the target resource and auth provider by running the [`gcloud agent-registry bindings create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/bindings/create) command. When specifying the `--auth-provider-binding` resource name, you must use the project ID of your governance project:
 
-    ```
+    ```bash
     gcloud agent-registry bindings create BINDING_NAME \
         --project=PROJECT_ID \
         --location=LOCATION \
@@ -265,7 +265,7 @@ The auth manager provides a fully Google-managed service for handling OAuth toke
 
     Configure the `google_agent_registry_binding` resource with your OAuth 2.0 scopes and continue URI:
 
-    ```
+    ```terraform
     resource "google_agent_registry_binding" "user_delegated_binding" {
       project      = "PROJECT_ID"
       location     = "LOCATION"
@@ -310,7 +310,7 @@ When you use the `AgentRegistry` client to fetch an MCP toolset, the ADK automat
 
 The following example demonstrates how to fetch an authenticated MCP toolset and attach it to an agent:
 
-```
+```python
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.auth.credential_manager import CredentialManager
 from google.adk.integrations.agent_identity import GcpAuthProvider
@@ -357,7 +357,7 @@ Replace the following:
 
 If you set up 3LO for [accessing tools on behalf of a user](https://docs.cloud.google.com/agent-registry/authenticate-toolsets#user-delegated-access) , you must also provide `continue_uri` to the `get_mcp_toolset` method. This URI indicates where the end user is redirected after granting consent:
 
-```
+```python
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.auth.credential_manager import CredentialManager
 from google.adk.integrations.agent_identity import GcpAuthProvider
@@ -419,7 +419,7 @@ Custom headers provided by the `header_provider` callback are only sent to the t
 
 This example demonstrates how to provide an API key or custom bearer token for an external toolset:
 
-```
+```python
 import os
 from typing import Any
 

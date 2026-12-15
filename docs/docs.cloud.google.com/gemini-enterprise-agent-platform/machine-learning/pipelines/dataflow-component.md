@@ -39,7 +39,7 @@ Dataflow jobs can often take long time to complete. The costs of a `busy-wait` c
 
 After submitting the Dataflow job using the Beam runner, the [`DataflowPythonJobOp`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.1/api/v1/dataflow.html#v1.dataflow.DataflowPythonJobOp) component terminates immediately and returns a `job_id` output parameter as a [serialized `gcp_resources` proto](https://github.com/kubeflow/pipelines/blob/master/components/google-cloud/google_cloud_pipeline_components/proto/README.md#usage) . You can pass this parameter to a `WaitGcpResourcesOp` component, to wait for the Dataflow job to complete.
 
-```
+```python
 dataflow_python_op = DataflowPythonJobOp(
         project=project_id,
         location=location,

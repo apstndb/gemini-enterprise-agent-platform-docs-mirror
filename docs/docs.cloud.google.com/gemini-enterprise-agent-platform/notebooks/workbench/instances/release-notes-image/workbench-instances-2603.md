@@ -12,6 +12,68 @@ For the versioning scheme and lifecycle dates, see [Image versioning and lifecyc
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## December 13, 2026
+
+Change
+
+### 20261213-2130-rc0 Release
+
+Change
+
+Installed latest packages from upstream dependencies.
+
+Change
+
+The base Python kernel now includes bigquery-magics, which provides the %%bigquery notebook cell magic.
+
+Feature
+
+Updated the pre-installed Antigravity CLI to v1.5.21.
+
+Security
+
+Updated Python packages in the Jupyter GPU runtime bundle to address reported security vulnerabilities.
+
+Fixed
+
+Fixed `import sklearn` failing in the default Python environment of Debian 12 instances; scikit-learn and joblib are now current versions.
+
+Fixed
+
+Instances with a pre-Turing GPU, such as NVIDIA V100, now install CUDA 12.6 and the CUDA 12 builds of PyTorch, torchvision, and CuPy at boot, because CUDA 13 doesn't support these GPUs. After a change to a Turing or newer GPU, the instance switches back to CUDA 13. These boots take longer and need internet access.
+
+Security
+
+Updated Docker to 29.10.1, Python packages (cryptography, pyOpenSSL, scheduler-jupyter-plugin, aiohttp, virtualenv, ensurepip), Ruby gems (net-imap, rexml), and PySpark JAR dependencies (bcprov, Netty, Jackson, commons-lang3, Log4j), and removed unused Docker rootless extras, Nsight EFA plugins, Ray Java JARs, and PySpark connect-repl.
+
+Feature
+
+Updated the pre-installed Antigravity CLI to v1.5.27.
+
+Change
+
+Removed the Antigravity Hub tile from the JupyterLab Launcher; use "Open Antigravity" in Cloud Console or /hub/ directly. The Antigravity CLI tile remains in JupyterLab.
+
+Change
+
+Updated the managed end-user credentials JupyterLab extension so the re-authentication page links to the instance's Google Cloud console.
+
+Fixed
+
+Fixed a startup error on instances with managed end-user credentials, where the SSH service shutdown failed and startup reported a failure.
+
+Feature
+
+Preinstalled google-cloud-spark-connect [interactive](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/release-notes-image/workbench-instances-2603/2.4.x) alongside dataproc-spark-connect to support Managed Spark Connect sessions with in-cell job monitoring.
+
+Fixed
+
+Instances with a pre-Turing GPU, such as NVIDIA V100, now retry the switch to CUDA 12 after the post-startup script, except instances that use end-user credentials. If the script installs the CA certificate of a TLS-inspecting proxy, the switch succeeds on the first boot.
+
+Fixed
+
+Fixed the gcs-jupyter-plugin so that notebooks created from the Launcher are created in your local file system when JupyterLab loads without the page in focus, such as in a background tab. Previously, clicking a Notebook tile at the home folder could show a Cloud Storage file system context message and create no notebook.
+
 ## November 30, 2026
 
 Change

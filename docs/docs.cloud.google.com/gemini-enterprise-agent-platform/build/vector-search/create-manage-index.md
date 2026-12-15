@@ -56,12 +56,12 @@ The machine types that you can use to deploy your index ( [using public endpoint
 
 | Machine type      | `SHARD_SIZE_SMALL` | `SHARD_SIZE_MEDIUM` | `SHARD_SIZE_LARGE` |
 |-------------------|--------------------|---------------------|--------------------|
-| `n1-standard-16`  |                    |                     |                    |
-| `n1-standard-32`  |                    |                     |                    |
-| `e2-standard-2`   | (default)          |                     |                    |
-| `e2-standard-16`  |                    | (default)           |                    |
-| `e2-highmem-16`   |                    |                     | (default)          |
-| `n2d-standard-32` |                    |                     |                    |
+| `n1-standard-16`  | ✓                  | ✓                   |                    |
+| `n1-standard-32`  | ✓                  | ✓                   | ✓                  |
+| `e2-standard-2`   | ✓ (default)        |                     |                    |
+| `e2-standard-16`  | ✓                  | ✓ (default)         |                    |
+| `e2-highmem-16`   | ✓                  | ✓                   | ✓ (default)        |
+| `n2d-standard-32` | ✓                  | ✓                   | ✓                  |
 
 To learn how shard size and machine type affect pricing, see the [Gemini Enterprise Agent Platform pricing page](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing#vector-search) . To learn how shard size impacts performance, see [Configuration parameters that impact performance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/create-manage-index#performance-parameters) .
 
@@ -88,7 +88,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes create \
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE \
     --display-name=INDEX_NAME \
@@ -100,7 +100,7 @@ gcloud ai indexes create \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes create `
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE `
     --display-name=INDEX_NAME `
@@ -112,7 +112,7 @@ gcloud ai indexes create `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes create ^
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE ^
     --display-name=INDEX_NAME ^
@@ -768,7 +768,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes list \
     --region=LOCATION \
     --project=PROJECT_ID
@@ -778,7 +778,7 @@ gcloud ai indexes list \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes list `
     --region=LOCATION `
     --project=PROJECT_ID
@@ -788,7 +788,7 @@ gcloud ai indexes list `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes list ^
     --region=LOCATION ^
     --project=PROJECT_ID
@@ -1073,7 +1073,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes delete INDEX_ID \
     --region=LOCATION \
     --project=PROJECT_ID
@@ -1083,7 +1083,7 @@ gcloud ai indexes delete INDEX_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes delete INDEX_ID `
     --region=LOCATION `
     --project=PROJECT_ID
@@ -1093,7 +1093,7 @@ gcloud ai indexes delete INDEX_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes delete INDEX_ID ^
     --region=LOCATION ^
     --project=PROJECT_ID

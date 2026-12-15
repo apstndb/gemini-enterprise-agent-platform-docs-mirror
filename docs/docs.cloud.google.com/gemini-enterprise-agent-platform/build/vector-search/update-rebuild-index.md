@@ -38,7 +38,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes update INDEX_ID \
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE \
     --region=LOCATION \
@@ -49,7 +49,7 @@ gcloud ai indexes update INDEX_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes update INDEX_ID `
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE `
     --region=LOCATION `
@@ -60,7 +60,7 @@ gcloud ai indexes update INDEX_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes update INDEX_ID ^
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE ^
     --region=LOCATION ^
@@ -220,7 +220,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes update INDEX_ID \
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE \
     --region=LOCATION \
@@ -231,7 +231,7 @@ gcloud ai indexes update INDEX_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes update INDEX_ID `
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE `
     --region=LOCATION `
@@ -242,7 +242,7 @@ gcloud ai indexes update INDEX_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes update INDEX_ID ^
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE ^
     --region=LOCATION ^
@@ -499,7 +499,7 @@ To perform these metadata-only updates, you need to add the field `update_mask` 
 
 The following example shows how to add restricts to two existing data points.
 
-```
+```json
 DATAPOINT_ID_1=
 DATAPOINT_ID_2=
 
@@ -589,7 +589,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes update INDEX_ID \
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE \
     --region=LOCATION \
@@ -600,7 +600,7 @@ gcloud ai indexes update INDEX_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes update INDEX_ID `
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE `
     --region=LOCATION `
@@ -611,7 +611,7 @@ gcloud ai indexes update INDEX_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai indexes update INDEX_ID ^
     --metadata-file=LOCAL_PATH_TO_METADATA_FILE ^
     --region=LOCATION ^
@@ -780,7 +780,7 @@ To learn more about filtering, see [Vector Search for Indexing](https://github.c
 
 ### Python
 
-```
+```python
 # Upsert datapoints
 _TEST_DATAPOINT_1 = aiplatform_v1.types.index.IndexDatapoint(
     datapoint_id="3",
@@ -836,7 +836,7 @@ my_streaming_index = my_streaming_index.upsert_datapoints(datapoints=[_TEST_DATA
 
 ### curl
 
-```
+```json
 curl -H "Content-Type: application/json" -H "Authorization: Bearer `gcloud auth print-access-token`" https://${ENDPOINT}/v1/projects/${PROJECT_ID}/locations/us-central1/indexes/${INDEX_ID}:upsertDatapoints \
 -d '{
 datapoints: [
@@ -855,7 +855,7 @@ The crowding tag limits similar results by improving result diversity. Crowding 
 
 This field represents the allowed maximum number of matches with the same crowding tag.
 
-```
+```json
 curl -H "Content-Type: application/json" -H "Authorization: Bearer `gcloud auth print-access-token`" https://${ENDPOINT}/v1/projects/${PROJECT_ID}/locations/us-central1/indexes/${INDEX_ID}:upsertDatapoints \
 -d '{
 datapoints: [

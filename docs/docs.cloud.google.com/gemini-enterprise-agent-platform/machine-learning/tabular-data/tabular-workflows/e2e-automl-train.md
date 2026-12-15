@@ -60,7 +60,7 @@ To find the hyperparameter tuning result URI by using the Google Cloud console, 
 
 The following sample code demonstrates how you load the hyperparameter tuning result by using the API. The variable `job` refers to the previous model training pipeline run.
 
-```
+```python
 def get_task_detail(
   task_details: List[Dict[str, Any]], task_name: str
 ) -> List[Dict[str, Any]]:
@@ -163,7 +163,7 @@ To train a model by using the Google Cloud console, perform the following steps:
 
 The following sample code demonstrates how to run a model training pipeline:
 
-```
+```python
 job = aiplatform.PipelineJob(
     ...
     template_path=template_path,
@@ -177,7 +177,7 @@ The optional `service_account` parameter in `job.run()` lets you set the Gemini 
 
 The pipeline and the parameter values are defined by the following function. The training data can be either a CSV file in Cloud Storage or a table in BigQuery.
 
-```
+```python
 template_path, parameter_values = automl_tabular_utils.get_automl_tabular_pipeline_and_parameters(...)
 ```
 
@@ -212,7 +212,7 @@ The following `get_automl_tabular_pipeline_and_parameters` parameter lets you pr
 
 The following code demonstrates how to set the model type to Neural Networks (NN):
 
-```
+```python
 study_spec_parameters_override = [
   {
     "parameter_id": "model_type",
@@ -234,7 +234,7 @@ The following `get_automl_tabular_pipeline_and_parameters` parameters let you co
 
 The following code demonstrates how to set `n1-standard-8` machine type for the TensorFlow chief node and `n1-standard-4` machine type for the TensorFlow evaluator node:
 
-```
+```python
 worker_pool_specs_override = [
   {"machine_spec": {"machine_type": "n1-standard-8"}}, # override for TF chief node
   {},  # override for TF worker node, since it's not used, leave it empty

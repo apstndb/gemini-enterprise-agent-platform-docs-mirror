@@ -47,7 +47,7 @@ This schema is called the *analysis instance schema* . The schema file specifies
 
 The schema must be written as a YAML file in the [Open API](https://swagger.io/specification/#schema) format. The following example is for an inference request with the `object` format:
 
-```
+```yaml
 type: object
 properties:
   age:
@@ -102,7 +102,7 @@ If you don't specify the target column while creating a monitoring job, Model Mo
 
 For example, Model Monitoring labels `column_c` in this CSV training data as the target column because `column_c` is at the end of the first row:
 
-```
+```yaml
 column_a, column_b, column_d, column_c
 1,"a", 2, "c"
 2,"b", 342, "d"
@@ -110,7 +110,7 @@ column_a, column_b, column_d, column_c
 
 Similarly, Model Monitoring labels `column_c` in this JSONL file as the target column because `column_c` is at the end of the first row:
 
-```
+```yaml
 {"column_a": 1, "column_b": "a", "column_d": 2, "column_c": "c" }
 {"column_a": 2, "column_b": "b", "column_c": "d",  "column_d": 342}
 ```
@@ -123,7 +123,7 @@ Your custom schema specifies the format of the input payload, the names of each 
 
 The schema must be written as a YAML file with [Open API](https://swagger.io/docs/specification/data-models/data-types/#object) syntax. The following example is for an inference request with the `object` format:
 
-```
+```yaml
 type: object
 properties:
   age:
@@ -156,7 +156,7 @@ For example, the arrays in the following data types contain two features:
 
 The corresponding schema must also specify two features:
 
-```
+```yaml
 type: object
 properties:
   name:

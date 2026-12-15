@@ -44,7 +44,7 @@ A Shared VPC unlocks a multilayered approach to segmentation by enabling the fol
 
 - **API-level enforcement** : The Gemini Enterprise API endpoint itself is designed to enforce this project-based segmentation. As shown in the API call structure, the project ID is a required part of the URI:
 
-  ```
+  ```python
   https://aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/global/publishers/google/models/${MODEL_ID}:streamGenerateContent
   ```
 

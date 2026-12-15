@@ -34,7 +34,7 @@ You can use the [`gcloud ai custom-jobs local-run` command](https://docs.cloud.g
 
 Run the following command to build a container image based on your training code and run a container locally:
 
-```
+```bash
 gcloud ai custom-jobs local-run \
   --executor-image-uri=BASE_IMAGE_URI \
   --local-package-path=WORKING_DIRECTORY \
@@ -121,7 +121,7 @@ You can, for example, add an [`install_requires` argument](https://packaging.pyt
 
 You can use the `--requirements` flag to install specific dependencies from [PyPI](https://pypi.org/) in the Docker image. For example:
 
-```
+```bash
 gcloud ai custom-jobs local-run \
   --executor-image-uri=BASE_IMAGE_URI \
   --local-package-path=WORKING_DIRECTORY \
@@ -138,7 +138,7 @@ You can use the `--extra-packages` flag to install specific local Python depende
 
 For example:
 
-```
+```bash
 gcloud ai custom-jobs local-run \
   --executor-image-uri=BASE_IMAGE_URI \
   --local-package-path=WORKING_DIRECTORY \
@@ -153,7 +153,7 @@ Replace ` LOCAL_DEPENDENCIES ` with a comma-separated list of local file paths, 
 
 To copy additional directories to the Docker image (without installing them as Python dependencies), you can use the `--extra-dirs` flag. You may only specify directories under the working directory. For example:
 
-```
+```bash
 gcloud ai custom-jobs local-run \
   --executor-image-uri=BASE_IMAGE_URI \
   --local-package-path=WORKING_DIRECTORY \
@@ -172,7 +172,7 @@ To pass arguments to your entry point script, pass the `--` argument followed by
 
 For example, imagine a script that you run locally with the following command:
 
-```
+```bash
 python /hello-world/trainer/task.py \
   --learning_rate=0.1 \
   --input_data=gs://BUCKET/small-dataset/
@@ -180,7 +180,7 @@ python /hello-world/trainer/task.py \
 
 When you use the `local-run` command, you can use the following flags to run the script in the container with the same arguments:
 
-```
+```bash
 gcloud ai custom-jobs local-run \\
   --executor-image-uri=BASE_IMAGE_URI \
   --local-package-path=/hello-world \
@@ -201,7 +201,7 @@ If your local computer runs Linux and has GPUs, you can also configure the `loca
 
 2.  Specify the `--gpu` flag when you run the `local-run` command. For example:
 
-    ```
+    ```bash
     gcloud ai custom-jobs local-run \
       --executor-image-uri=BASE_IMAGE_URI \
       --local-package-path=WORKING_DIRECTORY \
@@ -224,7 +224,7 @@ If you want the container to run with Google Cloud credentials other than those 
 
 3.  When you run the `local-run` command, specify the `--service-account-key-file` flag. For example:
 
-    ```
+    ```bash
     gcloud ai custom-jobs local-run \
       --executor-image-uri=BASE_IMAGE_URI \
       --local-package-path=WORKING_DIRECTORY \

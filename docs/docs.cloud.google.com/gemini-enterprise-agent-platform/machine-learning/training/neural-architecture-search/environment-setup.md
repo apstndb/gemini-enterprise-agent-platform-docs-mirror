@@ -26,13 +26,13 @@ Set up an environment before you launch a Gemini platform Neural Architecture Se
 
 3.  Open Docker. To ensure that Docker is running, run the following Docker command, which returns the current time and date:
 
-    ```
+    ```bash
     docker run busybox date
     ```
 
 4.  Use `gcloud` as the credential helper for Docker:
 
-    ```
+    ```bash
     gcloud auth configure-docker
     ```
 
@@ -44,20 +44,20 @@ This section demonstrates how to create a new bucket. You can use an existing bu
 
 1.  Specify a name for your new bucket. The name must be unique across all buckets in Cloud Storage.
 
-    ```
+    ```bash
     BUCKET_NAME="YOUR_BUCKET_NAME"
     ```
 
     To ensure a unique and unpredictable bucket name, use a randomly generated Universally Unique Identifier (UUID) in your bucket name, as shown in the following example. This practice helps prevent bucket squatting.
 
-    ```
+    ```bash
     PROJECT_ID="YOUR_PROJECT_ID"
     BUCKET_NAME="${PROJECT_ID}-vertexai-nas-$(uuidgen)"
     ```
 
 2.  Check the bucket name that you created.
 
-    ```
+    ```bash
     echo $BUCKET_NAME
     ```
 
@@ -67,13 +67,13 @@ This section demonstrates how to create a new bucket. You can use an existing bu
 
     For example, the following code creates `REGION` and sets it to `us-central1` :
 
-    ```
+    ```bash
     REGION=us-central1
     ```
 
 4.  Create the new bucket:
 
-    ```
+    ```bash
     gcloud storage buckets create gs://$BUCKET_NAME --location=$REGION
     ```
 
@@ -91,7 +91,7 @@ Optional: if you plan to run multiple search jobs in parallel, then scale the qu
 
 If you don't have enough quota and try to launch a job which needs more resources than your quota, then the job won't launch giving an error which looks like:
 
-```
+```bash
 Exception: Starting job failed: {'code': 429, 'message': 'The following quota metrics exceed quota limits: aiplatform.googleapis.com/custom_model_training_cpus,aiplatform.googleapis.com/custom_model_training_nvidia_v100_gpus,aiplatform.googleapis.com/custom_model_training_pd_ssd', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.DebugInfo', 'detail': '[ORIGINAL ERROR] generic::resource_exhausted: com.google.cloud.ai.platform.common.errors.AiPlatformException: code=RESOURCE_EXHAUSTED, message=The following quota metrics exceed quota limits: aiplatform.googleapis.com/custom_model_training_cpus,aiplatform.googleapis.com/custom_model_training_nvidia_v100_gpus,aiplatform.googleapis.com/custom_model_training_pd_ssd, cause=null [google.rpc.error_details_ext] { code: 8 message: "The following quota metrics exceed quota limits: aiplatform.googleapis.com/custom_model_training_cpus,aiplatform.googleapis.com/custom_model_training_nvidia_v100_gpus,aiplatform.googleapis.com/custom_model_training_pd_ssd" }'}]}
 ```
 
@@ -137,7 +137,7 @@ You can run these steps using the Bash shell in your local environment, or run t
 
 1.  Set up basic environment variables:
 
-    ```
+    ```bash
     gcloud config set project PROJECT_ID
     gcloud auth login
     gcloud auth application-default login
@@ -145,14 +145,14 @@ You can run these steps using the Bash shell in your local environment, or run t
 
 2.  Set up [docker authentication](https://docs.cloud.google.com/artifact-registry/docs/docker/authentication#gcloud-helper) for your artifact registry:
 
-    ```
+    ```bash
     # example: REGION=europe-west4
     gcloud auth configure-docker REGION-docker.pkg.dev
     ```
 
 3.  (Optional) Configure a Python 3 virtual environment. Python 3 usage is recommended but not required:
 
-    ```
+    ```bash
     sudo apt install python3-pip && \
     pip3 install virtualenv && \
     python3 -m venv --system-site-packages ~/./nas_venv && \
@@ -161,7 +161,7 @@ You can run these steps using the Bash shell in your local environment, or run t
 
 4.  Install additional libraries:
 
-    ```
+    ```bash
     pip install google-cloud-storage==2.6.0
     pip install pyglove==0.1.0
     ```
@@ -172,7 +172,7 @@ You must set up a [service account](https://docs.cloud.google.com/iam/docs/servi
 
 1.  Create a service account:
 
-    ```
+    ```bash
     gcloud iam service-accounts create NAME \
         --description=DESCRIPTION \
         --display-name=DISPLAY_NAME
@@ -180,7 +180,7 @@ You must set up a [service account](https://docs.cloud.google.com/iam/docs/servi
 
 2.  Grant the `roles/aiplatform.user` and `roles/storage.objectAdmin` roles to the service account:
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding PROJECT_ID \
         --member=serviceAccount:NAME@PROJECT_ID.iam.gserviceaccount.com \
         --role=roles/aiplatform.user
@@ -191,7 +191,7 @@ You must set up a [service account](https://docs.cloud.google.com/iam/docs/servi
 
 For example, the following commands create a service account named `my-nas-sa` under the project `my-nas-project` with the `roles/aiplatform.user` and `roles/storage.objectAdmin` roles:
 
-```
+```bash
   gcloud iam service-accounts create my-nas-sa \
       --description="Service account for NAS" \
       --display-name="NAS service account"
@@ -213,6 +213,6 @@ Run the following steps to download the source code.
 
 2.  Run the Git clone command:
 
-    ```
+    ```bash
     git clone https://github.com/google/vertex-ai-nas.git
     ```

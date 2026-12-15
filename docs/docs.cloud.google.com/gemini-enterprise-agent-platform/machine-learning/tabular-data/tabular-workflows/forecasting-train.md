@@ -61,7 +61,7 @@ To find the hyperparameter tuning result URI by using the Google Cloud console, 
 
 The following sample code demonstrates how you load the hyperparameter tuning result by using the API. The variable `job` refers to the previous model training pipeline run.
 
-```
+```python
 def get_task_detail(
   task_details: List[Dict[str, Any]], task_name: str
 ) -> List[Dict[str, Any]]:

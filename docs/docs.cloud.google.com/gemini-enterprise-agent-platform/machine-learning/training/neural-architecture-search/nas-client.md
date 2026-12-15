@@ -93,7 +93,7 @@ python3 vertex_nas_cli.py search_resume -h
 
 You can resume a previously run search job by passing `previous_nas_job_id` and optionally `previous_latency_job_id` . The `previous_latency_job_id` flag is needed only if your previous search job involved a Google Cloud latency job. If instead of a Google Cloud latency job you used an on-premises latency calculator, then you have to run that on-premises latency calculator job separately again. The previous search job should not itself be a resume job. The region for the search resume job should be the same as for the previous search job. An example `search_resume` command looks like the following:
 
-```
+```bash
 python3 vertex_nas_cli.py search_resume \
   --project_id=${PROJECT} \
   --region=${REGION} \

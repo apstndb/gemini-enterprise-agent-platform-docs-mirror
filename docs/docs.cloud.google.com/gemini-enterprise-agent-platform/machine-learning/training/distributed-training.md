@@ -150,7 +150,7 @@ To use Reduction Server, do the following when you create a serverless training 
 
 The following command provides an example of how to create a `CustomJob` resource that uses Reduction Server:
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \
@@ -333,7 +333,7 @@ The `TF_CONFIG` environment variable is a JSON string with the following format:
 
 The following example code prints the `TF_CONFIG` environment variable to your training logs:
 
-```
+```python
 import json
 import os
 

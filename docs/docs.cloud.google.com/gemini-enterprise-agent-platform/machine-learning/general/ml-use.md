@@ -62,7 +62,7 @@ If you upload a data file again, even if the ml_use values have changed, it does
 
 When you train your model, specify **Manual (Advanced)** for the Data split in the Google Cloud console. If you train using the Agent Platform API, use the [FilterSplit](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.trainingPipelines#filtersplit) object, specifying `labels.aiplatform.googleapis.com/ml_use=training` for the training filter, `labels.aiplatform.googleapis.com/ml_use=validation` for the validation filter, and `labels.aiplatform.googleapis.com/ml_use=test` for the test filter. For example:
 
-```
+```python
 model = job.run(
 dataset=dataset,
 model_display_name=_name,

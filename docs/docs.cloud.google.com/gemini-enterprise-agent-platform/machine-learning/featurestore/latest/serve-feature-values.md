@@ -36,7 +36,7 @@ To use the Python samples on this page in a local development environment, insta
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -187,7 +187,7 @@ key_values {
 
 Use the following sample to fetch feature values based on a specific entity ID using Bigtable online serving.
 
-```
+```python
 from google.cloud import aiplatform
 from vertexai.resources.preview.feature_store import FeatureOnlineStore, FeatureView
 
@@ -330,7 +330,7 @@ key_values {
 
 Use the following sample to fetch feature values based on a specific entity ID using Bigtable online serving.
 
-```
+```python
 from google.cloud import aiplatform
 from vertexai.resources.preview.feature_store import FeatureOnlineStore, FeatureView
 
@@ -500,7 +500,7 @@ data {
 
 Use the following sample to fetch feature values from multiple entity ID columns using Bigtable online serving.
 
-```
+```python
 from google.cloud.aiplatform_v1beta1 import FeatureOnlineStoreServiceClient
 from google.cloud.aiplatform_v1beta1.types import feature_online_store_service as feature_online_store_service_pb2
 
@@ -748,7 +748,7 @@ key_values {
 
 Use the following sample to fetch feature values based on a specific entity ID using Optimized online serving.
 
-```
+```python
 from google.cloud.aiplatform_v1 import FeatureOnlineStoreServiceClient
 from google.cloud.aiplatform_v1.types import feature_online_store_service as feature_online_store_service_pb2
 
@@ -895,7 +895,7 @@ Use the following code sample to connect to the Private Service Connect endpoint
 
 ### Python
 
-```
+```python
 from google.cloud.aiplatform_v1 import FeatureOnlineStoreServiceClient
 from google.cloud.aiplatform_v1.services.feature_online_store_service.transports.grpc import FeatureOnlineStoreServiceGrpcTransport
 import grpc
@@ -918,7 +918,7 @@ After you've connected to the Private Service Connect endpoint over gRPC, use th
 
 ### Python
 
-```
+```python
 data_client.fetch_feature_values(
   request=feature_online_store_service_pb2.FetchFeatureValuesRequest(
   feature_view=f"projects/PROJECT_ID/locations/LOCATION_ID/featureOnlineStores/FEATUREONLINESTORE_NAME/featureViews/FEATUREVIEW_NAME",

@@ -148,7 +148,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources create \
     --persistent-resource-id=PERSISTENT_RESOURCE_ID \
     --display-name=DISPLAY_NAME \
@@ -161,7 +161,7 @@ gcloud ai persistent-resources create \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources create `
     --persistent-resource-id=PERSISTENT_RESOURCE_ID `
     --display-name=DISPLAY_NAME `
@@ -174,7 +174,7 @@ gcloud ai persistent-resources create `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources create ^
     --persistent-resource-id=PERSISTENT_RESOURCE_ID ^
     --display-name=DISPLAY_NAME ^
@@ -224,7 +224,7 @@ To authenticate to Gemini platform, set up Application Default Credentials. For 
 
 To create a [persistent resource](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform_v1.types.PersistentResource) that you can use with a pipeline run, set the `enable_custom_service_account` parameter to `True` in the `ResourceRuntimeSpec` object while creating the persistent resource.
 
-```
+```python
 from google.cloud.aiplatform.preview import persistent_resource
 from google.cloud.aiplatform_v1beta1.types.persistent_resource import ResourcePool
 from google.cloud.aiplatform_v1beta1.types.machine_resources import MachineSpec

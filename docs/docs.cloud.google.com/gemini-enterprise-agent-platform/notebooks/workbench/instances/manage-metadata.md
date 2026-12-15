@@ -271,7 +271,7 @@ When you create a Agent Platform Workbench instance, you can add metadata in the
 
 When you create a Agent Platform Workbench instance, you can add metadata by using the following command:
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME --metadata=KEY=VALUE
 ```
 
@@ -325,7 +325,7 @@ To update the metadata of a Agent Platform Workbench instance, do the following:
 
 You can update the metadata on a Agent Platform Workbench instance by using the following command:
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME --metadata=KEY=VALUE
 ```
 
@@ -438,7 +438,7 @@ To remove metadata from a Agent Platform Workbench instance, do the following:
 
 You can remove metadata from a Agent Platform Workbench instance by using the following command:
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME --metadata=KEY
 ```
 

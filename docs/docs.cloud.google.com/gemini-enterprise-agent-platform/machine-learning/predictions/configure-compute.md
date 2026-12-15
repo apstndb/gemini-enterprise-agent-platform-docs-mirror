@@ -416,7 +416,7 @@ The following samples demonstrate how to deploy coscheduled model replicas.
 
 Use the following `gcloud` command to deploy coscheduled model replicas on a VM:
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID \
   --region=LOCATION_ID \
   --model=MODEL_ID \
@@ -524,7 +524,7 @@ To learn how to install or update the Vertex AI SDK for Python, see [Install the
 
 Use the following Python command to deploy coscheduled model replicas on a VM.
 
-```
+```python
 endpoint.deploy(
     model=<var>MODEL</var>,
     machine_type=MACHINE_TYPE,
@@ -540,7 +540,7 @@ Replace the following:
 
 - ` MODEL ` : The model object returned by the [following API call](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api#aiplatform_deploy_model_custom_trained_model_sample-python_vertex_ai_sdk) :
 
-  ```
+  ```python
   model = aiplatform.Model(model_name=model_name)
   ```
 

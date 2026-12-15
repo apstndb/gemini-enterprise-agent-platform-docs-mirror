@@ -39,7 +39,7 @@ You have two options for the container image: use a prebuilt image (recommended)
 
 Prebuilt container images are provided in the `.squashfs` format. Copy the appropriate image for your region into your working directory.
 
-```
+```bash
 # Example for the US region
 gcloud storage cp gs://vmds-containers-us/vmds_nemo_squashfs/nemo-20250721.sqsh .
 ```
@@ -52,7 +52,7 @@ Step 1: Authenticate with Google Cloud.
 
 Use the following commands to ensure that both your Google Cloud user account and the Docker registry where your image is hosted are authenticated:
 
-```
+```bash
 gcloud auth login
 gcloud auth configure-docker us-docker.pkg.dev
 ```
@@ -100,7 +100,7 @@ Step 3: Run the script and verify the output.
 
 Execute the script on the Slurm login node.
 
-```
+```bash
 sbatch -N 1 enroot-convert.sh
 ```
 
@@ -118,7 +118,7 @@ The training recipes are stored in a private `googlesource.com` repository. To a
 
     Once the credentials are authenticated, run the following command to download the recipes.
 
-    ```
+    ```bash
     git clone -b release-allowlist-ga https://vertex-model-garden.googlesource.com/vertex-oss-training
     ```
 
@@ -133,7 +133,7 @@ The following environment variables may be required for your job:
 - The `HF_TOKEN` is required to download models and datasets from Hugging Face.
 - The `WANDB_API_KEY` is required to use [Weights & Biases](https://docs.wandb.ai/) for experiment analysis.
 
-```
+```bash
 export HF_TOKEN=YOUR_HF_TOKEN
 export WANDB_API_KEY=YOUR_WANDB_API_KEY
 ```
@@ -142,7 +142,7 @@ Step 2: Run the launch script
 
 Navigate to your working directory and run the `run.py` script to start a job. This example kicks off a demo training job with Llama 3.1-2b.
 
-```
+```bash
 # Set the working directory
 export WORK_DIR=$HOME/vertex-oss-training/nemo
 cd $WORK_DIR
@@ -168,7 +168,7 @@ python3 run.py -e slurm --slurm-type hcc-a3m --partition a3m \
 
 After you launch the job, a status block is displayed:
 
-```
+```bash
 Experiment Status for nemo-demo-run_1753123402
 
 Task 0: nemo-demo-run
@@ -180,7 +180,7 @@ Task 0: nemo-demo-run
 
 The execution logs are written to the path shown in the `Local Directory` field from the status output. For example, you can find the log files at a path similar to this:
 
-```
+```bash
 $NEMORUN_HOME/experiments/nemo-demo-run/nemo-demo-run_1753123402/nemo-demo-run/<JOB_ID>.log
 ```
 
@@ -192,7 +192,7 @@ This section describes common issues that may arise during job execution and pro
 
 By default, jobs attempt to launch on the general partition. If the general partition doesn't exist or isn't available, the job will fail with the following error:
 
-```
+```bash
 sbatch: error: invalid partition specified: general
 sbatch: error: Batch job submission failed: Invalid partition name specified
 ```
@@ -201,7 +201,7 @@ Solution:
 
 Specify an available partition using the `--partition` or `-p` argument in your launch command. To see a list of available partitions, run the `sinfo` command on the Slurm login node.
 
-```
+```bash
 sinfo
 ```
 
@@ -216,7 +216,7 @@ The output shows the available partition names, such as `a3u` in this example:
 
 You may encounter an OSError related to a cross-device link when the script attempts to download the GPT2 tokenizer:
 
-```
+```bash
 OSError: [Errno 18] Invalid cross-device link: 'gpt2-vocab.json' -> '/root/.cache/torch/megatron/megatron-gpt-345m_vocab'
 ```
 
@@ -246,17 +246,22 @@ Before you begin, create a cluster by following the instructions on the [Create 
 
 ### Connect to the cluster login node
 
-To connect to the cluster's login node, find the correct Google Cloud CLI command by navigating to the [Compute Engine Virtual Machine](https://console.cloud.google.com/compute/instances) page in the Google Cloud console and clicking SSH \> View Google Cloud CLI command. It will look similar to this:
+To connect to the cluster's login node without a public IP address, use Identity-Aware Proxy (IAP) SSH tunneling. You can also copy the command from the [VM instances](https://console.cloud.google.com/compute/instances) page in the Google Cloud console by selecting **View gcloud command** from the **SSH** menu:
 
-```
-ssh $USER_NAME@machine-addr
+```bash
+gcloud compute ssh LOGIN_NODE_NAME \
+    --zone=ZONE \
+    --project=PROJECT_ID \
+    --tunnel-through-iap
 ```
 
-Example:
+Replace the following:
 
-```
-ssh $USER_NAME@nic0.sliua3m1-login-001.europe-north1-c.c.infinipod-shared-dev.internal.gcpnode.com
-```
+- `LOGIN_NODE_NAME` : The name of your cluster's login node VM (typically ending in `-login-001` ), which you can find on the [VM instances](https://console.cloud.google.com/compute/instances) page in the Google Cloud console.
+
+- `ZONE` : The zone where the login node is located.
+
+- `PROJECT_ID` : Your project ID.
 
 ### Use the prebuilt Docker image
 
@@ -264,13 +269,13 @@ Converted `.sqsh` files are provided for prebuilt container images. You can sele
 
 To directly set it as the container image param, use one of the following paths. Note that you should replace `<region>` with your specific region (for example, `europe` , `asia` , `us` ):
 
-```
+```bash
 /gcs/vmds-containers-<region>/vmds_nemo_rl_squashfs/nemo_rl-h20260302.sqsh
 ```
 
 To download the image to the cluster's lustre storage, use the following command:
 
-```
+```bash
 gs://vmds-containers-<region>/vmds_nemo_rl_squashfs/nemo_rl-h20260302.sqsh DESTINATION
 ```
 
@@ -278,7 +283,7 @@ gs://vmds-containers-<region>/vmds_nemo_rl_squashfs/nemo_rl-h20260302.sqsh DESTI
 
 In order to get access to the training recipe with git CLI, visit <https://www.googlesource.com/new-password> . The recipe can be downloaded with the following command:
 
-```
+```bash
 cd $HOME
 git clone -b release-allowlist-ga https://vertex-model-garden.googlesource.com/vertex-oss-training
 ```
@@ -297,7 +302,7 @@ Step 2: Download or copy the container file to your launch folder.
 
 Here are some examples.
 
-```
+```bash
 gcloud storage cp \
   gs://vmds-containers-<region>/vmds_nemo_rl_squashfs/nemo_rl-h20260302.sqsh \
   $HOME/vertex-oss-training/nemo_rl/nemo_rl-h20260302.sqsh
@@ -317,13 +322,13 @@ Step 3: Prepare or Clone the NeMo-RL repository.
 
 Create a clone of the NeMo-RL code if not already present. Note that you may need to use `git submodule update --init --recursive` if you've already cloned the repository without the `--recursive` flag.
 
-```
+```bash
 git clone https://github.com/NVIDIA-NeMo/RL --recursive
 ```
 
 Step 4: Launch the training job.
 
-```
+```bash
 sbatch -N <num_nodes> launch.sh --cluster_type hcc-a3m --job_script algorithms/dpo.sh
 ```
 
@@ -359,7 +364,7 @@ In order to use `nemorlinteractive` , you need to follow these prerequisite step
 
 2.  Set the `CLUSTER_TYPE` environment variable according to the following guideline:
 
-    ```
+    ```bash
     export CLUSTER_TYPE="hcc-a3m" # --> if you have A3-Mega cluster
     export CLUSTER_TYPE="hcc-a3u" # --> if you have A3-Ultra cluster
     export CLUSTER_TYPE="hcc-a4"  # --> If you have A4 cluster
@@ -368,13 +373,13 @@ In order to use `nemorlinteractive` , you need to follow these prerequisite step
 
 3.  Import `nemorlinteractive` in your bash terminal by sourcing the `bash_utils.sh` :
 
-    ```
+    ```bash
     source bash_utils.sh
     ```
 
 4.  Run the `nemorlinteractive` command. For example:
 
-    ```
+    ```bash
     # Assuming you want to take the compute node number 5.
     nemorlinteractive 5
     ```
@@ -387,7 +392,7 @@ The following are the steps that need to be followed for this option:
 
 Provide all auth tokens you want (for example HF and WandB) loaded to the job in the `configs/auth.sh` file.
 
-```
+```bash
 sbatch -N <num_nodes> launch.sh --cluster_type hcc-a3m --interactive
 ```
 
@@ -397,7 +402,7 @@ sbatch -N <num_nodes> launch.sh --cluster_type hcc-a3m --interactive
 
 - Connect to the interactive job. This script lets you connect again even if you lose connection:
 
-```
+```bash
 bash <job_id>/attach.sh
 ```
 

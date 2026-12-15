@@ -126,7 +126,7 @@ All MetadataSchema resources are versioned. A user can create a schema that uses
 
 The following example creates a 0.0.2 version of the demo.Artifact schema:
 
-```
+```python
 sample_schema_versioned = aip.MetadataSchema()
 sample_schema_versioned.schema_type = aip.MetadataSchema.MetadataSchemaType.ARTIFACT_TYPE
 sample_schema_versioned.schema ="title: demo.Artifact\ntype: object\nproperties:\n  framework:\n    type: string\n    description: \"The framework type\"\n  model_version:\n    type: integer\n    description: \"The version of the model\""

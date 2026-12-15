@@ -49,7 +49,7 @@ For information about the schema used to specify this data, see [Specify namespa
 
 The following code examples identify vector attributes in the sample application:
 
-```
+```json
 [
   {
     "namespace": "price",
@@ -112,7 +112,7 @@ The following tabs show how to specify the namespaces and tokens associated with
 
 The following are two example records in JSON format:
 
-```
+```json
 [
   {
     "id": "42",
@@ -179,7 +179,7 @@ The following are two example records in JSON format:
 
 The following are two example records in JSON format:
 
-```
+```json
 [
   {
     "id": "42",
@@ -224,7 +224,7 @@ The following are two example records in JSON format:
 
 Avro records use the following schema:
 
-```
+```json
 {
   "type": "record",
   "name": "FeatureVector",

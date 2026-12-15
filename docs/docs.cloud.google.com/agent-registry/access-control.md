@@ -82,7 +82,7 @@ To grant a single role to a principal on a project, folder, or organization, do 
 
     #### Linux, macOS, or Cloud Shell
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID \
         --member=PRINCIPAL --role=ROLE_NAME \
         --condition=CONDITION
@@ -90,7 +90,7 @@ To grant a single role to a principal on a project, folder, or organization, do 
 
     #### Windows (PowerShell)
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID `
         --member=PRINCIPAL --role=ROLE_NAME `
         --condition=CONDITION
@@ -98,7 +98,7 @@ To grant a single role to a principal on a project, folder, or organization, do 
 
     #### Windows (cmd.exe)
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID ^
         --member=PRINCIPAL --role=ROLE_NAME ^
         --condition=CONDITION
@@ -134,7 +134,7 @@ To revoke a single role from a principal on a project, folder, or organization, 
 
 2.  To revoke a role from a user, run the `remove-iam-policy-binding` command:
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE remove-iam-policy-binding RESOURCE_ID \
         --member=PRINCIPAL --role=ROLE_NAME
     ```
@@ -159,7 +159,7 @@ To revoke a single role from a principal on a project, folder, or organization, 
 
     For example, to revoke the Project Creator role from the service account `example-service-account@example-project.iam.gserviceaccount.com` for the project `example-project` :
 
-    ```
+    ```bash
     gcloud projects remove-iam-policy-binding example-project \
           --member=serviceAccount:example-service-account@example-project.iam.gserviceaccount.com \
           --role=roles/resourcemanager.projectCreator

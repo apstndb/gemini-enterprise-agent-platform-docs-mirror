@@ -51,13 +51,13 @@ Before you get started with Gemini platform, you need to set up the following:
 
 Gemini platform and Cloud Storage APIs can be accessed multiple ways, including REST API and Agent Platform SDK for Python. In this tutorial, the Agent Platform SDK for Python is used.
 
-```
+```python
 !pip install --upgrade --user google-cloud-aiplatform>=1.29.0 google-cloud-storage
 ```
 
 To use the newly installed packages in this Jupyter runtime, you need to restart the runtime, as shown in the following code snippet.
 
-```
+```python
 # Restart kernel after installs so that your environment can access the new packages
 import IPython
 
@@ -69,7 +69,7 @@ app.kernel.do_shutdown(True)
 
 Set the environment variables. If asked, replace `your-project-id` with your project ID and run the cell.
 
-```
+```python
 # get project ID
 PROJECT_ID = ! gcloud config get-value project
 PROJECT_ID = PROJECT_ID[0]
@@ -78,7 +78,7 @@ if PROJECT_ID == "(unset)":
     print(f"Please set the project ID manually below")
 ```
 
-```
+```python
 # define project information
 if PROJECT_ID == "(unset)":
   PROJECT_ID = "[your-project-id]"
@@ -92,7 +92,7 @@ UID = datetime.now().strftime("%m%d%H%M")
 
 If you are running this notebook on Colab, you need to run the following cell authentication. This step is not required if you are using Gemini Enterprise Agent Platform Workbench as it is pre-authenticated.
 
-```
+```python
 import sys
 
 # if it's Colab runtime, authenticate the user with Google Cloud
@@ -113,7 +113,7 @@ You need to add access permissions to the default service account for using the 
 
 Run the following command to enable APIs for Compute Engine, Gemini platform, and Cloud Storage with this Google Cloud project.
 
-```
+```bash
 ! gcloud services enable compute.googleapis.com aiplatform.googleapis.com storage.googleapis.com --project {PROJECT_ID}
 ```
 
@@ -140,18 +140,18 @@ For building an index with Gemini platform, place the embedding file in a Cloud 
 1.  Creates a Cloud Storage bucket.
 2.  Copies the example file to your Cloud Storage bucket.
 
-```
+```python
 BUCKET_URI = f"gs://{PROJECT_ID}-vs-quickstart-{UID}"
 ```
 
-```
+```python
 ! gcloud storage buckets create $BUCKET_URI --location=$LOCATION --project=$PROJECT_ID
 ! gcloud storage cp "gs://github-repo/data/vs-quickstart/product-embs.json" $BUCKET_URI
 ```
 
 For using Vector Search to run queries, you also need to copy the embedding file to local directory:
 
-```
+```python
 ! gcloud storage cp "gs://github-repo/data/vs-quickstart/product-embs.json" . # for query tests
 ```
 
@@ -163,7 +163,7 @@ Learn how to create an index, create an index endpoint, and then deploy your ind
 
 Now it's time to load the embeddings to Vector Search. The APIs are available under the `aiplatform` package of the SDK.
 
-```
+```python
 # init the aiplatform package
 from google.cloud import aiplatform
 aiplatform.init(project=PROJECT_ID, location=LOCATION)
@@ -171,7 +171,7 @@ aiplatform.init(project=PROJECT_ID, location=LOCATION)
 
 Create a [MatchingEngineIndex](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.MatchingEngineIndex) with its `create_tree_ah_index` function (Matching Engine is the previous name of Vector Search).
 
-```
+```python
 # create Index
 my_index = aiplatform.MatchingEngineIndex.create_tree_ah_index(
     display_name = f"vs-quickstart-index-{UID}",
@@ -195,7 +195,7 @@ To learn more about creating the index and the available parameters, see [Create
 
 To use the index, you need to create an index endpoint. It works as a server instance accepting query requests for your index.
 
-```
+```python
 ## create `IndexEndpoint`
 my_index_endpoint = aiplatform.MatchingEngineIndexEndpoint.create(
     display_name = f"vs-quickstart-index-endpoint-{UID}",
@@ -205,11 +205,11 @@ my_index_endpoint = aiplatform.MatchingEngineIndexEndpoint.create(
 
 With the index endpoint, deploy the index by specifying a unique deployed index ID.
 
-```
+```python
 DEPLOYED_INDEX_ID = f"vs_quickstart_deployed_{UID}"
 ```
 
-```
+```python
 # deploy the Index to the Index Endpoint
 my_index_endpoint.deploy_index(
     index = my_index, deployed_index_id = DEPLOYED_INDEX_ID
@@ -226,7 +226,7 @@ In the following code, it finds an embedding for a specified product name, and f
 
 First, load the embedding JSON file to build a `dict` of product names and embeddings.
 
-```
+```python
 import json
 
 # build dicts for product names and embs
@@ -242,7 +242,7 @@ with open('product-embs.json') as f:
 
 With the `product_embs` dictionary, you can specify a product ID to get an embedding for it.
 
-```
+```python
  # Get the embedding for ID 6523 "cloudveil women's excursion short"
  # You can also try with other IDs such as 12711, 18090, 19536 and 11863
 query_emb = product_embs['6523']
@@ -252,7 +252,7 @@ query_emb = product_embs['6523']
 
 Pass the embedding to `Endpoint.find_neighbors()` method to find similar product names.
 
-```
+```python
 # run query
 response = my_index_endpoint.find_neighbors(
     deployed_index_id = DEPLOYED_INDEX_ID,
@@ -273,7 +273,7 @@ In case you are using your own Cloud project, not a temporary project on Qwiklab
 
 If you used Workbench, you might also need to delete the notebooks from the console.
 
-```
+```python
 # wait for a confirmation
 input("Press Enter to delete Index Endpoint, Index and Cloud Storage bucket:")
 
@@ -296,7 +296,7 @@ It can take some time to create or deploy indexes, and in that time you might lo
 
 To get an index object that already exists, replace the following `your-index-id` with the index ID and run the cell. You can get the index ID by checking the Vector Search Google Cloud console. In the Gemini platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Indexes** .
 
-```
+```python
 my_index_id = "[your-index-id]"
 my_index = aiplatform.MatchingEngineIndex(my_index_id)
 ```
@@ -305,7 +305,7 @@ my_index = aiplatform.MatchingEngineIndex(my_index_id)
 
 To get an index endpoint object that already exists, replace the following `your-index-endpoint-id` with the index endpoint ID and run the cell. You can get the index endpoint by checking the Vector Search Google Cloud console. In the Gemini platform section of the Google Cloud console, go to the **Deploy and Use** section. Select **Index Endpoints** .
 
-```
+```python
 my_index_endpoint_id = "[your-index-endpoint-id]"
 my_index_endpoint = aiplatform.MatchingEngineIndexEndpoint(my_index_endpoint_id)
 ```

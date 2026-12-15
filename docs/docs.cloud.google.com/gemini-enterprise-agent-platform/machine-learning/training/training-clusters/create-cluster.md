@@ -14,7 +14,7 @@ This page provides the direct, API-driven method for creating and managing a tra
 
 Create a JSON file to define the complete configuration for your training cluster.
 
-If your organizational policy prohibits Public IP addresses on compute instances, deploy the training cluster with the `enable_public_ips: false` parameter and utilize Cloud NAT for internet egress.
+Keep `enable_public_ips` set to `false` (the default) for both login and compute node pools to avoid exposing cluster nodes directly to the public internet. Connect to login nodes using Identity-Aware Proxy (IAP) SSH tunneling ( `--tunnel-through-iap` ), and configure Cloud NAT for outbound internet access. For network setup instructions, see [Create and set up a new VPC](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/networking#new-vpc) .
 
 The first step in provisioning a training cluster is to define its complete configuration in a JSON file. This file acts as the blueprint for your cluster, specifying everything from its name and network settings to the hardware for its login and worker nodes.
 
@@ -40,7 +40,7 @@ The following example shows the content of `gpu-filestore.json` . This specifica
 
 For a list of parameters, see [Parameter reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/create-cluster#param-reference) .
 
-```
+```json
 {
   "display_name": "DISPLAY_NAME",
   "network": {
@@ -57,7 +57,7 @@ For a list of parameters, see [Parameter reference](https://docs.cloud.google.co
         "min_node_count": MIN_NODE_COUNT,
         "max_node_count": MAX_NODE_COUNT
       },
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "zone": "ZONE",
       "boot_disk": {
         "boot_disk_type": "pd-standard",
@@ -84,7 +84,7 @@ For a list of parameters, see [Parameter reference](https://docs.cloud.google.co
         "min_node_count": MIN_NODE_COUNT,
         "max_node_count": MAX_NODE_COUNT
       },
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "zone": "ZONE",
       "boot_disk": {
         "boot_disk_type": "hyperdisk-balanced",
@@ -116,7 +116,7 @@ This advanced configuration includes the standard Filestore instance in addition
 
 For a list of parameters, see [Parameter reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/create-cluster#param-reference) .
 
-```
+```json
 {
   "display_name": "DISPLAY_NAME",
   "network": {
@@ -133,7 +133,7 @@ For a list of parameters, see [Parameter reference](https://docs.cloud.google.co
         "min_node_count": MIN_NODE_COUNT,
         "max_node_count": MAX_NODE_COUNT
       },
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "zone": "ZONE",
       "boot_disk": {
         "boot_disk_type": "pd-standard",
@@ -162,7 +162,7 @@ For a list of parameters, see [Parameter reference](https://docs.cloud.google.co
         "min_node_count": MIN_NODE_COUNT,
         "max_node_count": MAX_NODE_COUNT
       },
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "zone": "ZONE",
       "boot_disk": {
         "boot_disk_type": "hyperdisk-balanced",
@@ -194,7 +194,7 @@ For a list of parameters, see [Parameter reference](https://docs.cloud.google.co
 
 This example demonstrates how to add a custom script to a node pool. This script executes on all nodes in that pool at startup. To configure this, add the relevant fields to your node pool's definition in addition to the general settings. For a list of parameters and their descriptions, see [Parameter reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/create-cluster#param-reference) .
 
-```
+```json
 {
   "display_name": "DISPLAY_NAME",
   "network": {
@@ -211,7 +211,7 @@ This example demonstrates how to add a custom script to a node pool. This script
         "min_node_count": MIN_NODE_COUNT,
         "max_node_count": MAX_NODE_COUNT
       },
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "zone": "ZONE",
       "boot_disk": {
         "boot_disk_type": "pd-standard",
@@ -238,7 +238,7 @@ This example demonstrates how to add a custom script to a node pool. This script
         "min_node_count": MIN_NODE_COUNT,
         "max_node_count": MAX_NODE_COUNT
       },
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "zone": "ZONE",
       "boot_disk": {
         "boot_disk_type": "hyperdisk-balanced",
@@ -270,7 +270,7 @@ To provision a training cluster environment, you must first define its complete 
 
 For a list of parameters, see [Parameter reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/create-cluster#param-reference) .
 
-```
+```json
 {
   "display_name": "DISPLAY_NAME",
   "network": {
@@ -288,7 +288,7 @@ For a list of parameters, see [Parameter reference](https://docs.cloud.google.co
         "max_node_count": MAX_NODE_COUNT
       },
       "zone": "ZONE",
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "boot_disk": {
         "boot_disk_type": "pd-standard",
         "boot_disk_size_gb": 120
@@ -304,7 +304,7 @@ For a list of parameters, see [Parameter reference](https://docs.cloud.google.co
         "max_node_count": MAX_NODE_COUNT
       },
       "zone": "ZONE",
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "boot_disk": {
         "boot_disk_type": "pd-standard",
         "boot_disk_size_gb": 120
@@ -342,7 +342,7 @@ For the rules on parameter names, values, and which parameters are refused, see 
 
 You don't have to settle these at creation time. All three maps can be changed on a running cluster, without restarting nodes or disrupting queued jobs. See [Update Slurm configuration settings](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/manage-cluster#update-slurm-config-maps) .
 
-```
+```json
 {
   "display_name": "DISPLAY_NAME",
   "network": {
@@ -360,7 +360,7 @@ You don't have to settle these at creation time. All three maps can be changed o
         "max_node_count": MAX_NODE_COUNT
       },
       "zone": "ZONE",
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "boot_disk": {
         "boot_disk_type": "pd-standard",
         "boot_disk_size_gb": 120
@@ -376,7 +376,7 @@ You don't have to settle these at creation time. All three maps can be changed o
         "max_node_count": MAX_NODE_COUNT
       },
       "zone": "ZONE",
-      "enable_public_ips": true,
+      "enable_public_ips": false,
       "boot_disk": {
         "boot_disk_type": "pd-standard",
         "boot_disk_size_gb": 120
@@ -441,7 +441,7 @@ To use your own QoS in a partition, follow these steps:
 
 2.  After the cluster is running, connect to a login node and create the QoS with `sacctmgr` . For example, the following commands create a high-priority QoS and a QoS that limits how many jobs and GPUs each user can use:
 
-    ```
+    ```bash
     sudo sacctmgr add qos high Priority=100
     sudo sacctmgr add qos gpulimits MaxJobsPerUser=4 MaxTRESPerUser=gres/gpu=8
     ```
@@ -535,7 +535,7 @@ The following parameters are used to define the node pools for both login and wo
 - ` MACHINE_TYPE ` : The machine type for the worker node (for example, `a3-highgpu-8g` , `a3-megagpu-8g` , `a3-ultragpu-8g` , `a4-highgpu-8g` ). For the full list of supported machine types, see [Compute resources](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/training-clusters/compute-resources) .
 - ` MIN_NODE_COUNT ` : The `MIN_NODE_COUNT` must be the same as the `MAX_NODE_COUNT` .
 - ` MAX_NODE_COUNT ` : For the login node pool, the `MAX_NODE_COUNT` must be the same as the `MIN_NODE_COUNT` .
-- ` ENABLE_PUBLIC_IPS ` : A boolean ( `true` or `false` ) to determine if the login node has a public IP address.
+- `enable_public_ips` (optional): A boolean ( `true` or `false` ) that determines whether nodes in the node pool receive public IP addresses. Defaults to `false` . Keep this set to `false` (recommended) to avoid exposing cluster nodes directly to the public internet. Connect to login nodes using IAP SSH tunneling ( `--tunnel-through-iap` ), and configure Cloud NAT if private nodes need outbound internet access.
 - ` BOOT_DISK_TYPE ` : The boot disk type for the login node (for example, `pd-standard` , `pd-ssd` ).
 - ` BOOT_DISK_SIZE_GB ` : The boot disk size in GB for the login node.
 - ` LABELS ` : A set of key/value pairs to label the node pool.
@@ -612,7 +612,7 @@ Tags in the map use the following formats and limits:
 
 The following example sets one tag with a numeric key and one tag with a namespaced key:
 
-```
+```json
 "resource_manager_tags": {
   "tagKeys/TAG_KEY_ID": "tagValues/TAG_VALUE_ID",
   "PROJECT_ID/env": "prod"

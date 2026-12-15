@@ -198,13 +198,13 @@ To set up authentication, you must create a service account key, and set an envi
 
     Replace ` [PATH] ` with the path of the JSON file that contains your service account key.
 
-    ```
+    ```bash
     export GOOGLE_APPLICATION_CREDENTIALS="[PATH]"
     ```
 
     For example:
 
-    ```
+    ```bash
     export GOOGLE_APPLICATION_CREDENTIALS="/home/user/Downloads/service-account-file.json"
     ```
 
@@ -214,19 +214,19 @@ To set up authentication, you must create a service account key, and set an envi
 
     With PowerShell:
 
-    ```
+    ```bash
     $env:GOOGLE_APPLICATION_CREDENTIALS="[PATH]"
     ```
 
     For example:
 
-    ```
+    ```bash
     $env:GOOGLE_APPLICATION_CREDENTIALS="C:\Users\username\Downloads\[FILE_NAME].json"
     ```
 
     With command prompt:
 
-    ```
+    ```bash
     set GOOGLE_APPLICATION_CREDENTIALS=[PATH]
     ```
 
@@ -254,7 +254,7 @@ While creating a pipeline run, you can also pass the following placeholders supp
 
 For more information, see [Special input types](https://www.kubeflow.org/docs/components/pipelines/v2/pipelines/pipeline-basics/#special-input-types) in the [Kubeflow Pipelines v2 documentation](https://www.kubeflow.org/docs/components/pipelines/v2/introduction/) .
 
-```
+```python
 from google.cloud import aiplatform
 job = aiplatform.PipelineJob(display_name = DISPLAY_NAME,
                              template_path = COMPILED_PIPELINE_PATH,

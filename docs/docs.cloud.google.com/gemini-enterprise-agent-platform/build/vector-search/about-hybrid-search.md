@@ -70,7 +70,7 @@ The first step is to prepare a data file to build an index for sparse embeddings
 
 In JSON, the data file looks like this:
 
-```
+```json
 {"id": "3", "sparse_embedding": {"values": [0.1, 0.2], "dimensions": [1, 4]}}
 {"id": "4", "sparse_embedding": {"values": [-0.4, 0.2, -1.3], "dimensions": [10, 20, 30]}}
 ```
@@ -99,7 +99,7 @@ As a sample dataset, we'll use the [Google Merch Shop](https://shop.merch.google
 
 With this dataset, we'll train a vectorizer, a model that generates sparse embeddings from a text. This example uses [TfidfVectorizer in scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html) , which is a basic vectorizer that uses the [TF-IDF algorithm](https://en.wikipedia.org/wiki/Tf%E2%80%93idf) .
 
-```
+```python
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 # Make a list of the item titles
@@ -122,7 +122,7 @@ In this example, we use the basic word-level tokenization and TF-IDF vectorizati
 
 To make the vectorizer easier to use with Vector Search, we'll define a wrapper function, `get_sparse_embedding()` :
 
-```
+```python
 def get_sparse_embedding(text):
 
   # Transform Text into TF-IDF Sparse Vector
@@ -141,14 +141,14 @@ This function passes the parameter "text" to the vectorizer to generate a sparse
 
 You can test this function:
 
-```
+```python
 text_text = "Chrome Dino Pin"
 get_sparse_embedding(text_text)
 ```
 
 This should output the following sparse embedding:
 
-```
+```json
 {'values': [0.6756557405747007, 0.5212913389979028, 0.5212913389979028],
  'dimensions': [157, 48, 33]}
 ```
@@ -157,7 +157,7 @@ This should output the following sparse embedding:
 
 For this example, we'll generate sparse embeddings for all 200 items.
 
-```
+```python
 items = []
 for i in range(len(df)):
   id = i
@@ -168,7 +168,7 @@ for i in range(len(df)):
 
 This code generates the following line for each item:
 
-```
+```python
 {
   'id': 0,
   'title': 'Google Sticker',
@@ -181,7 +181,7 @@ This code generates the following line for each item:
 
 Then, save them as a JSONL file "items.json" and upload to a Cloud Storage bucket.
 
-```
+```python
 # output as a JSONL file and save to bucket
 with open("items.json", "w") as f:
   for item in items:
@@ -193,7 +193,7 @@ with open("items.json", "w") as f:
 
 Next, we'll build and deploy a sparse embedding index in Vector Search. This is the same procedure that is documented in the [Vector Search quickstart](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/quickstart#create_an_index) .
 
-```
+```python
 # create Index
 my_index = aiplatform.MatchingEngineIndex.create_tree_ah_index(
   display_name = f"vs-hybridsearch-index-{UID}",
@@ -205,7 +205,7 @@ my_index = aiplatform.MatchingEngineIndex.create_tree_ah_index(
 
 To use the index, you need to create an index endpoint. It works as a server instance accepting query requests for your index.
 
-```
+```python
 # create IndexEndpoint
 my_index_endpoint = aiplatform.MatchingEngineIndexEndpoint.create(
   display_name = f"vs-quickstart-index-endpoint-{UID}",
@@ -215,11 +215,11 @@ my_index_endpoint = aiplatform.MatchingEngineIndexEndpoint.create(
 
 With the index endpoint, deploy the index by specifying a unique deployed index ID.
 
-```
+```python
 DEPLOYED_INDEX_ID = f"vs_quickstart_deployed_{UID}"
 ```
 
-```
+```python
 # deploy the Index to the Index Endpoint
 my_index_endpoint.deploy_index(
     index = my_index, deployed_index_id = DEPLOYED_INDEX_ID
@@ -232,7 +232,7 @@ After waiting for the deployment, we're ready to run a test query.
 
 To run a query with a sparse embedding index, you need to create a `HybridQuery` object to encapsulate the sparse embedding of the query text, like in the following example:
 
-```
+```python
 from google.cloud.aiplatform.matching_engine.matching_engine_index_endpoint import HybridQuery
 
 # create HybridQuery
@@ -246,7 +246,7 @@ query = HybridQuery(
 
 This example code uses the text "Kids" for the query. Now, run a query with the `HybridQuery` object.
 
-```
+```python
 # build a query request
 response = my_index_endpoint.find_neighbors(
   deployed_index_id=DEPLOYED_INDEX_ID,
@@ -262,7 +262,7 @@ for idx, neighbor in enumerate(response[0]):
 
 This should provide output like the following:
 
-```
+```python
 Google Blue Kids Sunglasses
 Google Red Kids Sunglasses
 YouTube Kids Coloring Pencils
@@ -279,7 +279,7 @@ This example combines token-based search with semantic search to create hybrid s
 
 To build a hybrid index, each item should have both "embedding" (for dense embedding) and "sparse_embedding":
 
-```
+```python
 items = []
 for i in range(len(df)):
   id = i
@@ -296,7 +296,7 @@ items[0]
 
 The `get_dense_embedding()` function uses [Agent Platform Embedding API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings) for generating text embeddings with up to 768 dimensions. Now both dense and sparse embeddings are combined into the following format:
 
-```
+```json
 {
   "id": 0,
   "title": "Google Sticker",
@@ -319,7 +319,7 @@ The rest of the process is the same as in [Example: How to use token-based searc
 
 After deploying the hybrid index, you can run a hybrid query:
 
-```
+```python
 # create HybridQuery
 query_text = "Kids"
 query_dense_emb = get_dense_embedding(query_text)
@@ -336,7 +336,7 @@ For the query text "Kids", generate both dense and sparse embeddings for the wor
 
 This time, we'll print distances for each item:
 
-```
+```python
 # print results
 for idx, neighbor in enumerate(response[0]):
   title = df.title[int(neighbor.id)]

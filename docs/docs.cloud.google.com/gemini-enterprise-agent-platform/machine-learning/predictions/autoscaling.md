@@ -75,7 +75,7 @@ Before using any of the command data, make the following replacements:
 - **` METRIC_NAME `** : The identifier of the autoscaling metric.
 - **` TARGET_THRESHOLD `** : The target value for the specified metric.
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID \
     --project=PROJECT_ID \
     --region=LOCATION \
@@ -110,13 +110,13 @@ Before using any of the request data, make the following replacements:
 
 HTTP method and URL:
 
-```
+```bash
 POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/endpoints/ENDPOINT_ID:deployModel
 ```
 
 Request JSON body:
 
-```
+```json
 {
   "deployedModel": {
     "model": "projects/PROJECT_ID/locations/LOCATION/models/MODEL_ID",
@@ -147,13 +147,13 @@ For Pub/Sub Queue Size autoscaling ( [Preview](https://cloud.google.com/products
 
 HTTP method and URL:
 
-```
+```bash
 POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/endpoints/ENDPOINT_ID:deployModel
 ```
 
 In the request JSON body, configure `autoscalingMetricSpecs` as follows:
 
-```
+```json
       "autoscalingMetricSpecs": [
         {
           "metricName": "pubsub.googleapis.com/subscription/num_undelivered_messages",
@@ -194,7 +194,7 @@ Before running the code, make the following replacements:
 - **` METRIC_NAME `** : The identifier of the autoscaling metric.
 - **` TARGET_THRESHOLD `** : The target value for the specified metric.
 
-```
+```python
 from google.cloud import aiplatform
 
 # Initialize Gemini platform
@@ -223,7 +223,7 @@ For Pub/Sub Queue Size metrics based autoscaling ( [Preview](https://cloud.googl
 - **` PUBSUB_SUBSCRIPTION_PROJECT_ID `** : The project ID of the Pub/Sub subscription.
 - **` PUBSUB_SUBSCRIPTION_ID `** : The ID of the Pub/Sub subscription.
 
-```
+```python
 from google.cloud import aiplatform_v1beta1 as aiplatform
 from google.api_core.client_options import ClientOptions
 
@@ -286,13 +286,13 @@ Before using any of the request data, make the following replacements:
 
 HTTP method and URL:
 
-```
+```bash
 POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/endpoints/ENDPOINT_ID:mutateDeployedModel
 ```
 
 Request JSON body:
 
-```
+```json
 {
   "deployedModel": {
     "id": "DEPLOYED_MODEL_ID",
@@ -324,13 +324,13 @@ For Pub/Sub Queue Size autoscaling ( [Preview](https://cloud.google.com/products
 
 HTTP method and URL:
 
-```
+```bash
 POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/endpoints/ENDPOINT_ID:mutateDeployedModel
 ```
 
 In the request JSON body, configure `autoscalingMetricSpecs` as follows:
 
-```
+```json
       "autoscalingMetricSpecs": [
         {
           "metricName": "pubsub.googleapis.com/subscription/num_undelivered_messages",
@@ -411,7 +411,7 @@ Before using any of the command data, make the following replacements:
 - **` MIN_REPLICA_COUNT `** : The minimum number of replicas for autoscaling.
 - **` MAX_REPLICA_COUNT `** : The maximum number of replicas for autoscaling.
 
-```
+```bash
 gcloud beta ai endpoints deploy-model ENDPOINT_ID \
     --project=PROJECT_ID \
     --region=LOCATION \
@@ -445,13 +445,13 @@ Before using any of the request data, make the following replacements:
 
 HTTP method and URL:
 
-```
+```bash
 POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/endpoints/ENDPOINT_ID:deployModel
 ```
 
 Request JSON body:
 
-```
+```json
 {
   "deployedModel": {
     "model": "projects/PROJECT_ID/locations/LOCATION/models/MODEL_ID",
@@ -492,7 +492,7 @@ Before running the code, make the following replacements:
 - **` METRIC_NAME `** : The identifier of the autoscaling metric.
 - **` TARGET_THRESHOLD `** : The target value for the specified metric.
 
-```
+```python
 from google.cloud import aiplatform
 
 # Initialize Gemini platform

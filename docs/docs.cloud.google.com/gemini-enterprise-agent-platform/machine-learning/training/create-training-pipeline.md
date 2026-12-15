@@ -544,7 +544,7 @@ To see a code sample for each of these options, select the corresponding tab:
 
 The following sample uses the [`CustomPythonPackageTrainingJob` class](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.CustomPythonPackageTrainingJob) .
 
-```
+```python
 def create_training_pipeline_custom_package_job_sample(
     project: str,
     location: str,
@@ -609,7 +609,7 @@ def create_training_pipeline_custom_package_job_sample(
 
 The following sample uses the [`CustomTrainingJob` class](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.CustomTrainingJob) .
 
-```
+```python
 def create_training_pipeline_custom_job_sample(
     project: str,
     location: str,
@@ -672,7 +672,7 @@ def create_training_pipeline_custom_job_sample(
 
 The following sample uses the [`CustomContainerTrainingJob` class](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.CustomContainerTrainingJob) .
 
-```
+```python
 def create_training_pipeline_custom_container_job_sample(
     project: str,
     location: str,

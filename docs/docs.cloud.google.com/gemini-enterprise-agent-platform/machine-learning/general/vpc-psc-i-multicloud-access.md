@@ -157,13 +157,13 @@ The Agent Platform API can be called using Rest, gRPC or SDK. To use the Private
 
 1.  Install the SDK:
 
-    ```
+    ```bash
     pip install --upgrade google-genai
     ```
 
 2.  Import the dependencies:
 
-    ```
+    ```python
     from google.cloud import genai
     from google.genai.types import (
        GenerateContentConfig,
@@ -176,7 +176,7 @@ The Agent Platform API can be called using Rest, gRPC or SDK. To use the Private
 
 3.  Initialize the following environment variables:
 
-    ```
+    ```bash
     PROJECT_ID="ph-fm-svc-projects" # Google Cloud Project ID
     LOCATION_ID="us-central1" # Enter Gemini platform Gemini region such as us-central1
     API_ENDPOINT="https://us-central1-aiplatform-restricted.p.googleapis.com" # PSC Endpoint
@@ -185,14 +185,14 @@ The Agent Platform API can be called using Rest, gRPC or SDK. To use the Private
 
 4.  Initialize the Agent Platform SDK for Python:
 
-    ```
+    ```python
     from google import genai
     client= genai.Client(vertexai=True, project=PROJECT_ID, location=LOCATION_ID, http_options={'base_url': API_ENDPOINT})
     ```
 
 5.  Make the following request to the Gemini platform Gemini API:
 
-    ```
+    ```python
     prompt = "which weighs more, 1kg feathers or 1kg stones"
 
     safety_settings = [
@@ -228,7 +228,7 @@ The Agent Platform API can be called using Rest, gRPC or SDK. To use the Private
 
     At this point, you can perform an API call to Gemini from [Jupyter notebook](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tutorials/tabular-bq-prediction/create-notebook) to access Gemini hosted in Google Cloud. If the call is successful, the output looks like the following:
 
-    ```
+    ```python
     They weigh the same. Both weigh 1 kilogram.
     ```
 
@@ -240,7 +240,7 @@ In this section, you set up some important variables that are used throughout th
 
 2.  Initialize the following environment variables:
 
-    ```
+    ```bash
     export PROJECT_ID="ph-fm-svc-projects"
     export LOCATION_ID="us-central1"
     export API_ENDPOINT="us-central1-aiplatform-restricted.p.googleapis.com" export MODEL_ID="gemini-1.5-flash-002"
@@ -248,7 +248,7 @@ In this section, you set up some important variables that are used throughout th
 
 3.  Use a text editor such as `vim` or `nano` to create a new file named `request.json` that contains the following formatted request for the Gemini platform Gemini API:
 
-    ```
+    ```json
     {
         "contents": [
             {
@@ -289,7 +289,7 @@ In this section, you set up some important variables that are used throughout th
 
 4.  Make the following curl request to the Gemini platform Gemini API:
 
-    ```
+    ```bash
     curl -v \
     -X POST \
     -H "Content-Type: application/json" \

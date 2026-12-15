@@ -78,7 +78,7 @@ To configure scanning settings when creating or updating a skill, follow these s
 
 - **Create a skill with scanning enabled (blocking)** : run the [`gcloud agent-registry skills create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/create) command with the `--scanning-policy` flag set to `enabled-blocking` . For example, if you [register a skill](https://docs.cloud.google.com/agent-registry/register-skills#register-skill) using a ZIP archive from a Cloud Storage bucket:
 
-  ```
+  ```bash
   gcloud agent-registry skills create SKILL_ID \
       --project=PROJECT_ID \
       --location=LOCATION \
@@ -89,7 +89,7 @@ To configure scanning settings when creating or updating a skill, follow these s
 
 - **Create a skill with scanning enabled (non-blocking)** : run the [`gcloud agent-registry skills create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/create) command with the `--scanning-policy` flag set to `enabled-nonblocking` . For example, if you [register a skill](https://docs.cloud.google.com/agent-registry/register-skills#register-skill) using a ZIP archive from a Cloud Storage bucket:
 
-  ```
+  ```bash
   gcloud agent-registry skills create SKILL_ID \
       --project=PROJECT_ID \
       --location=LOCATION \
@@ -100,7 +100,7 @@ To configure scanning settings when creating or updating a skill, follow these s
 
 - **Update scanning policy on an existing skill** : run the [`gcloud agent-registry skills update`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/update) command with the `--scanning-policy` flag set to the selected policy, for example `enabled-nonblocking` :
 
-  ```
+  ```bash
   gcloud agent-registry skills update SKILL_ID \
       --project=PROJECT_ID \
       --location=LOCATION \
@@ -109,7 +109,7 @@ To configure scanning settings when creating or updating a skill, follow these s
 
 - **Disable scanning on a skill** : run the [`gcloud agent-registry skills update`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/update) command with the `--scanning-policy` flag set to `disabled` :
 
-  ```
+  ```bash
   gcloud agent-registry skills update SKILL_ID \
       --project=PROJECT_ID \
       --location=LOCATION \
@@ -118,7 +118,7 @@ To configure scanning settings when creating or updating a skill, follow these s
 
 - **Describe scan configuration on an existing skill** : run the [`gcloud agent-registry skills describe`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/describe) command with the `--format` flag set to `value(scanningConfig.policy)` :
 
-  ```
+  ```bash
   gcloud agent-registry skills describe SKILL_ID \
       --project=PROJECT_ID \
       --location=LOCATION \
@@ -137,7 +137,7 @@ Replace the following:
 
 To configure scanning using the REST API, include the `scanningConfig` object in your request body:
 
-```
+```bash
 curl -X PATCH \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
@@ -165,7 +165,7 @@ For information about organization policy enforcement in Agent Registry, capabil
 
 Create a YAML file named `skills-scan-constraint.yaml` with the following specification:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/custom.skillsScanningEnforcement
 resourceTypes:
 - agentregistry.googleapis.com/Skill
@@ -186,7 +186,7 @@ To require blocking mode across all skills and prevent both `DISABLED` and `ENAB
 
 Upload and register the custom constraint in your organization with the [`gcloud org-policies set-custom-constraint`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-```
+```bash
 gcloud org-policies set-custom-constraint skills-scan-constraint.yaml
 ```
 
@@ -194,7 +194,7 @@ gcloud org-policies set-custom-constraint skills-scan-constraint.yaml
 
 Create a policy definition file named `skills-scan-policy.yaml` that enforces the constraint across all standard projects while, for example, exempting testing projects that you tagged with `exempt-scanning-enforcement: true` :
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/policies/custom.skillsScanningEnforcement
 spec:
   rules:
@@ -216,7 +216,7 @@ Replace `ORGANIZATION_ID` with your numerical organization ID.
 
 Apply the policy to your organization with the [`gcloud org-policies set-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-policy) command:
 
-```
+```bash
 gcloud org-policies set-policy skills-scan-policy.yaml
 ```
 
@@ -224,7 +224,7 @@ gcloud org-policies set-policy skills-scan-policy.yaml
 
 Verify that the policy is active on a project with the [`gcloud org-policies describe`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/describe) command:
 
-```
+```bash
 gcloud org-policies describe custom.skillsScanningEnforcement \
     --project=PROJECT_ID \
     --effective
@@ -236,7 +236,7 @@ Replace `PROJECT_ID` with your project ID.
 
 When you publish a skill revision, the scanner runs asynchronously in the background. To inspect the revision metadata and verify the scan outcome, run the [`gcloud agent-registry skills revisions describe`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/revisions/describe) command:
 
-```
+```bash
 gcloud agent-registry skills revisions describe REVISION_ID \
     --skill=SKILL_ID \
     --project=PROJECT_ID \
@@ -252,7 +252,7 @@ Replace the following:
 
 The output contains the `scanResult` block that looks like the following example:
 
-```
+```yaml
 name: projects/my-project/locations/us-central1/skills/private-my-skill/revisions/rev-v1
 createTime: '2026-08-10T09:15:00.000000Z'
 state: ACTIVE
@@ -279,7 +279,7 @@ When a scan detects security issues, detailed telemetry is published to Agent Re
 
 - **List all findings for a skill revision** : run the [`gcloud agent-registry findings list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/findings/list) command:
 
-  ```
+  ```bash
   gcloud agent-registry findings list \
       --project=PROJECT_ID \
       --location=LOCATION \
@@ -302,7 +302,7 @@ When a scan detects security issues, detailed telemetry is published to Agent Re
 
 - **Describe finding details** : run the [`gcloud agent-registry findings describe`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/findings/describe) command:
 
-  ```
+  ```bash
   gcloud agent-registry findings describe FINDING_ID \
       --project=PROJECT_ID \
       --location=LOCATION \
@@ -317,7 +317,7 @@ When a scan detects security issues, detailed telemetry is published to Agent Re
 
   Sample finding output:
 
-  ```
+  ```json
   {
     "name": "projects/my-project/locations/us-central1/findings/FINDING_ID",
     "uid": "FINDING_ID",

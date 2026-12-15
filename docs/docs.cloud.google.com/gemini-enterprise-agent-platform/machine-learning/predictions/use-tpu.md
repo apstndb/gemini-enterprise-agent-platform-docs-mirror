@@ -30,7 +30,7 @@ To import and run a [TensorFlow `SavedModel`](https://www.tensorflow.org/guide/s
 
 The following sample code demonstrates how to use automatic model optimization with automatic partitioning:
 
-```
+```python
   model = aiplatform.Model.upload(
       display_name='TPU optimized model with automatic partitioning',
       artifact_uri="gs://model-artifact-uri",
@@ -50,7 +50,7 @@ The instructions to import and run a PyTorch model on Cloud TPU are the same as 
 
 For example, [TorchServe for Cloud TPU v5e Inference](https://docs.cloud.google.com/tpu/docs/v5e-inference#torchserve) Then, upload the model artifacts to your Cloud Storage folder and upload your model as shown:
 
-```
+```python
 model = aiplatform.Model.upload(
     display_name='DenseNet TPU model from SDK PyTorch 2.1',
     artifact_uri="gs://model-artifact-uri",
@@ -82,13 +82,13 @@ You must [raise the locked memory limit](https://docs.cloud.google.com/kubernete
 
 ### Command line
 
-```
+```bash
 ulimit -l 68719476736
 ```
 
 ### Python
 
-```
+```python
 import resource
 
 resource.setrlimit(
@@ -108,7 +108,7 @@ The instructions for creating an endpoint for Cloud TPUs are the same as the ins
 
 For example, the following command creates an [`endpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints) resource:
 
-```
+```python
 endpoint = aiplatform.Endpoint.create(display_name='My endpoint')
 ```
 
@@ -134,7 +134,7 @@ TPU accelerators are built-in to the machine type. You don't have to specify acc
 
 For example, the following command deploys a model by calling [`deployModel`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints/deployModel) :
 
-```
+```python
 machine_type = 'ct5lp-hightpu-1t'
 
 deployed_model = model.deploy(
@@ -157,7 +157,7 @@ The instruction for getting online inferences from a Cloud TPU is the same as th
 
 For example, the following command sends an online inference request by calling [`predict`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints/predict) :
 
-```
+```python
 deployed_model.predict(...)
 ```
 

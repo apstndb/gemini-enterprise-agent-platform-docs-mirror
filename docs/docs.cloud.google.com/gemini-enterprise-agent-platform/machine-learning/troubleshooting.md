@@ -47,7 +47,7 @@ You encounter an `Internal error encountered` error when trying to tune a model.
 
 Run the following curl command to create an empty Gemini platform dataset. Ensure that you configure your project ID in the command.
 
-```
+```json
 PROJECT_ID=PROJECT_ID
 
 curl \
@@ -171,7 +171,7 @@ To resolve this issue, update VPC peering using the [update command](https://doc
 
 When you run your Gemini Enterprise Agent Platform Pipelines workflow, you encounter the following error message:
 
-```
+```python
 google.auth.exceptions.RefreshError: ('invalid_scope: Invalid OAuth scope
 or ID token audience provided.', {'error': 'invalid_scope',
 'error_description': 'Invalid OAuth scope or ID token audience provided.'})
@@ -183,7 +183,7 @@ This means that you haven't provided credentials in one of the pipeline's compon
 
 To resolve this issue, set the credentials for the relevant pipeline component or set the environment credentials and use `ai_platform.init()` at the beginning of your code.
 
-```
+```python
 os.environ['GOOGLE_APPLICATION_CREDENTIALS'] = PATH_TO_JSON_KEY
 ```
 
@@ -348,7 +348,7 @@ This is because the workloads run in a Google-managed project. The VPC in this m
 
 - Enable [DNS logging](https://docs.cloud.google.com/dns/docs/monitoring) in your DNS server policy, reproduce the issue, and then run another test. If the workload's DNS response is successful, a Cloud Logging filter for `resource.type="dns_query"` will show entries of this form;
 
-  ```
+  ```json
   "resource": {
     "type": "dns_query",
     "labels": {

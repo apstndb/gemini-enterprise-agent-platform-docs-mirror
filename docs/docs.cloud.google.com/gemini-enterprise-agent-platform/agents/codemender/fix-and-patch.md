@@ -16,7 +16,7 @@ CodeMender can automatically produce, validate, and apply source code patches fo
 
 Use `cm fix` to generate a validated security patch for a verified finding:
 
-```
+```bash
 cm fix FINDING_ID
 ```
 
@@ -33,13 +33,13 @@ By default, CodeMender prompts you to confirm each file modification before writ
 
 - **Provide fix context ( `-c` / `--context` )** : Provide architectural constraints or coding guidelines:
 
-  ```
+  ```bash
   cm fix FINDING_ID -c "Use the safe parameterized database helper in src/db/query.go"
   ```
 
 - **Auto-approve prompts ( `-y` / `--yes` )** : Auto-approve all file writes and command confirmation prompts during the fix process:
 
-  ```
+  ```bash
   cm fix FINDING_ID -y
   ```
 
@@ -47,31 +47,31 @@ By default, CodeMender prompts you to confirm each file modification before writ
 
 - **Control sandboxing ( `--sandbox` )** : Explicitly enable or disable the OS-level sandbox for this run (for example, `--sandbox=false` to disable):
 
-  ```
+  ```bash
   cm fix FINDING_ID --sandbox=false
   ```
 
 - **Bypass path boundaries ( `--allow-all-paths` )** : Disable the workspace path boundary check for this run so agent tools can access paths outside the project root and configured `project_paths` (combine with `--sandbox=false` to access host paths that aren't mounted inside the sandbox):
 
-  ```
+  ```bash
   cm fix FINDING_ID --allow-all-paths
   ```
 
 - **Bypass command policy ( `--allow-all-commands` )** : Disable `command_policy.yaml` blocklist enforcement for this run:
 
-  ```
+  ```bash
   cm fix FINDING_ID --allow-all-commands
   ```
 
 - **Bypass cache ( `--no-cache` )** : Force CodeMender to generate a fresh patch:
 
-  ```
+  ```bash
   cm fix FINDING_ID --no-cache
   ```
 
 - **Set an execution duration budget ( `--duration` / `--timeout` )** : Cap the wall-clock duration for patch generation and validation (for example, `15m` or `30m` ), or set `CM_DURATION` or `execution.duration` in `config.yaml` :
 
-  ```
+  ```bash
   cm fix FINDING_ID --duration 20m
   ```
 
@@ -83,24 +83,24 @@ CodeMender includes built-in VCS commands to help you inspect, stage, and manage
 
 - **View repository status** : Check which files CodeMender modified or created in your local workspace.
 
-  ```
+  ```bash
   cm vcs status
   ```
 
 - **Inspect diffs** : Review line-by-line unified diffs of all uncommitted code modifications the agent generated.
 
-  ```
+  ```bash
   cm vcs diff
   ```
 
 - **Stage changes** : Add verified patch modifications to your local staging environment so you can test and commit them.
 
-  ```
+  ```bash
   cm vcs stage
   ```
 
 - **Revert session modifications** : Discard all local file modifications CodeMender generated during the current session and restore your repository to its baseline state.
 
-  ```
+  ```bash
   cm vcs reset
   ```

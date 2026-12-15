@@ -53,7 +53,7 @@ You can list all publishers configured in your location:
 
 To list all verified publishers in a location, run the [`gcloud agent-registry publishers list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/publishers/list) command:
 
-```
+```bash
 gcloud agent-registry publishers list \
     --project=PROJECT_ID \
     --location=LOCATION
@@ -66,7 +66,7 @@ Replace the following:
 
 ### REST
 
-```
+```bash
 curl -X GET \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers"
@@ -97,7 +97,7 @@ You can inspect details for a specific publisher:
 
 To view details for a specific publisher, run the [`gcloud agent-registry publishers describe`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/publishers/describe) command:
 
-```
+```bash
 gcloud agent-registry publishers describe PUBLISHER_ID \
     --project=PROJECT_ID \
     --location=LOCATION
@@ -111,7 +111,7 @@ Replace the following:
 
 ### REST
 
-```
+```bash
 curl -X GET \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/PUBLISHER_ID"

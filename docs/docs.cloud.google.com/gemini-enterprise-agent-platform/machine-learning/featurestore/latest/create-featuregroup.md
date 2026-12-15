@@ -82,7 +82,7 @@ Before you create a feature group, complete the following prerequisites:
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 

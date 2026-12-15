@@ -22,7 +22,7 @@ Ray on Gemini platform enables users to run their applications using the open so
 
 Use this dockerfile to create a custom container image for Ray on Gemini platform that has RayDP installed.
 
-```
+```bash
 FROM us-docker.pkg.dev/vertex-ai/training/ray-cpu.2-9.py310:latest
 
 RUN apt-get update -y \
@@ -35,7 +35,7 @@ You can use the latest Ray cluster on Gemini platform prebuilt image for creatin
 
 Create a Docker repository in [Artifact Registry](https://docs.cloud.google.com/artifact-registry/docs/overview) before you build your custom image (see [Work with container images](https://docs.cloud.google.com/artifact-registry/docs/docker) for how to create and configure your Docker repository). After you create the docker repository, build and push the custom container image using the Dockerfile.
 
-```
+```bash
 docker build . -t [LOCATION]-docker.pkg.dev/[PROJECT_ID]/[DOCKER_REPOSITORY]/[IMAGE_NAME]
 docker push [LOCATION]-docker.pkg.dev/[PROJECT_ID]/[DOCKER_REPOSITORY]/[IMAGE_NAME]
 ```
@@ -53,7 +53,7 @@ Use the custom container image built in the previous step to create a Ray cluste
 
 If you haven't done so yet, install the required Python libraries.
 
-```
+```bash
 pip install --quiet google-cloud-aiplatform \
              ray[all]==2.9.3 \
              google-cloud-aiplatform[ray]
@@ -61,7 +61,7 @@ pip install --quiet google-cloud-aiplatform \
 
 Configure Head and Worker nodes and create the cluster using Agent Platform SDK for Python. For example:
 
-```
+```bash
 import logging
 import ray
 from google.cloud import aiplatform
@@ -102,7 +102,7 @@ You can use Ray [Task](https://docs.ray.io/en/latest/ray-core/tasks.html#ray-rem
 
 To interactively connect to the Ray cluster on Gemini platform, see [Connect to a Ray cluster through Ray Client](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/open-source/ray/develop-application#sdk)
 
-```
+```bash
 @ray.remote
 class SparkExecutor:
   import pyspark
@@ -149,7 +149,7 @@ Ray client is useful for small experiments that require interactive connection w
 
 Create a Python script that contains your Spark application code. For example:
 
-```
+```bash
 import pyspark
 import raydp
 
@@ -181,7 +181,7 @@ if __name__ == '__main__':
 
 Submit the job to run the python script using Ray Job API. For example:
 
-```
+```bash
 from ray.job_submission import JobSubmissionClient
 
 client = JobSubmissionClient(RAY_ADDRESS)
@@ -208,7 +208,7 @@ It's common practice to store data files in a Cloud Storage bucket. You can read
 
 You can use the Google Cloud Connector for Hadoop to read files from a Cloud Storage bucket from your Spark application. After you create a Spark session using RayDP, you can read files using a few configuration parameter. The following code shows how to read a CSV file stored in a Cloud Storage bucket from a Spark application on the Ray cluster on Gemini platform.
 
-```
+```bash
 import raydp
 
 spark = raydp.init_spark(
@@ -234,7 +234,7 @@ Where:
 
 The Google Cloud connector provides a way to read files from a Google Cloud bucket and it may be sufficient for most use cases. You might want to use Ray Data to read files from the Google Cloud bucket when you need to use Ray's distributed processing for reading data, or when you face issues reading Google Cloud file with Google Cloud connector. This could possibly happen because of Java dependency conflicts when some other application dependencies are added to the Spark Java classpath using either `spark.jars.packages` or `spark.jars` .
 
-```
+```bash
 import raydp
 import ray
 
@@ -264,7 +264,7 @@ spark_df = ray_dataset.to_spark(spark)
 
 [Pyspark Pandas UDFs](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.pandas_udf.html) sometimes require additional code when you use them in your Spark application running on a Ray cluster on Gemini platform. This is usually required when the Pandas UDF uses a Python library that isn't available on the Ray cluster on Gemini platform. You can package the [Python dependencies](https://docs.ray.io/en/latest/cluster/running-applications/job-submission/sdk.html#dependency-management) of an application using the runtime environment with the Ray Job API. After you submit the Ray job to the cluster, Ray installs those dependencies in the Python virtual environment that it creates for running the job. The [Pandas UDFs](https://spark.apache.org/docs/latest/api/python/user_guide/python_packaging.html) , however, don't use the same virtual environment. Instead, they use the default Python System environment. If that dependency isn't available in the System environment, you might need to install it within your Pandas UDF. In the following example, install the `statsmodels` library within the UDF.
 
-```
+```bash
 import pandas as pd
 import pyspark
 import raydp

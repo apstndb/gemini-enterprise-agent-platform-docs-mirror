@@ -12,6 +12,36 @@ For the versioning scheme and lifecycle dates, see [Image versioning and lifecyc
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## December 14, 2026
+
+Change
+
+### 20261213.00_p0 Release
+
+Change
+
+Installed latest packages from upstream dependencies.
+
+Change
+
+Updated the managed end-user credentials JupyterLab extension so the re-authentication page links to the instance's Google Cloud console.
+
+Feature
+
+Updated the pre-installed Antigravity CLI to v1.5.21.
+
+Security
+
+The Ruby zlib gem is upgraded to 3.0.1 or newer to remediate CVE-2026-27820.
+
+Fixed
+
+Fixed the scheduler-jupyter-plugin server extension failing to load when aiohttp 3.10 or later is installed, which caused the Scheduled Jobs page to stay on Loading and the extension's routes to return 404.
+
+Fixed
+
+Fixed the gcs-jupyter-plugin so that notebooks created from the Launcher are created in your local file system when JupyterLab loads without the page in focus, such as in a background tab. Previously, clicking a Notebook tile at the home folder could show a Cloud Storage file system context message and create no notebook.
+
 ## December 02, 2026
 
 Change

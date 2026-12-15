@@ -274,7 +274,7 @@ For more information, see [Special input types](https://www.kubeflow.org/docs/co
 
 Use the following sample to schedule pipeline runs using the `PipelineJob.create_schedule` method:
 
-```
+```python
 from google.cloud import aiplatform
 
 pipeline_job = aiplatform.PipelineJob(
@@ -315,7 +315,7 @@ pipeline_job_schedule = pipeline_job.create_schedule(
 
 Use the following sample to schedule pipeline runs using the `PipelineJobSchedule.create` method:
 
-```
+```python
 from google.cloud import aiplatform
 
 pipeline_job = aiplatform.PipelineJob(
@@ -431,7 +431,7 @@ You should see output similar to the following:
 
 Use the following sample to list all the schedules in your project in the descending order of their creation times:
 
-```
+```python
 from google.cloud import aiplatform
 
 aiplatform.PipelineJobSchedule.list(
@@ -512,7 +512,7 @@ You should see output similar to the following. ` PIPELINE_JOB_CREATION_REQUEST 
 
 Use the following sample to retrieve a pipeline run schedule using the schedule ID:
 
-```
+```python
 from google.cloud import aiplatform
 
 pipeline_job_schedule = aiplatform.PipelineJobSchedule.get(schedule_id=SCHEDULE_ID)
@@ -588,7 +588,7 @@ You should receive a successful status code (2xx) and an empty response.
 
 Use the following sample to pause a pipeline run schedule:
 
-```
+```python
 from google.cloud import aiplatform
 
 pipeline_job_schedule = aiplatform.PipelineJobSchedule.get(schedule_id=SCHEDULE_ID)
@@ -671,7 +671,7 @@ You should see output similar to the following. Based on the update, the ` NEXT_
 
 Use the following sample to schedule pipeline runs using the `PipelineJobSchedule.update` method:
 
-```
+```python
 from google.cloud import aiplatform
 
 pipeline_job_schedule = aiplatform.PipelineJobSchedule.get(schedule_id=SCHEDULE_ID)
@@ -756,7 +756,7 @@ You should receive a successful status code (2xx) and an empty response.
 
 Use the following sample to resume a paused pipeline run schedule:
 
-```
+```python
 from google.cloud import aiplatform
 
 pipeline_job_schedule = aiplatform.PipelineJobSchedule.get(schedule_id=SCHEDULE_ID)
@@ -853,7 +853,7 @@ You should see output similar to the following. ` OPERATION_ID ` represents the 
 
 Use the following sample to delete a pipeline run schedule:
 
-```
+```python
 from google.cloud import aiplatform
 
 pipeline_job_schedule = aiplatform.PipelineJobSchedule.get(schedule_id=SCHEDULE_ID)
@@ -929,7 +929,7 @@ You should see output similar to the following.
 
 Use the following sample to list all the pipeline jobs created by a schedule in the descending order of their creation times:
 
-```
+```python
 from google.cloud import aiplatform
 
 pipeline_job_schedule = aiplatform.PipelineJobSchedule.get(schedule_id=SCHEDULE_ID)

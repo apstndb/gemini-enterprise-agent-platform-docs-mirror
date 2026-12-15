@@ -57,7 +57,7 @@ The gcloud CLI is required for some steps on this page and optional for others.
 
 [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-```
+```bash
 gcloud init
 ```
 
@@ -137,7 +137,7 @@ To find the specific accounts for your Agent Platform Workbench project, use the
 
     1.  To grant your project's service agent permission to encrypt and decrypt data using your key, run the following command:
 
-        ```
+        ```bash
         gcloud kms keys add-iam-policy-binding KEY_NAME \
           --keyring=KEY_RING_NAME \
           --location=REGION \
@@ -156,7 +156,7 @@ To find the specific accounts for your Agent Platform Workbench project, use the
 
     2.  To grant the Compute Engine service account permission to encrypt and decrypt data using your key, run the following command:
 
-        ```
+        ```bash
         gcloud kms keys add-iam-policy-binding KEY_NAME \
           --keyring=KEY_RING_NAME \
           --location=REGION \
@@ -212,7 +212,7 @@ To create a Agent Platform Workbench instance with Customer-managed encryption k
 
 To use the gcloud CLI to create a Agent Platform Workbench instance with Customer-managed encryption keys, run the following command. This example assumes that you want to create a Agent Platform Workbench instance with an `n1-standard-1` machine type and a 100 GB standard persistent boot disk.
 
-```
+```bash
 gcloud notebooks instances create notebook-vm-cmek \
     --location=REGION \
     --vm-image-family=IMAGE_FAMILY \

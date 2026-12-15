@@ -46,7 +46,7 @@ Put your custom code and an additional `requirements.txt` file, if you need to i
 
 Use Agent Platform SDK for Python to build custom containers as follows:
 
-```
+```python
 from google.cloud.aiplatform.prediction import LocalModel
 
 # {import your predictor and handler}
@@ -62,7 +62,7 @@ local_model = LocalModel.build_cpr_model(
 
 You can inspect the container specification to get useful information such as image URI and environment variables.
 
-```
+```python
 local_model.get_serving_container_spec()
 ```
 
@@ -70,7 +70,7 @@ local_model.get_serving_container_spec()
 
 This step is required only if you want to run and test the container locally which is useful for faster iteration. In the following example, you deploy to a local endpoint and send an inference request (format for [request body](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints/predict#request-body) ).
 
-```
+```python
 with local_model.deploy_to_local_endpoint(
     artifact_uri={GCS_PATH_TO_MODEL_ARTIFACTS},
     credential_path={PATH_TO_CREDENTIALS},
@@ -84,14 +84,14 @@ with local_model.deploy_to_local_endpoint(
 
 Print out the health check and inference response.
 
-```
+```python
 print(health_check_response, health_check_response.content)
 print(predict_response, predict_response.content)
 ```
 
 Print out all the container logs.
 
-```
+```python
 local_endpoint.print_container_logs(show_all=True)
 ```
 
@@ -101,13 +101,13 @@ Your model will need to access your model artifacts (the files from training), s
 
 Push the image to the [Artifact Registry](https://docs.cloud.google.com/artifact-registry/docs) .
 
-```
+```python
 local_model.push_image()
 ```
 
 Then, upload to Model Registry.
 
-```
+```python
 from google.cloud import aiplatform
 
 model = aiplatform.Model.upload(
@@ -123,7 +123,7 @@ Once your model is uploaded to Model Registry, it may be used to [get batch infe
 
 ### Deploy to Gemini platform endpoint
 
-```
+```python
 endpoint = model.deploy(machine_type="n1-standard-4")
 ```
 

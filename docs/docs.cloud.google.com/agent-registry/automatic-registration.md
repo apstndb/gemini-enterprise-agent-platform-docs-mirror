@@ -33,7 +33,7 @@ If you develop and deploy agents with [Agent Runtime on Gemini Enterprise Agent 
 
 The following example shows how to deploy an agent implementing the A2A protocol to Agent Runtime. For more information, see [Deploy an agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent) .
 
-```
+```python
 from typing import Any
 
 import vertexai
@@ -82,7 +82,7 @@ Built-in Google agents, such as [Google Workspace](https://developers.google.com
 
 To register agents deployed on [Google Kubernetes Engine (GKE)](https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/agentic-adk-vertex) , add the required Kubernetes [labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) and [annotations](https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/) to your deployment manifest. The following example shows a GKE manifest that defines a Kubernetes `Deployment` and a Kubernetes `Service` configured for automatic registration:
 
-```
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -185,7 +185,7 @@ You can verify that Agent Registry successfully registered your agents by listin
 
 You can filter the list by the agent's metadata. Make sure you have [set up your gcloud CLI environment](https://docs.cloud.google.com/agent-registry/setup#set-up-cli) for Agent Registry, and then run the [`gcloud agent-registry agents list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/agents/list) command:
 
-```
+```bash
 gcloud agent-registry agents list \
     --project=PROJECT_ID \
     --location=REGION \
@@ -204,7 +204,7 @@ Built-in Google agents use an [agent identifier](https://docs.cloud.google.com/a
 
 Reference your registered agent in other Terraform configurations by using the `google_agent_registry_agent` data source:
 
-```
+```terraform
 data "google_agent_registry_agent" "my_agent" {
   location = "REGION"
   filter = "displayName=\"DISPLAY_NAME\""

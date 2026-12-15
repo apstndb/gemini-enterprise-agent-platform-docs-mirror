@@ -22,7 +22,7 @@ When you finish [developing an application](https://docs.cloud.google.com/gemini
 
 From the same Python environment where you connected to your Ray cluster on Gemini platform, run the following:
 
-```
+```python
 # Shut down the Ray on Gemini platform if currently connected
 ray.shutdown()
 

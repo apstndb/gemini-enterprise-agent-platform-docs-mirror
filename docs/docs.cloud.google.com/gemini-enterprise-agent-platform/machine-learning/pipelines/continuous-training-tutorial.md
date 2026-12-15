@@ -170,7 +170,7 @@ In this section, you create the table and import one year's worth of data from t
 
 2.  Click **Create SQL Query** and run the following SQL query by clicking **Run** .
 
-    ```
+    ```sql
     CREATE OR REPLACE TABLE `PROJECT_ID.mlops.chicago`
     AS (
         WITH
@@ -281,7 +281,7 @@ In this section, you create a Python package that contains the code that reads t
 
     > **Tip:** To create and edit a file, click the `training_package/trainer` folder, click Actions, and then click **New file** . Name the file and double-click the file to open it.
 
-    ```
+    ```python
     # Import the libraries
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -436,7 +436,7 @@ In this section, you create a Python package that contains the code that reads t
 
 4.  In the **Files** panel, create a file called `setup.py` in the **training_package** folder with the following contents.
 
-    ```
+    ```python
     from setuptools import find_packages
     from setuptools import setup
 
@@ -511,7 +511,7 @@ For more information, see [creating pipeline templates](https://docs.cloud.googl
 
 1.  In your notebook, define the constants that will be used in later steps:
 
-    ```
+    ```python
     import os
 
     EMAIL_RECIPIENTS = [ "NOTIFY_EMAIL" ]
@@ -527,7 +527,7 @@ For more information, see [creating pipeline templates](https://docs.cloud.googl
 
 2.  Initialize the Vertex AI SDK with the project, staging bucket, location and experiment.
 
-    ```
+    ```python
     from google.cloud import aiplatform
 
     aiplatform.init(
@@ -543,7 +543,7 @@ For more information, see [creating pipeline templates](https://docs.cloud.googl
 
 In your notebook, define your pipeline `custom_model_training_evaluation_pipeline` :
 
-```
+```python
 from kfp import dsl
 from kfp.dsl import importer
 from kfp.dsl import OneOf
@@ -676,7 +676,7 @@ Your pipeline consists of a graph of tasks that make use the following [Google C
 
 Compile the pipeline using the [Kubeflow Pipelines (KFP) compiler](https://www.kubeflow.org/docs/components/pipelines/v2/compile-a-pipeline/) to a YAML file containing a hermetic representation of your pipeline.
 
-```
+```python
 from kfp import dsl
 from kfp import compiler
 
@@ -700,7 +700,7 @@ You should see a YAML file named `vertex-pipeline-datatrigger-tutorial.yaml` in 
 
 2.  Upload the compiled pipeline to the repository.
 
-    ```
+    ```python
     from kfp.registry import RegistryClient
 
     host = f"https://{REGION}-kfp.pkg.dev/{PROJECT_ID}/{REPO_NAME}"
@@ -720,7 +720,7 @@ To make sure that the pipeline works, run the pipeline manually.
 
 1.  In your notebook, specify the parameters that are needed to run the pipeline as a job.
 
-    ```
+    ```python
     DATASET_NAME = "mlops"
     TABLE_NAME = "chicago"
 
@@ -754,7 +754,7 @@ To make sure that the pipeline works, run the pipeline manually.
 
     > **Note:** To optionally upload your model as a new model version instead of a new model in Gemini Enterprise Agent Platform Model Registry, set `existing_model` to `True` . Also, if `existing_model` is `True` , you must also set `parent_model_resource_name` and `parent_model_artifact_uri` . For example:
     >
-    > ```
+    > ```python
     > parameters = {
     >         ...
     >         "existing_model": True,
@@ -765,7 +765,7 @@ To make sure that the pipeline works, run the pipeline manually.
 
 2.  Create and run a pipeline job.
 
-    ```
+    ```python
     # Create a pipeline job
     job = aiplatform.PipelineJob(
         display_name="triggered_custom_regression_evaluation",
@@ -794,7 +794,7 @@ There are two ways to automatically run the pipeline: on a schedule or when new 
 
 1.  In your notebook, call [`PipelineJob.create_schedule`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.PipelineJob#google_cloud_aiplatform_PipelineJob_create_schedule) .
 
-    ```
+    ```python
     job_schedule = job.create_schedule(
       display_name="mlops tutorial schedule",
       cron="0 0 1 * *", #
@@ -859,7 +859,7 @@ For more information, see [Eventarc triggers](https://docs.cloud.google.com/func
 
         Replace `PROJECT_ID` , `REGION` , `BUCKET_NAME` with the values you used earlier.
 
-        ```
+        ```python
         import json
         import functions_framework
         import requests
@@ -977,7 +977,7 @@ For more information, see [Eventarc triggers](https://docs.cloud.google.com/func
 
 2.  Click **Create SQL Query** and run the following SQL query by clicking **Run** .
 
-    ```
+    ```sql
     INSERT INTO `PROJECT_ID.mlops.chicago`
     (
         WITH
@@ -1059,7 +1059,7 @@ For more information, see [Eventarc triggers](https://docs.cloud.google.com/func
 
     > **Note:** If you need to trigger the event again, first delete the rows before inserting them again by running:
     >
-    > ```
+    > ```sql
     > DELETE `PROJECT_ID.mlops.chicago` where trip_start_timestamp > '2020-01-30 00:00:00'
     > ```
 

@@ -88,7 +88,7 @@ Agent Platform Pipelines doesn't automatically label Dataflow resources generate
 
 Use the following code sample to propagate billing labels from your pipeline run to any Google Cloud Dataflow resource generated using the [`DataflowPythonJobOp`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.1/api/v1/dataflow.html#v1.dataflow.DataflowPythonJobOp) component:
 
-```
+```python
   import argparse
   import apache_beam as beam
   ...
@@ -113,7 +113,7 @@ For example: `{ "label1_key": "label1_value", "label2_key": "label2_value", ...}
 
 If you're using the Agent Platform SDK for Python, use the following code sample in your component code to propagate labels from the environment variable to a new resource generated from the component:
 
-```
+```python
 import os
 import json
 from google.cloud import aiplatform

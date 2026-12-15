@@ -26,7 +26,7 @@ Omit all fields that are only valid for version `0.3` unless you're creating a d
 
 The following example shows the version `1.0` Agent Card schema:
 
-```
+```json
 {
   "name": "string",
   "description": "string",
@@ -94,7 +94,7 @@ The following example shows the version `1.0` Agent Card schema:
 
 For version `0.3` of A2A Agent Cards, the payload must adhere to the [v0.3.0 specification](https://github.com/a2aproject/A2A/blob/v0.3.0/specification/json/a2a.json) . In this specification, the primary inference URL and protocol version are declared as top-level fields:
 
-```
+```json
 {
   "name": "string",
   "description": "string",
@@ -155,7 +155,7 @@ When registering an MCP server, your `toolspec.json` payload must include a list
 
 The expected payload is a JSON object with a single `tools` field, exactly as it is returned by [the standard MCP tools or list request](https://modelcontextprotocol.io/specification/2025-06-18/schema#listtoolsresult) . The maximum file size for this specification file is 150 KB.
 
-```
+```json
 {
   "tools": [
     {

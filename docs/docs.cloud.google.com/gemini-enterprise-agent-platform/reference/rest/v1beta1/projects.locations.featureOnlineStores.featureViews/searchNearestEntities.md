@@ -6,9 +6,11 @@ description: Gemini platform is a central console designed for platform and secu
 data_source: docs.cloud.google.com
 ---
 
+> This item is deprecated!
+
 **Full name** : projects.locations.featureOnlineStores.featureViews.searchNearestEntities
 
-Search the nearest entities under a FeatureView. Search only works for indexable feature view; if a feature view isn't indexable, returns Invalid argument response.
+Deprecated: Vector search via FeatureOnlineStoreService is deprecated along with Optimized feature Online Store. Search the nearest entities under a FeatureView. Search only works for indexable feature view; if a feature view isn't indexable, returns Invalid argument response.
 
 ### Endpoint
 
@@ -38,7 +40,9 @@ Optional. If set to true, the full entities (including all vector values and met
 
 ### Response body
 
-Response message for [`FeatureOnlineStoreService.SearchNearestEntities`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#google.cloud.aiplatform.v1beta1.FeatureOnlineStoreService.SearchNearestEntities)
+> This item is deprecated!
+
+Deprecated: Vector search via FeatureOnlineStoreService is deprecated along with Optimized feature Online Store. Response message for [`FeatureOnlineStoreService.SearchNearestEntities`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities#google.cloud.aiplatform.v1beta1.FeatureOnlineStoreService.SearchNearestEntities)
 
 If successful, the response body contains data with the following structure:
 
@@ -68,7 +72,9 @@ For more information, see the [IAM documentation](https://cloud.google.com/iam/d
 
 ## NearestNeighborQuery
 
-A query to find a number of similar entities.
+> This item is deprecated!
+
+Deprecated: Vector search via FeatureOnlineStoreService is deprecated along with Optimized feature Online Store. A query to find a number of similar entities.
 
 Fields
 
@@ -273,7 +279,9 @@ Optional. The fraction of the number of leaves to search, set at query time allo
 
 ## NearestNeighbors
 
-Nearest neighbors for one query.
+> This item is deprecated!
+
+Deprecated: Vector search via FeatureOnlineStoreService is deprecated along with Optimized feature Online Store. Nearest neighbors for one query.
 
 Fields
 

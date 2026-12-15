@@ -361,7 +361,7 @@ You can stop the model server at any time by using `Ctrl-C` .
 
 Because you download the model server Docker container when you export the model, you must explicitly update the model server to get updates and bug fixes. You should update the model server periodically, using the following command:
 
-```
+```bash
 docker pull MODEL_SERVER_IMAGE
 ```
 

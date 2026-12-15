@@ -44,13 +44,17 @@ See <https://goo.gl/xmQnxf> for more information on and examples of labels. No m
 
 Configures when data is to be synced/updated for this FeatureView. At the end of the sync the latest featureValues for each entityId of this FeatureView are made ready for online serving.
 
-`indexConfig` `object ( `[`FeatureView.IndexConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews#FeatureView.IndexConfig)` )`
+`indexConfig `**`(deprecated)`** `object ( `[`FeatureView.IndexConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews#FeatureView.IndexConfig)` )`
 
-Optional. Configuration for index preparation for vector search. It contains the required configurations to create an index from source data, so that approximate nearest neighbor (a.k.a ANN) algorithms search can be performed during online serving.
+> This item is deprecated!
 
-`optimizedConfig` `object ( `[`FeatureView.OptimizedConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews#FeatureView.OptimizedConfig)` )`
+Optional. Deprecated: Vector search indexing is deprecated along with Optimized feature Online Store. Configuration for index preparation for vector search. It contains the required configurations to create an index from source data, so that approximate nearest neighbor (a.k.a ANN) algorithms search can be performed during online serving.
 
-Optional. Configuration for FeatureView created under Optimized FeatureOnlineStore.
+`optimizedConfig `**`(deprecated)`** `object ( `[`FeatureView.OptimizedConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews#FeatureView.OptimizedConfig)` )`
+
+> This item is deprecated!
+
+Optional. Deprecated: Optimized feature Online Store is deprecated. Configuration for FeatureView created under Optimized FeatureOnlineStore.
 
 `serviceAgentType` `enum ( `[`FeatureView.ServiceAgentType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews#FeatureView.ServiceAgentType)` )`
 
@@ -84,9 +88,11 @@ Optional. Configures how data is supposed to be extracted from a BigQuery source
 
 Optional. Configures the features from a feature Registry source that need to be loaded onto the FeatureOnlineStore.
 
-`vertexRagSource` `object ( `[`FeatureView.VertexRagSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews#FeatureView.VertexRagSource)` )`
+`vertexRagSource `**`(deprecated)`** `object ( `[`FeatureView.VertexRagSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews#FeatureView.VertexRagSource)` )`
 
-Optional. The Vertex RAG Source that the FeatureView is linked to.
+> This item is deprecated!
+
+Optional. Deprecated: Vertex RAG source is deprecated along with Optimized feature Online Store. The Vertex RAG Source that the FeatureView is linked to.
 
 End of mutually exclusive fields.
 
@@ -210,7 +216,9 @@ Required. Identifiers of features under the feature group.
 
 ## FeatureView.VertexRagSource
 
-A Vertex Rag source for features that need to be synced to Online Store.
+> This item is deprecated!
+
+Deprecated: Vertex RAG source is deprecated along with Optimized feature Online Store. A Vertex Rag source for features that need to be synced to Online Store.
 
 Fields
 
@@ -256,7 +264,9 @@ Optional. If true, syncs the FeatureView in a continuous manner to Online Store.
 
 ## FeatureView.IndexConfig
 
-Configuration for vector indexing.
+> This item is deprecated!
+
+Deprecated: Vector search indexing is deprecated along with Optimized feature Online Store. Configuration for vector indexing.
 
 Fields
 
@@ -354,7 +364,9 @@ The distance measure used in nearest neighbor search.
 
 ## FeatureView.OptimizedConfig
 
-Configuration for FeatureViews created in Optimized FeatureOnlineStore.
+> This item is deprecated!
+
+Deprecated: Optimized feature Online Store is deprecated. Configuration for FeatureViews created in Optimized FeatureOnlineStore.
 
 Fields
 
@@ -400,18 +412,18 @@ Output only. The Bigtable App Profile to use for reading from Bigtable.
 }
 ```
 
-| Methods                                                                                                                                                                                     |                                                                                    |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| [`create`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/create)                                     | Creates a new FeatureView in a given FeatureOnlineStore.                           |
-| [`delete`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/delete)                                     | Deletes a single FeatureView.                                                      |
-| [`directWrite`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/directWrite)                           | Bidirectional streaming RPC to directly write to feature values in a feature view. |
-| [`fetchFeatureValues`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/fetchFeatureValues)             | Fetch feature values under a FeatureView.                                          |
-| [`generateFetchAccessToken`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/generateFetchAccessToken) | RPC to generate an access token for the given feature view.                        |
-| [`get`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/get)                                           | Gets details of a single FeatureView.                                              |
-| [`getIamPolicy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/getIamPolicy)                         | Gets the access control policy for a resource.                                     |
-| [`list`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/list)                                         | Lists FeatureViews in a given FeatureOnlineStore.                                  |
-| [`patch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/patch)                                       | Updates the parameters of a single FeatureView.                                    |
-| [`searchNearestEntities`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities)       | Search the nearest entities under a FeatureView.                                   |
-| [`setIamPolicy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/setIamPolicy)                         | Sets the access control policy on the specified resource.                          |
-| [`sync`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/sync)                                         | Triggers on-demand sync for the FeatureView.                                       |
-| [`testIamPermissions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/testIamPermissions)             | Returns permissions that a caller has on the specified resource.                   |
+| Methods                                                                                                                                                                                              |                                                                                                                  |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
+| [`create`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/create)                                              | Creates a new FeatureView in a given FeatureOnlineStore.                                                         |
+| [`delete`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/delete)                                              | Deletes a single FeatureView.                                                                                    |
+| [`directWrite`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/directWrite)                                    | Bidirectional streaming RPC to directly write to feature values in a feature view.                               |
+| [`fetchFeatureValues`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/fetchFeatureValues)                      | Fetch feature values under a FeatureView.                                                                        |
+| [`generateFetchAccessToken`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/generateFetchAccessToken)          | RPC to generate an access token for the given feature view.                                                      |
+| [`get`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/get)                                                    | Gets details of a single FeatureView.                                                                            |
+| [`getIamPolicy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/getIamPolicy)                                  | Gets the access control policy for a resource.                                                                   |
+| [`list`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/list)                                                  | Lists FeatureViews in a given FeatureOnlineStore.                                                                |
+| [`patch`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/patch)                                                | Updates the parameters of a single FeatureView.                                                                  |
+| [`searchNearestEntities`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/searchNearestEntities)` (deprecated)` | Deprecated: Vector search via FeatureOnlineStoreService is deprecated along with Optimized Feature Online Store. |
+| [`setIamPolicy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/setIamPolicy)                                  | Sets the access control policy on the specified resource.                                                        |
+| [`sync`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/sync)                                                  | Triggers on-demand sync for the FeatureView.                                                                     |
+| [`testIamPermissions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores.featureViews/testIamPermissions)                      | Returns permissions that a caller has on the specified resource.                                                 |

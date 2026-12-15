@@ -42,7 +42,7 @@ Follow the configuration steps to create a new VPC network if you don't have an 
 
 1.  [Create a VPC network:](https://docs.cloud.google.com/vpc/docs/create-modify-vpc-networks#gcloud_1)
 
-    ```
+    ```bash
     gcloud compute networks create NETWORK \
         --subnet-mode=custom
     ```
@@ -51,7 +51,7 @@ Follow the configuration steps to create a new VPC network if you don't have an 
 
 2.  [Create a subnet:](https://docs.cloud.google.com/vpc/docs/create-modify-vpc-networks#add-subnets)
 
-    ```
+    ```bash
     gcloud compute networks subnets create SUBNET_NAME \
         --network=NETWORK \
         --range=PRIMARY_RANGE \
@@ -92,7 +92,7 @@ In a Shared VPC deployment, create the subnet used for the Network Attachment in
 
 The following example shows how to [Create a network attachment](https://docs.cloud.google.com/vpc/docs/create-manage-network-attachments) that automatically accepts connections.
 
-```
+```bash
    gcloud compute network-attachments create NETWORK_ATTACHMENT_NAME \
        --region=REGION \
        --connection-preference=ACCEPT_AUTOMATIC \
@@ -135,7 +135,7 @@ Configuring firewall rules is optional. However, we recommend that you set commo
 
 1.  Create a firewall rule that allows SSH access on TCP port 22:
 
-    ```
+    ```bash
     gcloud compute firewall-rules create NETWORK-firewall1 \
         --network NETWORK \
         --allow tcp:22
@@ -143,7 +143,7 @@ Configuring firewall rules is optional. However, we recommend that you set commo
 
 2.  Create a firewall rule that allows HTTPS traffic on TCP port 443:
 
-    ```
+    ```bash
     gcloud compute firewall-rules create NETWORK-firewall2 \
         --network NETWORK \
         --allow tcp:443
@@ -151,7 +151,7 @@ Configuring firewall rules is optional. However, we recommend that you set commo
 
 3.  Create a firewall rule that allows ICMP traffic (such as ping requests):
 
-    ```
+    ```bash
     gcloud compute firewall-rules create NETWORK-firewall3 \
         --network NETWORK \
         --allow icmp
@@ -170,7 +170,7 @@ You can configure DNS peering by specifying target networks and domain suffixes 
 
 For example, when creating a resource in Python, you can configure the private DNS peering as follows:
 
-```
+```python
 psc_interface_config = {
     "network_attachment": "NETWORK_ATTACHMENT",
     "dns_peering_configs": [

@@ -48,19 +48,19 @@ To turn off idle shutdown or to change the inactivity time period on an existing
 
 Idle shutdown for Agent Platform Workbench instances is managed using the `metadata` flag. To enable idle shutdown, create an instance with the `idle-timeout-seconds` key in the metadata with the value set to the number of seconds.
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME --metadata=idle-timeout-seconds=86400
 ```
 
 To change the idle shutdown time period, update the value for the `idle-timeout-seconds` key in the metadata.
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME --metadata=idle-timeout-seconds=43200
 ```
 
 To turn off idle shutdown, use the following command:
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME --metadata=idle-timeout-seconds=
 ```
 

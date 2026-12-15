@@ -34,6 +34,27 @@ Ensure the following Google Cloud APIs are enabled in your project:
 1.  **Agent Platform API** ( `aiplatform.googleapis.com` ) — Powers the streaming and management of active sessions.
 2.  **Cloud Resource Manager API** ( `cloudresourcemanager.googleapis.com` ) — Validates user authentication states and project metadata.
 3.  **Service Usage API** ( `serviceusage.googleapis.com` ) — Enables quota and billing project attribution ( `X-Goog-User-Project` ) for API requests.
+4.  **Agent Registry API** ( `agentregistry.googleapis.com` ) — Registers your CodeMender agent during activation.
+
+#### Management boundary
+
+Activating a CodeMender agent registers the agent in [Agent Registry](https://docs.cloud.google.com/agent-registry/overview) , which requires your target project to belong to a [management boundary](https://docs.cloud.google.com/agent-registry/boundaries-and-topology) or have an active `agent-management` capability configuration. Without a management boundary, agent activation fails during Agent Registry registration. To create a capability configuration, you need the roles in [Required roles](https://docs.cloud.google.com/resource-manager/docs/manage-capability-configs#roles) .
+
+- **Standalone project** : To enable `agent-management` on a single project without a folder or organization boundary, run the [`gcloud resource-manager capability-configs create`](https://docs.cloud.google.com/sdk/gcloud/reference/resource-manager/capability-configs/create) command:
+
+  ```bash
+  gcloud resource-manager capability-configs create agent-mgmt \
+    --project=PROJECT_NUMBER \
+    --types=agent-management \
+    --management-project=projects/PROJECT_NUMBER \
+    --display-name="Agent Management"
+  ```
+
+  Replace `PROJECT_NUMBER` with your Google Cloud project number. In this command, `agent-mgmt` is an example capability configuration ID, and you can use any unique ID. Creating the capability configuration automatically enables `agentregistry.googleapis.com` on the management project.
+
+- **Folder or organization boundary** : To share a management boundary across multiple projects in a folder or organization, follow [Set up a management boundary](https://docs.cloud.google.com/resource-manager/docs/manage-capability-configs#configure-boundary) with `--types=agent-management` .
+
+> **Note:** If your project already belongs to an App Hub host project or an [app-enabled folder](https://docs.cloud.google.com/resource-manager/docs/manage-applications) , you don't need to create a separate capability configuration. You can't create a capability configuration on a folder that already has legacy `app-management` enabled.
 
 #### Recommended predefined IAM roles
 
@@ -55,7 +76,7 @@ To download and install CodeMender CLI for Linux (x86_64):
 1.  Download the package using one of the following methods:
     - **gcloud CLI:** Run the following command:
 
-      ```
+      ```bash
       gcloud artifacts generic download \
         --project=cmoc-prod \
         --location=us \
@@ -68,13 +89,13 @@ To download and install CodeMender CLI for Linux (x86_64):
 
     - **curl:** Run the following command:
 
-      ```
+      ```bash
       curl -L -o cm-linux-amd64.zip "https://artifactregistry.googleapis.com/download/v1/projects/cmoc-prod/locations/us/repositories/codemender-cli-production/files/cm%3Astable%3Acm-linux-amd64.zip:download?alt=media"
       ```
 
 2.  Install the CLI:
 
-    ```
+    ```bash
     unzip cm-linux-amd64.zip
     chmod +x cm
     sudo mv cm /usr/local/bin/cm
@@ -87,7 +108,7 @@ To download and install CodeMender CLI for Linux (ARM64):
 1.  Download the package using one of the following methods:
     - **gcloud CLI:** Run the following command:
 
-      ```
+      ```bash
       gcloud artifacts generic download \
         --project=cmoc-prod \
         --location=us \
@@ -100,13 +121,13 @@ To download and install CodeMender CLI for Linux (ARM64):
 
     - **curl:** Run the following command:
 
-      ```
+      ```bash
       curl -L -o cm-linux-arm64.zip "https://artifactregistry.googleapis.com/download/v1/projects/cmoc-prod/locations/us/repositories/codemender-cli-production/files/cm%3Astable%3Acm-linux-arm64.zip:download?alt=media"
       ```
 
 2.  Install the CLI:
 
-    ```
+    ```bash
     unzip cm-linux-arm64.zip
     chmod +x cm
     sudo mv cm /usr/local/bin/cm
@@ -119,7 +140,7 @@ To download and install CodeMender CLI for macOS (Intel):
 1.  Download the package using one of the following methods:
     - **gcloud CLI:** Run the following command:
 
-      ```
+      ```bash
       gcloud artifacts generic download \
         --project=cmoc-prod \
         --location=us \
@@ -132,13 +153,13 @@ To download and install CodeMender CLI for macOS (Intel):
 
     - **curl:** Run the following command:
 
-      ```
+      ```bash
       curl -L -o cm-darwin-amd64.zip "https://artifactregistry.googleapis.com/download/v1/projects/cmoc-prod/locations/us/repositories/codemender-cli-production/files/cm%3Astable%3Acm-darwin-amd64.zip:download?alt=media"
       ```
 
 2.  Install the CLI:
 
-    ```
+    ```bash
     unzip cm-darwin-amd64.zip
     chmod +x cm
     mv cm /usr/local/bin/cm
@@ -151,7 +172,7 @@ To download and install CodeMender CLI for macOS (Apple silicon):
 1.  Download the package using one of the following methods:
     - **gcloud CLI:** Run the following command:
 
-      ```
+      ```bash
       gcloud artifacts generic download \
         --project=cmoc-prod \
         --location=us \
@@ -164,13 +185,13 @@ To download and install CodeMender CLI for macOS (Apple silicon):
 
     - **curl:** Run the following command:
 
-      ```
+      ```bash
       curl -L -o cm-darwin-arm64.zip "https://artifactregistry.googleapis.com/download/v1/projects/cmoc-prod/locations/us/repositories/codemender-cli-production/files/cm%3Astable%3Acm-darwin-arm64.zip:download?alt=media"
       ```
 
 2.  Install the CLI:
 
-    ```
+    ```bash
     unzip cm-darwin-arm64.zip
     chmod +x cm
     mv cm /usr/local/bin/cm
@@ -183,7 +204,7 @@ To download and install CodeMender CLI for Windows (x86_64):
 1.  Download the package using one of the following methods:
     - **gcloud CLI:** Run the following command in PowerShell:
 
-      ```
+      ```bash
       gcloud artifacts generic download `
         --project=cmoc-prod `
         --location=us `
@@ -196,13 +217,13 @@ To download and install CodeMender CLI for Windows (x86_64):
 
     - **PowerShell:** Run the following command:
 
-      ```
+      ```bash
       Invoke-WebRequest -Uri "https://artifactregistry.googleapis.com/download/v1/projects/cmoc-prod/locations/us/repositories/codemender-cli-production/files/cm%3Astable%3Acm-windows-amd64.zip:download?alt=media" -OutFile cm-windows-amd64.zip
       ```
 
 2.  Install the CLI:
 
-    ```
+    ```bash
     Expand-Archive -Path cm-windows-amd64.zip -DestinationPath ./
     # Move cm.exe to a permanent folder and add it to your system PATH (e.g. Environmental Variables)
     ```
@@ -214,7 +235,7 @@ To download and install CodeMender CLI for Windows (ARM64):
 1.  Download the package using one of the following methods:
     - **gcloud CLI:** Run the following command in PowerShell:
 
-      ```
+      ```bash
       gcloud artifacts generic download `
         --project=cmoc-prod `
         --location=us `
@@ -227,13 +248,13 @@ To download and install CodeMender CLI for Windows (ARM64):
 
     - **PowerShell:** Run the following command:
 
-      ```
+      ```bash
       Invoke-WebRequest -Uri "https://artifactregistry.googleapis.com/download/v1/projects/cmoc-prod/locations/us/repositories/codemender-cli-production/files/cm%3Astable%3Acm-windows-arm64.zip:download?alt=media" -OutFile cm-windows-arm64.zip
       ```
 
 2.  Install the CLI:
 
-    ```
+    ```bash
     Expand-Archive -Path cm-windows-arm64.zip -DestinationPath ./
     # Move cm.exe to a permanent folder and add it to your system PATH (e.g. Environmental Variables)
     ```
@@ -244,19 +265,19 @@ Because the CodeMender CLI interacts with the cloud-hosted reasoning engine over
 
 1.  To authenticate, run the following command and follow the login prompts:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
 2.  Set the `GOOGLE_CLOUD_PROJECT` environment variable to your Google Cloud project ID:
 
-    ```
+    ```bash
     export GOOGLE_CLOUD_PROJECT="PROJECT_ID"
     ```
 
     Alternatively, configure your active gcloud CLI CLI project:
 
-    ```
+    ```bash
     gcloud config set project PROJECT_ID
     ```
 
@@ -268,19 +289,19 @@ After configuring your credentials and target project, your next step is to init
 
 Run `cm init` from the root directory of your codebase to create local state tracking files and establish baseline configurations in `~/.codemender/config.yaml` :
 
-```
+```bash
 cm init
 ```
 
 To create a repository-scoped `.codemender/config.yaml` file in your [project root](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#project-root) that you can commit to version control and share with your team, run `cm init --project` :
 
-```
+```bash
 cm init --project
 ```
 
 Use the `--verify` flag to test connectivity to the cloud-hosted reasoning engine and verify workspace and project configuration settings:
 
-```
+```bash
 cm init --verify
 ```
 
@@ -290,7 +311,7 @@ cm init --verify
 
 To verify your credentials, configuration, network reachability, and IAM permissions without starting a scan or modifying your workspace, run `cm health` :
 
-```
+```bash
 cm health
 ```
 
@@ -298,7 +319,7 @@ The `cm health` command runs four sequential checks and stops at the first faili
 
 For automated CI/CD preflight checks or scheduled synthetic monitoring, use `--strict` to fail when project-level IAM checks are skipped, and `--json` to output a machine-readable JSON report:
 
-```
+```bash
 cm health --strict --json
 ```
 
@@ -445,7 +466,7 @@ To share repository-specific scan rules, build commands, and tighter security se
 
 Generate a starter `.codemender/config.yaml` template at the enclosing [project root](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#project-root) :
 
-```
+```bash
 cm init --project
 ```
 
@@ -455,7 +476,7 @@ Because `.codemender/config.yaml` lives inside a cloned repository, CodeMender e
 
 | Merge rule                             | Configuration fields                                                                                                                                                                       | Behavior                                                                                                                                                                                                                                                                                                                                                                                              |
 |----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Replace ( `replace` )**              | `output.format` , `output.plain` , `vcs.type` , `tools.cleanup_candidate_branches` , `scan.incremental`                                                                                    | Replaces the user configuration value with the project value when set. `vcs.type` only allows `"git"` or `"mercurial"` ( `"custom"` is blocked with a warning, and any other unknown `output.format` or `vcs.type` value fails the command).                                                                                                                                                          |
+| **Replace ( `replace` )**              | `output.format` , `output.plain` , `project_name` , `vcs.type` , `tools.cleanup_candidate_branches` , `scan.incremental`                                                                   | Replaces the user configuration value with the project value when set. `project_name` sets the human-readable project label recorded for local reports and session lists. `vcs.type` only allows `"git"` or `"mercurial"` ( `"custom"` is blocked with a warning, and any other unknown `output.format` or `vcs.type` value fails the command).                                                       |
 | **Default ( `default` )**              | `team_id`                                                                                                                                                                                  | Applies the project value only when `team_id` isn't explicitly set in `~/.codemender/config.yaml` , environment variables, or CLI flags. An invalid `team_id` fails the command.                                                                                                                                                                                                                      |
 | **Additive union ( `union` )**         | `scan.extensions.include` , `scan.extensions.exclude` , `scan.exclude_dirs` , `security.protected_files`                                                                                   | Appends unique entries from `.codemender/config.yaml` to the user list. Sensitive secret extensions ( `.env` , `.pem` , `.key` , `.p12` , `.pfx` , `.crt` , and `.credentials` ) are blocked from `scan.extensions.include` . `security.protected_files` accepts only relative paths inside the project root; other entries are ignored with a warning.                                               |
 | **Tighten boolean ( `tighten_bool` )** | `tools.confirm_commands` , `tools.confirm_writes` , `execution.interactive_mode` , `execution.stall_detection` , `sandbox.enabled` , `sandbox.read_only_workspace` , `scan.include_hidden` | Allows a project file to turn safety settings on ( `true` ), but blocks and logs a warning if set to `false` . `scan.include_hidden` can only be set to `false` (can't enable hidden scanning if disabled globally). Project tightening sets the configuration default; your CLI flags and environment variables (such as `--yes` and `CM_STALL_DETECTION` ) still take precedence.                   |
@@ -463,9 +484,16 @@ Because `.codemender/config.yaml` lives inside a cloned repository, CodeMender e
 | **Interactive consent ( `consent` )**  | `build.command`                                                                                                                                                                            | Requires confirmation before executing an unsandboxed project-supplied `build.command` on the host OS. When the sandbox is disabled, CodeMender prompts for confirmation in an interactive terminal ( `--yes` and `--force` don't skip this prompt), and refuses execution when `execution.interactive_mode` is `false` . Commands containing control characters or newlines are rejected.            |
 | **Blocked ( `block` )**                | `vcs.commands` , `server.endpoint` , `location` , `kms_key` , `project_paths` , `sandbox.mounts.target_dir` , `sandbox.network.profile`                                                    | Ignores these fields (and any unknown keys) in `.codemender/config.yaml` and logs a warning on `stderr` . A repository file can't supply arbitrary shell commands for VCS operations, redirect endpoints, mount host paths, or alter sandbox network isolation.                                                                                                                                       |
 
+When recording scans, verifications, fixes, and imports in `state.db` , CodeMender resolves the project label in the following order:
+
+1.  The `--project` flag passed to `cm find` , `cm verify` , `cm fix` , or `cm report import` .
+2.  `project_name` in `.codemender/config.yaml` (unless `--no-project-config` is set) or `~/.codemender/config.yaml` .
+3.  The `name` field in the local project marker file.
+4.  The normalized Git `origin` remote (for example, `org/repo` ), falling back to the target directory name.
+
 To inspect which project overrides are active and whether any fields in `.codemender/config.yaml` were blocked, run `cm init --verify` :
 
-```
+```bash
 cm init --verify
 ```
 
@@ -473,7 +501,7 @@ When you run `cm support-bundle` inside a project, it also collects a redacted c
 
 To ignore `.codemender/config.yaml` for a single command invocation, pass `--no-project-config` or set the `CM_IGNORE_PROJECT_CONFIG=true` environment variable:
 
-```
+```bash
 cm --no-project-config find .
 ```
 
@@ -528,7 +556,7 @@ If your project requires network access for builds or tests, you have the follow
 
 - **Enable network access in the sandbox** : Change the network profile in your `config.yaml` to allow outbound connections:
 
-  ```
+  ```yaml
   sandbox:
     network:
       profile: "permissive-open"
@@ -563,19 +591,19 @@ By default, the CodeMender CLI uses emoji, Unicode symbols, and terminal colors 
 
 1.  Pass the `--plain` flag to any `cm` command for a single run, or pass `--plain=false` to override environment and configuration settings:
 
-    ```
+    ```bash
     cm --plain find .
     ```
 
 2.  Set the `CM_PLAIN` environment variable to `true` or `1` to enable plain text output across commands, or to `false` or `0` to turn it off:
 
-    ```
+    ```bash
     export CM_PLAIN=true
     ```
 
 3.  Set `output.plain` to `true` in your `~/.codemender/config.yaml` file:
 
-    ```
+    ```yaml
     output:
       plain: true
     ```
@@ -621,7 +649,7 @@ By default, the CodeMender CLI automatically checks for updates in the backgroun
 
 You can force CodeMender to check for and apply updates immediately by running the `update` command:
 
-```
+```bash
 cm update
 ```
 
@@ -633,6 +661,6 @@ The `cm update` command:
 
 If the CLI is installed in a system directory that requires elevated permissions, run the update with `sudo` :
 
-```
+```bash
 sudo cm update
 ```

@@ -40,7 +40,7 @@ To use the Python samples on this page in a local development environment, insta
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -158,7 +158,7 @@ Before trying this sample, follow the Python setup instructions in the [Gemini p
 
 To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/authentication#client-libs) .
 
-```
+```python
 from google.cloud import aiplatform
 from vertexai.resources.preview import feature_store
 
@@ -258,7 +258,7 @@ Before trying this sample, follow the Python setup instructions in the [Gemini p
 
 To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/authentication#client-libs) .
 
-```
+```python
 from google.cloud import aiplatform
 from vertexai.resources.preview import feature_store
 
@@ -380,7 +380,7 @@ Before trying this sample, follow the Python setup instructions in the [Gemini p
 
 To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/authentication#client-libs) .
 
-```
+```python
 from google.cloud import aiplatform
 from vertexai.resources.preview import feature_store
 
@@ -605,7 +605,7 @@ Before trying this sample, follow the Python setup instructions in the [Gemini p
 
 To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/authentication#client-libs) .
 
-```
+```python
 from google.cloud import aiplatform
 from vertexai.resources.preview import feature_store
 
@@ -792,7 +792,7 @@ Before trying this sample, follow the Python setup instructions in the [Gemini p
 
 To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/authentication#client-libs) .
 
-```
+```python
 from google.cloud import aiplatform
 from vertexai.resources.preview import feature_store
 
@@ -983,7 +983,7 @@ Before trying this sample, follow the Python setup instructions in the [Gemini p
 
 To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/authentication#client-libs) .
 
-```
+```python
 from google.cloud import aiplatform
 from vertexai.resources.preview import feature_store
 

@@ -174,7 +174,7 @@ You can poll for the status of the operation until the response includes `"done"
 
 ### Python
 
-```
+```python
 # Create a deployment resource pool.
 deployment_resource_pool = aiplatform.DeploymentResourcePool.create(
     deployment_resource_pool_id="DEPLOYMENT_RESOURCE_POOL_ID",  # User-specified ID
@@ -302,7 +302,7 @@ You should receive a JSON response similar to the following:
 
 ### Python
 
-```
+```python
 # Deploy model in a deployment resource pool.
 model = aiplatform.Model("MODEL_ID")
 model.deploy(deployment_resource_pool=deployment_resource_pool)

@@ -27,7 +27,7 @@ Each workflow is a managed instance of Gemini Enterprise Agent Platform Pipeline
 
 In most cases, define and run the pipeline using the [Google Cloud Pipeline Components SDK](https://pypi.org/project/google-cloud-pipeline-components/) . The following sample code illustrates this process. Note that the actual implementation of the code might differ.
 
-```
+```bash
   // Define the pipeline and the parameters
   template_path, parameter_values = tabular_utils.get_automl_tabular_pipeline_and_parameters(
      …
@@ -37,7 +37,7 @@ In most cases, define and run the pipeline using the [Google Cloud Pipeline Comp
      …)
 ```
 
-```
+```bash
   // Run the pipeline
   job = pipeline_jobs.PipelineJob(..., template_path=template_path, parameter_values=parameter_values)
   job.run(...)

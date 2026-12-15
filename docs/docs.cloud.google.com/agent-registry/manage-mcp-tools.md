@@ -57,7 +57,7 @@ To list all MCP servers in your environment, do the following:
 
 To list all MCP servers in a specific location, run the [`gcloud agent-registry mcp-servers list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/mcp-servers/list) command:
 
-```
+```bash
 gcloud agent-registry mcp-servers list \
     --project=PROJECT_ID \
     --location=REGION
@@ -93,7 +93,7 @@ If you have multiple servers, or if you want to confirm the registration of a sp
 
 Filter your list to only return resources matching specific metadata by passing the `--filter` flag to the [`gcloud agent-registry mcp-servers list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/mcp-servers/list) command:
 
-```
+```bash
 gcloud agent-registry mcp-servers list \
     --project=PROJECT_ID \
     --location=REGION \
@@ -114,7 +114,7 @@ Replace the following:
 
 To retrieve a specific registered MCP server by filtering against its metadata, configure the `google_agent_registry_mcp_server` data source with the `filter` argument:
 
-```
+```terraform
 data "google_agent_registry_mcp_server" "filtered_mcp_server" {
   location = "REGION"
   filter   = "displayName=\"DISPLAY_NAME\""
@@ -154,7 +154,7 @@ View details from a specific MCP server, for example, its tools:
 
 To view the detailed metadata of a specific MCP server, run the [`gcloud agent-registry mcp-servers describe`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/mcp-servers/describe) command:
 
-```
+```bash
 gcloud agent-registry mcp-servers describe SERVER_NAME \
     --project=PROJECT_ID \
     --location=REGION
@@ -170,7 +170,7 @@ Replace the following:
 
 To retrieve details about a specific registered MCP server using its ID, configure the `google_agent_registry_mcp_server` data source:
 
-```
+```terraform
 data "google_agent_registry_mcp_server" "my_mcp_server" {
   location      = "REGION"
   mcp_server_id = "SERVER_NAME"
@@ -222,7 +222,7 @@ Update available server details from the Google Cloud console:
 
 [Prepare your new tool specification](https://docs.cloud.google.com/agent-registry/register-mcp-servers#prepare-tool-spec) . Then, run the [`gcloud agent-registry services update`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/update) command with your updated JSON file:
 
-```
+```bash
 gcloud agent-registry services update SERVER_NAME \
     --project=PROJECT_ID \
     --location=REGION \
@@ -240,7 +240,7 @@ Replace the following:
 
 To update your registered MCP server's metadata, endpoint URL, or tool specification, modify the parameters of the existing `google_agent_registry_service` resource in your configuration, and then run `terraform apply` :
 
-```
+```terraform
 resource "google_agent_registry_service" "mcp_server" {
   location     = "REGION"
   service_id   = "SERVER_NAME"
@@ -295,7 +295,7 @@ To remove a manually registered MCP server from the registry, you must delete it
 
 Run the [`gcloud agent-registry services delete`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/delete) command:
 
-```
+```bash
 gcloud agent-registry services delete SERVER_NAME \
     --project=PROJECT_ID \
     --location=REGION

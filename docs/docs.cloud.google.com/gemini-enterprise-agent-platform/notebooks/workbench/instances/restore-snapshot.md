@@ -47,7 +47,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud compute snapshots create SNAPSHOT_NAME \
     --source-disk-zone=SOURCE_ZONE \
     --source-disk=INSTANCE_NAME-data-workspace \
@@ -58,7 +58,7 @@ gcloud compute snapshots create SNAPSHOT_NAME \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud compute snapshots create SNAPSHOT_NAME `
     --source-disk-zone=SOURCE_ZONE `
     --source-disk=INSTANCE_NAME-data-workspace `
@@ -69,7 +69,7 @@ gcloud compute snapshots create SNAPSHOT_NAME `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud compute snapshots create SNAPSHOT_NAME ^
     --source-disk-zone=SOURCE_ZONE ^
     --source-disk=INSTANCE_NAME-data-workspace ^
@@ -170,7 +170,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME \
     --project=PROJECT_ID \
     --location=LOCATION \
@@ -182,7 +182,7 @@ gcloud workbench instances create INSTANCE_NAME \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME `
     --project=PROJECT_ID `
     --location=LOCATION `
@@ -194,7 +194,7 @@ gcloud workbench instances create INSTANCE_NAME `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME ^
     --project=PROJECT_ID ^
     --location=LOCATION ^
@@ -294,7 +294,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME \
     --project=PROJECT_ID \
     --location=LOCATION \
@@ -305,7 +305,7 @@ gcloud workbench instances update INSTANCE_NAME \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME `
     --project=PROJECT_ID `
     --location=LOCATION `
@@ -316,7 +316,7 @@ gcloud workbench instances update INSTANCE_NAME `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME ^
     --project=PROJECT_ID ^
     --location=LOCATION ^
@@ -412,7 +412,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME \
     --project=PROJECT_ID \
     --location=LOCATION \
@@ -423,7 +423,7 @@ gcloud workbench instances update INSTANCE_NAME \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME `
     --project=PROJECT_ID `
     --location=LOCATION `
@@ -434,7 +434,7 @@ gcloud workbench instances update INSTANCE_NAME `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME ^
     --project=PROJECT_ID ^
     --location=LOCATION ^
@@ -530,7 +530,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances restore INSTANCE_NAME \
     --location=LOCATION \
     --snapshot-project=SNAPSHOT_PROJECT_NAME \
@@ -541,7 +541,7 @@ gcloud workbench instances restore INSTANCE_NAME \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances restore INSTANCE_NAME `
     --location=LOCATION `
     --snapshot-project=SNAPSHOT_PROJECT_NAME `
@@ -552,7 +552,7 @@ gcloud workbench instances restore INSTANCE_NAME `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances restore INSTANCE_NAME ^
     --location=LOCATION ^
     --snapshot-project=SNAPSHOT_PROJECT_NAME ^

@@ -10,7 +10,7 @@ The Agent Platform SDK includes classes that store and read data used to train a
 
 The following topics provide brief explanations of each data-related class in the Agent Platform SDK. The topic for each class includes a code example that shows how to create an instance of that class. After you create a dataset, you can use its ID to retrieve it:
 
-```
+```python
 dataset = aiplatform.ImageDataset('projects/my-project/location/my-region/datasets/{DATASET_ID}')
 ```
 
@@ -24,14 +24,14 @@ Use this class to work with tabular datasets. You can use a CSV file, BigQuery, 
 
 The following code shows you how to create a tabular dataset by importing a CSV file.
 
-```
+```python
 my_dataset = aiplatform.TabularDataset.create(
     display_name="my-dataset", gcs_source=['gs://path/to/my/dataset.csv'])
 ```
 
 The following code shows you how to create a tabular dataset by importing a CSV file in two distinct steps.
 
-```
+```python
 my_dataset = aiplatform.TextDataset.create(
     display_name="my-dataset")
 
@@ -43,7 +43,7 @@ my_dataset.import(
 
 If you create a tabular dataset with a pandas [`DataFrame`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html) , you need to use a BigQuery table to stage the data for Gemini platform:
 
-```
+```python
 my_dataset = aiplatform.TabularDataset.create_from_dataframe(
     df_source=my_pandas_dataframe,
     staging_path=f"bq://{bq_dataset_id}.table-unique"
@@ -58,14 +58,14 @@ You can create a managed time series dataset from CSV files in a Cloud Storage b
 
 The following code shows you how to create a `TimeSeriesDataset` by importing a CSV data source file that has the time series dataset:
 
-```
+```python
 my_dataset = aiplatform.TimeSeriesDataset.create(
     display_name="my-dataset", gcs_source=['gs://path/to/my/dataset.csv'])
 ```
 
 The following code shows you how to create a `TimeSeriesDataset` by importing a BigQuery table file that has the time series dataset:
 
-```
+```python
 my_dataset = aiplatform.TimeSeriesDataset.create(
     display_name="my-dataset", bq_source=['bq://path/to/my/bigquerydataset.train'])
 ```
@@ -86,7 +86,7 @@ Use image data for the following objectives:
 
 The following code shows you how to create image dataset by importing a CSV data source file and a YAML schema file. The schema file you use depends on whether your image dataset is used for single-label classification, multi-label classification, or object detection.
 
-```
+```python
 my_dataset = aiplatform.ImageDataset.create(
     display_name="my-image-dataset",
     gcs_source=['gs://path/to/my/image-dataset.csv'],
@@ -114,7 +114,7 @@ The featurestore resource, represented by the [`Featurestore`](https://docs.clou
 
 Use the [`Featurestore`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Featurestore) . [`create_entity_type`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatformFeaturestore#google_cloud_aiplatform_Featurestore_create_entity_type) method with an `entity_type_id` to create an entity type resource. An entity type resource is represented by the `EntityType` class. The `entity_type_id` is alphanumeric and must be unique in a featurestore. The following is an example of how you can create an entity type:
 
-```
+```python
 entity_type = aiplatform.featurestore.create_entity_type(
         entity_type_id=my_entity_type_name, description=my_entity_type_description
         )
@@ -134,7 +134,7 @@ Use one of three [`Featurestore`](https://docs.cloud.google.com/python/docs/refe
 
 The [`EntityType`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.EntityType) class represents an entity type resource, which is a collection of semantically related features that you define. For example, a music service might have the entity types `musical_artist` and `user` . You can use use the [`FeatureStore.create_entity_type`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/data-classes#feature-store-create-entity-type) method or the [`EntityType.create`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.EntityType#google_cloud_aiplatform_EntityType_create) method to create an entity type. The following code shows how to use [`EntityType.create`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.EntityType#google_cloud_aiplatform_EntityType_create) :
 
-```
+```python
 entity_type = aiplatform.EntityType.create(
         entity_type_id=my_entity_type_name, featurestore_name=featurestore_name
     )
@@ -146,7 +146,7 @@ The [`Feature`](https://docs.cloud.google.com/python/docs/reference/aiplatform/l
 
 When you create a [`Feature`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Feature) , you must specify its value type (for example, `BOOL_ARRAY` , `DOUBLE` , `DOUBLE_ARRAY` , or `STRING` ). The following code shows an example of how to to create a feature:
 
-```
+```python
 my_feature = aiplatform.Feature.create(
     feature_id='my_feature_id',
     value_type='INT64',

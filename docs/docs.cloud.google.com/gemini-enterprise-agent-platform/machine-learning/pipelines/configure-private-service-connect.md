@@ -34,7 +34,7 @@ Follow these instructions to create an in-memory pipeline spec that you can use 
 
 2.  Use the following code sample to convert the compiled pipeline YAML file to an in-memory pipeline spec.
 
-    ```
+    ```python
     import yaml
     with open("COMPILED_PIPELINE_PATH", "r") as stream:
       try:
@@ -54,7 +54,7 @@ Use the following samples to create a pipeline run using Private Service Connect
 
 To create a pipeline run with Private Service Connect interfaces using the Agent Platform SDK for Python, configure the run using the [`aiplatform_v1/services/pipeline_service`](https://github.com/googleapis/python-aiplatform/tree/main/google/cloud/aiplatform_v1/services/pipeline_service) definition.
 
-```
+```python
 # Import aiplatform and the appropriate API version v1
 from google.cloud import aiplatform, aiplatform_v1
 

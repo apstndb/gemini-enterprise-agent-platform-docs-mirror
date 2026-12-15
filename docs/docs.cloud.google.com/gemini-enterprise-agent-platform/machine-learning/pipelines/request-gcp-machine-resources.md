@@ -14,7 +14,7 @@ You can use the [`create_custom_training_job_from_component`](https://google-clo
 
 The following sample shows how to use the [`create_custom_training_job_from_component`](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.1/api/v1/custom_job.html#v1.custom_job.create_custom_training_job_from_component) method to transform a Python component into a custom training job with user-defined Google Cloud machine resources, and then run the compiled pipeline on Gemini Enterprise Agent Platform Pipelines:
 
-```
+```python
 import kfp
 from kfp import dsl
 from google_cloud_pipeline_components.v1.custom_job import create_custom_training_job_from_component

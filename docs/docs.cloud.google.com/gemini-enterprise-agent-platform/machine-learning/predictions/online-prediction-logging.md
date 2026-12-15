@@ -62,7 +62,7 @@ To change the default behavior for which logs are enabled in deployed models, ad
 
 Run [`gcloud ai endpoints deploy-model`](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/deploy-model) :
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID\
   --region=LOCATION \
   --model=MODEL_ID \
@@ -77,7 +77,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID\
 
 Run [`gcloud beta ai endpoints deploy-model`](https://docs.cloud.google.com/sdk/gcloud/reference/beta/ai/endpoints/deploy-model) :
 
-```
+```bash
 gcloud beta ai endpoints deploy-model ENDPOINT_ID\
   --region=LOCATION \
   --model=MODEL_ID \
@@ -167,7 +167,7 @@ To enable request-response logging, populate the [`predictRequestResponseLogging
 
 The following is an example configuration for creating a dedicated endpoint with request-response logging enabled:
 
-```
+```bash
 curl -X POST \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer `gcloud auth print-access-token`" https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_NUMBER/locations/LOCATION_ID/endpoints \
@@ -192,7 +192,7 @@ Replace the following:
 
 The following is an example configuration for creating a Private Service Connect endpoint with request-response logging enabled:
 
-```
+```bash
 curl -X POST \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer `gcloud auth print-access-token`" https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_NUMBER/locations/LOCATION_ID/endpoints \

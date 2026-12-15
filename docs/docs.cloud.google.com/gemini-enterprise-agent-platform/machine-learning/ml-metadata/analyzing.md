@@ -37,14 +37,14 @@ The following fields are supported when filtering artifacts, executions, and con
 
 |                | Artifact | Execution | Context |
 |----------------|----------|-----------|---------|
-| `name`         |          |           |         |
-| `display_name` |          |           |         |
-| `schema_title` |          |           |         |
-| `create_time`  |          |           |         |
-| `update_time`  |          |           |         |
-| `metadata`     |          |           |         |
-| `state`        |          |           |         |
-| `uri`          |          |           |         |
+| `name`         | ✓        | ✓         | ✓       |
+| `display_name` | ✓        | ✓         | ✓       |
+| `schema_title` | ✓        | ✓         | ✓       |
+| `create_time`  | ✓        | ✓         | ✓       |
+| `update_time`  | ✓        | ✓         | ✓       |
+| `metadata`     | ✓        | ✓         | ✓       |
+| `state`        | ✓        | ✓         |         |
+| `uri`          | ✓        |           |         |
 
 Your filter must be wrapped in quotation marks. Any quotes that are a part of your filter must be escaped with a backslash.
 

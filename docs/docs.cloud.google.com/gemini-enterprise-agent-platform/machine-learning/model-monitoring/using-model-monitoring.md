@@ -375,13 +375,13 @@ To enable logs for scheduled monitoring pipeline runs, set the `enableMonitoring
 
 The debugging logs are written to Cloud Logging with the log name: `model_monitoring` . For example:
 
-```
+```bash
 logName="projects/model-monitoring-demo/logs/aiplatform.googleapis.com%2Fmodel_monitoring" resource.labels.model_deployment_monitoring_job=6680511704087920640
 ```
 
 Here is an example of a job progress log entry:
 
-```
+```json
 {
 "insertId": "e2032791-acb9-4d0f-ac73-89a38788ccf3@a1",
 "jsonPayload": {
@@ -430,13 +430,13 @@ At each monitoring interval, an anomaly log is written to Cloud Logging if the d
 
 Anomalies are written to Cloud Logging with the log name: `model_monitoring_anomaly` . For example:
 
-```
+```bash
 logName="projects/model-monitoring-demo/logs/aiplatform.googleapis.com%2Fmodel_monitoring_anomaly" resource.labels.model_deployment_monitoring_job=6680511704087920640
 ```
 
 Here is an example of an anomaly log entry:
 
-```
+```json
 {
 "insertId": "b0e9c0e9-0979-4aff-a5d3-4c0912469f9a@a1",
 "jsonPayload": {

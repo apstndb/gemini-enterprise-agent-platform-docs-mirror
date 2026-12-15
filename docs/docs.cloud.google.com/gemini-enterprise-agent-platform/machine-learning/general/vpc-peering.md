@@ -74,7 +74,7 @@ If you already have a VPC with [private services access](https://docs.cloud.goog
 
     The `172.16.0.0/16` subnet is reserved for Vertex AI Training. You must specify a subnet that doesn't overlap with this CIDR range.
 
-    ```
+    ```bash
     PROJECT_ID=YOUR_PROJECT_ID
     gcloud config set project $PROJECT_ID
 
@@ -174,7 +174,7 @@ Learn more about [private connections with on-premises networks](https://docs.cl
 
 To see that peering connections are active, you can list them using the following command:
 
-```
+```bash
 gcloud compute networks peerings list --network $NETWORK
 ```
 

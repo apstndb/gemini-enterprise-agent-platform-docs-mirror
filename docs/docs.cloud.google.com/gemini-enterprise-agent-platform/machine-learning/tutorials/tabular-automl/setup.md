@@ -43,7 +43,7 @@ For this part of the tutorial, you set up your Google Cloud project to use Gemin
 
     To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-    ```
+    ```bash
     gcloud services enable iam.googleapis.com  compute.googleapis.com notebooks.googleapis.com storage.googleapis.com aiplatform.googleapis.com
     ```
 
@@ -51,7 +51,7 @@ For this part of the tutorial, you set up your Google Cloud project to use Gemin
 
 1.  Grant roles to your user account. Run the following command once for each of the following IAM roles: `roles/aiplatform.user, roles/storage.admin`
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=ROLE
     ```
 

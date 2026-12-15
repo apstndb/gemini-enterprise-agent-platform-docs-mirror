@@ -224,7 +224,7 @@ Depending on the type of reservation that you want to consume, do one of the fol
 
 - To consume one or more specific reservations:
 
-  ```
+  ```python
   endpoint5.deploy(
       model = model,
       deployed_model_display_name=DEPLOYED_NAME,
@@ -246,7 +246,7 @@ Depending on the type of reservation that you want to consume, do one of the fol
 
 - To consume an automatically consumed reservation:
 
-  ```
+  ```python
   endpoint5.deploy(
       model = model,
       deployed_model_display_name=DEPLOYED_NAME,

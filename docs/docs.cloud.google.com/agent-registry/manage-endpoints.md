@@ -53,7 +53,7 @@ List all registered endpoints in your environment:
 
 To list all endpoints in a specific location, run the [`gcloud agent-registry endpoints list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/endpoints/list) command:
 
-```
+```bash
 gcloud agent-registry endpoints list \
     --project=PROJECT_ID \
     --location=REGION
@@ -86,7 +86,7 @@ If you have multiple endpoints, you can filter the list by the endpoint's metada
 
 Filter your list to only return resources matching specific metadata by passing the `--filter` flag to the [`gcloud agent-registry endpoints list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/endpoints/list) command:
 
-```
+```bash
 gcloud agent-registry endpoints list \
     --project=PROJECT_ID \
     --location=REGION \
@@ -103,7 +103,7 @@ Replace the following:
 
 To retrieve a specific registered endpoint by filtering against its metadata, configure the `google_agent_registry_endpoint` data source with the `filter` argument:
 
-```
+```terraform
 data "google_agent_registry_endpoint" "filtered_endpoint" {
   location = "REGION"
   filter   = "displayName=\"DISPLAY_NAME\""
@@ -137,7 +137,7 @@ View details from a specific endpoint, including its connection details and prot
 
 Retrieve detailed metadata about a specific endpoint, including its full interface URL and protocol binding, by running the [`gcloud agent-registry endpoints describe`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/endpoints/describe) command:
 
-```
+```bash
 gcloud agent-registry endpoints describe ENDPOINT_NAME \
     --project=PROJECT_ID \
     --location=REGION
@@ -153,7 +153,7 @@ Replace the following:
 
 To retrieve details about a specific registered endpoint using its ID, configure the `google_agent_registry_endpoint` data source:
 
-```
+```terraform
 data "google_agent_registry_endpoint" "my_endpoint" {
   location    = "REGION"
   endpoint_id = "ENDPOINT_NAME"
@@ -207,7 +207,7 @@ Follow these steps to update an endpoint:
 
 Run the [`gcloud agent-registry services update`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/update) command with the `--interfaces` flag to specify the new target URL:
 
-```
+```bash
 gcloud agent-registry services update ENDPOINT_NAME \
     --project=PROJECT_ID \
     --location=REGION \
@@ -226,7 +226,7 @@ Replace the following:
 
 To update an endpoint URL or protocol binding using Terraform, modify the `interfaces` block of your existing `google_agent_registry_service` resource in your configuration, and then run `terraform apply` :
 
-```
+```terraform
 resource "google_agent_registry_service" "endpoint" {
   location     = "REGION"
   service_id   = "ENDPOINT_NAME"
@@ -281,7 +281,7 @@ Follow these steps to remove an endpoint from your registry:
 
 Run the [`gcloud agent-registry services delete`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/delete) command:
 
-```
+```bash
 gcloud agent-registry services delete ENDPOINT_NAME \
     --project=PROJECT_ID \
     --location=REGION

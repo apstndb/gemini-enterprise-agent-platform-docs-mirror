@@ -91,7 +91,7 @@ Vertex ML Metadata supports two flags that allow schema authors to enforce stric
 
 The `additionalProperties` value can be true or false. Consistent with JSON Schema, `additionalProperties` defaults to true. This flag is set at the top level of the schema. If it's set to false, no optional properties are allowed. For example in the below schema, only the fields `payload_format` and `container_format` are accepted in the metadata based on this schema.
 
-```
+```yaml
 title: system.Dataset
 version: 0.0.1
 type: object
@@ -105,7 +105,7 @@ properties:
 
 The above schema accepts the following metadata:
 
-```
+```json
 fields {
   key: 'container_format'
   value: { string_value: 'Text' }
@@ -118,7 +118,7 @@ fields {
 
 However following metadata will be rejected:
 
-```
+```json
 fields {
   key: 'container_format'
   value: { string_value: 'Text' }
@@ -137,7 +137,7 @@ fields {
 
 The `required` keyword takes an array of zero or more strings. Consistent with JSON Schema, the properties defined by the properties keyword are not required. You can provide a list of required properties using the `required` keyword. For example the following schema always requires `container_format` . Works on nested properties as well. For example following makes the `container_format` required.
 
-```
+```yaml
 title: system.Dataset
 version: 0.0.1
 type: object
@@ -151,7 +151,7 @@ properties:
 
 The above schema accepts the following metadata:
 
-```
+```json
 fields {
   key: 'container_format'
   value: { string_value: 'Text' }
@@ -160,7 +160,7 @@ fields {
 
 However following metadata will be rejected:
 
-```
+```json
 fields {
   key: 'payload_format'
   value: { string_value: 'CSV' }
@@ -169,7 +169,7 @@ fields {
 
 The schema supports nested properties where properties has a field of type object. In a nested schema, the nested properties node can have a `required` keyword. For example:
 
-```
+```yaml
 title: system.Dataset
 version: 0.0.1
 type: object
@@ -190,7 +190,7 @@ properties:
 
 The above schema accepts the following metadata, since the `nested_property` field itself is not required.
 
-```
+```json
 fields {
   key: 'container_format'
   value: { string_value: 'Text' }
@@ -199,7 +199,7 @@ fields {
 
 Following metadata is also valid.
 
-```
+```json
 fields {
   key: 'nested_property'
   value: {
@@ -219,7 +219,7 @@ fields {
 
 However following metadata will be rejected:
 
-```
+```json
 fields {
   key: 'nested_property'
   value: {
@@ -241,7 +241,7 @@ The following examples are common system schemas that are available for immediat
 
 `system.Artifact` is a generic schema that can hold metadata about any artifact. No specific fields are defined in this schema.
 
-```
+```yaml
 title: system.Artifact
 version: 0.0.1
 type: object
@@ -251,7 +251,7 @@ type: object
 
 `system.Dataset` represents a container of data that was either consumed or produced by an ML workflow step. A dataset can point to either a file location or a query, for example a BigQuery URI.
 
-```
+```yaml
 title: system.Dataset
 version: 0.0.1
 type: object
@@ -268,7 +268,7 @@ properties:
 
 `system.Model` represents a trained model. The URI of the model can point to a file location (PPP, Cloud Storage bucket, local drive) or an API resource such as the Model resource in Agent Platform API.
 
-```
+```yaml
 title: system.Model
 version: 0.0.1
 type: object
@@ -288,7 +288,7 @@ properties:
 
 `system.Metrics` represents evaluation metrics produced during an ML workflow. Metrics are application and use case dependent and can consist of simple scalar metrics like accuracy or complex metrics that are stored elsewhere in the system.
 
-```
+```yaml
 title: system.Metrics
 version: 0.0.1
 type: object

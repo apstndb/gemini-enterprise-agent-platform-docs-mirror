@@ -30,7 +30,7 @@ You must enable Private Service Connect when you create your endpoint. This proc
 
 - ` VPC_PROJECTS ` : For Shared VPC setup, this is a comma-separated list of VPC host projects. For standalone VPC setup, this is the same as ` PROJECT ` .
 
-```
+```bash
 PROJECT=PROJECT_ID
 VPC_PROJECT=VPC_PROJECT_ID
 REGION=us-central1
@@ -105,7 +105,7 @@ To automate index deployment, follow these steps:
 
     - ` PSC_SUBNETS ` : The Private Service Connect subnets to use.
 
-    ```
+    ```bash
     gcloud network-connectivity service-connection-policies create <policy_name> \
     --project=<vpc_project> --network=<network_name> # in the format projects/<project_id>/global/networks/<network_name> \
     --service-class=gcp-vertexai --region=<region> --subnets=<psc subnets>
@@ -113,7 +113,7 @@ To automate index deployment, follow these steps:
 
 2.  View your service connection policy.
 
-    ```
+    ```bash
     gcloud network-connectivity service-connection-policies list --project=<vpc_project> -–region=<region>
     ```
 
@@ -135,7 +135,7 @@ For more information about service connection policies, go to [Configure service
 
 - ` PSC_SUBNETS ` : The Private Service Connect subnet to use.
 
-```
+```bash
 PROJECT=PROJECT
 VPC_PROJECTS=VPC_PROJECTS
 REGION=REGION
@@ -186,7 +186,7 @@ You now need to add Private Service Connect automation configurations. To do so:
 
 If you need to delete the service connection policy, run the following command:
 
-```
+```bash
 gcloud network-connectivity service-connection-policies delete --project=<vpc_project> –-region=<region> <policy_name>
 ```
 
@@ -219,7 +219,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID \
     --deployed-index-id=DEPLOYED_INDEX_ID \
     --display-name=DEPLOYED_INDEX_ENDPOINT_NAME \
@@ -232,7 +232,7 @@ gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID `
     --deployed-index-id=DEPLOYED_INDEX_ID `
     --display-name=DEPLOYED_INDEX_ENDPOINT_NAME `
@@ -245,7 +245,7 @@ gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID ^
     --deployed-index-id=DEPLOYED_INDEX_ID ^
     --display-name=DEPLOYED_INDEX_ENDPOINT_NAME ^
@@ -490,7 +490,7 @@ Use these instructions to deploy your index.
 
 After index deployment is done, the index endpoint returns a service attachment URI *instead* of an IP address. You need to create a compute address, as well as a forwarding rule in the VPC project targeting the service attachment using the created compute address. To create a compute address, use the following example:
 
-```
+```bash
 gcloud compute addresses create ${ADDRESS_NAME:?} \
     --region=${REGION:?} \
     --subnet=${SUBNET_NAME:?} \
@@ -499,7 +499,7 @@ gcloud compute addresses create ${ADDRESS_NAME:?} \
 
 To create a forwarding rule targeting the service attachment URI using the created compute address, use the following example:
 
-```
+```bash
 SERVICE_ATTACHMENT_URI=`gcloud ai index-endpoints describe {INDEX_ENDPOINT_ID}
 --format="value(deployedIndexes.privateEndpoints.serviceAttachment)"`
 
@@ -515,7 +515,7 @@ gcloud compute forwarding-rules create ${ENDPOINT_NAME:?} \
 
 If you want to connect and load without memorizing the actual IP address, you can create a DNS record. This step is optional.
 
-```
+```bash
 DNS_NAME_SUFFIX=matchingengine.vertexai.goog. # Don't forget the "." in the end.
 DNS_NAME=${INDEX_ENDPOINT_ID:?}.${REGION:?}.${DNS_NAME_SUFFIX:?}
 

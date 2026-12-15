@@ -22,7 +22,7 @@ Before you build and run your pipeline, use the following instructions to set up
 
 1.  Install v2 or later of the Kubeflow Pipelines SDK.
 
-    ```
+    ```bash
     pip install --upgrade "kfp>=2,<3"
     ```
 
@@ -118,7 +118,7 @@ Execute the [gcloud artifacts repositories create](https://docs.cloud.google.com
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud artifacts repositories create quickstart-kfp-repo --location=LOCATION_ID --repository-format=KFP
 ```
 
@@ -126,7 +126,7 @@ gcloud artifacts repositories create quickstart-kfp-repo --location=LOCATION_ID 
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud artifacts repositories create quickstart-kfp-repo --location=LOCATION_ID --repository-format=KFP
 ```
 
@@ -134,7 +134,7 @@ gcloud artifacts repositories create quickstart-kfp-repo --location=LOCATION_ID 
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud artifacts repositories create quickstart-kfp-repo --location=LOCATION_ID --repository-format=KFP
 ```
 
@@ -142,7 +142,7 @@ gcloud artifacts repositories create quickstart-kfp-repo --location=LOCATION_ID 
 
 Use the following code sample to define a pipeline with a single component. For information about how to define a pipeline using KFP, see [Build a Pipeline](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/build-pipeline) .
 
-```
+```python
 from kfp import dsl
 from kfp import compiler
 
@@ -185,7 +185,7 @@ When you run the sample, the `compiler.Compiler().compile(...)` statement compil
 
 1.  To configure your Kubeflow Pipelines SDK registry client, run the following commands:
 
-    ```
+    ```python
     from kfp.registry import RegistryClient
 
     client = RegistryClient(host=f"https://us-central1-kfp.pkg.dev/PROJECT_ID/quickstart-kfp-repo")
@@ -193,7 +193,7 @@ When you run the sample, the `compiler.Compiler().compile(...)` statement compil
 
 2.  Upload the compiled YAML file to your repository in Artifact Registry.
 
-    ```
+    ```python
     templateName, versionName = client.upload_pipeline(
       file_name="hello_world_pipeline.yaml",
       tags=["v1", "latest"],
@@ -226,7 +226,7 @@ Before you can use your pipeline template, you'll need to create a Cloud Storage
 
 To create the bucket, follow the instructions in [Configure a Cloud Storage bucket for pipeline artifacts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/configure-project#storage) and then run the following command:
 
-```
+```python
 STAGING_BUCKET="gs://BUCKET_NAME"
 ```
 
@@ -266,7 +266,7 @@ You can use the Agent Platform SDK for Python or the Google Cloud console to cre
 
 Use the following sample to create a pipeline run from your template:
 
-```
+```python
 from google.cloud import aiplatform
 
 # Initialize the aiplatform package
@@ -321,7 +321,7 @@ You can view the runs created by a specific pipeline version in the Agent Platfo
 
 To list the pipelines runs, run the [pipelineJobs.list](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.pipelineJobs/list) command as shown in one or more of the following examples:
 
-```
+```python
   from google.cloud import aiplatform
 
   # To filter all runs created from a specific version
@@ -348,7 +348,7 @@ You can use a Kubeflow Pipelines SDK registry client together with Artifact Regi
 
 - To list the resources in the repository, run the following commands:
 
-  ```
+  ```python
   templatePackages = client.list_packages()
   templatePackage = client.get_package(package_name = "hello-world")
 
@@ -363,7 +363,7 @@ You can use a Kubeflow Pipelines SDK registry client together with Artifact Regi
 
 - To download the template to your local file system, run the following commands:
 
-  ```
+  ```python
   # Sample 1
   filename = client.download_pipeline(
     package_name = "hello-world",
@@ -392,7 +392,7 @@ You can upload a pipeline template by creating an HTTP request using the paramet
 
 #### Example curl request
 
-```
+```bash
 curl -X POST \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -F tags=v1,latest \
@@ -443,7 +443,7 @@ url = https://us-central1-kfp.pkg.dev/PROJECT_ID/REPO_ID/PACKAGE_ID/TAG
 
 #### Example curl requests
 
-```
+```bash
 curl -X GET \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     https://us-central1-kfp.pkg.dev/PROJECT_ID/REPO_ID/PACKAGE_ID/VERSION
@@ -451,7 +451,7 @@ curl -X GET \
 
 You can replace ` VERSION ` with ` TAG ` and download the same template, as shown in the following example:
 
-```
+```bash
 curl -X GET \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     https://us-central1-kfp.pkg.dev/PROJECT_ID/REPO_ID/PACKAGE_ID/TAG

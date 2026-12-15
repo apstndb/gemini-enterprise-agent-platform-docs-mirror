@@ -167,7 +167,7 @@ Replace the following:
 - ` ``ALLOWED_PROJECTS`` ` : a comma-separated list of Google Cloud project IDs, each enclosed in quotation marks. For example, `["PROJECTID1", "PROJECTID2"]` . If a project isn't contained in this list, you won't be able to send inference requests to the Gemini platform endpoint from it. Make sure to include ` VERTEX_AI_PROJECT_ID ` in this list so that you can call the endpoint from the same project it's in.
 - ` ``INFERENCE_TIMEOUT_SECS`` ` : (Optional) Number of seconds in the optional [`inference_timeout`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Endpoint#google_cloud_aiplatform_Endpoint_create) value.
 
-```
+```python
 PROJECT_ID = "VERTEX_AI_PROJECT_ID"
 REGION = "REGION"
 VERTEX_AI_ENDPOINT_NAME = "VERTEX_AI_ENDPOINT_NAME"
@@ -191,7 +191,7 @@ inference_timeout=INFERENCE_TIMEOUT_SECS,
 
 Make a note of the ` ``ENDPOINT_ID`` ` at the end of the returned endpoint URI:
 
-```
+```python
 INFO:google.cloud.aiplatform.models:To use this PrivateEndpoint in another session:
 INFO:google.cloud.aiplatform.models:endpoint = aiplatform.PrivateEndpoint('projects/VERTEX_AI_PROJECT_ID/locations/REGION/endpoints/ENDPOINT_ID')
 ```
@@ -227,7 +227,7 @@ You must be a network administrator to create the [service connection policy](ht
 
     - ` PSC_SUBNETS ` : The Private Service Connect subnets to use.
 
-    ```
+    ```bash
     gcloud network-connectivity service-connection-policies create POLICY_NAME \
         --project=VPC_PROJECT \
         --network=projects/PROJECT_ID/global/networks/NETWORK_NAME \
@@ -353,7 +353,7 @@ Replace the following:
 - ` ``VERTEX_AI_ENDPOINT_NAME`` ` : the display name for the online inference endpoint
 - ` ``NETWORK_NAME`` ` : the full resource name, including the project ID, instead of the project number.
 
-```
+```python
 PROJECT_ID = "VERTEX_AI_PROJECT_ID"
 REGION = "REGION"
 VERTEX_AI_ENDPOINT_NAME = "VERTEX_AI_ENDPOINT_NAME"
@@ -393,7 +393,7 @@ When you deploy your model, a service attachment is created for the online infer
 
 1.  List only the `serviceAttachment` value from the endpoint details:
 
-    ```
+    ```bash
     gcloud ai endpoints describe ENDPOINT_ID \
     --project=VERTEX_AI_PROJECT_ID \
     --region=REGION \
@@ -420,7 +420,7 @@ You can reserve an internal IP address and [create a forwarding rule](https://do
 
 1.  To reserve an internal IP address for the forwarding rule, use the [`gcloud compute addresses create` command](https://docs.cloud.google.com/sdk/gcloud/reference/compute/addresses/create) :
 
-    ```
+    ```bash
     gcloud compute addresses create ADDRESS_NAME \
     --project=VPC_PROJECT_ID \
     --region=REGION \
@@ -446,7 +446,7 @@ You can reserve an internal IP address and [create a forwarding rule](https://do
 
 2.  To verify that the IP address is reserved, use the [`gcloud compute addresses list` command](https://docs.cloud.google.com/sdk/gcloud/reference/compute/addresses/list) :
 
-    ```
+    ```bash
     gcloud compute addresses list --filter="name=(ADDRESS_NAME)" \
     --project=VPC_PROJECT_ID
     ```
@@ -455,7 +455,7 @@ You can reserve an internal IP address and [create a forwarding rule](https://do
 
 3.  To create the forwarding rule and point it to the online inference service attachment, use the [`gcloud compute forwarding-rules create` command](https://docs.cloud.google.com/sdk/gcloud/reference/compute/forwarding-rules/create) :
 
-    ```
+    ```bash
     gcloud compute forwarding-rules create PSC_FORWARDING_RULE_NAME \
         --address=ADDRESS_NAME \
         --project=VPC_PROJECT_ID \
@@ -472,7 +472,7 @@ You can reserve an internal IP address and [create a forwarding rule](https://do
 
 4.  To verify that the service attachment accepts the endpoint, use the [`gcloud compute forwarding-rules describe` command](https://docs.cloud.google.com/sdk/gcloud/reference/compute/forwarding-rules/describe) :
 
-    ```
+    ```bash
     gcloud compute forwarding-rules describe PSC_FORWARDING_RULE_NAME \
     --project=VPC_PROJECT_ID \
     --region=REGION
@@ -484,7 +484,7 @@ You can reserve an internal IP address and [create a forwarding rule](https://do
 
 If you didn't specify a value for `INTERNAL_IP_ADDRESS` when you created the forwarding rule, you can get the address that was allocated automatically by using the [`gcloud compute forwarding-rules describe` command](https://docs.cloud.google.com/sdk/gcloud/reference/compute/forwarding-rules/describe) :
 
-```
+```bash
 gcloud compute forwarding-rules describe PSC_FORWARDING_RULE_NAME \
 --project=VERTEX_AI_PROJECT_ID \
 --region=REGION \
@@ -500,7 +500,7 @@ Replace the following:
 
 You can get the generated IP address and forwarding rule from the inference endpoint. Here's an example:
 
-```
+```bash
 "privateServiceConnectConfig": {
   "enablePrivateServiceConnect": true,
   "projectAllowlist": [
@@ -562,7 +562,7 @@ For more information, see [Other ways to configure DNS](https://docs.cloud.googl
 
 1.  Create a private DNS zone by using the [`gcloud dns managed-zones create` command](https://docs.cloud.google.com/sdk/gcloud/reference/dns/managed-zones/create) . This zone is associated with the VPC network that the forwarding rule was created in.
 
-    ```
+    ```bash
     DNS_NAME_SUFFIX="prediction.p.vertexai.goog."  # DNS names have "." at the end.
     gcloud dns managed-zones create ZONE_NAME \
     --project=VPC_PROJECT_ID \
@@ -578,7 +578,7 @@ For more information, see [Other ways to configure DNS](https://docs.cloud.googl
 
 2.  To create a DNS record in the zone, use the [`gcloud dns record-sets create` command](https://docs.cloud.google.com/sdk/gcloud/reference/dns/record-sets/create) :
 
-    ```
+    ```bash
     DNS_NAME=ENDPOINT_ID-REGION-VERTEX_AI_PROJECT_NUMBER.$DNS_NAME_SUFFIX
     gcloud dns record-sets create $DNS_NAME \
     --rrdatas=INTERNAL_IP_ADDRESS \
@@ -615,7 +615,7 @@ The following steps demonstrate how to download the Gemini platform online infer
 
 1.  Update OS packages and install OpenSSL:
 
-    ```
+    ```bash
     sudo apt update && sudo apt install openssl
     ```
 
@@ -625,7 +625,7 @@ The following steps demonstrate how to download the Gemini platform online infer
     - ` REGION ` : the region where your endpoint resides
     - ` VERTEX_AI_PROJECT_NUMBER ` : the project number for your project. You can locate this project number in the Google Cloud console. For more information, see [Identifying projects](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects) .
 
-    ```
+    ```bash
     openssl s_client -showcerts -connect \
     ENDPOINT_ID-REGION-VERTEX_AI_PROJECT_NUMBER.prediction.p.vertexai.goog:443 </dev/null | \
     openssl x509 -outform pem -out vertex_certificate.crt
@@ -633,13 +633,13 @@ The following steps demonstrate how to download the Gemini platform online infer
 
 3.  Move the certificate to the system trust store:
 
-    ```
+    ```bash
     sudo mv vertex_certificate.crt /usr/local/share/ca-certificates
     ```
 
 4.  Update the Certificate Manager's list of trusted CAs. You should see output confirming that one certificate was added.
 
-    ```
+    ```bash
     sudo update-ca-certificates
     ```
 
@@ -648,7 +648,7 @@ The following steps demonstrate how to download the Gemini platform online infer
     - ` INTERNAL_IP_ADDRESS ` : the internal IP address of your online inference endpoint
     - ` VERTEX_AI_PROJECT_ID ` : the project ID for your project
 
-    ```
+    ```bash
     https://ENDPOINT_ID-REGION-VERTEX_AI_PROJECT_NUMBER.prediction.p.vertexai.goog/v1/projects/VERTEX_AI_PROJECT_ID/locations/REGION/endpoints/ENDPOINT_ID:predict
     ```
 
@@ -679,7 +679,7 @@ Following are the high-level deployment steps:
 
 Now you can send your predict requests to the fully qualified custom domain:
 
-```
+```bash
 https://example.com/v1/projects/VERTEX_AI_PROJECT_ID/locations/REGION/endpoints/ENDPOINT_ID:predict
 ```
 
@@ -689,7 +689,7 @@ The following sections provide examples of how you can send the [predict](https:
 
 ### First example
 
-```
+```python
 psc_endpoint = aiplatform.PrivateEndpoint("projects/VERTEX_AI_PROJECT_ID/locations/REGION/endpoints/ENDPOINT_ID")
 REQUEST_FILE = "PATH_TO_INPUT_FILE"
 import json
@@ -710,7 +710,7 @@ Replace ` ``PATH_TO_INPUT_FILE`` ` with a path to a JSON file containing the req
 
 ### Second example
 
-```
+```python
 import json
 import requests
 import urllib3
@@ -750,7 +750,7 @@ print(response.json())
 
 The following is an example of how you can send the [predict](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.PrivateEndpoint#google_cloud_aiplatform_PrivateEndpoint_predict) request to the DNS zone using Python:
 
-```
+```python
 REQUEST_FILE = "PATH_TO_INPUT_FILE"
 import json
 

@@ -34,7 +34,7 @@ The `google-cloud-aiplatform` package includes both the Agent Platform SDK for P
 
 The classic machine learning surface (datasets, training, models, prediction, tracking, pipelines) is fully supported, unaffected by version 2.0.1 changes, and has no equivalent in the Google Gen AI SDK. You can still access evaluation, Agent Runtime, prompts, and skills by installing `google-cloud-aiplatform` . Both `google-cloud-aiplatform` and `google-genai` coexist in one environment, and `google-genai` is now a hard dependency of `google-cloud-aiplatform` :
 
-```
+```python
 import agentplatform
 
 client = agentplatform.Client(project="my-project", location="global")
@@ -72,7 +72,7 @@ If you use the generative AI modules in the `google-cloud-aiplatform` package, u
 
     ### Before
 
-    ```
+    ```python
     # pip install google-cloud-aiplatform
 
     import vertexai
@@ -86,7 +86,7 @@ If you use the generative AI modules in the `google-cloud-aiplatform` package, u
 
     ### After
 
-    ```
+    ```python
     # pip install google-genai
 
     from google import genai
@@ -101,13 +101,13 @@ If you use the generative AI modules in the `google-cloud-aiplatform` package, u
 
     Or configure from the environment:
 
-    ```
+    ```bash
     export GOOGLE_GENAI_USE_ENTERPRISE=true
     export GOOGLE_CLOUD_PROJECT=my-project
     export GOOGLE_CLOUD_LOCATION=global
     ```
 
-    ```
+    ```python
     from google import genai
 
     client = genai.Client()
@@ -135,7 +135,7 @@ If you use the generative AI modules in the `google-cloud-aiplatform` package, u
 
     The `response.text` change is the one to search for first. Every `try` / `except ValueError` wrapped around `.text` becomes dead code, and every unguarded `.text` can now yield `None` where a `str` was previously returned:
 
-    ```
+    ```python
     if response.text is None:
         print(
             "blocked or empty:",
@@ -170,7 +170,7 @@ For text generation tasks, all arguments are keyword-only. Positional calls rais
 
 ### Before
 
-```
+```python
 model = GenerativeModel("gemini-2.5-flash")
 
 response = model.generate_content("Why is the sky blue?")
@@ -179,7 +179,7 @@ print(response.text)
 
 ### After
 
-```
+```python
 response = client.models.generate_content(
     model="gemini-3.5-flash",
     contents="Why is the sky blue?",
@@ -193,7 +193,7 @@ For streaming generation tasks, the `stream=True` flag is removed. Streaming is 
 
 ### Before
 
-```
+```python
 stream = model.generate_content("Tell me a story in 300 words.", stream=True)
 for chunk in stream:
     print(chunk.text, end="")
@@ -201,7 +201,7 @@ for chunk in stream:
 
 ### After
 
-```
+```python
 for chunk in client.models.generate_content_stream(
     model="gemini-3.5-flash",
     contents="Tell me a story in 300 words.",
@@ -216,7 +216,7 @@ For asynchronous generation tasks, the `_async` method-name suffix was removed. 
 
 ### Before
 
-```
+```python
 response = await model.generate_content_async("Why is the sky blue?")
 
 async_stream = await model.generate_content_async("Why is the sky blue?", stream=True)
@@ -226,7 +226,7 @@ async for chunk in async_stream:
 
 ### After
 
-```
+```python
 response = await client.aio.models.generate_content(
     model="gemini-3.5-flash",
     contents="Why is the sky blue?",
@@ -256,7 +256,7 @@ Note the following changes for chat sessions tasks:
 
 ### Before
 
-```
+```python
 model = GenerativeModel("gemini-2.5-flash")
 chat = model.start_chat()
 
@@ -268,7 +268,7 @@ for content in chat.history:
 
 ### After
 
-```
+```python
 chat = client.chats.create(model="gemini-3.5-flash")
 
 print(chat.send_message("Tell me a story").text)
@@ -304,7 +304,7 @@ Note the following changes for configuration, safety settings, and system instru
 
 ### Before
 
-```
+```python
 from vertexai.generative_models import (
     GenerativeModel, GenerationConfig, HarmCategory, HarmBlockThreshold,
 )
@@ -326,7 +326,7 @@ response = model.generate_content(
 
 ### After
 
-```
+```python
 from google.genai import types
 
 response = client.models.generate_content(
@@ -368,7 +368,7 @@ Note the following changes for multimodal input tasks:
 
 ### Before
 
-```
+```python
 from vertexai.generative_models import GenerativeModel, Part, Image
 
 image = Image.load_from_file("image.jpg")
@@ -382,7 +382,7 @@ image_part = Part.from_uri(
 
 ### After
 
-```
+```python
 from google.genai import types
 
 # Image.load_from_file has no equivalent: read the bytes yourself.
@@ -418,7 +418,7 @@ Note the following changes for function calling and grounding tasks:
 
 ### Before
 
-```
+```python
 from vertexai.generative_models import GenerativeModel, FunctionDeclaration, Tool, grounding
 
 weather_tool = Tool(function_declarations=[
@@ -443,7 +443,7 @@ search_tool = Tool.from_google_search_retrieval(grounding.GoogleSearchRetrieval(
 
 ### After
 
-```
+```python
 from google.genai import types
 
 weather_tool = types.Tool(function_declarations=[
@@ -481,7 +481,7 @@ Note the following changes for embedding tasks:
 
 ### Before
 
-```
+```python
 from vertexai.language_models import TextEmbeddingModel, TextEmbeddingInput
 
 model = TextEmbeddingModel.from_pretrained("gemini-embedding-001")
@@ -498,7 +498,7 @@ print(embeddings[0].values)
 
 ### After
 
-```
+```python
 from google.genai import types
 
 response = client.models.embed_content(
@@ -526,7 +526,7 @@ Note the following changes for token counting tasks:
 
 ### Before
 
-```
+```python
 model = GenerativeModel("gemini-2.5-flash")
 
 response = model.count_tokens(["Why is the sky blue?"])
@@ -536,7 +536,7 @@ print(response.total_billable_characters)
 
 ### After
 
-```
+```python
 response = client.models.count_tokens(
     model="gemini-3.5-flash",
     contents=["Why is the sky blue?"],
@@ -557,7 +557,7 @@ Note the following changes for context caching tasks:
 
 ### Before
 
-```
+```python
 import datetime
 from vertexai.caching import CachedContent
 
@@ -573,7 +573,7 @@ cache.delete()
 
 ### After
 
-```
+```python
 from google.genai import types
 
 cache = client.caches.create(
@@ -612,7 +612,7 @@ Note the following changes for batch prediction and tuning tasks:
 
 ### Before
 
-```
+```python
 from vertexai.batch_prediction import BatchPredictionJob
 from vertexai.tuning import sft
 
@@ -634,7 +634,7 @@ tuning_job = sft.train(
 
 ### After
 
-```
+```python
 from google.genai import types
 
 job = client.batches.create(
@@ -693,7 +693,7 @@ If you use the `agentplatform` modules of `google-cloud-aiplatform` , use the fo
 
     `vertexai.rag` emits a `UserWarning` at module import time, not on call. Migrate to the following:
 
-    ```
+    ```python
     import agentplatform
 
     client = agentplatform.Client(project="your-project", location="global")

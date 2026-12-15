@@ -88,7 +88,7 @@ If you are deploying a model to an existing endpoint, you can skip this step.
 
 The following example uses the [`gcloud ai endpoints create` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/create) :
 
-```
+```bash
 gcloud ai endpoints create \
   --region=LOCATION \
   --display-name=ENDPOINT_NAME
@@ -324,7 +324,7 @@ You need the endpoint ID to deploy the model.
 
 The following example uses the [`gcloud ai endpoints list` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/list) :
 
-```
+```bash
 gcloud ai endpoints list \
   --region=LOCATION \
   --filter=display_name=ENDPOINT_NAME
@@ -424,7 +424,7 @@ Execute the [gcloud ai endpoints deploy-model](https://docs.cloud.google.com/sdk
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID\
   --region=LOCATION_ID \
   --model=MODEL_ID \
@@ -438,7 +438,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID\
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID`
   --region=LOCATION_ID `
   --model=MODEL_ID `
@@ -452,7 +452,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID`
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID^
   --region=LOCATION_ID ^
   --model=MODEL_ID ^
@@ -476,7 +476,7 @@ Execute the [gcloud ai endpoints deploy-model](https://docs.cloud.google.com/sdk
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID\
   --region=LOCATION_ID \
   --model=MODEL_ID \
@@ -490,7 +490,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID\
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID`
   --region=LOCATION_ID `
   --model=MODEL_ID `
@@ -504,7 +504,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID`
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID^
   --region=LOCATION_ID ^
   --model=MODEL_ID ^

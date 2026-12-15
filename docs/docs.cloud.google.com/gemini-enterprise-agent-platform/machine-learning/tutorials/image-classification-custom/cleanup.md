@@ -26,7 +26,7 @@ The rest of this document assumes that you are using the same Cloud Shell enviro
 
 2.  In the Cloud Shell session, run the following command:
 
-    ```
+    ```bash
     cd hello-custom-sample
     ```
 
@@ -92,7 +92,7 @@ Cloud Shell incurs no charges, and it [automatically deletes your home disk afte
 
 In your Cloud Shell session, run the following commands:
 
-```
+```bash
 cd ..
 rm -rf hello-custom-sample
 ```
@@ -101,7 +101,7 @@ rm -rf hello-custom-sample
 
 In your Cloud Shell session, run the following command:
 
-```
+```bash
 gcloud storage rm gs://BUCKET_NAME --recursive --continue-on-error
 ```
 
@@ -111,7 +111,7 @@ Replace ` BUCKET_NAME ` with the name of the Cloud Storage bucket that you creat
 
 In your Cloud Shell session, run the following command:
 
-```
+```bash
 gcloud functions delete classify_flower --region=us-central1 --quiet
 ```
 

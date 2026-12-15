@@ -60,7 +60,7 @@ In accordance with the [OSS Ray best practice](https://docs.ray.io/en/latest/clu
 
 From an interactive Python environment:
 
-```
+```python
 import ray
 
 # Necessary even if aiplatform.* symbol is not directly used in your program.
@@ -96,7 +96,7 @@ Use the `Dashboard` URL to access the Ray dashboard from a browser. The URI is i
 
 After you connect to the Ray cluster on Gemini platform, develop a Ray program the same way you develop one for a normal OSS Ray backend.
 
-```
+```python
 @ray.remote
 def square(x):
   print(x)
@@ -119,7 +119,7 @@ Develop your application as a Python script in any text editor. For example, pla
 
 > **Note:** Code in the entrypoint of the program executes on the head node. Wrap functions with `@ray.remote` for proper parallelization.
 
-```
+```python
 import ray
 import time
 
@@ -148,7 +148,7 @@ Submit a Ray job using Python, the Ray Jobs CLI, or the public [Ray dashboard](h
 
 Submit a Ray job using a Python environment:
 
-```
+```python
 import ray
 import vertex_ray
 from ray.job_submission import JobSubmissionClient
@@ -190,7 +190,7 @@ Where:
 
 The Ray dashboard address is accessible from outside the VPC, including the public internet. Note that `vertex_ray` is required to obtain authentication automatically.
 
-```
+```python
 from ray.job_submission import JobSubmissionClient
 import vertex_ray
 
@@ -224,7 +224,7 @@ Where:
 
 Use the Ray Jobs CLI commands only within the peered VPC network.
 
-```
+```python
 $ ray job submit --working-dir ./ --address vertex_ray://{CLUSTER_RESOURCE_NAME} -- python my_script.py
 ```
 
@@ -253,7 +253,7 @@ This section shows you how to use Network File System (NFS) in your Ray code.
 
 1.  Initialize the RayClient in a Python environment
 
-    ```
+    ```python
     import ray
     from google.cloud import aiplatform
     import vertex_ray
@@ -263,7 +263,7 @@ This section shows you how to use Network File System (NFS) in your Ray code.
 
 2.  Run job script
 
-    ```
+    ```python
     import ray
     import logging
     import os

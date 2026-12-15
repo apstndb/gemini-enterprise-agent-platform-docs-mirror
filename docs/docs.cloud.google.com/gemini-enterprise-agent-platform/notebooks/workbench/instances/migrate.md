@@ -40,7 +40,7 @@ To migrate data and files to a new Agent Platform Workbench instance by using Cl
 
 2.  Use the [gcloud CLI](https://docs.cloud.google.com/sdk/gcloud) to copy your user data to a Cloud Storage bucket. The following example command copies all of the files from your instance's `/home/jupyter/` directory to a directory in a Cloud Storage bucket.
 
-    ```
+    ```bash
     gcloud storage cp /home/jupyter/* gs://BUCKET_NAMEPATH --recursive
     ```
 
@@ -55,7 +55,7 @@ To migrate data and files to a new Agent Platform Workbench instance by using Cl
 
 5.  Use the gcloud CLI to restore your data on the new instance. The following example command copies all of the files from a Cloud Storage directory to the your new instance's `/home/jupyter/` directory.
 
-    ```
+    ```bash
     gcloud storage cp gs://BUCKET_NAMEPATH* /home/jupyter/ --recursive
     ```
 

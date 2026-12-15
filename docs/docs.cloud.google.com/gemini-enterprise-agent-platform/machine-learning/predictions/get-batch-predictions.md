@@ -39,7 +39,7 @@ Use a [JSON Lines](https://jsonlines.org/) file to specify a list of input insta
 
 The following example shows a JSON Lines file where each line contains an array:
 
-```
+```json
 [1, 2, 3, 4]
 [5, 6, 7, 8]
 ```
@@ -64,14 +64,14 @@ Here is what is sent to the container in the HTTP request body:
 
 The following example shows a JSON Lines file where each line contains an object.
 
-```
+```json
 { "values": [1, 2, 3, 4], "key": 1 }
 { "values": [5, 6, 7, 8], "key": 2 }
 ```
 
 Here is what is sent to the container in the HTTP request body. Note that the same request body is sent to all containers.
 
-```
+```json
 {"instances": [
   { "values": [1, 2, 3, 4], "key": 1 },
   { "values": [5, 6, 7, 8], "key": 2 }
@@ -82,14 +82,14 @@ Here is what is sent to the container in the HTTP request body. Note that the sa
 
 For PyTorch prebuilt containers, make sure that you wrap each instance in a `data` field as required by TorchServe's default handler; Gemini platform doesn't wrap your instances for you. For example:
 
-```
+```json
 { "data": { "values": [1, 2, 3, 4], "key": 1 } }
 { "data": { "values": [5, 6, 7, 8], "key": 2 } }
 ```
 
 Here is what is sent to the inference container in the HTTP request body:
 
-```
+```json
 {"instances": [
   { "data": { "values": [1, 2, 3, 4], "key": 1 } },
   { "data": { "values": [5, 6, 7, 8], "key": 2 } }
@@ -127,7 +127,7 @@ Specify one input instance per row in a CSV file. The first row must be a header
 
 The following example shows a CSV file with two input instances:
 
-```
+```c#
 "input1","input2","input3"
 0.1,1.2,"cat1"
 4.0,5.0,"cat2"
@@ -252,7 +252,7 @@ For example, if your input table contains the following:
 
 and you specify the following `instanceConfig` :
 
-```
+```json
 {
   "name": "batchJob1",
   ...
@@ -265,14 +265,14 @@ and you specify the following `instanceConfig` :
 
 Next, the instances in your inference request are sent as JSON objects, and the `customerId` column is excluded:
 
-```
+```json
 {"col1":1,"col2":2}
 {"col1":5,"col2":6}
 ```
 
 Note that specifying the following `instanceConfig` would yield the same result:
 
-```
+```json
 {
   "name": "batchJob1",
   ...
@@ -620,7 +620,7 @@ The preceding REST example uses Cloud Storage for the source and destination. To
 
 - Change the `inputConfig` field to the following:
 
-  ```
+  ```json
   "inputConfig": {
      "instancesFormat": "bigquery",
      "bigquerySource": {
@@ -631,7 +631,7 @@ The preceding REST example uses Cloud Storage for the source and destination. To
 
 - Change the `outputConfig` field to the following:
 
-  ```
+  ```json
   "outputConfig": {
      "predictionsFormat":"bigquery",
      "bigqueryDestination":{
@@ -705,7 +705,7 @@ Each line in the file corresponds to an instance from the input and has the foll
 
 If the HTTP request contains:
 
-```
+```json
 {
   "instances": [
     [1, 2, 3, 4],
@@ -715,7 +715,7 @@ If the HTTP request contains:
 
 And the container returns:
 
-```
+```json
 {
   "predictions": [
     [0.1,0.9],
@@ -726,7 +726,7 @@ And the container returns:
 
 Then the JSON Lines output file is:
 
-```
+```json
 { "instance": [1, 2, 3, 4], "prediction": [0.1,0.9]}
 { "instance": [5, 6, 7, 8], "prediction": [0.7,0.3]}
 ```
@@ -735,7 +735,7 @@ Then the JSON Lines output file is:
 
 If the HTTP request contains:
 
-```
+```json
 {
   "instances": [
     {"values": [1, 2, 3, 4], "key": 1},
@@ -745,7 +745,7 @@ If the HTTP request contains:
 
 And the container returns:
 
-```
+```json
 {
   "predictions": [
     {"result":1},
@@ -756,7 +756,7 @@ And the container returns:
 
 Then the JSON Lines output file is:
 
-```
+```json
 { "instance": {"values": [1, 2, 3, 4], "key": 1}, "prediction": {"result":1}}
 { "instance": {"values": [5, 6, 7, 8], "key": 2}, "prediction": {"result":0}}
 ```

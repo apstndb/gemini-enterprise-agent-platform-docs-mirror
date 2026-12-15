@@ -79,7 +79,7 @@ Since this version of the command builds and pushes a Docker image, you must per
 
 4.  [Configure authentication for Docker](https://docs.cloud.google.com/artifact-registry/docs/docker/store-docker-container-images#auth) , so that you can push Docker images to Artifact Registry:
 
-    ```
+    ```bash
     gcloud auth configure-docker
     ```
 
@@ -87,7 +87,7 @@ Since this version of the command builds and pushes a Docker image, you must per
 
 The following command builds a Docker image based on a prebuilt training container image and your local Python code, pushes the image to Artifact Registry, and creates a `CustomJob` .
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \
@@ -142,7 +142,7 @@ The syntax for specifying dependencies differs slightly when you use autopackagi
 
 The following example shows how you might install dependencies using all the optional techniques. (You can specify any subset of them.) To demonstrate the semicolon syntax, the example specifies two values for each option. To reduce the length of the example, other `--worker-pool-spec` options are replaced with `[...]` .
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \
@@ -157,7 +157,7 @@ If you don't use autopackaging, you can create a `CustomJob` with a command simi
 
 ### Python training app
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \
@@ -177,7 +177,7 @@ Replace the following:
 
 ### Custom container image
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \
@@ -214,7 +214,7 @@ The following commands adapt earlier examples to use a second worker pool:
 
 ### Python training app
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \
@@ -227,7 +227,7 @@ gcloud ai custom-jobs create \
 
 ### Custom container image
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \
@@ -239,7 +239,7 @@ gcloud ai custom-jobs create \
 
 If you want to specify configuration options that are not available in the preceding examples, you can use the `--config` flag to specify the path to a `config.yaml` file in your local environment that contains the fields of [`CustomJobSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CustomJobSpec) . For example:
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \

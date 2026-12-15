@@ -76,7 +76,7 @@ You can configure the scanning policy using the Google Cloud CLI or the Agent Re
 
 To create a skill with vulnerability scanning disabled, run the [`gcloud agent-registry skills create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/create) command with the `--scanning-policy=disabled` flag:
 
-```
+```bash
 gcloud agent-registry skills create SKILL_ID \
     --project=PROJECT_ID \
     --location=LOCATION \
@@ -89,7 +89,7 @@ gcloud agent-registry skills create SKILL_ID \
 
 To disable vulnerability scanning on an existing skill before uploading new revisions, run the [`gcloud agent-registry skills update`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/update) command with the `--scanning-policy=disabled` flag:
 
-```
+```bash
 gcloud agent-registry skills update private-SKILL_ID \
     --project=PROJECT_ID \
     --location=LOCATION \
@@ -109,7 +109,7 @@ Replace the following:
 
 To disable vulnerability scanning on an existing skill using the REST API, set `scanningConfig.policy` to `DISABLED` in your `PATCH` request body:
 
-```
+```bash
 curl -X PATCH \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \

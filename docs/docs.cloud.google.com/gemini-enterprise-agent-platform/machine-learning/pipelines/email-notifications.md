@@ -20,7 +20,7 @@ Before you build a pipeline that sends notifications, use the following instruct
 
 2.  Install v2 or later of the Kubeflow Pipelines SDK.
 
-    ```
+    ```bash
     pip install --upgrade "kfp>=2,<3"
     ```
 
@@ -36,7 +36,7 @@ Before you build a pipeline that sends notifications, use the following instruct
 
 The following example shows how to configure email notifications by defining an email notification task ( `notify_email_task` ) and adding it to the pipeline's exit handler ( `dsl.ExitHandler` ). This notification task invokes the `VertexNotificationEmailOp` operator in the email notification component when the pipeline exits.
 
-```
+```python
 from kfp import dsl
 from kfp import compiler
 from google_cloud_pipeline_components.v1.vertex_notification_email import VertexNotificationEmailOp

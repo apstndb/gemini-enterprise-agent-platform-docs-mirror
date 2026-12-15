@@ -30,7 +30,7 @@ Use the function [`aiplatform.Endpoint.create()`](https://docs.cloud.google.com/
 
 The following code provides an example:
 
-```
+```python
 # Import required modules
 from google.cloud import aiplatform
 from google.cloud.aiplatform import models
@@ -53,7 +53,7 @@ Replace the following:
 
 Use the function [`aiplatform.Model()`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Model) to select a trained model:
 
-```
+```python
 # Create reference to the model trained ahead of time.
 model_obj = models.Model("TRAINED_MODEL_PATH")
 ```
@@ -66,7 +66,7 @@ Replace the following:
 
 Use the function [`deploy()`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Endpoint#google_cloud_aiplatform_Endpoint_deploy) to deploy the model to the endpoint. The following code provides an example:
 
-```
+```python
 deployed_model = endpoint.deploy(
     model_obj,
     machine_type='MACHINE_TYPE',
@@ -91,7 +91,7 @@ Model deployment may take approximately ten minutes.
 
 To get inferences, use the function [`predict()`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Endpoint#google_cloud_aiplatform_Endpoint_predict) and provide one or more input instances. The following code shows an example:
 
-```
+```python
 predictions = endpoint.predict(instances=[{...}, {...}])
 ```
 
@@ -210,7 +210,7 @@ If your model uses probabilistic inference with quantiles, Gemini platform provi
 
 To get explanations, use the function [`explain()`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Endpoint#google_cloud_aiplatform_Endpoint_explain) and provide one or more input instances. The following code shows an example:
 
-```
+```python
 explanations = endpoint.explain(instances=[{...}, {...}])
 ```
 
@@ -222,7 +222,7 @@ For a conceptual overview of feature attributions, see [Feature attributions for
 
 The following code demonstrates how you can output the explanation results:
 
-```
+```python
 # Import required modules
 import json
 from google.protobuf import json_format
@@ -282,7 +282,7 @@ The `featureAttributions` field in an `attributions` element contains one value 
 
 Use the functions [`undeploy_all()`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Endpoint#google_cloud_aiplatform_Endpoint_undeploy_all) and [`delete()`](https://cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Endpoint#google_cloud_aiplatform_Endpoint_delete) to delete your endpoint. The following code shows an example:
 
-```
+```python
 endpoint.undeploy_all()
 endpoint.delete()
 ```

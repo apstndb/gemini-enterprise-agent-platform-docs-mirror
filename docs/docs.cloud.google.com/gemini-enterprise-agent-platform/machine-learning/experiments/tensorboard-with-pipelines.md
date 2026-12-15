@@ -47,7 +47,7 @@ The following example shows how to build and run a pipeline using Kubeflow Pipel
 
 Package your training code into a custom component, making sure that the code is configured to write TensorBoard logs to a Cloud Storage bucket. For more examples see [Build your own pipeline components](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/build-own-components) .
 
-```
+```python
 from kfp.v2.dsl import component
 
 @component(
@@ -98,7 +98,7 @@ Then, build a pipeline to include this job and compile the pipeline to a JSON fi
 
 For more examples and information, see [Custom job components](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/customjob-component) and [Build a pipeline](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/build-pipeline) .
 
-```
+```python
 from kfp.v2 import compiler
 from google_cloud_pipeline_components.v1.custom_job.utils import \
     create_custom_training_job_op_from_component

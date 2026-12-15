@@ -25,7 +25,7 @@ The [`BatchPredictionJob`](https://docs.cloud.google.com/python/docs/reference/a
 
     The following code is an example of how you might call [`Model.batch_predict`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Model#google_cloud_aiplatform_Model_batch_predict) :
 
-    ```
+    ```python
     batch_prediction_job = model.batch_predict(
         instances_format="jsonl",
         predictions_format="jsonl",
@@ -61,7 +61,7 @@ To create an [`Endpoint`](https://docs.cloud.google.com/python/docs/reference/ai
 
 The following is a sample code snippet that shows how to create a custom training job, create and train a model, and then deploy the model to an endpoint.
 
-```
+```python
 # Create your custom training job
 
 job = aiplatform.CustomTrainingJob(
@@ -126,7 +126,7 @@ For more information about how you can configure your indexes, see [Configure in
 
 The following code is an example of creating an index that uses the tree-AH algorithm:
 
-```
+```python
 my_tree_ah_index = aiplatform.Index.create_tree_ah_index(
     display_name="my_display_name",
     contents_delta_uri="gs://my_bucket/embeddings",
@@ -142,7 +142,7 @@ my_tree_ah_index = aiplatform.Index.create_tree_ah_index(
 
 The following code is an example of creating an index that uses the brute force algorithm:
 
-```
+```python
 my_brute_force_index = aiplatform.Index.create_brute_force_index(
     display_name="my_display_name",
     contents_delta_uri="gs://my_bucket/embeddings",
@@ -160,7 +160,7 @@ Use the [`MatchingEngineIndexEndpoint`](https://docs.cloud.google.com/python/doc
 
 The following code is an example of creating a matching engine index endpoint and then deploying a matching engine index to it:
 
-```
+```python
 my_index_endpoint = aiplatform.MatchingEngineIndexEndpoint.create(
     display_name="sample_index_endpoint",
     description="index endpoint description",

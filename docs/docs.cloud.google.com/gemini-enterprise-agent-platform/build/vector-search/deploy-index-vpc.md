@@ -35,7 +35,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints create \
     --display-name=INDEX_ENDPOINT_NAME \
     --network=VPC_NETWORK_NAME \
@@ -47,7 +47,7 @@ gcloud ai index-endpoints create \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints create `
     --display-name=INDEX_ENDPOINT_NAME `
     --network=VPC_NETWORK_NAME `
@@ -59,7 +59,7 @@ gcloud ai index-endpoints create `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints create ^
     --display-name=INDEX_ENDPOINT_NAME ^
     --network=VPC_NETWORK_NAME ^
@@ -313,7 +313,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID \
     --deployed-index-id=DEPLOYED_INDEX_ID \
     --display-name=DEPLOYED_INDEX_ENDPOINT_NAME \
@@ -326,7 +326,7 @@ gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID `
     --deployed-index-id=DEPLOYED_INDEX_ID `
     --display-name=DEPLOYED_INDEX_ENDPOINT_NAME `
@@ -339,7 +339,7 @@ gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID ^
     --deployed-index-id=DEPLOYED_INDEX_ID ^
     --display-name=DEPLOYED_INDEX_ENDPOINT_NAME ^
@@ -623,7 +623,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID \
     --deployed-index-id=DEPLOYED_INDEX_ID \
     --display-name=DEPLOYED_INDEX_NAME \
@@ -638,7 +638,7 @@ gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID `
     --deployed-index-id=DEPLOYED_INDEX_ID `
     --display-name=DEPLOYED_INDEX_NAME `
@@ -653,7 +653,7 @@ gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints deploy-index INDEX_ENDPOINT_ID ^
     --deployed-index-id=DEPLOYED_INDEX_ID ^
     --display-name=DEPLOYED_INDEX_NAME ^
@@ -848,7 +848,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints mutate-deployed-index INDEX_ENDPOINT_ID \
     --deployed-index-id=DEPLOYED_INDEX_ID \
     --min-replica-count=MIN_REPLICA_COUNT \
@@ -861,7 +861,7 @@ gcloud ai index-endpoints mutate-deployed-index INDEX_ENDPOINT_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints mutate-deployed-index INDEX_ENDPOINT_ID `
     --deployed-index-id=DEPLOYED_INDEX_ID `
     --min-replica-count=MIN_REPLICA_COUNT `
@@ -874,7 +874,7 @@ gcloud ai index-endpoints mutate-deployed-index INDEX_ENDPOINT_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints mutate-deployed-index INDEX_ENDPOINT_ID ^
     --deployed-index-id=DEPLOYED_INDEX_ID ^
     --min-replica-count=MIN_REPLICA_COUNT ^
@@ -1178,7 +1178,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints list \
     --region=LOCATION \
     --project=PROJECT_ID
@@ -1188,7 +1188,7 @@ gcloud ai index-endpoints list \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints list `
     --region=LOCATION `
     --project=PROJECT_ID
@@ -1198,7 +1198,7 @@ gcloud ai index-endpoints list `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints list ^
     --region=LOCATION ^
     --project=PROJECT_ID
@@ -1336,7 +1336,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints undeploy-index INDEX_ENDPOINT_ID \
     --deployed-index-id=DEPLOYED_INDEX_ID \
     --region=LOCATION \
@@ -1347,7 +1347,7 @@ gcloud ai index-endpoints undeploy-index INDEX_ENDPOINT_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints undeploy-index INDEX_ENDPOINT_ID `
     --deployed-index-id=DEPLOYED_INDEX_ID `
     --region=LOCATION `
@@ -1358,7 +1358,7 @@ gcloud ai index-endpoints undeploy-index INDEX_ENDPOINT_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints undeploy-index INDEX_ENDPOINT_ID ^
     --deployed-index-id=DEPLOYED_INDEX_ID ^
     --region=LOCATION ^
@@ -1506,7 +1506,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints delete INDEX_ENDPOINT_ID \
     --region=LOCATION \
     --project=PROJECT_ID
@@ -1516,7 +1516,7 @@ gcloud ai index-endpoints delete INDEX_ENDPOINT_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints delete INDEX_ENDPOINT_ID `
     --region=LOCATION `
     --project=PROJECT_ID
@@ -1526,7 +1526,7 @@ gcloud ai index-endpoints delete INDEX_ENDPOINT_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai index-endpoints delete INDEX_ENDPOINT_ID ^
     --region=LOCATION ^
     --project=PROJECT_ID

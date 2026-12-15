@@ -49,7 +49,7 @@ This tutorial assumes that you are using [Cloud Shell](https://docs.cloud.google
 
 3.  To [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the gcloud CLI, run the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -100,7 +100,7 @@ Create Cloud Storage bucket to store the model checkpoints.
 
 In Cloud Shell, run the following:
 
-```
+```bash
 gcloud storage buckets create gs://CHECKPOINTS_BUCKET_NAME
 ```
 
@@ -110,7 +110,7 @@ Replace the ` CHECKPOINTS_BUCKET_NAME ` with the name of the Cloud Storage bucke
 
 In Cloud Shell, run the following:
 
-```
+```bash
 pip install kaggle --break-system-packages
 
 # For Gemma 2B
@@ -132,7 +132,7 @@ To upload a `Model` resource that uses your Saxml container, run the following [
 
 ### Gemma 2B-it
 
-```
+```bash
 gcloud ai models upload \
   --region=LOCATION \
   --display-name=DEPLOYED_MODEL_NAME \
@@ -147,7 +147,7 @@ gcloud ai models upload \
 
 ### Gemma 7B-it
 
-```
+```bash
 gcloud ai models upload \
   --region=LOCATION \
   --display-name=DEPLOYED_MODEL_NAME \
@@ -170,7 +170,7 @@ Replace the following:
 
 You must deploy the model to an endpoint before the model can be used to serve online inferences. If you are deploying a model to an existing endpoint, you can skip this step. The following example uses the [`gcloud ai endpoints create` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/create) :
 
-```
+```bash
 gcloud ai endpoints create \
   --region=LOCATION \
   --display-name=ENDPOINT_NAME
@@ -187,7 +187,7 @@ The Google Cloud CLI tool might take a few seconds to create the endpoint.
 
 After the endpoint is ready, deploy the model to the endpoint.
 
-```
+```bash
 ENDPOINT_ID=$(gcloud ai endpoints list \
    --region=LOCATION \
    --filter=display_name=ENDPOINT_NAME \
@@ -226,7 +226,7 @@ To invoke the model through the Gemini platform endpoint, format the inference r
 
 The following example uses the [`gcloud ai endpoints predict` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/predict) :
 
-```
+```bash
 ENDPOINT_ID=$(gcloud ai endpoints list \
    --region=LOCATION \
    --filter=display_name=ENDPOINT_NAME \
@@ -250,7 +250,7 @@ To avoid incurring further [Gemini platform charges](https://cloud.google.com/pr
 
 1.  To undeploy model from endpoint and delete the endpoint, run the following command in your shell:
 
-    ```
+    ```bash
     ENDPOINT_ID=$(gcloud ai endpoints list \
        --region=LOCATION \
        --filter=display_name=ENDPOINT_NAME \
@@ -273,7 +273,7 @@ To avoid incurring further [Gemini platform charges](https://cloud.google.com/pr
 
 2.  To delete your model, run the following command in your shell:
 
-    ```
+    ```bash
     MODEL_ID=$(gcloud ai models list \
        --region=LOCATION \
        --filter=display_name=DEPLOYED_MODEL_NAME \

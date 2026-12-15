@@ -28,7 +28,7 @@ VM images are stored in a private repository. To list available VM images and th
 
 ### gcloud
 
-```
+```bash
 gcloud workbench instances get-config --location=LOCATION
 ```
 
@@ -36,7 +36,7 @@ Replace `LOCATION` with the Google Cloud region, for example, `us-central1` .
 
 ### cURL
 
-```
+```bash
 curl -X GET -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   "https://notebooks.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION/instances:getConfig"
 ```
@@ -52,7 +52,7 @@ To create an instance on a specific VM image, use gcloud CLI or Terraform. You c
 
 ### gcloud
 
-```
+```bash
 # Using an image family
 gcloud workbench instances create INSTANCE_NAME \
   --vm-image-project=cloud-notebooks-managed \
@@ -78,7 +78,7 @@ Replace the following:
 
 ### Terraform
 
-```
+```terraform
 resource "google_workbench_instance" "vm_instance" {
   # ... other configurations
   gce_setup {
@@ -97,7 +97,7 @@ By default, an instance upgrades to the latest image name in its current image f
 
 ### gcloud
 
-```
+```bash
 gcloud workbench instances upgrade INSTANCE_NAME --location=LOCATION
 ```
 
@@ -110,7 +110,7 @@ Replace the following:
 
 In the Terraform configuration, set the `vm_image` block within the `google_workbench_instance` resource.
 
-```
+```terraform
 resource "google_workbench_instance" "vm_instance" {
   # ... other configurations
   gce_setup {
@@ -133,7 +133,7 @@ To change an instance to the latest image name in a different image family (for 
 
 Use the `--image-family` flag with `gcloud workbench instances upgrade` to specify the target image family. The instance is upgraded to the latest image in the specified family.
 
-```
+```bash
 gcloud workbench instances upgrade INSTANCE_NAME \
   --location=LOCATION \
   --image-family=projects/IMAGE_PROJECT/global/images/family/IMAGE_FAMILY
@@ -148,7 +148,7 @@ Replace the following:
 
 For example, to upgrade an instance to the latest image in the `workbench-instances-2603` family:
 
-```
+```bash
 gcloud workbench instances upgrade example-instance \
   --location=us-central1 \
   --image-family=projects/cloud-notebooks-managed/global/images/family/workbench-instances-2603
@@ -180,7 +180,7 @@ To create an Agent Platform Workbench instance using a custom container, use gcl
 
 ### gcloud
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME \
   --project=PROJECT_ID \
   --location=ZONE \
@@ -206,7 +206,7 @@ Replace the following:
 
 ### Terraform
 
-```
+```terraform
 resource "google_workbench_instance" "container_instance" {
   # ... other configurations
   gce_setup {

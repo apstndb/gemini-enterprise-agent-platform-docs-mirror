@@ -87,7 +87,7 @@ As a production software best practice, component authors should use containeriz
 
 2.  Update your component definition code to set the `base_image` path and the `install_kfp_package` flag to `False` . This flag instructs the KFP compiler not to inject a pip install kfp command into the container command line, because the Kubeflow Pipelines SDK package is already installed in the image. For example:
 
-    ```
+    ```python
     @component(
         base_image='gcr.io/deeplearning-platform-release/tf-cpu.2-17',
         install_kfp_package=False,
@@ -116,7 +116,7 @@ Alternatively, you can create an Artifact Registry repository in your project, s
 
 To install custom PyPI packages from one or more Artifact Registry repositories, make a call similar to the following to `@dsl.component` :
 
-```
+```python
 @dsl.component(packages_to_install=["tensorflow"],
 pip_index_urls=['https://us-central1-python.pkg.dev/mygcpproject1/pypi-repo1/simple', 'https://us-central1-python.pkg.dev/mygcpproject2/pypi-repo2/simple'],)
 def hello_world(text: str) -> str:

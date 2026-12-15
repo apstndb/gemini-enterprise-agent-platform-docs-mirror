@@ -121,7 +121,7 @@ When you have entered a value into each field, the equivalent YAML configuration
 
 1.  To create a custom constraint, create a YAML file using the following format:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
 resourceTypes: RESOURCE_NAME
 methodTypes:
@@ -157,7 +157,7 @@ The deny action means that if the condition evaluates to true, the operation to 
 
 1.  After you have created the YAML file for a new custom constraint, you must set it up to make it available for organization policies in your organization. To set up a custom constraint, use the [`gcloud org-policies set-custom-constraint`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-```
+```bash
 gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 ```
 
@@ -167,7 +167,7 @@ After this operation is complete, your custom constraints are available as organ
 
 1.  To verify that the custom constraint exists, use the [`gcloud org-policies list-custom-constraints`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/list-custom-constraints) command:
 
-```
+```bash
 gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 ```
 
@@ -197,7 +197,7 @@ You can enforce a constraint by creating an organization policy that references 
 
 1.  To create an organization policy with boolean rules, create a policy YAML file that references the constraint:
 
-```
+```yaml
 name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
 spec:
   rules:
@@ -215,7 +215,7 @@ Replace the following:
 
 1.  To enforce the organization policy in [dry-run mode](https://docs.cloud.google.com/organization-policy/test-policies) , run the following command with the `dryRunSpec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
 ```
 
@@ -223,7 +223,7 @@ Replace `POLICY_PATH` with the full path to your organization policy YAML file. 
 
 1.  After you verify that the organization policy in dry-run mode works as intended, set the live policy with the `org-policies set-policy` command and the `spec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 ```
 
@@ -242,7 +242,7 @@ Before you begin, you must know the following:
 
 1.  Save the following file as `constraint-restrict-machine-type.yaml` :
 
-    ```
+    ```yaml
     name: organizations/ORGANIZATION_ID/customConstraints/custom.restrictWorkbenchMachineType
     resourceTypes:
     - notebooks.googleapis.com/Instance
@@ -259,13 +259,13 @@ Before you begin, you must know the following:
 
 2.  Apply the constraint:
 
-    ```
+    ```bash
     gcloud org-policies set-custom-constraint ~/constraint-restrict-machine-type.yaml
     ```
 
 3.  Verify that the constraint exists:
 
-    ```
+    ```bash
     gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
     ```
 
@@ -281,7 +281,7 @@ Before you begin, you must know the following:
 
 1.  Save the following file as `policy-restrict-machine-type.yaml` :
 
-    ```
+    ```yaml
     name: projects/PROJECT_ID/policies/custom.restrictWorkbenchMachineType
     spec:
       rules:
@@ -292,13 +292,13 @@ Before you begin, you must know the following:
 
 2.  Apply the policy:
 
-    ```
+    ```bash
     gcloud org-policies set-policy ~/policy-restrict-machine-type.yaml
     ```
 
 3.  Verify that the policy exists:
 
-    ```
+    ```bash
     gcloud org-policies list --project=PROJECT_ID
     ```
 
@@ -315,7 +315,7 @@ After you apply the policy, wait for about two minutes for Google Cloud to start
 
 Try to create an Agent Platform Workbench instance with a machine type that isn't in the `n1-standard` family in the project:
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME \
     --project=PROJECT_ID \
     --location=LOCATION \
@@ -347,7 +347,7 @@ This table provides syntax examples for some common custom constraints.
 <tbody>
 <tr class="odd">
 <td>Restrict machine types for Agent Platform Workbench instances</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.restrictWorkbenchMachineType
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.restrictWorkbenchMachineType
 resourceTypes:
 - notebooks.googleapis.com/Instance
 methodTypes:
@@ -360,7 +360,7 @@ description: Workbench instances must use an n1-standard machine type.</code></p
 </tr>
 <tr class="even">
 <td>Require Secure Boot on Agent Platform Workbench instances</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.workbenchRequireSecureBoot
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.workbenchRequireSecureBoot
 resourceTypes:
 - notebooks.googleapis.com/Instance
 methodTypes:
@@ -373,7 +373,7 @@ description: All Workbench instances must have Secure Boot enabled.</code></pre>
 </tr>
 <tr class="odd">
 <td>Require vTPM and integrity monitoring on Agent Platform Workbench instances</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.workbenchRequireShieldedVm
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.workbenchRequireShieldedVm
 resourceTypes:
 - notebooks.googleapis.com/Instance
 methodTypes:
@@ -386,7 +386,7 @@ description: All Workbench instances must have vTPM and integrity monitoring ena
 </tr>
 <tr class="even">
 <td>Require that Agent Platform Workbench instances don't have an external IP address</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.workbenchDisablePublicIp
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.workbenchDisablePublicIp
 resourceTypes:
 - notebooks.googleapis.com/Instance
 methodTypes:
@@ -399,7 +399,7 @@ description: Workbench instances must not have an external IP address.</code></p
 </tr>
 <tr class="odd">
 <td>Require file downloads to be disabled on Agent Platform Workbench instances</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.workbenchDisableDownloads
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.workbenchDisableDownloads
 resourceTypes:
 - notebooks.googleapis.com/Instance
 methodTypes:
@@ -412,7 +412,7 @@ description: Workbench instances must have JupyterLab file downloads disabled.</
 </tr>
 <tr class="even">
 <td>Require idle shutdown to be enabled on Agent Platform Workbench instances</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.workbenchRequireIdleShutdown
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.workbenchRequireIdleShutdown
 resourceTypes:
 - notebooks.googleapis.com/Instance
 methodTypes:

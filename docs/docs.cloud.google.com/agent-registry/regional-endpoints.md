@@ -50,7 +50,7 @@ To configure the gcloud CLI to use a regional or multi-regional API endpoint, fo
 
 1.  Set the `api_endpoint_overrides/agentregistry` property to the regional or multi-regional API endpoint that you want to use:
 
-    ```
+    ```bash
     gcloud config set api_endpoint_overrides/agentregistry \
       https://agentregistry.LOCATION.rep.googleapis.com/
     ```
@@ -59,14 +59,14 @@ To configure the gcloud CLI to use a regional or multi-regional API endpoint, fo
 
 Alternatively, set the `CLOUDSDK_API_ENDPOINT_OVERRIDES_AGENTREGISTRY` environment variable for a single command:
 
-```
+```bash
 CLOUDSDK_API_ENDPOINT_OVERRIDES_AGENTREGISTRY=https://agentregistry.LOCATION.rep.googleapis.com/ \
   gcloud agent-registry agents list --location=LOCATION
 ```
 
 Before running commands against `global` resources or another location, revert to the global API endpoint:
 
-```
+```bash
 gcloud config unset api_endpoint_overrides/agentregistry
 ```
 
@@ -103,7 +103,7 @@ To use a regional or multi-regional API endpoint with Terraform, override the Ag
 
 When you configure a regional or multi-regional custom API endpoint, that provider block can manage only resources whose location matches the API endpoint. To manage resources in multiple locations or in `global` within the same Terraform configuration, declare separate `google` provider blocks with `alias` attributes and assign each resource's `provider` argument accordingly.
 
-```
+```terraform
 provider "google" {
   project = "PROJECT_ID"
   region  = "us-central1"
@@ -120,7 +120,7 @@ To use a regional or multi-regional API endpoint with [Google Cloud client libra
 
 The following example uses the Python client library to target the `us-central1` regional API endpoint. To target a multi-regional API endpoint, set `endpoint` to, for example, `agentregistry.us.rep.googleapis.com` or `agentregistry.eu.rep.googleapis.com` .
 
-```
+```python
 from google.api_core import client_options
 from google.cloud import agentregistry_v1
 

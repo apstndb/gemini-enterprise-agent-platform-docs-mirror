@@ -66,7 +66,7 @@ In the Google Cloud console, you can't create a `CustomJob` directly. However, y
 
 ### gcloud
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \
@@ -104,7 +104,7 @@ In the Google Cloud console, you can't create a `CustomJob` directly. However, y
 
 ### gcloud
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \

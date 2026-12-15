@@ -38,7 +38,7 @@ pip install --upgrade google-cloud-aiplatform
 
 After you install the Agent Platform SDK for Python, you must initialize the SDK with your Gemini platform and Google Cloud details. For example, when you initialize the SDK, you specify information such as your project name, region, and your staging Cloud Storage bucket. The following method is an example of a method that initializes the Agent Platform SDK.
 
-```
+```python
 def init_sample(
     project: Optional[str] = None,
     location: Optional[str] = None,

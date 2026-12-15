@@ -22,7 +22,7 @@ For models that you serve outside of Gemini platform, you can register a *refere
 
 ### Python SDK
 
-```
+```python
 model = aiplatform.Model.upload(
  display_name="MODEL_NAME"
 )
@@ -84,7 +84,7 @@ The following example shows the general structure of the expected schema:
 
 ### Python SDK
 
-```
+```python
 ml_monitoring.spec.ModelMonitoringSchema(
   feature_fields=[
       ml_monitoring.spec.FieldSchema(
@@ -175,7 +175,7 @@ You can optionally set [monitoring objectives](https://docs.cloud.google.com/gem
 
 ### Python SDK
 
-```
+```python
 from vertexai.resources.preview import ml_monitoring
 from google.cloud.aiplatform_v1beta1.types import ExplanationSpec, ExplanationParameters, ExplanationMetadata
 

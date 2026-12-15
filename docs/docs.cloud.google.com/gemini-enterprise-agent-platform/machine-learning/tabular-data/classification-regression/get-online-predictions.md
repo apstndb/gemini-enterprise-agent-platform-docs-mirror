@@ -91,7 +91,7 @@ If you are deploying a model to an existing endpoint, you can skip this step.
 
 The following example uses the [`gcloud ai endpoints create` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/create) :
 
-```
+```bash
   gcloud ai endpoints create \
     --region=LOCATION \
     --display-name=ENDPOINT_NAME
@@ -328,7 +328,7 @@ You need the endpoint ID to deploy the model.
 
 The following example uses the [`gcloud ai endpoints list` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/list) :
 
-```
+```bash
   gcloud ai endpoints list \
     --region=LOCATION \
     --filter=display_name=ENDPOINT_NAME
@@ -430,7 +430,7 @@ Execute the [gcloud ai endpoints deploy-model](https://docs.cloud.google.com/sdk
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID\
   --region=LOCATION_ID \
   --model=MODEL_ID \
@@ -445,7 +445,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID\
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID`
   --region=LOCATION_ID `
   --model=MODEL_ID `
@@ -460,7 +460,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID`
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID^
   --region=LOCATION_ID ^
   --model=MODEL_ID ^
@@ -485,7 +485,7 @@ Execute the [gcloud ai endpoints deploy-model](https://docs.cloud.google.com/sdk
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID\
   --region=LOCATION_ID \
   --model=MODEL_ID \
@@ -500,7 +500,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID\
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID`
   --region=LOCATION_ID `
   --model=MODEL_ID `
@@ -515,7 +515,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID`
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID^
   --region=LOCATION_ID ^
   --model=MODEL_ID ^
@@ -822,7 +822,7 @@ To make an online inference, submit one or more test items to a model for analys
 
 2.  Run the following command:
 
-    ```
+    ```bash
     gcloud ai endpoints predict ENDPOINT_ID \
       --region=LOCATION_ID \
       --json-request=request.json
@@ -1123,7 +1123,7 @@ def predict_tabular_classification_sample(
 
 2.  Run the following command:
 
-    ```
+    ```bash
     gcloud ai endpoints predict ENDPOINT_ID \
       --region=LOCATION_ID \
       --json-request=request.json
@@ -1427,7 +1427,7 @@ If you used the pre-filled prediction values, the local feature importance value
 
 1.  Create a file named `request.json` with the following contents:
 
-    ```
+    ```json
     {
       "instances": [
         {
@@ -1451,7 +1451,7 @@ If you used the pre-filled prediction values, the local feature importance value
 
 2.  Run the following command:
 
-    ```
+    ```bash
     gcloud ai endpoints explain ENDPOINT_ID \
       --region=LOCATION_ID \
       --json-request=request.json
@@ -1464,7 +1464,7 @@ If you used the pre-filled prediction values, the local feature importance value
 
     Optionally, if you want to send an explanation request to a specific `DeployedModel` on the `Endpoint` , you can specify the `--deployed-model-id` flag:
 
-    ```
+    ```bash
     gcloud ai endpoints explain ENDPOINT_ID \
       --region=LOCATION \
       --deployed-model-id=DEPLOYED_MODEL_ID \
@@ -1608,7 +1608,7 @@ The return payload for an online inference from a tabular classification model w
 
 The `instanceOutputValue` of `0.928652400970459` is the confidence score of the highest-scoring class, in this case `class_a` . The `baselineOutputValue` field contains the baseline inference score, `0.808652400970459` . The feature that contributed most strongly to this result was `feature_3` .
 
-```
+```bash
 {
 "predictions": [
   {
@@ -1652,7 +1652,7 @@ The return payload for an online inference with feature importance from a AutoML
 
 The `instanceOutputValue` of `1795.1246466281819` is the predicted value, with the `lower_bound` and `upper_bound` fields providing the 95% confidence interval. The `baselineOutputValue` field contains the baseline inference score, `1788.7423095703125` . The feature that contributed most strongly to this result was `feature_3` .
 
-```
+```bash
 {
 "predictions": [
   {

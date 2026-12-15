@@ -135,13 +135,13 @@ The preceding sections talk about the principles of proxy-task design. This sect
 
 You need to first modify your trainer code slightly so that it can interact with the proxy-task design tools during an iterative process. The [`tf_vision/train_lib.py`](https://github.com/google/vertex-ai-nas/blob/main/tf_vision/train_lib.py) shows an example. You need to first import our library:
 
-```
+```python
 from google.cloud.visionsolutions.nas.proxy_task import proxy_task_utils
 ```
 
 Before a training cycle begins in your training loop, check if you need to stop training early, because the proxy-task design tool wants you to use our library:
 
-```
+```python
 if proxy_task_utils.get_stop_training(
     model_dir,
     end_training_cycle_step=<last-training-step-idx done so far>,
@@ -151,7 +151,7 @@ if proxy_task_utils.get_stop_training(
 
 After each training-cycle in the training-loop completes, update the new accuracy score, the training cycle begin-and-end step, training cycle time in seconds, and the total training steps.
 
-```
+```python
 proxy_task_utils.update_trial_training_accuracy_metric(
       model_dir=model_dir,
       accuracy=<latest accuracy value>,
@@ -163,7 +163,7 @@ proxy_task_utils.update_trial_training_accuracy_metric(
 
 Note that the training-cycle time shouldn't include time for validation score evaluation. Make sure that your trainer computes validation scores frequently (evaluation-frequency) so that you have enough sampling of your validation curve. if you are using latency constraint, update the latency metric after you compute latency:
 
-```
+```python
 proxy_task_utils.update_trial_training_latency_metric(
           model_dir=model_dir,
           latency=<measured_latency>)
@@ -171,7 +171,7 @@ proxy_task_utils.update_trial_training_latency_metric(
 
 The model-selection tool requires loading of previous checkpoint for successive iteration. To enable reuse of a previous checkpoint, add a flag to your trainer as shown in [`tf_vision/cloud_search_main.py`](https://github.com/google/vertex-ai-nas/blob/main/tf_vision/cloud_search_main.py) :
 
-```
+```python
 parser.add_argument(
       "--retrain_use_search_job_checkpoint",
       type=cloud_nas_utils.str_2_bool,
@@ -182,7 +182,7 @@ parser.add_argument(
 
 Load this checkpoint before you train your model:
 
-```
+```python
 if FLAGS.retrain_use_search_job_checkpoint:
     prev_checkpoint_dir = cloud_nas_utils.get_retrain_search_job_model_dir(
         retrain_search_job_trials=FLAGS.retrain_search_job_trials,
@@ -206,7 +206,7 @@ The variance measurement tool samples one model from the search space, makes sur
 
 Launch the variance-measurement job by running the following command (you need a [service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/neural-architecture-search/environment-setup#service-account-setup) ):
 
-```
+```bash
 DATE="$(date '+%Y%m%d_%H%M%S')"
 project_id=<your project-id>
 # You can choose any unique docker id below.
@@ -298,7 +298,7 @@ For the model-selection job, use the same dataset partition [as the stage-2 full
 
 Now you are ready to launch the model-selection job by running the following command (you need a [service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/neural-architecture-search/environment-setup#service-account-setup) ):
 
-```
+```bash
 DATE="$(date '+%Y%m%d_%H%M%S')"
 project_id=<your project-id>
 # You can choose any unique docker id below.
@@ -375,13 +375,13 @@ The `model_selection_dir` contains all of the outputs. Check the logs by clickin
 
 Each child *NAS* job has a name such as `<your_job_name>_iter_3` (except for iteration `0` ). Only one iteration runs at a time. At every iteration, the number of models (number of trials) reduces and the training duration increases. At the end of every iteration, each *NAS* job saves out `gs://<job-output-dir>/search/filtered_trial_scores.png` file which visually shows which models were rejected at this iteration. You can also run the following command:
 
-```
+```bash
 gcloud storage cat gs://<path to 'model_selection_dir'>/MODEL_SELECTION_STATE.json
 ```
 
 which shows you a summary of the iterations and current state of the model-selection controller job, the job name, and links for each iteration:
 
-```
+```bash
 {
   "start_num_models": 30,
   "final_num_models": 10,
@@ -474,7 +474,7 @@ Thus, the proxy-task search tool can stop the proxy-task training once the desir
 
 What follows is a `MnasNet` proxy-task search space definition example `mnasnet_proxy_task_config_generator` , defined in `proxy_task/proxy_task_search_spaces.py` file, to demonstrate how you can define your own search space:
 
-```
+```python
 # MNasnet training-data size choices.
 MNASNET_TRAINING_DATA_PCT_LIST = [25, 50, 75, 95]
 
@@ -559,7 +559,7 @@ Set the number of training steps to the number used in full-baseline training. T
 
 Launch the proxy-task search controller job by running the following command (you need a [service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/neural-architecture-search/environment-setup#service-account-setup) ):
 
-```
+```bash
 DATE="$(date '+%Y%m%d_%H%M%S')"
 project_id=<your project-id>
 # You can choose any unique docker id below.
@@ -650,13 +650,13 @@ The `search_controller_dir` will contain all of the outputs and you can check th
 
 Each proxy-task *NAS* job has a name such as `ProxyTask_<your-job-name>_<proxy-task-name>` where `<proxy-task-name>` is what your proxy-task config generator module provides for each proxy-task. Only one proxy-task evaluation runs at a time. You can also run the following command:
 
-```
+```bash
 gcloud storage cat gs://<path to 'search_controller_dir'>/SEARCH_CONTROLLER_STATE.json
 ```
 
 This command shows a summary of all the proxy-task evaluations and the current state of the search-controller job, job name, and links for each evaluation:
 
-```
+```bash
 {
   "proxy_tasks_map": {
     "mnasnet_proxy_training_data_pct_25": {
@@ -756,7 +756,7 @@ This command shows a summary of all the proxy-task evaluations and the current s
 
 The `proxy_tasks_map` stores output for each proxy-task evaluation and `best_proxy_task_name` records the best proxy task for the search. Each proxy-task entry has additional data such as `proxy_task_stats` , which records the progress of the accuracy correlation, its p-values, median accuracy, and median-training time over training steps. It also records the latency-related correlation if applicable and records the reason for stopping this job (such as exceeded training-time limit) and the training step at which it stops. You can also view these statistics as plots by copying the contents of the `search_controller_dir` to your local folder by running the following command:
 
-```
+```bash
 gcloud storage cp gs://<path to 'search_controller_dir'>/* /your/local/dir
 ```
 

@@ -81,7 +81,7 @@ Make the following replacements:
 - ` INDEX_ENDPOINT_ID ` : Fully qualified index endpoint ID.
 - ` REGION ` : The region where your index endpoint is deployed.
 
-```
+```bash
 SERVICE_ATTACHMENT_URI=`gcloud ai index-endpoints describe INDEX_ENDPOINT_ID \
   --region=REGION \
   --format="value(deployedIndexes.privateEndpoints.serviceAttachment)"`

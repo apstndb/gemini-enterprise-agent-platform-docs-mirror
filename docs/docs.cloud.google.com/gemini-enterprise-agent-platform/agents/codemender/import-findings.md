@@ -20,7 +20,7 @@ CodeMender parses external security reports and registers findings in its local 
 
 To import findings from a JSON file, use the `--file` (or `-f` ) flag. The JSON file contains an array of findings, such as the following:
 
-```
+```json
 [
   {
     "source_id": "wiz-issue-001",
@@ -58,7 +58,7 @@ You can also import a SARIF 2.1.0 report or a CSV file. For SARIF files, CodeMen
 
 Run the import command:
 
-```
+```bash
 cm report import --file ./findings.json
 ```
 
@@ -66,13 +66,13 @@ cm report import --file ./findings.json
 
 In automated pipelines, pass `--format json` to print a structured mapping from each input finding's 0-based `input_index` and external `source_id` to its persisted CodeMender `finding_id` :
 
-```
+```bash
 cm report import --file ./findings.json --project-dir . --format json
 ```
 
 With `--format json` , warnings and skipped-finding notices go to standard error so standard output contains only the JSON payload:
 
-```
+```json
 {
   "session_id": "import_1732995000",
   "imported_count": 1,
@@ -95,7 +95,7 @@ With `--format json` , warnings and skipped-finding notices go to standard error
 
 If a finding already exists in the local database, `finding_id` returns the existing deduplicated ID and `status` reflects its stored status. You can pipe the output directly into `jq` and `cm fix` :
 
-```
+```bash
 FINDING_ID=$(cm report import -f ./findings.json --format json \
     | jq -r '.findings[0].finding_id')
 cm fix "$FINDING_ID" --yes
@@ -103,11 +103,60 @@ cm fix "$FINDING_ID" --yes
 
 For a complete GitHub Actions workflow that imports Wiz Green Agent findings, forwards full triage context, validates patches with repository tests, and respects non-patching suppression outcomes, see [Remediate Wiz findings with GitHub Actions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#wiz-github-actions) .
 
+### Exclude non-deployed or test paths
+
+By default, `cm report import` registers every valid finding within your project directory. To skip findings in test suites, documentation, or other non-deployed paths before running `cm fix` , pass one or more opt-in exclusion flags:
+
+```bash
+cm report import \
+    --file ./findings.json \
+    --project-dir . \
+    --ignore-file .dockerignore \
+    --exclude 'tests/**' \
+    --use-cmignore \
+    --format json
+```
+
+You can combine the following exclusion flags:
+
+- `--exclude` : exclude findings matching a gitignore-style pattern relative to `--project-dir` . Repeatable; supports `**` , trailing `/` for directories, and `!` negation.
+- `--ignore-file` : load exclusion patterns from an ignore file resolved relative to your current working directory (fails if the file is missing). Repeatable. Files named `.dockerignore` or ending in `.dockerignore` use Docker root-anchoring (bare names such as `config` or `*.md` match only at the base directory; use `**/` to match at any depth), while other files use gitignore anchoring. Repository-local ignore files scope their patterns to the file's directory inside `--project-dir` (for example, `services/api/.dockerignore` applies only under `services/api/` ), whereas ignore files outside `--project-dir` resolve patterns relative to `--project-dir` . Prefer `.dockerignore` , `.cmignore` , or an external policy file over `.gitignore` , because `.gitignore` typically lists build outputs rather than tracked tests or examples.
+- `--use-cmignore` : apply `.cmignore` from the project directory if the file exists, or skip silently if it's absent. Note that `cm report import --use-cmignore` evaluates `.cmignore` using gitignore-style matching ( `**` , directory prefixes, and `!` negation), which is broader than `cm find` 's single-level `filepath.Match` (for example, `tests` excludes `tests/test_auth.py` during import).
+
+CodeMender evaluates each `--ignore-file` , `--use-cmignore` , and `--exclude` source as an independent rule set, checking caller-provided rules ( `--exclude` and external `--ignore-file` ) before repository-controlled rules so repository warnings appear only when a repository file changed the outcome. An allowlist rule such as `!src/` in `.dockerignore` can't override an exclusion matched by `.cmignore` or `--exclude` .
+
+When you pass `--no-project-config` or set `CM_IGNORE_PROJECT_CONFIG=1` , CodeMender blocks `--use-cmignore` and repository-local `--ignore-file` paths (exiting with status `20` ) while still permitting `--exclude` and ignore files outside the project directory. In CI pipelines that run on untrusted repositories, pass `--no-project-config` so repository files can't suppress findings.
+
+With `--format json` , `session_id` , `imported_count` , and `findings` are always present, while `skipped_count` , `excluded_count` , and `skipped` are omitted when zero or empty (scripts reading these fields should default absent values to `0` or `[]` ). When present, `skipped_count` equals the total length of `skipped` (including validation, out-of-root, and excluded entries), and `excluded_count` counts only excluded entries. Excluded entries appear in `skipped` with `"category": "excluded"` , `rule` , and `rule_source` . The output is similar to the following:
+
+```json
+{
+  "session_id": "",
+  "imported_count": 0,
+  "excluded_count": 1,
+  "skipped_count": 1,
+  "findings": [],
+  "skipped": [
+    {
+      "input_index": 0,
+      "source_id": "wiz-issue-002",
+      "file_path": "tests/auth_test.py",
+      "category": "excluded",
+      "reason": "excluded by pattern \"tests/**\" (--exclude)",
+      "rule": "tests/**",
+      "rule_source": "--exclude"
+    }
+  ]
+}
+```
+
+If exclusion rules filter out every valid finding, `cm report import` exits with status `0` , sets `session_id` to an empty string ( `""` ), returns an empty `findings` array, and doesn't create a local database session. Malformed findings or paths outside the project directory still cause the command to fail when no valid findings remain.
+
 ### Interactive import mode
 
 If you don't have a JSON file, you can run the import command without the `--file` flag to enter an interactive wizard in your terminal:
 
-```
+```bash
 cm report import
 ```
 
@@ -121,12 +170,12 @@ After importing external findings:
 
 2.  Optional: Run verification on an imported finding to generate a proof-of-concept exploit:
 
-    ```
+    ```bash
     cm verify FINDING_ID
     ```
 
 3.  Generate and validate a security patch for the finding:
 
-    ```
+    ```bash
     cm fix FINDING_ID
     ```

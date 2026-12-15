@@ -18,17 +18,24 @@ The CodeMender CLI maintains stateful execution sessions locally, allowing you t
 
 ### List active and past sessions
 
-Run the following command to list all sessions, their statuses ( `RUNNING` , `WAITING_FOR_TOOL` , `COMPLETED` , `FAILED` , `CANCELLED` , `BUDGET_EXCEEDED` ), and target paths:
+Run the following command to list all sessions, their statuses ( `RUNNING` , `WAITING_FOR_TOOL` , `COMPLETED` , `FAILED` , `CANCELLED` , `BUDGET_EXCEEDED` ), project tags (when available), and target paths:
 
-```
+```bash
 cm session list
+```
+
+To narrow the list to a single repository or project, pass `--project` (use `.` to match the current directory):
+
+```bash
+cm session list --project PROJECT_NAME
+cm session list --project .
 ```
 
 ### Resume an interrupted session
 
 If a session pauses due to a network interruption or step failure, resume it from the latest checkpoint stage:
 
-```
+```bash
 cm session resume SESSION_ID
 ```
 
@@ -38,7 +45,7 @@ You can pass `--yes` ( `-y` ), `--duration` ( `--timeout` ), `--sandbox` , `--al
 
 To terminate an active session and stop backend agent compute execution:
 
-```
+```bash
 cm session cancel SESSION_ID
 ```
 
@@ -50,17 +57,17 @@ Display session findings, verification statuses, and patch details using `cm rep
 
 ### Terminal table (default)
 
-Summarized list of findings.
+Summarized list of findings. When all matched findings belong to one project, the default table prints a `Project:` header and omits the `Project` column; pass `--wide` to display it.
 
-```
+```bash
 cm report
 ```
 
 ### HTML report
 
-Generate a formatted HTML report. Use `--open` (or `-o` ) to automatically launch it in your default browser.
+Generate a formatted HTML dashboard scoped to active report filters, with interactive project and run selectors, client-side grouping, occurrence timelines, and a **Scan Runs** table. Use `--open` (or `-o` ) to open it in your default browser.
 
-```
+```bash
 cm report --format html --open
 ```
 
@@ -68,31 +75,31 @@ cm report --format html --open
 
 Generate a GitHub-flavored Markdown report.
 
-```
+```bash
 cm report --format md
 ```
 
 ### JSON
 
-Export all session findings details as raw JSON.
+Export matched findings details as raw JSON.
 
-```
+```bash
 cm report --format json
 ```
 
 ### SARIF
 
-Export findings in standard SARIF format (v2.1.0) for integration with other security tools.
+Export findings in standard SARIF format (v2.1.0), including project, run, and occurrence provenance properties, for integration with other security tools.
 
-```
+```bash
 cm report --format sarif
 ```
 
 ### CSV
 
-Export findings as comma-separated values (CSV) for use in spreadsheets. To prevent a spreadsheet from running a cell as a formula, cells that start with `=` , `+` , `-` , or `@` are prefixed with a single quote.
+Export findings as comma-separated values (CSV) for use in spreadsheets, including `project` , `run_id` , `first_seen_at` , `last_seen_at` , and `seen_count` columns. To help prevent a spreadsheet from running a cell as a formula, cells that start with `=` , `+` , `-` , or `@` are prefixed with a single quote.
 
-```
+```bash
 cm report --format csv
 ```
 
@@ -104,11 +111,36 @@ cm report --format csv
 
 - **Filter by status ( `--status` )** : View findings matching a state ( `OPEN` , `FIXED` , `DISMISSED` , `REOPENED` ). `bash cm report --status OPEN`
 
-- **Filter by session ( `--session` )** : View findings from a specific session ID prefix.
+- **Filter by session or run ( `--session` )** : View findings observed in a specific session ID or logical run ID prefix, including historical occurrences.
 
+  ```bash
+  cm report --session SESSION_OR_RUN_ID_PREFIX
   ```
-  cm report --session SESSION_ID_PREFIX
+
+- **Filter by project ( `--project` or `--repo` )** : Match findings from one or more projects. Repeat the flag for multiple projects, or pass `.` to match the current directory.
+
+  ```bash
+  cm report --project .
+  cm report --project PROJECT_A --project PROJECT_B
   ```
+
+- **Filter by file ( `--file` )** : Match findings by path substring or glob pattern against repository-relative and stored paths. `bash cm report --file "pkg/auth/*.go"`
+
+- **Filter by recency ( `--since` )** : Include findings last observed at or after a relative duration ( `24h` , `7d` , `2w` ), date ( `2026-03-25` ), or RFC 3339 timestamp. `bash cm report --since 7d`
+
+- **Filter by first discovery ( `--first-seen-since` )** : Isolate findings first discovered at or after a relative duration ( `24h` , `7d` , `2w` ), date ( `2026-03-25` ), or RFC 3339 timestamp. `bash cm report --first-seen-since 24h`
+
+- **Filter by confidence ( `--confidence` )** : Include findings that meet a minimum confidence score from `0` to `100` . `bash cm report --confidence 80`
+
+- **Filter by title ( `--title` )** : Match finding titles by case-insensitive substring. `bash cm report --title "SQL injection"`
+
+- **Group findings ( `--group-by` )** : Group findings by `session` , `file` , `severity` , or `project` in terminal table, Markdown, and HTML outputs. `bash cm report --group-by project`
+
+- **Show occurrence history ( `--history` )** : Display first-seen timestamps, last-seen timestamps, and per-run occurrence timelines for matched findings. `bash cm report --history`
+
+- **Write report output to a file ( `--output` )** : Save any report format directly to a local file with owner-only ( `0600` ) permissions instead of printing to standard output. `bash cm report --format sarif --output findings.sarif`
+
+- **Show untruncated table columns ( `--wide` )** : Display untruncated text, the `Project` column, full timestamps, and seen counts in terminal tables. `bash cm report --wide`
 
 - **Show agent artifacts ( `--artifacts` )** : Include paths to agent-generated run artifacts (like logs, exploit scripts). `bash cm report --artifacts`
 
@@ -116,9 +148,26 @@ cm report --format csv
 
 - **Filter by finding ID** : Pass a specific finding ID (or prefix) as a positional argument to view details for a single finding.
 
-  ```
+  ```bash
   cm report FINDING_ID_PREFIX
   ```
+
+### Inspect logical scan runs
+
+Multi-worker scans, verifications, fixes, and imports are grouped into command-level runs in `state.db` . Pass `--runs` to list recorded runs with their mode, project, file counts, status, and duration:
+
+```bash
+cm report --runs
+cm report --runs --project . --since 7d
+```
+
+Pass a run ID or prefix as a positional argument to inspect a single run's metadata, Git branch and commit, allowed configuration snapshot, and associated findings:
+
+```bash
+cm report --runs RUN_ID_PREFIX
+```
+
+`cm report --runs` supports `table` (default), `json` , and `md` output formats.
 
 ### Vulnerability finding states
 
@@ -162,13 +211,13 @@ CodeMender writes per-invocation session logs locally under `~/.codemender/logs/
 
 - **Inspect a specific session ( `--session` )** : View per-turn token usage for a session ID or unique session ID prefix, including multi-worker `cm find --deep` and `cm find --diff` runs.
 
-  ```
+  ```bash
   cm stats --session SESSION_ID_PREFIX
   ```
 
 - **Export JSON ( `--json` and `--jsonl` )** : Emit indented JSON with `--json` , or emit single-line JSON with `--jsonl` for structured log ingestion. JSON output includes `model` (or `models` when multiple models appear) and `team_id` (or `team_ids` when multiple teams are aggregated).
 
-  ```
+  ```bash
   cm stats --json
   cm stats --jsonl
   cm stats --session SESSION_ID_PREFIX --jsonl
@@ -176,7 +225,7 @@ CodeMender writes per-invocation session logs locally under `~/.codemender/logs/
 
 - **Attribute usage by team ( `--team-id` or `CM_TEAM_ID` )** : Set a team identifier (1 to 63 characters matching `[A-Za-z0-9._-]` ) when running scans or fixes with the `--team-id` flag, the `CM_TEAM_ID` environment variable, or `team_id` in `~/.codemender/config.yaml` . Sessions that ran without a configured team remain unattributed in `cm stats` JSON output; when the queried window has no session records, `--team-id` , `CM_TEAM_ID` , or `config.yaml` supplies the top-level `team_id` label.
 
-  ```
+  ```bash
   CM_TEAM_ID=TEAM_ID cm find .
   cm stats --jsonl
   ```
@@ -187,15 +236,15 @@ For Cloud Run jobs and Cloud Build steps where local log files don't persist, se
 
 If you contact support about a problem with CodeMender, run `cm support-bundle` to collect the diagnostic data that support needs into a single `.tar.gz` archive. The command reads local files and checks your credentials, configuration, and connection to CodeMender. It doesn't upload anything: you review the archive and attach it to your support case.
 
-To collect data for specific sessions, pass their IDs or ID prefixes. To find session IDs, run `cm session list` . You can repeat `--session` :
+To collect data for specific sessions or logical runs, pass their IDs or ID prefixes. To find session or run IDs, run `cm session list` or `cm report --runs` . You can repeat `--session` :
 
-```
-cm support-bundle --session SESSION_ID
+```bash
+cm support-bundle --session SESSION_OR_RUN_ID
 ```
 
 Without `--session` , the command collects activity from the last 72 hours. To change the window, use `--since` :
 
-```
+```bash
 cm support-bundle --since 24h
 ```
 
@@ -209,14 +258,14 @@ By default, the archive leaves out source code, diffs, and tool inputs and outpu
 - `CM_*` environment variables and project and proxy settings.
 - The results of the credential, configuration, and connectivity checks.
 - Your configuration file and command policy.
-- The status, model, and target of each selected session.
+- The status, model, project tag, and target of each selected session, along with command-level run metadata ( `runs.json` ).
 - Per-turn timing, token usage, and the names and durations of tool calls.
 
 Session data can still contain file and directory paths, the arguments of each `cm` command, finding titles, and tool error messages.
 
 If support asks for more detail, add `--include-content` . This also collects findings, generated patches, and the CLI debug logs, which record the arguments of every tool call. These files can contain source code from your repository, so review the archive before you share it.
 
-```
+```bash
 cm support-bundle --session SESSION_ID --include-content
 ```
 
@@ -228,6 +277,6 @@ To skip the credential, configuration, and connectivity checks, for example when
 
 To reset local state tracking files and clean up temporary execution caches, run:
 
-```
+```bash
 cm clean
 ```

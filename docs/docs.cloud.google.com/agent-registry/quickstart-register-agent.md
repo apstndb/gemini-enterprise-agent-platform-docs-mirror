@@ -46,7 +46,7 @@ Follow these steps to register the agent:
 
 7.  Paste the following sample Agent Card content:
 
-    ```
+    ```json
     {
       "supportedInterfaces": [
         {

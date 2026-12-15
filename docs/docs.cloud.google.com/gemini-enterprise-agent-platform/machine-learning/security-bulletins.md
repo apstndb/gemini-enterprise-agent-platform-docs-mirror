@@ -14,7 +14,7 @@ To get the latest security bulletins delivered to you, do one of the following:
 
 - Add the feed URL directly to your feed reader:
 
-  ```
+  ```bash
   https://cloud.google.com/feeds/vertex-ai-security-bulletins.xml
   ```
 

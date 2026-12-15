@@ -71,7 +71,7 @@ Throughout this tutorial, we recommend that you use [Cloud Shell](https://docs.c
 
 3.  To [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the gcloud CLI, run the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -98,7 +98,7 @@ For this tutorial, instead of training a model from scratch, download the object
 
 The `config.pbtxt` file describes the [model configuration](https://github.com/triton-inference-server/server/blob/main/docs/user_guide/model_configuration.md) for the model. By default, the model configuration file that contains the required settings must be provided. However, if Triton is started with the `--strict-model-config=false` option, then in some cases, the model configuration can be [generated automatically](https://github.com/triton-inference-server/server/blob/main/docs/user_guide/model_configuration.md#auto-generated-model-configuration) by Triton and does not need to be provided explicitly. Specifically, TensorRT, TensorFlow SavedModel, and ONNX models don't require a model configuration file because Triton can derive all the required settings automatically. All other model types must provide a model configuration file.
 
-```
+```bash
 # Download and organize model artifacts according to the Triton model repository spec
 mkdir -p models/object_detector/1/model.savedmodel/
 curl -L "https://tfhub.dev/tensorflow/faster_rcnn/resnet101_v1_640x640/1?tf-hub-format=compressed" | \
@@ -123,7 +123,7 @@ After downloading the model locally, the model repository will be organized as f
 
 The downloaded model artifacts including model configuration file are pushed to a Cloud Storage bucket that is specified by `MODEL_ARTIFACTS_REPOSITORY` , which can be used when you create the Gemini platform model resource.
 
-```
+```bash
 gcloud storage cp ./models/object_detector MODEL_ARTIFACTS_REPOSITORY/ --recursive
 ```
 
@@ -133,13 +133,13 @@ Create an Artifact Registry repository to store the container image that you wil
 
 Enable the Artifact Registry API service for your project.
 
-```
+```bash
 gcloud services enable artifactregistry.googleapis.com
 ```
 
 Run the following command in your shell to create Artifact Registry repository:
 
-```
+```bash
 gcloud artifacts repositories create getting-started-nvidia-triton \
     --repository-format=docker \
     --location=LOCATION_ID \
@@ -158,7 +158,7 @@ Created repository [getting-started-nvidia-triton].
 
 NVIDIA provides [Docker images](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/tritonserver) for building a container image that is running Triton and aligns with Gemini platform [custom container requirements](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-container-requirements) for serving. You can pull the image by using `docker` and tag the Artifact Registry path that the image will be pushed to.
 
-```
+```bash
 NGC_TRITON_IMAGE_URI="nvcr.io/nvidia/tritonserver:22.01-py3"
 docker pull $NGC_TRITON_IMAGE_URI
 docker tag $NGC_TRITON_IMAGE_URI LOCATION_ID-docker.pkg.dev/PROJECT_ID/getting-started-nvidia-triton/vertex-triton-inference
@@ -175,7 +175,7 @@ The command might run for several minutes.
 
 To send the container's server an inference request, prepare the payload with a sample image file that uses Python. Run the following python script to generate the payload file:
 
-```
+```python
 import json
 import requests
 
@@ -234,7 +234,7 @@ Before you push your container image to Artifact Registry to use it with Gemini 
 
 1.  To run the container image locally, run the following command in your shell:
 
-    ```
+    ```bash
     docker run -t -d -p 8000:8000 --rm \
       --name=local_object_detector \
       -e AIP_MODE=True \
@@ -253,7 +253,7 @@ Before you push your container image to Artifact Registry to use it with Gemini 
 
 2.  To send the container's server a [health check](https://github.com/triton-inference-server/server/blob/main/docs/getting_started/quickstart.md#verify-triton-is-running-correctly) , run the following command in your shell:
 
-    ```
+    ```bash
     curl -s -o /dev/null -w "%{http_code}" http://localhost:8000/v2/health/ready
     ```
 
@@ -261,7 +261,7 @@ Before you push your container image to Artifact Registry to use it with Gemini 
 
 3.  Run the following command to send the container's server an inference request by using the payload generated previously and get inference responses:
 
-    ```
+    ```bash
     curl -X POST \
         -H "Content-Type: application/json" \
         -d @instances.json \
@@ -279,7 +279,7 @@ Before you push your container image to Artifact Registry to use it with Gemini 
 
 4.  To stop the container, run the following command in your shell:
 
-    ```
+    ```bash
     docker stop local_object_detector
     ```
 
@@ -289,7 +289,7 @@ Configure Docker to access Artifact Registry. Then push your container image to 
 
 1.  To give your local Docker installation permission to push to Artifact Registry in your chosen region, run the following command in your shell:
 
-    ```
+    ```bash
     gcloud auth configure-docker LOCATION_ID-docker.pkg.dev
     ```
 
@@ -297,7 +297,7 @@ Configure Docker to access Artifact Registry. Then push your container image to 
 
 2.  To push the container image that you just to Artifact Registry, run the following command in your shell:
 
-    ```
+    ```bash
     docker push LOCATION_ID-docker.pkg.dev/PROJECT_ID/getting-started-nvidia-triton/vertex-triton-inference
     ```
 
@@ -316,7 +316,7 @@ To create a `Model` resource that uses a custom container running Triton, use th
 
 Before you create your model, read [Settings for custom containers](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-genai#settings-for-custom-containers) to learn whether you need to specify the optional `sharedMemorySizeMb` , `startupProbe` , and `healthProbe` fields for your container.
 
-```
+```bash
 gcloud ai models upload \
     --region=LOCATION_ID \
     --display-name=DEPLOYED_MODEL_NAME \
@@ -335,7 +335,7 @@ The argument `--container-args='--strict-model-config=false'` allows Triton to g
 
 You must deploy the model to an endpoint before the model can be used to serve online inferences. If you are deploying a model to an existing endpoint, you can skip this step. The following example uses the [`gcloud ai endpoints create` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/create) :
 
-```
+```bash
 gcloud ai endpoints create \
     --region=LOCATION_ID \
     --display-name=ENDPOINT_NAME
@@ -354,7 +354,7 @@ After the endpoint is ready, deploy the model to the endpoint. When you deploy a
 
 The following example uses the [`gcloud ai endpoints deploy-model` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/deploy-model) to deploy the `Model` to an `endpoint` running Triton on GPUs to accelerate inference serving and without splitting traffic between multiple `DeployedModel` resources:
 
-```
+```bash
 ENDPOINT_ID=$(gcloud ai endpoints list \
     --region=LOCATION_ID \
     --filter=display_name=ENDPOINT_NAME \
@@ -408,7 +408,7 @@ To invoke the model through the Vertex AI Inference endpoint, format the inferen
 
 The following example uses the [`gcloud ai endpoints raw-predict` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/raw-predict) :
 
-```
+```bash
 ENDPOINT_ID=$(gcloud ai endpoints list \
     --region=LOCATION_ID \
     --filter=display_name=ENDPOINT_NAME \
@@ -427,7 +427,7 @@ Replace the following:
 
 The endpoint returns the following response for a valid request:
 
-```
+```json
 {
     "id": "0",
     "model_name": "object_detector",
@@ -447,7 +447,7 @@ To avoid incurring further [Gemini platform charges](https://cloud.google.com/pr
 
 1.  To undeploy model from endpoint and delete the endpoint, run the following command in your shell:
 
-    ```
+    ```bash
     ENDPOINT_ID=$(gcloud ai endpoints list \
         --region=LOCATION_ID \
         --filter=display_name=ENDPOINT_NAME \
@@ -470,7 +470,7 @@ To avoid incurring further [Gemini platform charges](https://cloud.google.com/pr
 
 2.  To delete your model, run the following command in your shell:
 
-    ```
+    ```bash
     MODEL_ID=$(gcloud ai models list \
         --region=LOCATION_ID \
         --filter=display_name=DEPLOYED_MODEL_NAME \
@@ -485,7 +485,7 @@ To avoid incurring further [Gemini platform charges](https://cloud.google.com/pr
 
 3.  To delete your Artifact Registry repository and the container image in it, run the following command in your shell:
 
-    ```
+    ```bash
     gcloud artifacts repositories delete getting-started-nvidia-triton \
       --location=LOCATION_ID \
       --quiet

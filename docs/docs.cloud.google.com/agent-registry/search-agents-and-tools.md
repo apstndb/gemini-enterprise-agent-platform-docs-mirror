@@ -80,7 +80,7 @@ Provide the `--search-string` flag to the [`gcloud agent-registry agents search`
 
 - Search for an agent that can handle flight bookings:
 
-  ```
+  ```bash
   gcloud agent-registry agents search \
       --project=PROJECT_ID \
       --location=REGION \
@@ -89,7 +89,7 @@ Provide the `--search-string` flag to the [`gcloud agent-registry agents search`
 
 - Search for an agent by its A2A skill tags or example prompts:
 
-  ```
+  ```bash
   gcloud agent-registry agents search \
       --project=PROJECT_ID \
       --location=REGION \
@@ -98,7 +98,7 @@ Provide the `--search-string` flag to the [`gcloud agent-registry agents search`
 
 - Search for an MCP server that provides database tools:
 
-  ```
+  ```bash
   gcloud agent-registry mcp-servers search \
       --project=PROJECT_ID \
       --location=REGION \
@@ -116,7 +116,7 @@ Send a `POST` request to the [`agents:search`](https://docs.cloud.google.com/age
 
 For example, search for an agent that can handle flight bookings:
 
-```
+```bash
 curl -X POST \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
@@ -126,7 +126,7 @@ curl -X POST \
 
 Search for an MCP server that provides database tools:
 
-```
+```bash
 curl -X POST \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
@@ -151,7 +151,7 @@ Run the [`gcloud agent-registry agents search`](https://docs.cloud.google.com/sd
 
 For example, search for agents whose display name begins with `Best_A2A_*` :
 
-```
+```bash
 gcloud agent-registry agents search \
     --project=PROJECT_ID \
     --location=REGION \
@@ -160,7 +160,7 @@ gcloud agent-registry agents search \
 
 Similarly, search for MCP servers whose display name begins with `Prod_Server_*` :
 
-```
+```bash
 gcloud agent-registry mcp-servers search \
     --project=PROJECT_ID \
     --location=REGION \
@@ -176,7 +176,7 @@ Replace the following:
 
 Pass the prefix expression in the `searchString` field of the request body:
 
-```
+```bash
 curl -X POST \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
@@ -204,7 +204,7 @@ Include a source prefix in the `--search-string` flag of the [`gcloud agent-regi
 
 - **Built-in Google agents** : include the `urn:agent:googleapis.com:*` prefix:
 
-  ```
+  ```bash
   gcloud agent-registry agents search \
       --project=PROJECT_ID \
       --location=REGION \
@@ -215,7 +215,7 @@ Include a source prefix in the `--search-string` flag of the [`gcloud agent-regi
 
   - Search for all project-scoped agents:
 
-    ```
+    ```bash
     gcloud agent-registry agents search \
         --project=PROJECT_ID \
         --location=REGION \
@@ -224,7 +224,7 @@ Include a source prefix in the `--search-string` flag of the [`gcloud agent-regi
 
   - Search for agents in a specific project:
 
-    ```
+    ```bash
     gcloud agent-registry agents search \
         --project=PROJECT_ID \
         --location=REGION \
@@ -243,7 +243,7 @@ Send a `POST` request to the [`agents:search`](https://docs.cloud.google.com/age
 
 - **Built-in Google agents** : include the `urn:agent:googleapis.com:*` prefix:
 
-  ```
+  ```bash
   curl -X POST \
       -H "Authorization: Bearer $(gcloud auth print-access-token)" \
       -H "Content-Type: application/json" \
@@ -253,7 +253,7 @@ Send a `POST` request to the [`agents:search`](https://docs.cloud.google.com/age
 
 - **Project-scoped agents** : use `urn:agent:projects-*` to match all project-scoped agents, or `urn:agent:projects- `` PROJECT_NUMBER `` :*` to target a specific project:
 
-  ```
+  ```bash
   curl -X POST \
       -H "Authorization: Bearer $(gcloud auth print-access-token)" \
       -H "Content-Type: application/json" \
@@ -276,7 +276,7 @@ You can also [filter registered agents](https://docs.cloud.google.com/agent-regi
 
 If you configured a [management boundary](https://docs.cloud.google.com/agent-registry/boundaries-and-topology) , you can search for all agents and MCP servers in a location across all member projects in that boundary from your [management project](https://docs.cloud.google.com/agent-registry/boundaries-and-topology#management-project) :
 
-```
+```bash
 gcloud agent-registry agents search \
     --project=MANAGEMENT_PROJECT_ID \
     --location=LOCATION \
@@ -285,7 +285,7 @@ gcloud agent-registry agents search \
 
 To narrow search results on the management project to agents in a specific member project, filter by that member project's number using the [agent identifier](https://docs.cloud.google.com/agent-registry/identity-and-identifiers#agent-identifiers) in the `--search-string` flag:
 
-```
+```bash
 gcloud agent-registry agents search \
     --project=MANAGEMENT_PROJECT_ID \
     --location=LOCATION \
@@ -358,7 +358,7 @@ Search for skills that have a specific display name prefix and description keywo
 
 Run the [`gcloud agent-registry skills search`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/search) command with `--search-type=keyword` :
 
-```
+```bash
 gcloud agent-registry skills search \
     --project=PROJECT_ID \
     --location=REGION \
@@ -375,7 +375,7 @@ Replace the following:
 
 Send a `POST` request to the [`skills:search`](https://docs.cloud.google.com/agent-registry/reference/rest/v1/projects.locations.skills/search) endpoint with the `searchString` and `searchType` fields in the request body:
 
-```
+```bash
 curl -X POST \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
@@ -399,7 +399,7 @@ Find skills related to managing relational databases by using semantic search:
 
 Run the [`gcloud agent-registry skills search`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/search) command with `--search-type=semantic` :
 
-```
+```bash
 gcloud agent-registry skills search \
     --project=PROJECT_ID \
     --location=REGION \
@@ -416,7 +416,7 @@ Replace the following:
 
 Send a `POST` request to the [`skills:search`](https://docs.cloud.google.com/agent-registry/reference/rest/v1/projects.locations.skills/search) endpoint with the `searchString` and `searchType` fields in the request body:
 
-```
+```bash
 curl -X POST \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
@@ -438,7 +438,7 @@ Google-managed skills are discoverable from any project. For a list of available
 
 To search for skills from a verified Google-managed [publisher](https://docs.cloud.google.com/agent-registry/review-publishers) , filter on the `publisher` field:
 
-```
+```bash
 gcloud agent-registry skills search \
     --project=PROJECT_ID \
     --location=REGION \

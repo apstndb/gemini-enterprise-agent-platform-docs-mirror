@@ -40,7 +40,7 @@ Run the following query to view a list of your ten most expensive pipeline runs 
 
 **Standard SQL**
 
-```
+```sql
 SELECT
   project.id,
   location.region,
@@ -109,7 +109,7 @@ Use the following instructions to retrieve a pipeline run in the Google Cloud co
 
 Use the following code sample to retrieve the pipeline run:
 
-```
+```python
 runs = aip.PipelineJob.list(
   project=PROJECT_ID,
   location=LOCATION,
@@ -132,7 +132,7 @@ Run the following query to view the list of Google Cloud resources generated in 
 
 **Standard SQL**
 
-```
+```sql
 SELECT
   service,
   sku,

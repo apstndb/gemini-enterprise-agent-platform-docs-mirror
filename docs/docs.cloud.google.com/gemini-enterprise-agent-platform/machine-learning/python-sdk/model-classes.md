@@ -14,7 +14,7 @@ The [`Model`](https://docs.cloud.google.com/python/docs/reference/aiplatform/lat
 
 Use the [`aiplatform.Model()`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Model#parameters) method to find and return a reference to a model. You can specify a model using its name or ID. Because more than one model in a project can share the same name, we recommend specifying a model with its model ID. The following code sample shows how to use a model ID to find and return a reference to an existing model:
 
-```
+```python
 MODEL_ID="my-sample-model-ID"
 model = aiplatform.Model(model_name=MODEL_ID)
 ```
@@ -36,7 +36,7 @@ To create a model resource that's registered in the Gemini Enterprise Agent Plat
 
 The following sample code shows you how to create a `CustomTrainingJob` resource and then use its `run` method to create a model, train the model, register the model in the Gemini Enterprise Agent Platform Model Registry, and return a reference to the model:
 
-```
+```python
 # Create a custom training job using a script
 job = aiplatform.CustomTrainingJob(
     display_name="my-training-job",
@@ -83,7 +83,7 @@ Use the [`ModelEvaluation`](https://docs.cloud.google.com/python/docs/reference/
 
 The following code sample shows how to list all evaluations for a model with model ID `model-id` that's in a project with a project ID of `my-project` and that's in the `us-central1` region:
 
-```
+```python
 model = aiplatform.Model('projects/my-project/locations/us-central1/models/{model-id}')
 
 evaluations = model.list_model_evaluations()
@@ -91,7 +91,7 @@ evaluations = model.list_model_evaluations()
 
 The following code sample shows how to get the model evaluation for a model with model ID `model-id` that's in a project with a project ID of `my-project` and that's in the `us-central1` region:
 
-```
+```python
 model = aiplatform.Model('projects/my-project/locations/us-central1/models/{model-id}')
 
 # Return the first evaluation with no arguments. You can also specify a model
@@ -103,7 +103,7 @@ eval_metrics = evaluation.metrics
 
 To create a reference to a model evaluation, use its resource name or model ID and the evaluation ID. The following code sample shows how to create a reference to a model evaluation using its resource name:
 
-```
+```python
 evaluation = aiplatform.ModelEvaluation(
   evaluation_name='projects/my-project/locations/us-central1/
     models/{model-id}/evaluations/{evaluation-id}')
@@ -113,7 +113,7 @@ eval_metrics = evaluation.metrics
 
 The following code sample shows how to create a reference to a model evaluation using the model ID and the evaluation ID:
 
-```
+```python
 evaluation.metrics = aiplatform.ModelEvaluation(
   evaluation_name={evaluation-id},
   model_id={model-id})

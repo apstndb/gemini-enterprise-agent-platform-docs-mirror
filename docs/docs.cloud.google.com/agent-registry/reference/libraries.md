@@ -44,13 +44,13 @@ Install or upgrade to the latest version of the ADK with the A2A, Agent Identity
 
 ### pip
 
-```
+```bash
 pip install --upgrade "google-adk[a2a,agent-identity,mcp]"
 ```
 
 ### uv
 
-```
+```bash
 uv add "google-adk[a2a,agent-identity,mcp]"
 ```
 
@@ -71,7 +71,7 @@ The ADK `AgentRegistry` client connects only to the global Agent Registry API en
 
 The following example demonstrates how to initialize the ADK `AgentRegistry` client, discover agents, and dynamically instantiate an MCP toolset directly from the registry:
 
-```
+```python
 from typing import Any
 
 from google.adk.agents.remote_a2a_agent import RemoteA2aAgent

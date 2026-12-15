@@ -118,7 +118,7 @@ Replace the following:
 - ` ENDPOINT_NAME ` : The display name for the endpoint.
 - ` INFERENCE_TIMEOUT_SECS ` : (Optional) Number of seconds in the optional [`inference_timeout`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Endpoint#google_cloud_aiplatform_Endpoint_create) value.
 
-```
+```python
 from google.cloud import aiplatform
 
 PROJECT_ID = "PROJECT_ID"
@@ -146,7 +146,7 @@ The default timeout duration for inference requests is 600 seconds (10 minutes).
 
 To configure the inference timeout during endpoint creation, use the `inference_timeout` parameter as demonstrated in the following code snippet:
 
-```
+```python
 timeout_endpoint = aiplatform.Endpoint.create(
     display_name="dedicated-endpoint-with-timeout",
     dedicated_endpoint_enabled=True,
@@ -162,7 +162,7 @@ The request-response logging feature captures API interactions. However, to comp
 
 To enable and configure request-response logging during endpoint creation, use the following parameters as illustrated in the subsequent code snippet:
 
-```
+```python
 logging_endpoint = aiplatform.Endpoint.create(
     display_name="dedicated-endpoint-with-logging",
     dedicated_endpoint_enabled=True,
@@ -192,7 +192,7 @@ Modifications to the request-response logging settings after endpoint creation c
 
 The following example uses the [`gcloud ai endpoints create` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/endpoints/create) :
 
-```
+```bash
 gcloud ai endpoints create \
     --region=LOCATION_ID \
     --display-name=ENDPOINT_NAME

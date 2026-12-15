@@ -80,7 +80,7 @@ To configure or view the Cloud KMS key for skills in a location, follow these st
 
 To set or update the Cloud KMS key for a skill location before any skills exist in that location, run the [`gcloud agent-registry skill-encryption-spec update`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skill-encryption-spec/update) command:
 
-```
+```bash
 gcloud agent-registry skill-encryption-spec update \
     --project=PROJECT_ID \
     --location=SKILL_LOCATION \
@@ -89,7 +89,7 @@ gcloud agent-registry skill-encryption-spec update \
 
 To view the current skill encryption specification for a location, run the [`gcloud agent-registry skill-encryption-spec describe`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skill-encryption-spec/describe) command:
 
-```
+```bash
 gcloud agent-registry skill-encryption-spec describe \
     --project=PROJECT_ID \
     --location=SKILL_LOCATION
@@ -108,7 +108,7 @@ Replace the following:
 
 To set or update the `SkillEncryptionSpec` resource for a location, send a `PATCH` request:
 
-```
+```bash
 curl -X PATCH \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
@@ -122,7 +122,7 @@ This request returns a long-running operation ( `Operation` ) resource.
 
 To retrieve the current `SkillEncryptionSpec` resource for a location, send a `GET` request:
 
-```
+```bash
 curl -X GET \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/SKILL_LOCATION/skillEncryptionSpec"
@@ -182,7 +182,7 @@ To register your skills, do the following:
 
     - **Upload a local ZIP file** : to register a skill using a local ZIP payload:
 
-      ```
+      ```bash
       gcloud agent-registry skills create SKILL_ID \
           --project=PROJECT_ID \
           --location=LOCATION \
@@ -196,7 +196,7 @@ To register your skills, do the following:
 
     - **Import from a Cloud Storage bucket** : to register a skill using a ZIP archive hosted in a Cloud Storage bucket:
 
-      ```
+      ```bash
       gcloud agent-registry skills create SKILL_ID \
           --project=PROJECT_ID \
           --location=LOCATION \
@@ -249,7 +249,7 @@ To register your skills, do the following:
 
     To create a skill by uploading local ZIP archive bytes directly, use the `archiveUploadSource` payload in the initial revision ( `initialRevision` ). When you provide an initial revision, Agent Registry sets that revision as the skill's [default revision](https://docs.cloud.google.com/agent-registry/manage-skills#update-skill) . You can set the [target state](https://docs.cloud.google.com/agent-registry/skills-architecture#lifecycle) to `TARGET_STATE_DRAFT` , `TARGET_STATE_DISABLED` , or `TARGET_STATE_ACTIVE` . Without an initial revision, only `TARGET_STATE_DRAFT` and `TARGET_STATE_DISABLED` are supported as target states:
 
-    ```
+    ```json
     {
       "displayName": "DISPLAY_NAME",
       "description": "DESCRIPTION",
@@ -273,7 +273,7 @@ To register your skills, do the following:
 
     Alternatively, to create a skill using an archive stored in a Cloud Storage bucket, use `gcsSource` :
 
-    ```
+    ```json
     {
       "displayName": "DISPLAY_NAME",
       "description": "DESCRIPTION",
@@ -298,7 +298,7 @@ To register your skills, do the following:
 
     #### `curl` command (local file upload)
 
-    ```
+    ```bash
     curl -X POST \
         -H "Authorization: Bearer $(gcloud auth print-access-token)" \
         -H "Content-Type: application/json" \

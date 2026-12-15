@@ -26,7 +26,7 @@ The rest of this document assumes that you are using the same Cloud Shell enviro
 
 2.  In the Cloud Shell session, run the following command:
 
-    ```
+    ```bash
     cd hello-custom-sample
     ```
 
@@ -74,7 +74,7 @@ You can get predictions from the Gemini platform endpoint that you just created 
 
 In this section, deploy code to [Cloud Run functions](https://docs.cloud.google.com/functions/docs) to handle unauthenticated requests. The sample code that you downloaded when you read the [first page of this tutorial](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tutorials/image-classification-custom) contains code for this Cloud Run function in the `function/` directory. Optionally, run the following command to explore the Cloud Run function code:
 
-```
+```bash
 less function/main.py
 ```
 
@@ -92,7 +92,7 @@ To deploy the Cloud Run function, do the following:
 
 3.  In the **Sample request** pane, find the line of shell code that matches the following pattern:
 
-    ```
+    ```bash
     ENDPOINT_ID="ENDPOINT_ID"
     ```
 
@@ -102,7 +102,7 @@ To deploy the Cloud Run function, do the following:
 
 4.  Run the following command in your Cloud Shell session to deploy the Cloud Run function:
 
-    ```
+    ```bash
     gcloud functions deploy classify_flower \
       --region=us-central1 \
       --source=function \
@@ -121,7 +121,7 @@ The `webapp` directory of the sample code that you downloaded contains a sample 
 
 1.  Set a couple of shell variables for commands in following steps to use:
 
-    ```
+    ```bash
     PROJECT_ID=PROJECT_ID
     BUCKET_NAME=BUCKET_NAME
     ```
@@ -133,20 +133,20 @@ The `webapp` directory of the sample code that you downloaded contains a sample 
 
 2.  Edit the app to provide it with the trigger URL of your Cloud Run function:
 
-    ```
+    ```bash
     echo "export const CLOUD_FUNCTION_URL = 'https://us-central1-${PROJECT_ID}.cloudfunctions.net/classify_flower';" \
       > webapp/function-url.js
     ```
 
 3.  Upload the `webapp` directory to your Cloud Storage bucket:
 
-    ```
+    ```bash
     gcloud storage cp webapp gs://${BUCKET_NAME}/ --recursive
     ```
 
 4.  Make the web app files that you just uploaded [publicly readable](https://docs.cloud.google.com/storage/docs/access-control/making-data-public) :
 
-    ```
+    ```bash
     gcloud storage objects update gs://${BUCKET_NAME}/webapp/** --add-acl-grant=entity=allUsers,role=READER
     ```
 

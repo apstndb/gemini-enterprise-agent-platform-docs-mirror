@@ -59,7 +59,7 @@ To set up a custom service account, do the following:
 
 3.  **Optional** : If the user-managed service account is in a different project than your training jobs, you must grant the [Service Account Token Creator role](https://docs.cloud.google.com/iam/docs/service-account-permissions#token-creator-role) (roles/iam.serviceAccountTokenCreator) to the Agent Platform Service Agent of the project where you're using Gemini platform.
 
-    ```
+    ```bash
     gcloud iam service-accounts add-iam-policy-binding \
         --role=roles/iam.serviceAccountTokenCreator \
         --member=serviceAccount:AI_PLATFORM_SERVICE_AGENT \
@@ -68,7 +68,7 @@ To set up a custom service account, do the following:
 
 4.  **Optional** : If you also plan to use the user-managed service account for predictions, then you must grant the Service Account Admin role ( `roles/iam.serviceAccountAdmin` ) to the Agent Platform Service Agent of the project where you're using Gemini platform:
 
-    ```
+    ```bash
     gcloud iam service-accounts add-iam-policy-binding \
       --role=roles/iam.serviceAccountAdmin \
       --member=serviceAccount:AI_PLATFORM_SERVICE_AGENT \
@@ -138,7 +138,7 @@ Execute the [gcloud ai endpoints deploy-model](https://docs.cloud.google.com/sdk
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID \
   --region=LOCATION \
   --model=MODEL_ID \
@@ -154,7 +154,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID `
   --region=LOCATION `
   --model=MODEL_ID `
@@ -170,7 +170,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID ^
   --region=LOCATION ^
   --model=MODEL_ID ^

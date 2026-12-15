@@ -46,7 +46,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources delete PERSISTENT_RESOURCE_ID \
     --project=PROJECT_ID \
     --region=LOCATION
@@ -56,7 +56,7 @@ gcloud ai persistent-resources delete PERSISTENT_RESOURCE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources delete PERSISTENT_RESOURCE_ID `
     --project=PROJECT_ID `
     --region=LOCATION
@@ -66,7 +66,7 @@ gcloud ai persistent-resources delete PERSISTENT_RESOURCE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources delete PERSISTENT_RESOURCE_ID ^
     --project=PROJECT_ID ^
     --region=LOCATION
@@ -89,7 +89,7 @@ Before trying this sample, follow the Python setup instructions in the [Gemini p
 
 To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
 
-```
+```python
 from google.cloud.aiplatform.preview import persistent_resource
 
 resource_to_delete = persistent_resource.PersistentResource(

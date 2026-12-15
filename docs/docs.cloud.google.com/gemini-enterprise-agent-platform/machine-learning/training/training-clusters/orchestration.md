@@ -64,7 +64,7 @@ You must provide the full resource name of the Filestore instance for this value
 
 For example:
 
-```
+```json
 "home_directory_storage": "projects/PROJECT_ID/locations/REGION-ZONE/instances/FILESTORE_INSTANCE_NAME"
 ```
 
@@ -99,7 +99,7 @@ This is useful for setting up a unique job environment or performing automated c
 
 The following example shows a JSON configuration for creating a training cluster. You can adapt this specification for your own needs.
 
-```
+```bash
 {
   // ... other cluster configurations ...
   "orchestratorSpec": {

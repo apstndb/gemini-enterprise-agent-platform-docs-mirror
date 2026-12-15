@@ -153,7 +153,7 @@ The following steps show how to use the Google Cloud CLI to create a `Hyperparam
 
     ##### `config.yaml`
 
-    ```
+    ```yaml
     studySpec:
       metrics:
       - metricId: METRIC_ID
@@ -192,7 +192,7 @@ The following steps show how to use the Google Cloud CLI to create a `Hyperparam
 
 2.  In the same directory as your `config.yaml` file, run the following shell command:
 
-    ```
+    ```bash
     gcloud ai hp-tuning-jobs create \
         --region=LOCATION \
         --display-name=DISPLAY_NAME \
@@ -756,7 +756,7 @@ The following code samples demonstrate how to retrieve a hyperparameter tuning j
 
 Use the [`gcloud ai hp-tuning-jobs describe` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/hp-tuning-jobs/describe) :
 
-```
+```bash
 gcloud ai hp-tuning-jobs describe ID_OR_NAME \
     --region=LOCATION
 ```
@@ -1018,7 +1018,7 @@ The following code samples demonstrate how to cancel a hyperparameter tuning job
 
 Use the [`gcloud ai hp-tuning-jobs cancel` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/hp-tuning-jobs/cancel) :
 
-```
+```bash
 gcloud ai hp-tuning-jobs cancel ID_OR_NAME \
     --region=LOCATION
 ```

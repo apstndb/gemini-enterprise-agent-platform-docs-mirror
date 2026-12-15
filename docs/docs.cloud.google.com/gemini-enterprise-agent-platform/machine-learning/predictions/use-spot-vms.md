@@ -147,7 +147,7 @@ You should receive a JSON response similar to the following:
 
 To learn how to install or update the Agent Platform SDK for Python, see [Install the Agent Platform SDK for Python](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/install-sdk) . For more information, see the [Agent Platform SDK for Python API reference documentation](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest) .
 
-```
+```python
 endpoint5.deploy(
     model = model,
     deployed_model_display_name=DEPLOYED_NAME,

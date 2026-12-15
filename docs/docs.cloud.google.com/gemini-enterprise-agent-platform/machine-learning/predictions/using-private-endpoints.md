@@ -27,7 +27,7 @@ This guide covers the following tasks:
 
 If you have existing peering connections you use with Gemini platform, you can list them to check status:
 
-```
+```bash
 gcloud compute networks peerings list --network NETWORK_NAME
 ```
 
@@ -35,7 +35,7 @@ You should see that the state of your peering connections is `ACTIVE` . Learn mo
 
 ## Enable the necessary APIs
 
-```
+```bash
 gcloud services enable aiplatform.googleapis.com
 gcloud services enable dns.googleapis.com
 ```
@@ -44,7 +44,7 @@ gcloud services enable dns.googleapis.com
 
 To create a private endpoint, add the `--network` flag when you [create an endpoint using the Google Cloud CLI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api#create-endpoint) :
 
-```
+```bash
 gcloud beta ai endpoints create \
   --display-name=ENDPOINT_DISPLAY_NAME \
   --network=FULLY_QUALIFIED_NETWORK_NAME \
@@ -100,7 +100,7 @@ You can import a new model, or deploy an existing model that you have already up
 
     1.  If you have the display name of your private endpoint, run this command to get the endpoint ID:
 
-        ```
+        ```bash
         ENDPOINT_ID=$(gcloud ai endpoints list \
                   --region=REGION \
                   --filter=displayName:ENDPOINT_DISPLAY_NAME \
@@ -109,13 +109,13 @@ You can import a new model, or deploy an existing model that you have already up
 
         Otherwise, to view the endpoint ID and display name for all of your endpoints, run the following command:
 
-        ```
+        ```bash
         gcloud ai endpoints list --region=REGION
         ```
 
     2.  Finally, to get the inference URI, run the following command:
 
-        ```
+        ```bash
         gcloud beta ai endpoints describe ENDPOINT_ID \
           --region=REGION \
           --format="value(deployedModels.privateEndpoints.predictHttpUri)"
@@ -139,7 +139,7 @@ If you choose to undeploy the current model and redeploy with a new one, the dom
 
 3.  When predicting, use the inference URL obtained from model deployment. In this example, you're sending the request from your inference client in your Compute Engine instance in the same VPC network:
 
-    ```
+    ```bash
     curl -X POST -d@PATH_TO_JSON_FILE  http://ENDPOINT_ID.aiplatform.googleapis.com/v1/models/DEPLOYED_MODEL_ID:predict
     ```
 
@@ -160,7 +160,7 @@ When you create the Compute Engine instance in the client project, it must be wi
 
 1.  Create the peering connections for private services access in the host project. Run [`gcloud services vpc-peerings connect`](https://docs.cloud.google.com/sdk/gcloud/reference/services/vpc-peerings/connect) :
 
-    ```
+    ```bash
     gcloud services vpc-peerings connect \
       --service=servicenetworking.googleapis.com \
       --network=HOST_SHARED_VPC_NAME \
@@ -170,7 +170,7 @@ When you create the Compute Engine instance in the client project, it must be wi
 
 2.  Create the endpoint in the client project, using the host project's network name. Run [`gcloud beta ai endpoints create`](https://docs.cloud.google.com/sdk/gcloud/reference/beta/ai/endpoints/create) :
 
-    ```
+    ```bash
     gcloud beta ai endpoints create \
       --display-name=ENDPOINT_DISPLAY_NAME \
       --network=HOST_SHARED_VPC_NAME \

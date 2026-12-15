@@ -74,7 +74,7 @@ You can enable the system health report by using the Google Cloud console or the
 
 1.  From [Cloud Shell](https://docs.cloud.google.com/shell/docs/starting-cloud-shell) or any environment where the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs) is installed, enter the following [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud) command:
 
-    ```
+    ```bash
     gcloud workbench instances create INSTANCE_NAME \
         --vm-image-project=cloud-notebooks-managed \
         --vm-image-family=IMAGE_FAMILY \
@@ -106,7 +106,7 @@ For Agent Platform Workbench instances that have [the related guest attributes e
 
 ### gcloud with Compute Engine
 
-```
+```bash
 gcloud compute instances get-guest-attributes INSTANCE_NAME \
     --zone ZONE
 ```
@@ -198,7 +198,7 @@ You can enable reporting custom metrics to Cloud Monitoring by using the Google 
 
 1.  From [Cloud Shell](https://docs.cloud.google.com/shell/docs/starting-cloud-shell) or any environment where the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs) is installed, enter the following [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud) command:
 
-    ```
+    ```bash
     gcloud workbench instances create INSTANCE_NAME \
         --vm-image-project=cloud-notebooks-managed \
         --vm-image-family=IMAGE_FAMILY \
@@ -263,7 +263,7 @@ To install Monitoring on your Agent Platform Workbench instance, you can use the
 
 1.  From [Cloud Shell](https://docs.cloud.google.com/shell/docs/starting-cloud-shell) or any environment where the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs) is installed, enter the following [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud) command:
 
-    ```
+    ```bash
     gcloud workbench instances create INSTANCE_NAME \
         --vm-image-project=cloud-notebooks-managed \
         --vm-image-family=IMAGE_FAMILY \
@@ -342,7 +342,7 @@ To run the diagnostic tool in an instance that doesn't use a custom container, y
 
 2.  In the SSH terminal, run the following commands:
 
-    ```
+    ```bash
     sudo -i
     cd /opt/deeplearning/bin/
     ./diagnostic_tool.sh

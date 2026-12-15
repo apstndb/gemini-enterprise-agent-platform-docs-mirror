@@ -30,20 +30,20 @@ When you use the Google Cloud console to access Google Cloud services and APIs, 
 
 3.  To [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the gcloud CLI, run the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
 4.  After initializing the gcloud CLI, update it and install the required components:
 
-    ```
+    ```bash
     gcloud components update
     gcloud components install beta
     ```
 
 To set up the gcloud CLI to use service account impersonation to authenticate to Google APIs, rather than your user credentials, run the following command:
 
-```
+```bash
 gcloud config set auth/impersonate_service_account SERVICE_ACCT_EMAIL
 ```
 
@@ -59,14 +59,14 @@ To use client libraries in a local development environment, install and initiali
 
 3.  After initializing the gcloud CLI, update it and install the required components:
 
-    ```
+    ```bash
     gcloud components update
     gcloud components install beta
     ```
 
 4.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -78,7 +78,7 @@ For more information, see [Set up ADC for a local development environment](https
 
 To set up your local ADC file to use service account impersonation to authenticate to Google APIs, rather than your user credentials, run the following command:
 
-```
+```bash
 gcloud auth application-default login --impersonate-service-account=SERVICE_ACCT_EMAIL
 ```
 
@@ -94,7 +94,7 @@ To use the REST API in a local development environment, you use the credentials 
 
 3.  After initializing the gcloud CLI, update it and install the required components:
 
-    ```
+    ```bash
     gcloud components update
     gcloud components install beta
     ```

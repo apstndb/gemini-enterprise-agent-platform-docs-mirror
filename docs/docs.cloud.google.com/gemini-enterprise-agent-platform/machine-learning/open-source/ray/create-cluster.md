@@ -64,7 +64,7 @@ In accordance with the [OSS Ray best practice](https://docs.ray.io/en/latest/clu
 
 From an interactive Python environment, use the following to create the Ray cluster on Gemini platform:
 
-```
+```python
 import ray
 import vertex_ray
 from google.cloud import aiplatform
@@ -222,7 +222,7 @@ Follow the [setting up your resources](https://docs.cloud.google.com/gemini-ente
 
 The Ray on Agent Platform SDK is a part of the Agent Platform SDK for Python. To learn how to install or update the Agent Platform SDK for Python, see [Install the Agent Platform SDK for Python](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/install-sdk) . For more information, see the [Agent Platform SDK for Python API reference](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest) documentation.
 
-```
+```python
 from google.cloud import aiplatform
 import vertex_ray
 
@@ -284,7 +284,7 @@ To use the Network File System, specify either a **network** or a **network atta
 
 1.  Configure `peered-dns-domains` .
 
-    ```
+    ```bash
     {
       VPC_NAME=NETWORK_NAME
       REGION=LOCATION
@@ -303,7 +303,7 @@ To use the Network File System, specify either a **network** or a **network atta
 
 2.  Configure `DNS managed zone` .
 
-    ```
+    ```bash
     {
       PROJECT_ID=PROJECT_ID
       ZONE_NAME=$PROJECT_ID-aiplatform-training-cloud-google-com
@@ -322,7 +322,7 @@ To use the Network File System, specify either a **network** or a **network atta
 
 3.  Record DNS transaction.
 
-    ```
+    ```bash
     {
       gcloud dns record-sets transaction start --zone=$ZONE_NAME
 

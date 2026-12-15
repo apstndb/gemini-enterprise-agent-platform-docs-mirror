@@ -138,7 +138,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME \
     --project=PROJECT_ID \
     --location=LOCATION \
@@ -151,7 +151,7 @@ gcloud workbench instances create INSTANCE_NAME \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME `
     --project=PROJECT_ID `
     --location=LOCATION `
@@ -164,7 +164,7 @@ gcloud workbench instances create INSTANCE_NAME `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME ^
     --project=PROJECT_ID ^
     --location=LOCATION ^
@@ -365,7 +365,7 @@ To update your instance's custom container image, you can use the following meth
 
 You can update the custom container image metadata on a Agent Platform Workbench instance by using the following command:
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME \
     --container-repository=CONTAINER_URI \
     --container-tag=CONTAINER_TAG
@@ -377,7 +377,7 @@ You can change the `container_image` field in the terraform configuration to upd
 
 To learn how to apply or remove a Terraform configuration, see [Basic Terraform commands](https://docs.cloud.google.com/docs/terraform/basic-commands) .
 
-```
+```terraform
 resource "google_workbench_instance" "default" {
   name     = "workbench-instance-example"
   location = "us-central1-a"
@@ -440,7 +440,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances describe INSTANCE_NAME \
 --project=PROJECT_ID \
 --location=LOCATION | grep proxy-url
@@ -450,7 +450,7 @@ gcloud workbench instances describe INSTANCE_NAME \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances describe INSTANCE_NAME `
 --project=PROJECT_ID `
 --location=LOCATION | grep proxy-url
@@ -460,7 +460,7 @@ gcloud workbench instances describe INSTANCE_NAME `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud workbench instances describe INSTANCE_NAME ^
 --project=PROJECT_ID ^
 --location=LOCATION | grep proxy-url

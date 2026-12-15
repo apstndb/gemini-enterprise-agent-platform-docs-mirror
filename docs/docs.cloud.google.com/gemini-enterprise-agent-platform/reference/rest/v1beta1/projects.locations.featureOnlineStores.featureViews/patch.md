@@ -41,7 +41,7 @@ Updatable fields:
 - `featureRegistrySource.feature_groups`
 - `syncConfig`
 - `syncConfig.cron`
-- `optimizedConfig.automatic_resources`
+- `optimizedConfig.automatic_resources` (deprecated)
 
 This is a comma-separated list of fully qualified names of fields. Example: `"user.displayName,photo"` .
 

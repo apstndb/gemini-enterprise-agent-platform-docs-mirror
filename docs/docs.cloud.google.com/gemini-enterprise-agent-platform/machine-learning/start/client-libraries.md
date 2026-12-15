@@ -12,7 +12,7 @@ Client libraries provide an optimized developer experience for calling the Agent
 
 1.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -28,7 +28,7 @@ Gemini platform provides client libraries for the following languages. Select th
 
 Run the following command to add the `Google.Cloud.AIPlatform.V1` package reference to your project file:
 
-```
+```bash
 dotnet add package Google.Cloud.AIPlatform.V1
 ```
 
@@ -44,7 +44,7 @@ For more information, view the [Gemini platform .NET client library documentatio
 
 If you are using Maven, add the following to your dependencies:
 
-```
+```java
 <dependency>
   <groupId>com.google.cloud</groupId>
   <artifactId>google-cloud-aiplatform</artifactId>
@@ -118,7 +118,7 @@ Review the available Agent Platform API Go packages to determine which package b
 
   Run the following command to install this package in your environment:
 
-  ```
+  ```bash
   go get cloud.google.com/go/vertexai
   ```
 
@@ -126,7 +126,7 @@ Review the available Agent Platform API Go packages to determine which package b
 
   Run the following command to install this package in your environment:
 
-  ```
+  ```bash
   go get cloud.google.com/go/aiplatform
   ```
 

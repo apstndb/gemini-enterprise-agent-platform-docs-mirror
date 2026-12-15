@@ -44,9 +44,11 @@ See <https://goo.gl/xmQnxf> for more information on and examples of labels. No m
 
 Output only. state of the featureOnlineStore.
 
-`dedicatedServingEndpoint` `object ( `[`FeatureOnlineStore.DedicatedServingEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.DedicatedServingEndpoint)` )`
+`dedicatedServingEndpoint `**`(deprecated)`** `object ( `[`FeatureOnlineStore.DedicatedServingEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.DedicatedServingEndpoint)` )`
 
-Optional. The dedicated serving endpoint for this FeatureOnlineStore, which is different from common Vertex service endpoint.
+> This item is deprecated!
+
+Optional. Deprecated: Dedicated serving endpoint is deprecated along with Optimized feature Online Store. The dedicated serving endpoint for this FeatureOnlineStore, which is different from common Vertex service endpoint.
 
 `encryptionSpec` `object ( `[`EncryptionSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/EncryptionSpec)` )`
 
@@ -68,9 +70,11 @@ The following is a list of mutually exclusive fields. At most one of the fields 
 
 Contains settings for the Cloud Bigtable instance that will be created to serve featureValues for all FeatureViews under this FeatureOnlineStore.
 
-`optimized` `object ( `[`FeatureOnlineStore.Optimized`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.Optimized)` )`
+`optimized `**`(deprecated)`** `object ( `[`FeatureOnlineStore.Optimized`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.Optimized)` )`
 
-Contains settings for the Optimized store that will be created to serve featureValues for all FeatureViews under this FeatureOnlineStore. When choose Optimized storage type, need to set [`PrivateServiceConnectConfig.enable_private_service_connect`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/PrivateServiceConnectConfig#FIELDS.enable_private_service_connect) to use private endpoint. Otherwise will use public endpoint by default.
+> This item is deprecated!
+
+Deprecated: Optimized storage type is no longer supported for new stores; use [`FeatureOnlineStore.bigtable`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.FIELDS.bigtable) instead. Contains settings for the Optimized store that will be created to serve featureValues for all FeatureViews under this FeatureOnlineStore. When choose Optimized storage type, need to set [`PrivateServiceConnectConfig.enable_private_service_connect`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/PrivateServiceConnectConfig#FIELDS.enable_private_service_connect) to use private endpoint. Otherwise will use public endpoint by default.
 
 End of mutually exclusive fields.
 
@@ -200,7 +204,9 @@ The Cloud Bigtable table id.
 
 This type has no fields.
 
-Optimized storage type
+> This item is deprecated!
+
+Deprecated: Optimized storage type is no longer supported for new stores; use [`FeatureOnlineStore.Bigtable`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.featureOnlineStores#FeatureOnlineStore.Bigtable) instead. Optimized storage type
 
 ## FeatureOnlineStore.State
 
@@ -214,7 +220,9 @@ Possible states a featureOnlineStore can have.
 
 ## FeatureOnlineStore.DedicatedServingEndpoint
 
-The dedicated serving endpoint for this FeatureOnlineStore. Only need to set when you choose Optimized storage type. Public endpoint is provisioned by default.
+> This item is deprecated!
+
+Deprecated: Dedicated serving endpoint is deprecated along with Optimized feature Online Store. The dedicated serving endpoint for this FeatureOnlineStore. Only need to set when you choose Optimized storage type. Public endpoint is provisioned by default.
 
 Fields
 

@@ -12,7 +12,7 @@ This quickstart guides you through the installation of the Google Cloud Pipeline
 
 Use the following command to install the Google Cloud SDK from the Python Package Index (PyPI):
 
-```
+```python
 pip install --upgrade google-cloud-pipeline-components
 ```
 
@@ -24,7 +24,7 @@ For SDK reference information for supported components, see the [Google Cloud SD
 
 For example, you can use the following code to import and use the [Dataflow component](https://google-cloud-pipeline-components.readthedocs.io/en/google-cloud-pipeline-components-2.23.1/api/v1/dataflow.html) in a pipeline.
 
-```
+```python
 from google_cloud_pipeline_components.v1.dataflow import DataflowPythonJobOp
 from kfp import dsl
 

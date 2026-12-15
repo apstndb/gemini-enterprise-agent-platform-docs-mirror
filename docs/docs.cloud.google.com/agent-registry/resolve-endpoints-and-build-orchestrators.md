@@ -24,7 +24,7 @@ Before you look up target agent endpoint URLs or call A2A agents through Agent R
 
     ### ADK (pip)
 
-    ```
+    ```bash
     pip install --upgrade "google-adk[a2a,agent-identity,mcp]"
     ```
 
@@ -32,7 +32,7 @@ Before you look up target agent endpoint URLs or call A2A agents through Agent R
 
     ### ADK (uv)
 
-    ```
+    ```bash
     uv add "google-adk[a2a,agent-identity,mcp]"
     ```
 
@@ -40,27 +40,15 @@ Before you look up target agent endpoint URLs or call A2A agents through Agent R
 
     ### Non-ADK Python
 
-    ```
+    ```bash
     pip install --upgrade google-auth requests httpx
     ```
 
 4.  Configure [Application Default Credentials (ADC)](https://docs.cloud.google.com/docs/authentication/provide-credentials-adc) for local development. Otherwise, attach a service account or [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation) credential configuration in external environments:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
-
-5.  Set up the following environment variables:
-
-    ```
-    export GOOGLE_CLOUD_PROJECT=PROJECT_ID
-    export GOOGLE_CLOUD_LOCATION=LOCATION
-    ```
-
-    Replace the following:
-
-    - `PROJECT_ID` : the project ID of your [governance project](https://docs.cloud.google.com/agent-registry/overview#governance-project) .
-    - `LOCATION` : the [Agent Registry location](https://docs.cloud.google.com/agent-registry/locations) where your agents and MCP servers are registered, such as `global` or `us-central1` .
 
 ### Required roles
 
@@ -89,7 +77,7 @@ Looking up a component in Agent Registry and calling its target A2A agent endpoi
 
 To interact with Agent Registry through ADK, initialize the `AgentRegistry` client in your Python code with your governance project ID and Agent Registry location:
 
-```
+```python
 from collections.abc import Iterator
 
 from google.adk.agents.llm_agent import LlmAgent
@@ -131,7 +119,7 @@ The following example shows how to define an orchestrator agent in an ADK `agent
 
 - The `registry` client retrieves the remote A2A subagent and the remote MCP toolset from Agent Registry and passes them to `LlmAgent` through the `sub_agents` and `tools` parameters.
 
-```
+```python
 # agent_name and mcp_server_name accept short ("agents/AGENT_ID",
 # "mcpServers/SERVER_ID") or full resource name format.
 def compose_multi_agent(
@@ -204,54 +192,81 @@ To look up and call a registered A2A subagent using `google-auth` and `httpx` , 
 
 1.  Authenticate to Agent Registry with an OAuth 2.0 access token and fetch the subagent's `Agent` resource from the Agent Registry API:
 
-    ```
-    import os
-    import uuid
+    ```python
+    import sys
+    from typing import Any
     from urllib.parse import urlparse
+    import uuid
+
     import google.auth
     from google.auth.transport.requests import Request
     from google.oauth2 import id_token
     import httpx
 
-    project_id = os.environ["GOOGLE_CLOUD_PROJECT"]
-    location = os.environ.get("GOOGLE_CLOUD_LOCATION", "global")
-    agent_id = "AGENT_ID"
 
-    creds, _ = google.auth.default(
-        scopes=["https://www.googleapis.com/auth/cloud-platform"]
-    )
-    creds.refresh(Request())
+    def invoke_a2a_agent(
+        project_id: str = "PROJECT_ID",
+        location: str = "global",
+        agent_id: str = "AGENT_ID",
+    ) -> None:
+        """Fetches a registered A2A agent from Agent Registry and sends a message.
 
-    registry_url = (
-        f"https://agentregistry.googleapis.com/v1/projects/{project_id}"
-        f"/locations/{location}/agents/{agent_id}"
-    )
-    client = httpx.Client(timeout=60.0)
-    reg_response = client.get(
-        registry_url,
-        headers={
-            "Authorization": f"Bearer {creds.token}",
-            "X-Goog-User-Project": project_id,
-        },
-    )
-    reg_response.raise_for_status()
-    agent_resource = reg_response.json()
+        Note: Invoking non-googleapis.com endpoints (such as Cloud Run or IAP) uses
+        id_token.fetch_id_token(), which requires a GCP metadata server or service
+        account key and is not supported under local user ADC.
+        """
+        creds, _ = google.auth.default(
+            scopes=["https://www.googleapis.com/auth/cloud-platform"]
+        )
+        if not creds.valid:
+            creds.refresh(Request())
+
+        registry_url = (
+            f"https://agentregistry.googleapis.com/v1/projects/{project_id}"
+            f"/locations/{location}/agents/{agent_id}"
+        )
+        client = httpx.Client(timeout=60.0)
+        try:
+            reg_response = client.get(
+                registry_url,
+                # Send the OAuth bearer token and quota/billing project header.
+                headers={
+                    "Authorization": f"Bearer {creds.token}",
+                    "X-Goog-User-Project": project_id,
+                },
+            )
+            reg_response.raise_for_status()
+        except httpx.HTTPError as err:
+            print(f"error: failed to fetch agent {agent_id}: {err}", file=sys.stderr)
+            client.close()
+            return
+        agent_resource = reg_response.json()
     ```
 
-    Replace `AGENT_ID` with the ID of the registered A2A subagent that you want to call, for example, `agentregistry-01234456-7890-abcd-1234-567890abcdef` .
+    Replace the following:
+
+    - `PROJECT_ID` : the project ID of your governance project.
+    - `AGENT_ID` : the ID of the registered A2A subagent that you want to call, for example, `agentregistry-01234456-7890-abcd-1234-567890abcdef` .
 
 2.  Extract the HTTP-based A2A interface from the Agent Card in the `Agent` resource:
 
-    ```
+    ```python
     card = agent_resource.get("card", {}).get("content", {})
     interfaces = card.get("supportedInterfaces") or (
         (agent_resource.get("protocols") or [{}])[0].get("interfaces", [])
     )
     iface = next(
-        i for i in interfaces
-        if i.get("protocolBinding", "HTTP+JSON")
-        in ("HTTP+JSON", "HTTP_JSON", "JSONRPC")
+        (
+            i
+            for i in interfaces
+            if i.get("protocolBinding", "HTTP+JSON")
+            in ("HTTP+JSON", "HTTP_JSON", "JSONRPC")
+        ),
+        None,
     )
+    if iface is None:
+        client.close()
+        raise ValueError("No supported A2A interface found in the agent resource.")
     endpoint_url = iface["url"]
     binding = iface.get("protocolBinding", "HTTP+JSON")
     tenant = iface.get("tenant", "")
@@ -259,13 +274,14 @@ To look up and call a registered A2A subagent using `google-auth` and `httpx` , 
 
 3.  Prepare the request headers with an OAuth 2.0 access token for `*.googleapis.com` agent endpoints or an OIDC ID token for Cloud Run or IAP agent endpoints:
 
-    ```
+    ```python
     host = urlparse(endpoint_url).hostname or ""
     headers = {"Content-Type": "application/json", "A2A-Version": "1.0"}
     if host == "googleapis.com" or host.endswith(".googleapis.com"):
         headers["Authorization"] = f"Bearer {creds.token}"
         headers["X-Goog-User-Project"] = project_id
     else:
+        # fetch_id_token() requires a GCP metadata server or service account key.
         oidc_audience = f"https://{host}"
         oidc_jwt = id_token.fetch_id_token(Request(), oidc_audience)
         headers["Authorization"] = f"Bearer {oidc_jwt}"
@@ -275,17 +291,17 @@ To look up and call a registered A2A subagent using `google-auth` and `httpx` , 
 
 4.  Format and send the A2A `SendMessage` request using the protocol binding from the Agent Card, and parse the response from the subagent:
 
-    ```
+    ```python
     message = {
         "messageId": str(uuid.uuid4()),
         "role": "ROLE_USER",
         "parts": [{"text": "Summarize recent deployment status."}],
     }
     if binding == "JSONRPC":
-        params = {"message": message}
+        params: dict[str, Any] = {"message": message}
         if tenant:
             params["tenant"] = tenant
-        payload = {
+        payload: dict[str, Any] = {
             "jsonrpc": "2.0",
             "id": str(uuid.uuid4()),
             "method": "SendMessage",
@@ -297,13 +313,19 @@ To look up and call a registered A2A subagent using `google-auth` and `httpx` , 
         prefix = f"/{tenant.strip('/')}" if tenant else ""
         target_url = f"{endpoint_url.rstrip('/')}{prefix}/message:send"
 
-    response = client.post(target_url, headers=headers, json=payload)
-    response.raise_for_status()
+    try:
+        response = client.post(target_url, headers=headers, json=payload)
+        response.raise_for_status()
+    except httpx.HTTPError as err:
+        print(f"error: failed to send A2A message: {err}", file=sys.stderr)
+        client.close()
+        return
     body = response.json()
     if binding == "JSONRPC":
         if "error" in body:
+            client.close()
             raise RuntimeError(f"JSON-RPC error: {body['error']}")
-        send_message_response = body["result"]
+        send_message_response: dict[str, Any] = body["result"]
     else:
         send_message_response = body
     print(send_message_response)
@@ -318,7 +340,7 @@ To minimize network latency, retrieve your remote agents and toolsets from Agent
 
 In ADK, a `RemoteA2aAgent` instance can only have one parent orchestrator agent at a time. The following example retrieves a remote agent once and calls `.clone()` to create an independent copy for each parent orchestrator agent:
 
-```
+```python
 from collections.abc import Iterator
 
 from google.adk.agents.llm_agent import LlmAgent

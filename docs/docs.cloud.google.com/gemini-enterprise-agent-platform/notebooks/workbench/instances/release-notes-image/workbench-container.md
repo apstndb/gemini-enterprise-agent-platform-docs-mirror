@@ -12,6 +12,28 @@ For the versioning scheme and lifecycle dates, see [Image versioning and lifecyc
 
 You can see the latest product updates for all of Google Cloud on the [Google Cloud](https://docs.cloud.google.com/release-notes) page, browse and filter all release notes in the [Google Cloud console](https://console.cloud.google.com/release-notes) , or programmatically access release notes in [BigQuery](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_cloud_release_notes&t=release_notes&page=table) .
 
+## December 13, 2026
+
+Change
+
+### 20261213-2230-rc0 Release
+
+Change
+
+Installed latest packages from upstream dependencies.
+
+Change
+
+The base Python kernel now includes bigquery-magics, which provides the %%bigquery notebook cell magic.
+
+Fixed
+
+Fixed the scheduler-jupyter-plugin server extension failing to load when aiohttp 3.10 or later is installed, which caused the Scheduled Jobs page to stay on Loading and the extension's routes to return 404.
+
+Fixed
+
+Fixed the gcs-jupyter-plugin so that notebooks created from the Launcher are created in your local file system when JupyterLab loads without the page in focus, such as in a background tab. Previously, clicking a Notebook tile at the home folder could show a Cloud Storage file system context message and create no notebook.
+
 ## December 01, 2026
 
 Change

@@ -36,7 +36,7 @@ This tutorial assumes that you are using [Cloud Shell](https://docs.cloud.google
 
 3.  To [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the gcloud CLI, run the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -56,7 +56,7 @@ The following steps are for a Agent Platform Workbench instance that has an [M2 
 
 4.  Download the [`download.sh` script](https://github.com/meta-llama/llama3/blob/main/download.sh) from GitHub by executing the following command:
 
-    ```
+    ```bash
     wget https://raw.githubusercontent.com/meta-llama/llama3/main/download.sh
     chmod +x download.sh
     ```
@@ -71,20 +71,20 @@ The following steps are for a Agent Platform Workbench instance that has an [M2 
 
 1.  Run the following command to download Saxml:
 
-    ```
+    ```bash
     git clone https://github.com/google/saxml.git
     ```
 
 2.  Run the following commands to configure a Python virtual environment:
 
-    ```
+    ```bash
     python -m venv .
     source bin/activate
     ```
 
 3.  Run the following commands to install dependencies:
 
-    ```
+    ```bash
     pip install --upgrade pip
 
     pip install paxml
@@ -96,7 +96,7 @@ The following steps are for a Agent Platform Workbench instance that has an [M2 
 
 4.  To convert the model weights to Saxml format, run the following command:
 
-    ```
+    ```bash
     python3 saxml/saxml/tools/convert_llama_ckpt.py \
         --base PATH_TO_META_LLAMA3 \
         --pax PATH_TO_PAX_LLAMA3 \
@@ -114,13 +114,13 @@ The following steps are for a Agent Platform Workbench instance that has an [M2 
 
 5.  Copy the tokenizer file from original directory into a subfolder named `vocabs` as follows:
 
-    ```
+    ```bash
     cp $PATH_TO_META_LLAMA3/tokenizer.model $PATH_TO_PAX_LLAMA3/vocabs/tokenizer.model
     ```
 
 6.  Add an empty `commit_success.txt` file in the `$PATH_TO_PAX_LLAMA3` folder and the `metadata` and `state` subfolders in that folder as follows:
 
-    ```
+    ```bash
     touch $PATH_TO_PAX_LLAMA3/checkpoint_00000000/commit_success.txt
     touch $PATH_TO_PAX_LLAMA3/checkpoint_00000000/metadata/commit_success.txt
     touch $PATH_TO_PAX_LLAMA3/checkpoint_00000000/state/commit_success.txt
@@ -143,14 +143,14 @@ Create a Cloud Storage bucket to store the converted model weights.
 
 1.  In Cloud Shell, run the following commands, replacing ` PROJECT_ID ` with your project ID:
 
-    ```
+    ```bash
     projectid=PROJECT_ID
     gcloud config set project ${projectid}
     ```
 
 2.  To create the bucket, run the following command:
 
-    ```
+    ```bash
     gcloud storage buckets create gs://WEIGHTS_BUCKET_NAME
     ```
 
@@ -160,7 +160,7 @@ Create a Cloud Storage bucket to store the converted model weights.
 
 To copy the model weights to your bucket, run the following command:
 
-```
+```bash
 gcloud storage cp PATH_TO_PAX_LLAMA3/* gs://WEIGHTS_BUCKET_NAME/llama3/pax_70b/ --recursive
 ```
 
@@ -170,7 +170,7 @@ A prebuilt Saxml container is available at `us-docker.pkg.dev/vertex-ai/predicti
 
 To upload a `Model` resource to Gemini platform using the prebuilt Saxml container, run the [`gcloud ai models upload` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/models/upload) as follows:
 
-```
+```bash
 gcloud ai models upload \
     --region=LOCATION \
     --display-name=MODEL_DISPLAY_NAME \
@@ -197,7 +197,7 @@ Make the following replacements:
 
 To create the endpoint, run the following command:
 
-```
+```bash
 gcloud ai endpoints create \
     --region=LOCATION \
     --display-name=ENDPOINT_DISPLAY_NAME \
@@ -228,7 +228,7 @@ For a full list of supported Cloud TPU types and regions see [Gemini platform Lo
 
 1.  Get the endpoint ID for the online inference endpoint:
 
-    ```
+    ```bash
     ENDPOINT_ID=$(gcloud ai endpoints list \
         --region=LOCATION \
         --filter=display_name=ENDPOINT_NAME \
@@ -237,7 +237,7 @@ For a full list of supported Cloud TPU types and regions see [Gemini platform Lo
 
 2.  Get the model ID for your model:
 
-    ```
+    ```bash
     MODEL_ID=$(gcloud ai models list \
         --region=LOCATION \
         --filter=display_name=DEPLOYED_MODEL_NAME \
@@ -246,7 +246,7 @@ For a full list of supported Cloud TPU types and regions see [Gemini platform Lo
 
 3.  Deploy the model to the endpoint:
 
-    ```
+    ```bash
     gcloud ai endpoints deploy-model $ENDPOINT_ID \
         --region=LOCATION \
         --model=$MODEL_ID \
@@ -262,7 +262,7 @@ For a full list of supported Cloud TPU types and regions see [Gemini platform Lo
 
     The `deploy-model` command returns an operation ID that can be used to check when the operation is finished. You can poll for the status of the operation until the response includes `"done": true` . Use the following command to poll the status:
 
-    ```
+    ```bash
     gcloud ai operations describe \
     --region=LOCATION \
     OPERATION_ID
@@ -276,7 +276,7 @@ To get online inferences from the Gemini platform endpoint, run the [`gcloud ai 
 
 1.  Run the following command to create a `request.json` file containing a sample inference request:
 
-    ```
+    ```bash
     cat << EOF > request.json
     {"instances": [{"text_batch": "the distance between Earth and Moon is "}]}
     EOF
@@ -284,7 +284,7 @@ To get online inferences from the Gemini platform endpoint, run the [`gcloud ai 
 
 2.  To send the online inference request to the endpoint, run the following command:
 
-    ```
+    ```bash
     gcloud ai endpoints predict $ENDPOINT_ID \
         --project=PROJECT_ID \
         --region=LOCATION \
@@ -297,7 +297,7 @@ To avoid incurring further [Gemini platform charges](https://cloud.google.com/pr
 
 1.  To undeploy the model from the endpoint and delete the endpoint, run the following commands:
 
-    ```
+    ```bash
     ENDPOINT_ID=$(gcloud ai endpoints list \
        --region=LOCATION \
        --filter=display_name=ENDPOINT_NAME \
@@ -318,7 +318,7 @@ To avoid incurring further [Gemini platform charges](https://cloud.google.com/pr
 
 2.  To delete your model, run the following commands:
 
-    ```
+    ```bash
     MODEL_ID=$(gcloud ai models list \
        --region=LOCATION \
        --filter=display_name=DEPLOYED_MODEL_NAME \

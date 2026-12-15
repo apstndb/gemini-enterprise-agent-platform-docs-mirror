@@ -14,7 +14,7 @@ To read from a BigQuery dataset, [create a new BigQuery dataset](https://docs.cl
 
 If you're connected to your Ray cluster on Gemini platform, restart your kernel and run the following code. The `runtime_env` variable is necessary at connection time to run BigQuery commands.
 
-```
+```python
 import ray
 from google.cloud import aiplatform
 
@@ -35,7 +35,7 @@ Read data from your BigQuery dataset. A [Ray Task](https://docs.ray.io/en/latest
 
 > **Note:** The maximum query response size is 10 GB.
 
-```
+```python
 aiplatform.init(project=PROJECT_ID, location=LOCATION)
 
 @ray.remote
@@ -69,7 +69,7 @@ Where:
 
 Update and delete rows and columns from your BigQuery tables using `pyarrow` or `pandas` . If you want to use `pandas` transformations, keep the input type as pyarrow and convert to `pandas` within the user-defined function (UDF) so you can catch any `pandas` conversion type errors within the UDF. A [Ray Task](https://docs.ray.io/en/latest/ray-core/tasks.html) must perform the transformation.
 
-```
+```python
 @ray.remote
 def run_remotely():
     # BigQuery Read first
@@ -93,7 +93,7 @@ def run_remotely():
 
 Insert data to your BigQuery dataset. A [Ray Task](https://docs.ray.io/en/latest/ray-core/tasks.html) must perform the write.
 
-```
+```python
 @ray.remote
 def run_remotely():
     # BigQuery Read and optional data transformation first

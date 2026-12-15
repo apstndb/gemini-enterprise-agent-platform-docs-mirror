@@ -34,7 +34,7 @@ A deep scan is the default mode when you run `cm find` without providing additio
 
 The following examples demonstrate how to run a deep scan across a repository:
 
-```
+```bash
 # Run an exhaustive deep scan across the repository (default mode)
 cm find .
 
@@ -67,7 +67,7 @@ During the scan, CodeMender automatically isolates pre-existing vulnerabilities 
 
 The following examples demonstrate how to run a diff scan against working copy changes, staged changes, or a target branch:
 
-```
+```bash
 # Scan working copy changes versus HEAD
 cm find . --diff
 
@@ -103,7 +103,7 @@ A quick scan ( `cm find --quick` ) runs a single-session autonomous scan of the 
 
 The following examples demonstrate how to run a quick scan on a target directory:
 
-```
+```bash
 # Run a single-session quick scan on a directory using the default model
 cm find ./src --quick
 

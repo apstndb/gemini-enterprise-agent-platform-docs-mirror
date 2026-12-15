@@ -302,7 +302,7 @@ In the Google Cloud console, you can't create a `CustomJob` directly. However, y
 
 ### gcloud
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \
@@ -604,7 +604,7 @@ To specify GPUs using the Google Cloud CLI tool, you must use a [`config.yaml` f
 
 #### `config.yaml`
 
-```
+```yaml
 workerPoolSpecs:
   machineSpec:
     machineType: MACHINE_TYPE
@@ -617,7 +617,7 @@ workerPoolSpecs:
 
 Then run a command like the following:
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \
@@ -906,7 +906,7 @@ To specify a TPU VM using the gcloud CLI tool, you must use a [`config.yaml` fil
 
 ### TPU v2/v3
 
-```
+```yaml
 workerPoolSpecs:
   machineSpec:
     machineType: cloud-tpu
@@ -919,7 +919,7 @@ workerPoolSpecs:
 
 ### TPU v5e
 
-```
+```yaml
 workerPoolSpecs:
   machineSpec:
     machineType: ct5lp-hightpu-4t
@@ -931,7 +931,7 @@ workerPoolSpecs:
 
 Then run a command like the following:
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \
@@ -946,7 +946,7 @@ To authenticate to Gemini platform, set up Application Default Credentials. For 
 
 To specify a TPU VM using the Agent Platform SDK for Python, see the following example:
 
-```
+```python
 from google.cloud.aiplatform import aiplatform
 
 job = aiplatform.CustomContainerTrainingJob(
@@ -997,7 +997,7 @@ To specify boot disk options using the Google Cloud CLI tool, you must use a [`c
 
 #### `config.yaml`
 
-```
+```yaml
 workerPoolSpecs:
   machineSpec:
     machineType: MACHINE_TYPE
@@ -1011,7 +1011,7 @@ workerPoolSpecs:
 
 Then run a command like the following:
 
-```
+```bash
 gcloud ai custom-jobs create \
   --region=LOCATION \
   --display-name=JOB_NAME \

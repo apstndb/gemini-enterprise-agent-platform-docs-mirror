@@ -70,7 +70,7 @@ When you install Agent Platform SDK for Python, other Google Cloud SDKs on which
 
 To install the Agent Platform SDK for Python and its dependent SDKs, run the following code.
 
-```
+```bash
 # Install the Agent Platform SDK
 ! pip3 install --upgrade --quiet google-cloud-aiplatform
 ```
@@ -97,7 +97,7 @@ To set your project ID, do the following:
 
 2.  Run the following in a code cell in your notebook. In the code, replace ` PROJECT_ID ` with the project ID you just located. The output this command generates is `Updated property [core/project].`
 
-    ```
+    ```bash
     project_id = "PROJECT_ID"  # @param {type:"string"}
     ```
 
@@ -107,7 +107,7 @@ This tutorial uses the `us-central1` region. To set your region, do the followin
 
 1.  Run the following code to set the `region` variable that's used by Gemini platform to `us-central1` . This command doesn't generate output. For more information, see [Choose your location](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#choosing_your_location) .
 
-    ```
+    ```bash
     region = "us-central1"  # @param {type: "string"}
     ```
 
@@ -119,7 +119,7 @@ Every Cloud Storage bucket name must be globally unique. If you choose a name th
 
 1.  To set your bucket's name and URI, run the following code. The last line displays the URI of your Cloud Storage bucket.
 
-    ```
+    ```bash
     bucket_name = "bucket-name-placeholder"  # @param {type:"string"}
     bucket_uri = f"gs://{bucket_name}"
 
@@ -134,7 +134,7 @@ Every Cloud Storage bucket name must be globally unique. If you choose a name th
 
 2.  To create a bucket using the Cloud Storage client library and the bucket URI, run the following code. This code doesn't generate output.
 
-    ```
+    ```bash
     from google.cloud import storage
     client = storage.Client(project=project_id)
 
@@ -144,7 +144,7 @@ Every Cloud Storage bucket name must be globally unique. If you choose a name th
 
 3.  To verify your bucket created successfully, run the following:
 
-    ```
+    ```bash
     print("Bucket {} created.".format(bucket.name))
     ```
 
@@ -160,7 +160,7 @@ To initialize the Agent Platform SDK for Python, you first import its library, `
 
 To set your Google Cloud project, region, and staging bucket, run the following command. This command doesn't generate output.
 
-```
+```python
 from google.cloud import aiplatform
 
 # Initialize the Agent Platform SDK
@@ -173,7 +173,7 @@ This tutorial uses a BigQuery public dataset of penguins to train a model. After
 
 Before you use the BigQuery dataset, you must initialize BigQuery with your project ID. To do this, run the following command. This command doesn't generate output.
 
-```
+```python
 from google.cloud import bigquery
 
 # Set up BigQuery client

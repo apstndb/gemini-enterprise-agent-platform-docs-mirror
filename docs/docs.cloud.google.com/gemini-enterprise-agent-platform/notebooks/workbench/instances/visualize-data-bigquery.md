@@ -50,7 +50,7 @@ Magic commands that use a single or double percentage character ( `%` or `%%` ) 
 
 3.  To get the number of regions by country in the `international_top_terms` dataset, enter the following statement:
 
-    ```
+    ```sql
     %%bigquery
     SELECT
       country_code,
@@ -106,7 +106,7 @@ Magic commands that use a single or double percentage character ( `%` or `%%` ) 
 
 5.  In the next cell (below the output from the previous cell), enter the following command to run the same query, but this time save the results to a new pandas DataFrame that's named `regions_by_country` . You provide that name by using an argument with the `%%bigquery` magic command.
 
-    ```
+    ```sql
     %%bigquery regions_by_country
     SELECT
       country_code,
@@ -158,7 +158,7 @@ The client library gives you more control over your queries and lets you use mor
 
 3.  In the next cell, enter the following code to retrieve the percentage of daily top terms in the US [`top_terms`](https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=google_trends&t=top_terms&page=table) that overlap across time by number of days apart. The idea here is to look at each day's top terms and see what percentage of them overlap with the top terms from the day before, 2 days prior, 3 days prior, and so on (for all pairs of dates over about a month span).
 
-    ```
+    ```sql
     sql = """
     WITH
       TopTermsByDate AS (

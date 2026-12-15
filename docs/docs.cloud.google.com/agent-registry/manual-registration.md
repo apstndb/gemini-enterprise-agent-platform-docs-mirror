@@ -76,7 +76,7 @@ The specification flags you use determine which resource collection your compone
 
 To register an A2A agent, save the agent's Agent Card as a local JSON file, for example, `agent-card.json` , and then run the [`gcloud agent-registry services create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/create) command:
 
-```
+```bash
 gcloud agent-registry services create AGENT_NAME \
     --project=PROJECT_ID \
     --location=REGION \
@@ -100,7 +100,7 @@ The specification block you configure determines which resource collection your 
 
 To register an A2A-compliant agent, configure the `google_agent_registry_service` resource. Specify the `agent_spec` block with the `A2A_AGENT_CARD` type and the `content` representing your Agent Card JSON payload:
 
-```
+```terraform
 resource "google_agent_registry_service" "a2a_agent" {
   location     = "REGION"
   service_id   = "AGENT_NAME"
@@ -182,7 +182,7 @@ The specification flags you use determine which resource collection your compone
 
 To register a standard REST agent and specify the endpoint URL where the agent is hosted, run the [`gcloud agent-registry services create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/create) command with `--agent-spec-type=no-spec` and the `--interfaces` flag:
 
-```
+```bash
 gcloud agent-registry services create AGENT_NAME \
     --project=PROJECT_ID \
     --location=REGION \
@@ -206,7 +206,7 @@ The specification block you configure determines which resource collection your 
 
 To register a standard REST agent, configure the `google_agent_registry_service` resource with `agent_spec` set to `NO_SPEC` type, and define the endpoint interface connections:
 
-```
+```terraform
 resource "google_agent_registry_service" "rest_agent" {
   location     = "REGION"
   service_id   = "AGENT_NAME"
@@ -284,7 +284,7 @@ The specification flags you use determine which resource collection your compone
 
 - **A2A agent** : to register an A2A agent from another project, run the [`gcloud agent-registry services create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/create) command:
 
-```
+```bash
 gcloud agent-registry services create AGENT_NAME \
     --project=CENTRAL_PROJECT_ID \
     --location=REGION \
@@ -295,7 +295,7 @@ gcloud agent-registry services create AGENT_NAME \
 
 - **REST agent** : to register a standard REST agent from another project, run the [`gcloud agent-registry services create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/create) command:
 
-```
+```bash
 gcloud agent-registry services create AGENT_NAME \
     --project=CENTRAL_PROJECT_ID \
     --location=REGION \
@@ -319,7 +319,7 @@ The specification block you configure determines which resource collection your 
 
 To register a remote agent in a central governance project using Terraform, configure the `google_agent_registry_service` resource and specify the central project:
 
-```
+```terraform
 resource "google_agent_registry_service" "remote_agent" {
   project      = "CENTRAL_PROJECT_ID"
   location     = "REGION"
@@ -371,7 +371,7 @@ After registering your agent, verify that Agent Registry successfully processed 
 
 List registered agents in your registry with the [`gcloud agent-registry agents list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/agents/list) command:
 
-```
+```bash
 gcloud agent-registry agents list \
     --project=PROJECT_ID \
     --location=REGION
@@ -379,7 +379,7 @@ gcloud agent-registry agents list \
 
 If you have multiple agents, or if you want to confirm the registration of a single agent, you can filter the list by the agent's metadata:
 
-```
+```bash
 gcloud agent-registry agents list \
     --project=PROJECT_ID \
     --location=REGION \
@@ -396,7 +396,7 @@ Replace the following:
 
 Reference your registered agent in other Terraform configurations by using the `google_agent_registry_agent` data source:
 
-```
+```terraform
 data "google_agent_registry_agent" "my_agent" {
   location = "REGION"
   filter = "displayName=\"DISPLAY_NAME\""

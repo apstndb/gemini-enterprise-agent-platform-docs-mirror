@@ -21,7 +21,7 @@ This page shows you how to build a custom [Cloud Monitoring dashboard](https://d
 
 Install and initialize the Google Cloud CLI, then set the project that contains your training clusters:
 
-```
+```bash
 gcloud auth login
 gcloud config set project PROJECT_ID
 ```

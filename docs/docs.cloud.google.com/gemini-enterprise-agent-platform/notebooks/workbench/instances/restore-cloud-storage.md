@@ -102,7 +102,7 @@ To restore a file to your Agent Platform Workbench instance, you can use [gcloud
 
 Run the following code in a cell of one of your instance's notebooks:
 
-```
+```bash
 !gcloud storage cp URI /home/jupyter/FILE_NAME
 ```
 

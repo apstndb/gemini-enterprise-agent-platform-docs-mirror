@@ -20,7 +20,7 @@ Before you use the Slurm Job API to manage your cluster, make sure that you meet
 
 Additionally, we recommend that you set up a convenience alias:
 
-```
+```bash
 alias gcurl='curl -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" -H "Content-Type: application/json"'
 ```
 
@@ -52,7 +52,7 @@ The following sections show how to use the Slurm Job API.
 
 ### Submit a job
 
-```
+```bash
 gcurl -X POST \
   "https://REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/modelDevelopmentClusters/CLUSTER_ID:callSlurmRestApi" \
   -d '{
@@ -89,7 +89,7 @@ The `time_limit` value is time in minutes. The `script` field holds the script c
 
 The Slurm Job API returns the new job's ID in `structuredBody` . You can use the `jq` command to isolate the job ID:
 
-```
+```bash
 gcurl -sS -X POST "https://REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/modelDevelopmentClusters/CLUSTER_ID:callSlurmRestApi" \
   -d '{ ... }' | jq -r '.structuredBody.job_id'
 ```
@@ -98,7 +98,7 @@ gcurl -sS -X POST "https://REGION-aiplatform.googleapis.com/v1/projects/PROJECT_
 
 Use the following to monitor a running job. Poll until the status reaches a stopped state, such as `COMPLETED` , `FAILED` , or `CANCELLED` :
 
-```
+```bash
 gcurl -X POST \
   "https://REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/modelDevelopmentClusters/CLUSTER_ID:callSlurmRestApi" \
   -d '{
@@ -121,7 +121,7 @@ Replace the following:
 
 Use the following to list running jobs:
 
-```
+```bash
 gcurl -X POST \
   "https://REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/modelDevelopmentClusters/CLUSTER_ID:callSlurmRestApi" \
   -d '{
@@ -144,7 +144,7 @@ Canceling is accepted immediately, but the job takes a moment to stop. [Check it
 
 Use the following to cancel a running job:
 
-```
+```bash
 gcurl -X POST \
   "https://REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/modelDevelopmentClusters/CLUSTER_ID:callSlurmRestApi" \
   -d '{
@@ -167,7 +167,7 @@ Replace the following:
 
 Checking a job with the `/slurm` path works only while the job is still in the live queue. For completed jobs, use the `slurmdb` path instead:
 
-```
+```bash
 gcurl -X POST \
   "https://REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/modelDevelopmentClusters/CLUSTER_ID:callSlurmRestApi" \
   -d '{
@@ -194,13 +194,13 @@ Do the following to use the Slurm Job API from Python:
 
 1.  Install Application Default Credentials:
 
-    ```
+    ```bash
     pip install google-auth requests
     ```
 
 2.  Use the following Python script to use the API:
 
-    ```
+    ```python
     import google.auth
     import google.auth.transport.requests
 

@@ -67,14 +67,14 @@ The `experiment_tensorboard` can be set at both the experiment and experiment ru
 
 - Set `experiment_tensorboard` at experiment level:
 
-  ```
+  ```bash
   aiplatform.init(experiment='my-experiment',
                  experiment_tensorboard='projects/.../tensorboard/my-tb-resource')
   ```
 
 - Set `experiment_tensorboard` at run level: Note: Overrides setting at experiment level.
 
-  ```
+  ```bash
   aiplatform.start_run(run_name='my-other-run',
                       tensorboard='projects/.../.../other-resource')
   aiplatform.log_time_series_metrics(...)
@@ -122,19 +122,19 @@ The `log_time_series_metrics` API optionally accepts `step` and `walltime` .
 
 For example:
 
-```
+```bash
 aiplatform.log_time_series_metrics({"mse": 2500.00, "rmse": 50.00})
 ```
 
 ##### Log to a specific step
 
-```
+```bash
 aiplatform.log_time_series_metrics({"mse": 2500.00, "rmse": 50.00}, step=8)
 ```
 
 ##### Include `wall_time`
 
-```
+```bash
 aiplatform.log_time_series_metrics({"mse": 2500.00, "rmse": 50.00}, step=10)
 ```
 
@@ -164,7 +164,7 @@ def log_params_sample(
     aiplatform.log_params(params)
 ```
 
-```
+```bash
 aiplatform.log_params({"learning_rate": 0.01, "n_estimators": 10})
 ```
 

@@ -12,7 +12,7 @@ When you use Google Cloud Pipeline Components (GCPC), you can use the following 
 
 When you use a component, you can optionally specify a service account. Your component launches and acts with the permissions of this service account. For example, you can use the following code to specify the service account of a `ModelDeploy` component:
 
-```
+```python
 model_deploy_op = ModelDeployOp(model=training_job_run_op.outputs["model"],
     endpoint=endpoint_op.outputs["endpoint"],
     automatic_resources_min_replica_count=1,
@@ -41,7 +41,7 @@ Learn more about [VPC Service Controls with Gemini platform](https://docs.cloud.
 
 You can configure Google Cloud Pipeline Components to peer with a Virtual Private Cloud by providing extra parameters. For example, you can use the following code to specify a VPC network for an `EndpointCreate` component:
 
-```
+```python
 endpoint_create_op = EndpointCreateOp(
     project="PROJECT_ID",
     location="REGION",
@@ -65,7 +65,7 @@ By default, Google Cloud automatically [encrypts data when at rest](https://docs
 
 After you create a key ring and key in [Cloud Key Management Service](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek#configure-cmek) , and grant Gemini platform encrypter and decrypter permissions for your key, you can create a new CMEK-supported component by specifying your key as one of the create parameters. For example, you can use the following code to specify a key for a `ModelBatchPredict` component:
 
-```
+```python
 model_batch_predict_op = ModelBatchPredictOp(project="PROJECT_ID",
     model=model_upload_op.outputs["model"],
     encryption_spec_key_name="projects/PROJECT_ID/locations/LOCATION_ID/keyRings/KEY_RING_NAME/cryptoKeys/KEY_NAME")
@@ -102,7 +102,7 @@ For the complete schema of the artifact's metadata, see the [`artifact_types.py`
 
 #### Consume an artifact in a lightweight Python component
 
-```
+```python
 from kfp.dsl import Artifact, Input
 
 @dsl.component

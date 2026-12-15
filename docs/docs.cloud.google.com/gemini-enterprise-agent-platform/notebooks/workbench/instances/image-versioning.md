@@ -50,14 +50,25 @@ Each image family has two dates:
 
 Agent Platform Workbench VM images are Google-built boot images, published in the `cloud-notebooks-managed` image project at `projects/cloud-notebooks-managed/global/images/family/ `` IMAGE_FAMILY` . Each image family includes several image names, one per release. To see the full release history, see [Image release notes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/release-notes-image) . To list the most recent available image names, see [List available VM images](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-image-versions#retrieve-image-list) .
 
-### Active VM images
+### VM image families
 
-The following table lists active VM images:
+VM image families move between the **Active** and **End of support** states described in [Lifecycle](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning#lifecycle) . Select a tab to see the families in each state.
 
-| Image family                       | OS        | Python | Kernels                                                          | CUDA | Release date | End of support |
-|------------------------------------|-----------|--------|------------------------------------------------------------------|------|--------------|----------------|
-| `workbench-instances-2603` (26.03) | Debian 12 | 3.12   | Single Kernel: Python 3.12, TensorFlow 2.21.0, PyTorch 2.12.1    | 13.0 | March 2026   | March 2028     |
-| `workbench-instances` (Legacy)     | Debian 11 | 3.10   | Multiple Kernels: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1 | 11.8 | July 2023    | December 2026  |
+### Active
+
+These VM image families are fully supported and receive security and bug fixes.
+
+| Image family                       | OS        | Python | Kernels                                                       | CUDA | Release date | End of support |
+|------------------------------------|-----------|--------|---------------------------------------------------------------|------|--------------|----------------|
+| `workbench-instances-2603` (26.03) | Debian 12 | 3.12   | Single Kernel: Python 3.12, TensorFlow 2.21.0, PyTorch 2.12.1 | 13.0 | March 2026   | March 2028     |
+
+### End of support
+
+These VM image families no longer receive new image versions, security updates (CVEs), or bug fixes after their end-of-support date. Existing instances keep running and you can still create an instance from a specific image name in these families, but this isn't recommended. To continue receiving security and bug fixes, [upgrade](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-image-versions) to an active image family.
+
+| Image family                   | OS        | Python | Kernels                                                          | CUDA | Release date | End of support |
+|--------------------------------|-----------|--------|------------------------------------------------------------------|------|--------------|----------------|
+| `workbench-instances` (Legacy) | Debian 11 | 3.10   | Multiple Kernels: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1 | 11.8 | July 2023    | December 2026  |
 
 ## Custom container images
 
@@ -69,12 +80,25 @@ The base container image uses the same image family (major) and image name (mino
 
 Agent Platform Workbench provides Google-built base container images in two variants: standard and slim. Learn more about creating an [Agent Platform Workbench instance using a custom container](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-custom-container#base-containers) .
 
-| Image family                    | Variant  | OS           | Python | Kernels                                                          | CUDA   | Release date | End of support |
-|---------------------------------|----------|--------------|--------|------------------------------------------------------------------|--------|--------------|----------------|
-| `workbench-container-2606`      | Standard | Ubuntu 24.04 | 3.12   | Single Kernel: Python 3.12, TensorFlow 2.21.0, PyTorch 2.12.1    | 12.8.1 | June 2026    | June 2028      |
-| `workbench-container-slim-2606` | Slim     | Ubuntu 24.04 | 3.12   | Single Kernel: Python 3.12, TensorFlow 2.21.0, PyTorch 2.12.1    | N/A    | June 2026    | June 2028      |
-| `workbench-container`           | Standard | Ubuntu 24.04 | 3.10   | Multiple Kernels: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1 | 12.8.1 | August 2024  | December 2026  |
-| `workbench-container-slim`      | Slim     | Ubuntu 24.04 | 3.10   | Single Kernel: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1    | N/A    | August 2024  | December 2026  |
+Base container image families move between the **Active** and **End of support** states described in [Lifecycle](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/image-versioning#lifecycle) . Select a tab to see the families in each state.
+
+### Active
+
+These base container image families are fully supported and receive security and bug fixes.
+
+| Image family                    | Variant  | OS           | Python | Kernels                                                       | CUDA   | Release date | End of support |
+|---------------------------------|----------|--------------|--------|---------------------------------------------------------------|--------|--------------|----------------|
+| `workbench-container-2606`      | Standard | Ubuntu 24.04 | 3.12   | Single Kernel: Python 3.12, TensorFlow 2.21.0, PyTorch 2.12.1 | 12.8.1 | June 2026    | June 2028      |
+| `workbench-container-slim-2606` | Slim     | Ubuntu 24.04 | 3.12   | Single Kernel: Python 3.12, TensorFlow 2.21.0, PyTorch 2.12.1 | N/A    | June 2026    | June 2028      |
+
+### End of support
+
+These base container image families no longer receive new image versions, security updates (CVEs), or bug fixes after their end-of-support date. Previously published image tags remain available in Artifact Registry, but to continue receiving security and bug fixes, update your derivative container's `FROM` statement to an active base image family and rebuild your custom container.
+
+| Image family               | Variant  | OS           | Python | Kernels                                                          | CUDA   | Release date | End of support |
+|----------------------------|----------|--------------|--------|------------------------------------------------------------------|--------|--------------|----------------|
+| `workbench-container`      | Standard | Ubuntu 24.04 | 3.10   | Multiple Kernels: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1 | 12.8.1 | August 2024  | December 2026  |
+| `workbench-container-slim` | Slim     | Ubuntu 24.04 | 3.10   | Single Kernel: Python 3.10, TensorFlow 2.11.0, PyTorch 1.13.1    | N/A    | August 2024  | December 2026  |
 
 ### Container host image
 

@@ -48,7 +48,7 @@ Learn more about [configuring worker pools for distributed training](https://doc
 
 If you have existing peering connections you use with Gemini platform, you can list them to check status:
 
-```
+```bash
 gcloud compute networks peerings list --network NETWORK_NAME
 ```
 
@@ -88,7 +88,7 @@ The following example shows how to specify a network when you use the gcloud CLI
 
     Make sure the network name is formatted correctly:
 
-    ```
+    ```bash
     PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format="value(projectNumber)")
 
     cat <<EOF > config.yaml
@@ -100,7 +100,7 @@ The following example shows how to specify a network when you use the gcloud CLI
 
 3.  Create the `CustomJob` , passing in your `config.yaml` file:
 
-    ```
+    ```bash
     gcloud ai custom-jobs create \
       --region=LOCATION \
       --display-name=JOB_NAME \

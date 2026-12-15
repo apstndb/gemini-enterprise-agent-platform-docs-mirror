@@ -51,7 +51,7 @@ When submitting a job using the Google Cloud CLI, add the `scheduling.strategy` 
 
 Example YAML configuration file:
 
-```
+```yaml
 workerPoolSpecs:
   machineSpec:
     machineType: a2-highgpu-1g
@@ -73,7 +73,7 @@ scheduling:
 
 When submitting a job using the Agent Platform SDK for Python, set the `scheduling_strategy` field in the relevant `CustomJob` creation method.
 
-```
+```python
 from google.cloud.aiplatform_v1.types import custom_job as gca_custom_job_compat
 
 def create_custom_job_with_dws_sample(
@@ -114,7 +114,7 @@ When submitting a job using the Gemini platform REST API, set the fields `schedu
 
 Example request JSON body:
 
-```
+```json
 {
   "displayName": "MyDwsJob",
   "jobSpec": {

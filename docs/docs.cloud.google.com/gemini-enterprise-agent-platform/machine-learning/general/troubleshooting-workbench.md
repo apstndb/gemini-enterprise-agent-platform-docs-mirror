@@ -39,7 +39,7 @@ You may use the results of from the Cloud Assistance Investigation to inform fur
 
 - Run the diagnostic tool and specify a Cloud Storage bucket to upload the results.
 
-```
+```bash
 sudo /opt/deeplearning/bin/diagnostic_tool.sh [--repair] [--bucket=$BUCKET]
 ```
 
@@ -316,7 +316,7 @@ By default, the `docker0` interface is created with an IP address of `172.17.0.1
 
 You can force the `docker0` interface to be created with an IP address that doesn't conflict with your VPC network by using the following [post-startup script](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-metadata) and setting the post-startup script behavior to `run_once` .
 
-```
+```bash
 #!/bin/bash
 # Wait for Docker to be fully started
 while ! systemctl is-active docker; do
@@ -340,7 +340,7 @@ systemctl start docker
 
 The operation to create the instance results in a `Specified reservations do not exist` error message. The operation's output might be similar to the following:
 
-```
+```json
 {
   "name": "projects/PROJECT/locations/LOCATION/operations/OPERATION_ID",
   "metadata": {
@@ -382,7 +382,7 @@ This section describes procedures that you might find helpful.
 
 Use ssh to connect to your instance by typing the following command in either [Cloud Shell](https://console.cloud.google.com/?cloudshell=true) or any environment where the [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud) is installed.
 
-```
+```bash
 gcloud compute ssh --project PROJECT_ID \
   --zone ZONE \
   INSTANCE_NAME -- -L 8080:localhost:8080
@@ -562,7 +562,7 @@ In the same project where your instance is located, create a Cloud Storage bucke
 
 - Create a Cloud Storage bucket:
 
-  ```
+  ```bash
   gcloud storage buckets create gs://BUCKET_NAME
   ```
 

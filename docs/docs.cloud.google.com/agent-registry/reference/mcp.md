@@ -77,7 +77,7 @@ To get the MCP tool specifications for all tools in an MCP server, use the `tool
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://agentregistry.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

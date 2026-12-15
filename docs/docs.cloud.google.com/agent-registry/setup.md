@@ -39,13 +39,13 @@ If you plan to use the gcloud CLI for Agent Registry, follow these steps:
 
 2.  Update the gcloud CLI to the most recent version with the [`gcloud components update`](https://docs.cloud.google.com/sdk/gcloud/reference/components/update) command:
 
-    ```
+    ```bash
     gcloud components update
     ```
 
 3.  If you plan to use [Preview](https://cloud.google.com/products#product-launch-stages) features, install the `alpha` component with the [`gcloud components install`](https://docs.cloud.google.com/sdk/gcloud/reference/components/install) command:
 
-    ```
+    ```bash
     gcloud components install alpha
     ```
 
@@ -74,14 +74,14 @@ To enable APIs, you need the `serviceusage.services.enable` permission. If you c
 
 - For a single project, enable the Agent Registry API on your project with the [`gcloud services enable`](https://docs.cloud.google.com/sdk/gcloud/reference/services/enable) command:
 
-  ```
+  ```bash
   gcloud services enable agentregistry.googleapis.com \
       --project=PROJECT_ID
   ```
 
 - For multiple projects (management boundary), enable the Resource Manager API on the project that you use for configuration:
 
-  ```
+  ```bash
   gcloud services enable cloudresourcemanager.googleapis.com \
       --project=PROJECT_ID
   ```
@@ -146,7 +146,7 @@ If you no longer want to use Agent Registry, disable the Agent Registry API on t
 
 Disable the Agent Registry API in your project with the [`gcloud services disable`](https://docs.cloud.google.com/sdk/gcloud/reference/services/disable) command:
 
-```
+```bash
 gcloud services disable agentregistry.googleapis.com \
     --project=PROJECT_ID
 ```

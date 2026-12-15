@@ -48,7 +48,7 @@ You can browse all registered skills or search for specific capabilities:
 
 To list all skills in a location, use the [`gcloud agent-registry skills list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/list) command:
 
-```
+```bash
 gcloud agent-registry skills list \
     --project=PROJECT_ID \
     --location=LOCATION
@@ -56,7 +56,7 @@ gcloud agent-registry skills list \
 
 To view details of a specific skill, use the [`gcloud agent-registry skills describe`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/describe) command:
 
-```
+```bash
 gcloud agent-registry skills describe SKILL_ID \
     --project=PROJECT_ID \
     --location=LOCATION
@@ -72,7 +72,7 @@ Replace the following:
 
 To retrieve the list of all skills, send a `GET` request:
 
-```
+```bash
 curl -X GET \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/skills"
@@ -80,7 +80,7 @@ curl -X GET \
 
 To retrieve a single skill container, send a `GET` request:
 
-```
+```bash
 curl -X GET \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/skills/SKILL_ID"
@@ -128,7 +128,7 @@ To update skill metadata or the default revision of a particular skill, follow t
 
 - To update a skill's metadata, use the [`gcloud agent-registry skills update`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/update) command:
 
-  ```
+  ```bash
   gcloud agent-registry skills update SKILL_ID \
       --project=PROJECT_ID \
       --location=LOCATION \
@@ -138,7 +138,7 @@ To update skill metadata or the default revision of a particular skill, follow t
 
 - To update a skill's default serving revision, use the [`gcloud agent-registry skills update`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/update) command and specify the target revision's [resource name](https://docs.cloud.google.com/agent-registry/identity-and-identifiers#resource-names) :
 
-  ```
+  ```bash
   gcloud agent-registry skills update SKILL_ID \
       --project=PROJECT_ID \
       --location=LOCATION \
@@ -158,7 +158,7 @@ Replace the following:
 
 Send a `PATCH` request specifying the fields you want to update:
 
-```
+```bash
 curl -X PATCH \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
@@ -197,7 +197,7 @@ To transition a skill's lifecycle state:
 
 Update the skill container with the [`gcloud agent-registry skills update`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/update) command and the `--target-state` flag:
 
-```
+```bash
 gcloud agent-registry skills update SKILL_ID \
     --project=PROJECT_ID \
     --location=LOCATION \
@@ -222,7 +222,7 @@ Allowed values for the target state are:
 
 Send a `PATCH` request specifying the `targetState` in the body and in the update mask:
 
-```
+```bash
 curl -X PATCH \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
@@ -258,7 +258,7 @@ To view or update the IAM policy on a skill, do the following:
 
 - To view the current IAM policy on a skill, run the [`gcloud agent-registry skills get-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/get-iam-policy) command:
 
-  ```
+  ```bash
   gcloud agent-registry skills get-iam-policy SKILL_ID \
       --project=PROJECT_ID \
       --location=LOCATION
@@ -266,7 +266,7 @@ To view or update the IAM policy on a skill, do the following:
 
 - To grant a role on a skill to a principal, run the [`gcloud agent-registry skills add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/add-iam-policy-binding) command:
 
-  ```
+  ```bash
   gcloud agent-registry skills add-iam-policy-binding SKILL_ID \
       --project=PROJECT_ID \
       --location=LOCATION \
@@ -276,7 +276,7 @@ To view or update the IAM policy on a skill, do the following:
 
 - To revoke a role on a skill from a principal, run the [`gcloud agent-registry skills remove-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/remove-iam-policy-binding) command:
 
-  ```
+  ```bash
   gcloud agent-registry skills remove-iam-policy-binding SKILL_ID \
       --project=PROJECT_ID \
       --location=LOCATION \
@@ -286,7 +286,7 @@ To view or update the IAM policy on a skill, do the following:
 
 - To replace the IAM policy on a skill using a local JSON or YAML policy file, run the [`gcloud agent-registry skills set-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/set-iam-policy) command:
 
-  ```
+  ```bash
   gcloud agent-registry skills set-iam-policy SKILL_ID POLICY_FILE \
       --project=PROJECT_ID \
       --location=LOCATION
@@ -305,7 +305,7 @@ Replace the following:
 
 - To retrieve the current IAM policy on a skill, send a `GET` request to the [`skills:getIamPolicy`](https://docs.cloud.google.com/agent-registry/reference/rest/v1/projects.locations.skills/getIamPolicy) endpoint:
 
-  ```
+  ```bash
   curl -X GET \
       -H "Authorization: Bearer $(gcloud auth print-access-token)" \
       "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/skills/SKILL_ID:getIamPolicy"
@@ -313,7 +313,7 @@ Replace the following:
 
 - To update the IAM policy on a skill, send a `POST` request to the [`skills:setIamPolicy`](https://docs.cloud.google.com/agent-registry/reference/rest/v1/projects.locations.skills/setIamPolicy) endpoint, including the `etag` from the existing policy:
 
-  ```
+  ```bash
   curl -X POST \
       -H "Authorization: Bearer $(gcloud auth print-access-token)" \
       -H "Content-Type: application/json" \
@@ -359,7 +359,7 @@ Deleting a skill container permanently deletes the `Skill` resource and all asso
 
 To delete a skill, use the [`gcloud agent-registry skills delete`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/delete) command:
 
-```
+```bash
 gcloud agent-registry skills delete SKILL_ID \
     --project=PROJECT_ID \
     --location=LOCATION
@@ -375,7 +375,7 @@ Replace the following:
 
 To delete a skill, send a `DELETE` request:
 
-```
+```bash
 curl -X DELETE \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/skills/SKILL_ID?force=true"

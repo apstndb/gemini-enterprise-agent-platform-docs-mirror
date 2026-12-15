@@ -52,7 +52,7 @@ Create a JSON request file, inlining the base64-encoded data:
 
 ### JSON
 
-```
+```json
 {
   "instances": [
     {
@@ -71,7 +71,7 @@ Embedding binary data into requests through text editors is neither desirable or
 
 ### Python
 
-```
+```python
 # Import the base64 encoding library.
 import base64
 
@@ -84,7 +84,7 @@ def encode_image(image):
 
 ### Node.js
 
-```
+```javascript
 // Read the file into memory.
 var fs = require('fs');
 var imageFile = fs.readFileSync('/path/to/file');
@@ -95,7 +95,7 @@ var encoded = Buffer.from(imageFile).toString('base64');
 
 ### Java
 
-```
+```java
 // Import the Base64 encoding library.
 import org.apache.commons.codec.binary.Base64;
 
@@ -105,7 +105,7 @@ String encodedString = Base64.getEncoder().encodeToString(imageFile.getBytes());
 
 ### Go
 
-```
+```go
 import (
     "bufio"
     "encoding/base64"
@@ -130,7 +130,7 @@ API requests return generated or edited images as base64-encoded strings. You ca
 
 ### Python
 
-```
+```python
 # Import the base64 encoding library.
 import base64
 
@@ -142,7 +142,7 @@ def decode_image(b64_encoded_string):
 
 ### Node.js
 
-```
+```javascript
 var fs = require('fs');
 
 // Create buffer object, specifying base64 as encoding
@@ -161,7 +161,7 @@ fs.writeFile("b64DecodedImage.png", buf, function(error){
 
 ### Java
 
-```
+```java
 // Import libraries
 import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.io.FileUtils;

@@ -26,7 +26,7 @@ When you create an [`Artifact`](https://docs.cloud.google.com/python/docs/refere
 
 The following sample code shows how to create an [`Artifact`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Artifact) resource that represents a model:
 
-```
+```python
 model_artifact = aiplatform.Artifact.create(
         schema_title="system.Model",
         display_name=PREPROCESSED_DATASET_NAME,
@@ -42,7 +42,7 @@ Use [`aiplatform.start_execution`](https://docs.cloud.google.com/python/docs/ref
 
 The following sample code shows how to create an [`Execution`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Execution) resource:
 
-```
+```python
 with aiplatform.start_execution(schema_title='system.ContainerExecution',
                                 display_name='trainer') as execution:
     execution.assign_input_artifacts([my_artifact])
@@ -69,7 +69,7 @@ There are two ways to create an [`Experiment`](https://docs.cloud.google.com/pyt
 
 1.  The preferred way to create an [`Experiment`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Experiment) is by specifying a name for your experiment as a parameter when you call [`aiplatform.init`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform#google_cloud_aiplatform_init) :
 
-    ```
+    ```python
     # In a real world scenario it's likely you would specify more parameters
     # when you call aiplatform.init. This sample shows only how to use the
     # parameter used to create an Experiment.
@@ -83,7 +83,7 @@ There are two ways to create an [`Experiment`](https://docs.cloud.google.com/pyt
 
 2.  You can also create an [`Experiment`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Experiment) by calling [`aiplatform.Experiment.create`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Experiment#google_cloud_aiplatform_Experiment_create) . [`aiplatform.Experiment.create`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Experiment#google_cloud_aiplatform_Experiment_create) creates the [`Experiment`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Experiment) resource but doesn't set it to a global environment. Because of this, you can't run the experiment with [`aiplatform.start_run`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform#google_cloud_aiplatform_start_run) . The following sample code shows how to use [`aiplatform.Experiment.create`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Experiment#google_cloud_aiplatform_Experiment_create) to create an experiment and then run the experiment:
 
-    ```
+    ```python
     # Specify a name for the experiment
     EXPERIMENT_NAME = "your-experiment-name"
     EXPERIMENT_RUN_NAME = "your-run"
@@ -99,7 +99,7 @@ The [`ExperimentRun`](https://docs.cloud.google.com/python/docs/reference/aiplat
 
 The following sample code shows how to create and start an experiment run, then use it to get information about your experiment. To delete the experiment run, get a reference to the [`ExperimentRun`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.ExperimentRun) instance and call its [`delete`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.ExperimentRun#google_cloud_aiplatform_ExperimentRun_delete) method.
 
-```
+```python
 # Specify your project name, location, experiment name, and run name
 PROJECT_NAME = "my-project"
 LOCATION = "us-central1"
@@ -145,7 +145,7 @@ The [`Tensorboard`](https://docs.cloud.google.com/python/docs/reference/aiplatfo
 
 The following sample code shows how to create a [`Tensorboard`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Tensorboard) instance:
 
-```
+```python
 # Specify your project name, location, and the name of your Tensorboard
 PROJECT_NAME = "my-project"
 LOCATION = "us-central1"

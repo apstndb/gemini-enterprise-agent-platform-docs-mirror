@@ -14,7 +14,7 @@ To set up [SSH port forwarding](https://cloud.google.com/solutions/connecting-se
 
 1.  Run the following command by using the [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud) in your preferred terminal or in [Cloud Shell](https://console.cloud.google.com/?cloudshell=true) :
 
-    ```
+    ```bash
     gcloud compute ssh \
         --project PROJECT_ID \
         --zone ZONE \
@@ -30,7 +30,7 @@ To set up [SSH port forwarding](https://cloud.google.com/solutions/connecting-se
 
     If using Cloud Shell to run the command, add a `-4` to the SSH flags to use IPv4 to connect. For example:
 
-    ```
+    ```bash
     -- -4 -L LOCAL_PORT:localhost:REMOTE_PORT
     ```
 

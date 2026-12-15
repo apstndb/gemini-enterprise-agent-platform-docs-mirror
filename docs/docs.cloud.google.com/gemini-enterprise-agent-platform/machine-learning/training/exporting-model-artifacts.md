@@ -68,7 +68,7 @@ The following examples show how to train and export a model:
 
 ### xgboost.Booster
 
-```
+```python
 import os
 
 from google.cloud import storage
@@ -94,7 +94,7 @@ blob.upload_from_filename(local_path)
 
 ### joblib
 
-```
+```python
 import os
 
 from google.cloud import storage
@@ -133,7 +133,7 @@ The following example shows how to train and export a model:
 
 ### joblib
 
-```
+```python
 import os
 
 from google.cloud import storage

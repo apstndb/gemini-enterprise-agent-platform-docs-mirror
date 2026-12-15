@@ -44,7 +44,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources list \
     --project=PROJECT_ID \
     --region=LOCATION
@@ -54,7 +54,7 @@ gcloud ai persistent-resources list \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources list `
     --project=PROJECT_ID `
     --region=LOCATION
@@ -64,7 +64,7 @@ gcloud ai persistent-resources list `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources list ^
     --project=PROJECT_ID ^
     --region=LOCATION
@@ -133,7 +133,7 @@ To authenticate to Gemini platform, set up Application Default Credentials. For 
 
 The status of each persistent resource in the list is represented by a numerical value. For more information, see the [state definitions in the Agent Platform SDK](https://github.com/googleapis/python-aiplatform/blob/c76ac624a4b708dc5980ec64eb52661eb7c8061d/google/cloud/aiplatform/preview/persistent_resource.py#L95-L113) .
 
-```
+```python
 from google.cloud.aiplatform.preview import persistent_resource
 
 # Optional arguments:
@@ -297,7 +297,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources describe PERSISTENT_RESOURCE_ID \
     --project=PROJECT_ID \
     --region=LOCATION
@@ -307,7 +307,7 @@ gcloud ai persistent-resources describe PERSISTENT_RESOURCE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources describe PERSISTENT_RESOURCE_ID `
     --project=PROJECT_ID `
     --region=LOCATION
@@ -317,7 +317,7 @@ gcloud ai persistent-resources describe PERSISTENT_RESOURCE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud ai persistent-resources describe PERSISTENT_RESOURCE_ID ^
     --project=PROJECT_ID ^
     --region=LOCATION
@@ -359,7 +359,7 @@ Before trying this sample, follow the Python setup instructions in the [Gemini p
 
 To authenticate to Gemini platform, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
 
-```
+```python
 from google.cloud.aiplatform.preview import persistent_resource
 
 resource_to_get = persistent_resource.PersistentResource(

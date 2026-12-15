@@ -24,7 +24,7 @@ The basic format for online inference is a list of data instances. These can be 
 
 This example shows an input tensor and an instance key to a TensorFlow model:
 
-```
+```json
  {"values": [1, 2, 3, 4], "key": 1}
 ```
 
@@ -40,7 +40,7 @@ You pass input instances for online inference as the message body for the `proje
 
 Make each instance an item in a JSON array, and provide the array as the `instances` field of a JSON object. For example:
 
-```
+```json
 {"instances": [
   {"values": [1, 2, 3, 4], "key": 1},
   {"values": [5, 6, 7, 8], "key": 2}
@@ -55,7 +55,7 @@ Binary data can't be formatted as the UTF-8 encoded strings that JSON supports. 
 
 - Your encoded string must be formatted as a JSON object with a single key named `b64` . In Python 3, base64 encoding outputs a byte sequence. You must convert this to a string to make it JSON serializable:
 
-  ```
+  ```python
   {'image_bytes': {'b64': base64.b64encode(jpeg_data).decode()}}
   ```
 
@@ -71,7 +71,7 @@ This section describes the format of the inference request body and of the respo
 
 The request body contains data with the following structure (JSON representation):
 
-```
+```json
 {
   "instances": [
     <value>|<simple/nested list>|<object>,
@@ -254,7 +254,7 @@ For a graph with input tensor aliases "tag" (string) and "image" (3-dimensional 
 
 The request body contains data with the following structure (JSON representation):
 
-```
+```json
 {
   "instances": [
     <simple list>,
@@ -265,7 +265,7 @@ The request body contains data with the following structure (JSON representation
 
 The `instances[]` object is required, and must contain the list of instances to get inferences for. In the following example, each input instance is a list of floats:
 
-```
+```json
 {
   "instances": [
     [0.0, 1.1, 2.2],
@@ -281,7 +281,7 @@ The dimension of input instances must match what your model expects. For example
 
 The request body contains data with the following structure (JSON representation):
 
-```
+```json
 {
   "instances": [
     <simple list>,
@@ -292,7 +292,7 @@ The request body contains data with the following structure (JSON representation
 
 The `instances[]` object is required, and must contain the list of instances to get inferences for. In the following example, each input instance is a list of floats:
 
-```
+```json
 {
   "instances": [
     [0.0, 1.1, 2.2],
@@ -310,7 +310,7 @@ The online inference service interprets zeros and `NaN` s differently. If the va
 
 The following example represents an inference request with a single input instance, where the value of the first feature is 0.0, the value of the second feature is 1.1, and the value of the third feature is missing:
 
-```
+```json
 {"instances": [[0.0, 1.1, "NaN"]]}
 ```
 
@@ -318,7 +318,7 @@ The following example represents an inference request with a single input instan
 
 If your model uses a [PyTorch prebuilt container](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/pre-built-containers#pytorch) , TorchServe's default handlers expect each instance to be wrapped in a `data` field. For example:
 
-```
+```json
 {
   "instances": [
     { "data": , <value> },
@@ -331,7 +331,7 @@ If your model uses a [PyTorch prebuilt container](https://docs.cloud.google.com/
 
 If the call is successful, the response body contains one inference entry per instance in the request body, given in the same order:
 
-```
+```json
 {
   "predictions": [
     {
@@ -344,7 +344,7 @@ If the call is successful, the response body contains one inference entry per in
 
 If inference fails for any instance, the response body contains no inferences. Instead, it contains a single error entry:
 
-```
+```json
 {
   "error": string
 }
@@ -467,7 +467,7 @@ Dedicated endpoints use a new URL path. You can retrieve this path from the [`de
 
 To send an inference to a dedicated endpoint using the Agent Platform SDK for Python, set the `use_dedicated_endpoint` parameter to `True` :
 
-```
+```python
 endpoint.predict(instances=instances, use_dedicated_endpoint=True)
 ```
 
@@ -479,7 +479,7 @@ The following example uses the [`gcloud ai endpoints predict` command](https://d
 
 1.  Write the following JSON object to file in your local environment. The filename doesn't matter, but for this example, name the file `request.json` .
 
-    ```
+    ```json
     {
      "instances": INSTANCES
     }
@@ -491,7 +491,7 @@ The following example uses the [`gcloud ai endpoints predict` command](https://d
 
 2.  Run the following command:
 
-    ```
+    ```bash
     gcloud ai endpoints predict ENDPOINT_ID \
       --region=LOCATION_ID \
       --json-request=request.json
@@ -739,7 +739,7 @@ The following examples use the [`gcloud ai endpoints raw-predict` command](https
 
 - To request inference with the JSON object in ` REQUEST ` specified on the command line:
 
-  ```
+  ```bash
   gcloud ai endpoints raw-predict ENDPOINT_ID \
        --region=LOCATION_ID \
        --request=REQUEST
@@ -747,7 +747,7 @@ The following examples use the [`gcloud ai endpoints raw-predict` command](https
 
 - To request inferences with an image stored in the file `image.jpeg` and the appropriate `Content-Type` header:
 
-  ```
+  ```bash
   gcloud ai endpoints raw-predict ENDPOINT_ID \
        --region=LOCATION_ID \
        --http-headers=Content-Type=image/jpeg \
@@ -800,7 +800,7 @@ The following example uses the [`gcloud ai endpoints explain` command](https://d
 
 1.  Write the following JSON object to file in your local environment. The filename doesn't matter, but for this example, name the file `request.json` .
 
-    ```
+    ```json
     {
      "instances": INSTANCES
     }
@@ -812,7 +812,7 @@ The following example uses the [`gcloud ai endpoints explain` command](https://d
 
 2.  Run the following command:
 
-    ```
+    ```bash
     gcloud ai endpoints explain ENDPOINT_ID \
       --region=LOCATION_ID \
       --json-request=request.json
@@ -825,7 +825,7 @@ The following example uses the [`gcloud ai endpoints explain` command](https://d
 
     Optionally, if you want to send an explanation request to a specific `DeployedModel` on the `Endpoint` , you can specify the `--deployed-model-id` flag:
 
-    ```
+    ```bash
     gcloud ai endpoints explain ENDPOINT_ID \
       --region=LOCATION \
       --deployed-model-id=DEPLOYED_MODEL_ID \

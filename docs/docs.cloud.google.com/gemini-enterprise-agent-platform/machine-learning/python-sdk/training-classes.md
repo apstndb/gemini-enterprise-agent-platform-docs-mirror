@@ -26,7 +26,7 @@ The [`AutoMLTabularTrainingJob`](https://docs.cloud.google.com/python/docs/refer
 
 The following sample code snippet shows how you might use the Agent Platform SDK to create and run an `AutoML` tabular model:
 
-```
+```python
 dataset = aiplatform.TabularDataset('projects/my-project/location/us-central1/datasets/{DATASET_ID}')
 
 job = aiplatform.AutoMLTabularTrainingJob(
@@ -99,7 +99,7 @@ Because the [`CustomJob.run`](https://docs.cloud.google.com/python/docs/referenc
 
 The following sample code demonstrates how to create and run a custom job using a sample worker pool specification. The code writes the trained model to a Cloud Storage bucket named *artifact-bucket* .
 
-```
+```json
 # Create a worker pool spec that specifies a TensorFlow cassava dataset and
 # includes the machine type and Docker image. The Google Cloud project ID
 # is 'project-id'.

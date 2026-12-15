@@ -18,6 +18,24 @@ Feature
 
 **[Preview](https://cloud.google.com/products#product-launch-stages)** : Use environment-based agent evaluation in Harbor sandboxes to test agents on multi-step tasks (such as shell, file, skill, and coding tasks) inside isolated containers in your Google Cloud project. Evaluation runs grade both deterministic verifier outcomes and execution trajectories, and you can optionally score coding tasks with the [`coding_quality_v1`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details#coding-quality) metric. Environment-based evaluation is available through the `v1beta1` REST API and Google Cloud console, with dataset import in the `agentplatform` module of `google-cloud-aiplatform` 2.11.0 and later. Preview runs use the `antigravity-cli` harness, a regional endpoint ( `global` isn't supported), and a run-as service account that you manage. End-to-end customer-managed encryption keys (CMEK) and VPC Service Controls aren't supported. For more information, see [Evaluate agents in Harbor sandboxes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor) .
 
+## December 14, 2026
+
+Fixed
+
+**CodeMender updates (v0.28.0)**
+
+This release introduces updates to CodeMender:
+
+- **Enhanced reporting and HTML dashboard** : Upgraded `cm report` with filtering, grouping, run views, `--first-seen-since` , `--project` attribution, and a refreshed HTML dashboard.
+- **Import filtering** : Added `--exclude` , `--ignore-file` , and `--use-cmignore` flags to `cm report import` for excluding paths during report ingestion.
+- **Security** : Hardened execution sandbox and workspace path protections during scanning, verification, and remediation. We recommend upgrading to v0.28.0.
+- **Bug fixes** :
+  - Respected server retry backoff ( `RetryInfo` ) across CLI commands and session polling.
+  - Added validation for `scan.extensions.include` entries in project configuration files.
+  - Fixed an issue where unexpected client disconnections during process termination or memory exhaustion caused uncaught socket connection errors.
+
+For more information, see the [CodeMender documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender) .
+
 ## December 11, 2026
 
 Feature

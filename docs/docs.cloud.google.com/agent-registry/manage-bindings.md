@@ -48,7 +48,7 @@ Create a binding to connect a source agent to a target resource:
 
 Run the [`gcloud agent-registry bindings create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/bindings/create) command:
 
-```
+```bash
 gcloud agent-registry bindings create BINDING_NAME \
     --project=PROJECT_ID \
     --location=REGION \
@@ -70,7 +70,7 @@ Replace the following:
 
 To create a binding between a source agent and a target resource, configure a `google_agent_registry_binding` resource. A binding requires the `target` block:
 
-```
+```terraform
 resource "google_agent_registry_binding" "agent_binding" {
   location     = "REGION"
   binding_id   = "BINDING_NAME"
@@ -105,7 +105,7 @@ When specifying the `--auth-provider-binding` resource name, you must use your p
 
 Run the [`gcloud agent-registry bindings create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/bindings/create) command with the `--auth-provider-binding` flag:
 
-```
+```bash
 gcloud agent-registry bindings create BINDING_NAME \
     --project=PROJECT_ID \
     --location=REGION \
@@ -129,7 +129,7 @@ Replace the following:
 
 To configure an auth provider binding in Terraform, specify the `auth_provider_binding` block with the resource name of your auth provider, along with its scopes and continue URI:
 
-```
+```terraform
 resource "google_agent_registry_binding" "auth_binding" {
   location     = "REGION"
   binding_id   = "BINDING_NAME"
@@ -169,7 +169,7 @@ For examples of how to use these bindings in your agent code, see [Resolve bindi
 
 List all bindings in a specific location by running the [`gcloud agent-registry bindings list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/bindings/list) command:
 
-```
+```bash
 gcloud agent-registry bindings list \
     --project=PROJECT_ID \
     --location=REGION
@@ -184,7 +184,7 @@ Replace the following:
 
 Retrieve the details of a single binding by running the [`gcloud agent-registry bindings describe`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/bindings/describe) command:
 
-```
+```bash
 gcloud agent-registry bindings describe BINDING_NAME \
     --project=PROJECT_ID \
     --location=REGION
@@ -204,7 +204,7 @@ Update the parameters of an existing binding, such as its display name or descri
 
 Run the [`gcloud agent-registry bindings update`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/bindings/update) command:
 
-```
+```bash
 gcloud agent-registry bindings update BINDING_NAME \
     --project=PROJECT_ID \
     --location=REGION \
@@ -230,7 +230,7 @@ To remove a connection between resources, delete the binding:
 
 Run the [`gcloud agent-registry bindings delete`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/bindings/delete) command:
 
-```
+```bash
 gcloud agent-registry bindings delete BINDING_NAME \
     --project=PROJECT_ID \
     --location=REGION

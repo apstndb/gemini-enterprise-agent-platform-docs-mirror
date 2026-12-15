@@ -50,9 +50,9 @@ If you don't want to hardcode a project ID in your training code, you can refere
 
 For example, if you want to use the [Python Client for BigQuery](https://github.com/googleapis/python-bigquery) to access a BigQuery table in the same project, then don't try to infer the project in your training code:
 
-Implicit project selection
+✗ Implicit project selection
 
-```
+```python
 from google.cloud import bigquery
 
 client = bigquery.Client()
@@ -60,9 +60,9 @@ client = bigquery.Client()
 
 Instead use code that explicitly selects a project:
 
-Explicit project selection
+✓ Explicit project selection
 
-```
+```python
 import os
 
 from google.cloud import bigquery
@@ -86,7 +86,7 @@ By default, Gemini platform can access any Cloud Storage bucket in the Google Cl
 
 In all serverless training jobs, Gemini platform mounts Cloud Storage buckets that you have access to in the `/gcs/` directory of each training node's file system. As a convenient alternative to using the Python Client for Cloud Storage or another library to access Cloud Storage, you can read and write directly to the local file system in order to read data from Cloud Storage or write data to Cloud Storage. For example, to load data from `gs:// `` BUCKET `` /data.csv` , you can use the following Python code:
 
-```
+```python
 file = open('/gcs/BUCKET/data.csv', 'r')
 ```
 
@@ -197,7 +197,7 @@ You can pass structured JSON logs in multiple ways. The most common ways are by 
 
 ### Python logging library
 
-```
+```python
 import json
 import logging
 from pythonjsonlogger import jsonlogger
@@ -229,7 +229,7 @@ logging.warning("This is a warning log")
 
 ### Raw JSON
 
-```
+```python
 import json
 
 def log(severity, message):

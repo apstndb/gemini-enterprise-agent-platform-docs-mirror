@@ -47,7 +47,7 @@ You might also be able to get the required permissions through [custom roles](ht
 
 To register custom MCP servers deployed on [GKE](https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/agentic-adk-vertex) , add the required Kubernetes [labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) and [annotations](https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/) to your deployment manifest. The following example shows a GKE MCP server deployment manifest configured for automatic registration:
 
-```
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -121,7 +121,7 @@ Create a `toolspec.json` file that outlines the tools the server provides. The m
 
 The JSON file must align with the MCP specification for tool schemas, for example:
 
-```
+```json
 {
   "tools": [
     {
@@ -195,7 +195,7 @@ The specification flags you use determine which resource collection your compone
 
 Register the MCP server with the tool specification by using the [`gcloud agent-registry services create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/create) command:
 
-```
+```bash
 gcloud agent-registry services create SERVER_NAME \
     --project=PROJECT_ID \
     --location=REGION \
@@ -220,7 +220,7 @@ The specification block you configure determines which resource collection your 
 
 To register an MCP server and specify its tools, configure a `google_agent_registry_service` resource with the `mcp_server_spec` block:
 
-```
+```terraform
 resource "google_agent_registry_service" "mcp_server" {
   location     = "REGION"
   service_id   = "SERVER_NAME"

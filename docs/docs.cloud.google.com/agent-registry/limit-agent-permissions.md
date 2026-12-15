@@ -20,13 +20,13 @@ Before you limit agent permissions with scoped credentials for A2A calls, comple
 
 4.  Install the `google-auth` and `requests` Python libraries:
 
-    ```
+    ```bash
     pip install --upgrade google-auth requests
     ```
 
 5.  Configure [Application Default Credentials (ADC)](https://docs.cloud.google.com/docs/authentication/provide-credentials-adc) for local development. Otherwise, attach a service account or [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation) credential configuration:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 
@@ -65,28 +65,48 @@ When calling a third-party or SaaS A2A agent that uses 2-legged or 3-legged OAut
 
 If your orchestrator agent passes an OAuth 2.0 access token to an agent or tool that reads or writes Cloud Storage data, you can reduce the permissions of the token to only allow access to specific buckets or object prefixes. Use Security Token Service to apply a [Credential Access Boundary](https://docs.cloud.google.com/iam/docs/downscoping-short-lived-credentials) before sending the request:
 
-```
+```python
+import sys
+
 import google.auth
 from google.auth import downscoped
+from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 
-source_creds, _ = google.auth.default(
-    scopes=["https://www.googleapis.com/auth/cloud-platform"]
-)
 
-access_boundary_rule = downscoped.AccessBoundaryRule(
-    available_resource=(
-        "//storage.googleapis.com/projects/_/buckets/BUCKET_NAME"
-    ),
-    available_permissions=["inRole:roles/storage.objectViewer"],
-)
-cab = downscoped.CredentialAccessBoundary(rules=[access_boundary_rule])
+def downscope_gcs_credentials(
+    bucket_name: str = "BUCKET_NAME",
+) -> None:
+    """Restricts a Cloud Storage token with a Credential Access Boundary."""
+    source_creds, _ = google.auth.default(
+        scopes=["https://www.googleapis.com/auth/cloud-platform"]
+    )
 
-downscoped_creds = downscoped.Credentials(
-    source_credentials=source_creds,
-    credential_access_boundary=cab,
-)
-downscoped_creds.refresh(Request())
+    access_boundary_rule = downscoped.AccessBoundaryRule(
+        available_resource=(
+            f"//storage.googleapis.com/projects/_/buckets/{bucket_name}"
+        ),
+        available_permissions=["inRole:roles/storage.objectViewer"],
+    )
+    cab = downscoped.CredentialAccessBoundary(rules=[access_boundary_rule])
+
+    downscoped_creds = downscoped.Credentials(
+        source_credentials=source_creds,
+        credential_access_boundary=cab,
+    )
+    try:
+        downscoped_creds.refresh(Request())
+    except RefreshError as err:
+        print(
+            f"error: failed to refresh downscoped credentials for bucket "
+            f"{bucket_name}: {err}",
+            file=sys.stderr,
+        )
+        return
+    print(
+        f"Downscoped credentials for bucket {bucket_name} "
+        f"(expiry: {downscoped_creds.expiry})"
+    )
 ```
 
 Replace `BUCKET_NAME` with the Cloud Storage bucket name that the remote agent can read.

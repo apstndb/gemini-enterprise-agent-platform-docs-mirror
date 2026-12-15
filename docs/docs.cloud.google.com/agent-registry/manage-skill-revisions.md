@@ -78,7 +78,7 @@ Replace the following:
 
 - **Upload a local ZIP file** : to create a skill revision using a local ZIP payload, run the [`gcloud agent-registry skills revisions create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/revisions/create) command:
 
-  ```
+  ```bash
   gcloud agent-registry skills revisions create REVISION_ID \
       --skill=SKILL_ID \
       --project=PROJECT_ID \
@@ -90,7 +90,7 @@ Replace the following:
 
 - **Import from a Cloud Storage bucket** : to create a skill revision using a ZIP archive hosted in a Cloud Storage bucket, run the [`gcloud agent-registry skills revisions create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/revisions/create) command:
 
-  ```
+  ```bash
   gcloud agent-registry skills revisions create REVISION_ID \
       --skill=SKILL_ID \
       --project=PROJECT_ID \
@@ -111,7 +111,7 @@ To create a skill revision, send a `POST` request to the revisions collection. Y
 
 - **Upload a local ZIP file** : specify `archiveUploadSource` containing the base64-encoded ZIP bytes in the request body. You can use the inline `base64` command in `curl` :
 
-  ```
+  ```bash
   curl -X POST \
       -H "Authorization: Bearer $(gcloud auth print-access-token)" \
       -H "Content-Type: application/json" \
@@ -125,7 +125,7 @@ To create a skill revision, send a `POST` request to the revisions collection. Y
 
 - **Import from a Cloud Storage bucket** : specify `gcsSource` in the request body pointing to your bucket path:
 
-  ```
+  ```bash
   curl -X POST \
       -H "Authorization: Bearer $(gcloud auth print-access-token)" \
       -H "Content-Type: application/json" \
@@ -165,7 +165,7 @@ To list and see details of a revision, follow these steps:
 
 To list all revisions for a skill, run the [`gcloud agent-registry skills revisions list`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/revisions/list) command:
 
-```
+```bash
 gcloud agent-registry skills revisions list \
     --skill=SKILL_ID \
     --project=PROJECT_ID \
@@ -174,7 +174,7 @@ gcloud agent-registry skills revisions list \
 
 To describe metadata of a specific revision, run the [`gcloud agent-registry skills revisions describe`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/revisions/describe) command:
 
-```
+```bash
 gcloud agent-registry skills revisions describe REVISION_ID \
     --skill=SKILL_ID \
     --project=PROJECT_ID \
@@ -192,7 +192,7 @@ Replace the following:
 
 To list revisions:
 
-```
+```bash
 curl -X GET \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/skills/SKILL_ID/revisions"
@@ -200,7 +200,7 @@ curl -X GET \
 
 To get metadata for a single revision:
 
-```
+```bash
 curl -X GET \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/skills/SKILL_ID/revisions/REVISION_ID"
@@ -237,7 +237,7 @@ To download the revision payload of an active revision, follow these steps:
 
 To download a revision's archive payload, run the [`gcloud agent-registry skills revisions download`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/revisions/download) command and specify the destination path:
 
-```
+```bash
 gcloud agent-registry skills revisions download REVISION_ID \
     --skill=SKILL_ID \
     --project=PROJECT_ID \
@@ -267,7 +267,7 @@ Replace the following:
 
 Send a `GET` request to the revision's resource URL adding the query parameter `alt=media` . You must use the `-L` flag with `curl` to follow HTTP redirect streams:
 
-```
+```bash
 curl -L -X GET \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -o skill_payload.zip \
@@ -301,7 +301,7 @@ To delete a specific revision, follow these steps:
 
 To delete a revision, run the [`gcloud agent-registry skills revisions delete`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/revisions/delete) command:
 
-```
+```bash
 gcloud agent-registry skills revisions delete REVISION_ID \
     --skill=SKILL_ID \
     --project=PROJECT_ID \
@@ -319,7 +319,7 @@ Replace the following:
 
 To delete a revision, send a `DELETE` request:
 
-```
+```bash
 curl -X DELETE \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/skills/SKILL_ID/revisions/REVISION_ID"

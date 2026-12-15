@@ -348,7 +348,7 @@ The gcloud CLI is required for some steps in this guide and optional for others.
 
 [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-```
+```bash
 gcloud init
 ```
 
@@ -396,7 +396,7 @@ Make note of the email address for this service account, and use it in the follo
 
 Run the following command:
 
-```
+```bash
 gcloud kms keys add-iam-policy-binding KEY_NAME \
   --keyring=KEY_RING_NAME \
   --location=REGION \
@@ -501,7 +501,7 @@ The examples in the following sections use these values:
 
 REST requests go to the regional endpoint `https://aiplatform.LOCATION.rep.googleapis.com` and authenticate with an OAuth 2.0 bearer token:
 
-```
+```bash
 -H "Authorization: Bearer $(gcloud auth print-access-token)"
 -H "Content-Type: application/json"
 ```
@@ -510,7 +510,7 @@ REST requests go to the regional endpoint `https://aiplatform.LOCATION.rep.googl
 
 Creating a serving profile enables CMEK protection for the scope's persistent data. The `displayName` , `scope` ( `GEMINI_LIVE` or `INTERACTIONS_API` ), and `cmekConfig.encryptionSpec.kmsKeyName` fields are required.
 
-```
+```bash
 curl -X POST \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
@@ -533,7 +533,7 @@ Create returns a long-running operation. Poll it at `GET https://aiplatform.LOCA
 
 After the create operation completes, use `get` or `list` to confirm the serving profile:
 
-```
+```bash
 # Get one serving profile.
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   "https://aiplatform.LOCATION.rep.googleapis.com/API_VERSION/projects/PROJECT/locations/LOCATION/servingProfiles/SERVING_PROFILE_ID"
@@ -547,7 +547,7 @@ curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 
 You can update only the `displayName` and `description` fields; the key and scope are immutable. The `updateMask` parameter is optional—if you omit it, all populated mutable fields are updated. This call returns the updated serving profile.
 
-```
+```bash
 curl -X PATCH \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
@@ -559,7 +559,7 @@ curl -X PATCH \
 
 Delete the serving profile. New data for the scope is then encrypted with Google-managed encryption. Data that was already encrypted with your key remains protected until it reaches its TTL or is wiped, according to the API's retention policy.
 
-```
+```bash
 curl -X DELETE \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   "https://aiplatform.LOCATION.rep.googleapis.com/API_VERSION/projects/PROJECT/locations/LOCATION/servingProfiles/SERVING_PROFILE_ID"

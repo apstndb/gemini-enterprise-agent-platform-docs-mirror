@@ -74,7 +74,7 @@ To resolve this issue, verify that your principal has the correct Identity and A
 
 The following error occurs if you try to download a skill revision payload using the `GetSkillRevision` API with the `?alt=media` query parameter and your HTTP client doesn't follow redirects:
 
-```
+```json
 {
   "error": {
     "code": 302,

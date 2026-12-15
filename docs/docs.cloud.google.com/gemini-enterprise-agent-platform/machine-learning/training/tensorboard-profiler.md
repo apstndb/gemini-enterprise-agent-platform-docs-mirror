@@ -36,13 +36,13 @@ To enable Profiler for your training job, add the following to your training scr
 
 1.  Add the `cloud_profiler` import at your top level imports:
 
-    ```
+    ```python
     from google.cloud.aiplatform.training_utils import cloud_profiler
     ```
 
 2.  Initialize the `cloud_profiler` plugin by adding:
 
-    ```
+    ```python
     cloud_profiler.init()
     ```
 
@@ -50,7 +50,7 @@ To enable Profiler for your training job, add the following to your training scr
 
 Here's a sample training script:
 
-```
+```python
 #!/usr/bin/env python
 
 import tensorflow as tf

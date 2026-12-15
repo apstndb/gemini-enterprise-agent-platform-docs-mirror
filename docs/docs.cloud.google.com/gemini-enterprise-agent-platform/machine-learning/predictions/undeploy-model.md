@@ -38,7 +38,7 @@ As a best practice, when replacing a model on an endpoint after shifting traffic
 
 1.  List the endpoint IDs for all endpoints in your project:
 
-    ```
+    ```bash
     gcloud ai endpoints list \
         --project=PROJECT_ID \
         --region=LOCATION_ID
@@ -48,7 +48,7 @@ As a best practice, when replacing a model on an endpoint after shifting traffic
 
 2.  List the model IDs for the models that are deployed to an endpoint:
 
-    ```
+    ```bash
     gcloud ai endpoints describe ENDPOINT_ID \
         --project=PROJECT_ID \
         --region=LOCATION_ID
@@ -58,7 +58,7 @@ As a best practice, when replacing a model on an endpoint after shifting traffic
 
 3.  Undeploy a model from the endpoint:
 
-    ```
+    ```bash
     gcloud ai endpoints undeploy-model ENDPOINT_ID \
         --project=PROJECT_ID \
         --region=LOCATION_ID \
@@ -69,7 +69,7 @@ As a best practice, when replacing a model on an endpoint after shifting traffic
 
 4.  Optional: Delete the online inference endpoint:
 
-    ```
+    ```bash
     gcloud ai endpoints delete ENDPOINT_ID \
         --project=PROJECT_ID \
         --region=LOCATION_ID

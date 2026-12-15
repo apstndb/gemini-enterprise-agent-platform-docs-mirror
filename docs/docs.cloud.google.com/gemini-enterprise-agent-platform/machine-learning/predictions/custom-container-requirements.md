@@ -88,7 +88,7 @@ When a client sends a [`projects.locations.endpoints.predict` request](https://d
 
 If the model is deployed to a shared public endpoint, each inference request must be 1.5 MB or smaller. The HTTP server must accept inference requests that have the `Content-Type: application/json` HTTP header and JSON bodies with the following format:
 
-```
+```json
 {
   "instances": INSTANCES,
   "parameters": PARAMETERS
@@ -107,7 +107,7 @@ Learn more about the [request body requirements](https://docs.cloud.google.com/g
 
 If the model is deployed to a shared public endpoint, each inference response must be 1.5 MB or smaller. The HTTP server must send responses with JSON bodies that meet the following format:
 
-```
+```json
 {
   "predictions": INFERENCES
 }

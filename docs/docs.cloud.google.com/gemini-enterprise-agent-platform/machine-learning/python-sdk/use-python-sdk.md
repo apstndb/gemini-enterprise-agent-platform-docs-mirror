@@ -20,25 +20,25 @@ To use the Agent Platform SDK for Python:
 
 1.  Install the `google-cloud-aiplatform` package, which includes both the Agent Platform SDK for Python and the Gemini platform Python client library, by running the following command in your virtual environment:
 
-    ```
+    ```python
     pip install --upgrade google-cloud-aiplatform
     ```
 
 2.  Use the following code to import the `google.cloud.aiplatform` namespace:
 
-    ```
+    ```python
     from google.cloud import aiplatform
     ```
 
     > **Preview:** To use features for the Agent Platform SDK for Python that are still in [preview](https://cloud.google.com/products/#product-launch-stages) , import `vertexai.preview` :
     >
-    > ```
+    > ```python
     > import vertexai.preview
     > ```
 
 3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-    ```
+    ```bash
     gcloud auth application-default login
     ```
 

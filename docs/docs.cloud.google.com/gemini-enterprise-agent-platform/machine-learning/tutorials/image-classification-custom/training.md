@@ -36,7 +36,7 @@ The rest of this document assumes that you are using the same Cloud Shell enviro
 
 2.  In the Cloud Shell session, run the following command:
 
-    ```
+    ```bash
     cd hello-custom-sample
     ```
 

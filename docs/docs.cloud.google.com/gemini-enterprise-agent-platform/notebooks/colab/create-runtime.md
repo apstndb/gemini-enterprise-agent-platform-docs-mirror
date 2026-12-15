@@ -61,7 +61,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud colab runtimes create --display-name="DISPLAY_NAME" \
     --runtime-template=RUNTIME_TEMPLATE_ID \
     --project=PROJECT_ID \
@@ -72,7 +72,7 @@ gcloud colab runtimes create --display-name="DISPLAY_NAME" \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud colab runtimes create --display-name="DISPLAY_NAME" `
     --runtime-template=RUNTIME_TEMPLATE_ID `
     --project=PROJECT_ID `
@@ -83,7 +83,7 @@ gcloud colab runtimes create --display-name="DISPLAY_NAME" `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud colab runtimes create --display-name="DISPLAY_NAME" ^
     --runtime-template=RUNTIME_TEMPLATE_ID ^
     --project=PROJECT_ID ^
@@ -124,7 +124,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud colab runtimes start RUNTIME_ID \
     --project=PROJECT_ID \
     --region=REGION
@@ -134,7 +134,7 @@ gcloud colab runtimes start RUNTIME_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud colab runtimes start RUNTIME_ID `
     --project=PROJECT_ID `
     --region=REGION
@@ -144,7 +144,7 @@ gcloud colab runtimes start RUNTIME_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud colab runtimes start RUNTIME_ID ^
     --project=PROJECT_ID ^
     --region=REGION
@@ -184,7 +184,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud colab runtimes delete RUNTIME_ID \
     --project=PROJECT_ID \
     --region=REGION
@@ -194,7 +194,7 @@ gcloud colab runtimes delete RUNTIME_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud colab runtimes delete RUNTIME_ID `
     --project=PROJECT_ID `
     --region=REGION
@@ -204,7 +204,7 @@ gcloud colab runtimes delete RUNTIME_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud colab runtimes delete RUNTIME_ID ^
     --project=PROJECT_ID ^
     --region=REGION

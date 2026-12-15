@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd
 title: Integrate with CI/CD
-description: Learn how to integrate CodeMender into GitHub Actions, Cloud Build, and Git pre-commit hooks to scan pull requests and generate automated fixes.
+description: Integrate CodeMender into CI/CD pipelines by using Terraform reference implementations, GitHub Actions, Cloud Build, and Git pre-commit hooks.
 data_source: docs.cloud.google.com
 ---
 
@@ -20,6 +20,7 @@ CodeMender can scan each pull request in your continuous integration and continu
 
 This document shows you how to do the following:
 
+- Deploy [reference implementations with HashiCorp Terraform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#reference-implementations) to automate Workload Identity Federation, isolate scans in Cloud Run jobs, or enforce checks across GitHub organizations.
 - Scan pull requests with [GitHub Actions](https://docs.github.com/en/actions) , and have CodeMender open a pull request with fixes.
 - Import and remediate Wiz findings with GitHub Actions using deterministic `finding_id` correlation, build and test validation, and triage-aware pull requests.
 - Scan pull requests with Cloud Build.
@@ -30,7 +31,7 @@ This document shows you how to do the following:
 
 To scan a pull request, run `cm find` with the `--diff` flag and the pull request's base branch:
 
-```
+```bash
 cm find . --diff=origin/main
 ```
 
@@ -46,7 +47,9 @@ For more information about how `--diff` compares with other scanning modes, see 
 
 CodeMender is available to a limited set of customers in Public Preview. Contact your sales team to get access.
 
-Make sure that your CodeMender CLI release supports pull request scans. The pipelines in this document download the latest stable release each time they run. To check a local installation, run `cm find --help` and look for the `--diff` flag. To update the CLI, run `cm update` . For more information, see [Install and configure the CLI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment) .
+Make sure that your CodeMender CLI release supports pull request scans. The Terraform reference implementations bundle the CodeMender CLI inside a container image. The GitHub Actions and Cloud Build pipelines in this document download the stable release each time they run.
+
+To check a local installation, run `cm find --help` and look for the `--diff` flag. To update the CLI, run `cm update` . For more information, see [Install and configure the CLI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment) .
 
 ### Required roles
 
@@ -83,16 +86,70 @@ Your administrator might also be able to give the CI/CD service account the requ
 When you run CodeMender in a [GitHub Actions workflow](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#github-actions) , a [Cloud Build trigger](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#cloud-build) , or a [Git pre-commit hook](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#pre-commit-hook) , CodeMender runs without asking for confirmation. Before you set up these integrations, consider the following:
 
 - **Confirmation prompts** : The `--yes` flag turns off the prompts that ask you to confirm the agent's commands and file writes. When `--sandbox=false` is set (or when running `cm fix` or `cm verify` with `--yes` ), the `--bypass-warning` flag skips the warning that the agent can modify files and run commands on your system. When `cm find` runs with the default OS-level sandbox enabled and default network isolation ( `permissive-closed` ), the workspace is mounted read-only and `cm find` skips command confirmation prompts and the warning automatically. Before you use these flags, read the Preview terms at the beginning of this document, including the terms about disabling human confirmation.
-- **Sandbox and policy boundaries** : The CI pipelines turn off the CodeMender sandbox with `--sandbox=false` . Commands that the agent runs, such as builds and tests when it fixes a finding, have the same access as the job, including its Google Cloud credentials and network access. The Linux sandbox uses user namespaces, which some CI environments, such as unprivileged containers, don't support. Even when `--sandbox=false` is set, CodeMender still enforces the workspace path boundary and `command_policy.yaml` blocklist unless you explicitly pass `--allow-all-paths` or `--allow-all-commands` . Turn off the sandbox only in isolated, disposable environments. If your CI environment supports the sandbox, remove `--sandbox=false` .
+- **Sandbox and policy boundaries** : The Terraform reference implementations run CodeMender inside an isolated [gVisor](https://gvisor.dev/) container or in Cloud Run jobs. Both options keep the CodeMender sandbox enabled and isolate `GITHUB_TOKEN` on the outer runner. The direct CI pipelines in this document turn off the CodeMender sandbox by using `--sandbox=false` , because some unprivileged container environments don't support Linux user namespaces. When `--sandbox=false` is set, commands that the agent runs have the same access as the job, including its Google Cloud credentials and network access, though CodeMender still enforces the workspace path boundary and `command_policy.yaml` blocklist unless you explicitly pass `--allow-all-paths` or `--allow-all-commands` . Turn off the sandbox only in isolated, disposable environments. If your CI environment supports the sandbox, remove `--sandbox=false` .
 - **Runners** : Run the GitHub Actions workflow on GitHub-hosted runners, such as `ubuntu-24.04` , which run each job in a new virtual machine. Don't use self-hosted runners that are reused between jobs.
 - **Untrusted code** : Code in a pull request can contain text that tries to steer the agent. The GitHub Actions workflow scans only pull requests from branches in the same repository, which only users with write access can create. For Cloud Build, use comment control so that an owner or collaborator must approve builds for pull requests from other contributors.
 - **Trusted repository instructions** : By default, CodeMender treats repository documentation and agent instruction files (such as `AGENTS.md` ) as untrusted data to help protect against prompt injection. Repository-scoped `.codemender/config.yaml` files can't enable `security.trust_repo_instructions` . Pass `--trust-repo-instructions` (or set `trust_repo_instructions` to `true` in the [Wiz remediation workflow](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#wiz-github-actions) ) only for trusted first-party repositories where `AGENTS.md` is protected by branch protection and code review. Don't enable this option on untrusted third-party repositories, pull requests from forks, or shared runners that also process untrusted code.
 - **Access** : Grant each service account only the [required Identity and Access Management (IAM) roles](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#required-roles) for its pipeline.
 - **Worst case** : For what can happen when the agent runs without confirmation, see [Confirmation prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#confirmation-prompts) .
 
+## Reference implementations with Terraform
+
+The open-source [CodeMender CI/CD reference implementations on GitHub](https://github.com/GoogleCloudPlatform/ai-security/tree/main/codemender/cicd) provide ready-to-use runner code, workflows, and Terraform configurations for deploying CodeMender across repositories and CI pipelines. You can use them to automate infrastructure setup and isolate scans further by using gVisor or Cloud Run jobs.
+
+The repository contains a containerized CodeMender runner, a pull request workflow, and Terraform modules. The workflow scans diffs, generates candidate fixes in parallel, posts inline review suggestions, and runs on-demand verification. The Terraform modules provision the required Google Cloud resources in either of two execution modes.
+
+The following table compares the two execution modes that the Terraform modules support:
+
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Execution mode</th>
+<th>What Terraform provisions</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Local container with gVisor</td>
+<td>A workload identity pool, an OpenID Connect (OIDC) provider, a service account granted the <code>roles/aiplatform.user</code> role, and optional repository secrets, variables, and labels for GitHub Actions.</td>
+<td><ol>
+<li>You don't need the extra isolation of a separate runtime environment.</li>
+<li>You can't deploy extra cloud infrastructure to isolate CodeMender.</li>
+<li>Your CI-hosted runners support gVisor containers (for example, GitHub Actions).</li>
+</ol></td>
+</tr>
+<tr class="even">
+<td>Cloud Run jobs</td>
+<td>A workload identity pool and OIDC provider, separate orchestrator and Cloud Run runtime service accounts (moving the <code>roles/aiplatform.user</code> role to the runtime service account), a Cloud Storage transit bucket with lifecycle expiration, an Artifact Registry repository, a container image built by using Cloud Build, a Cloud Run job, optional Virtual Private Cloud (VPC) and Cloud NAT egress, and optional repository secrets, variables, and labels for GitHub Actions.</td>
+<td><ol>
+<li>You want the strongest isolation for the CodeMender agent.</li>
+<li>You want a centralized management location for running CodeMender.</li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+
+In addition to Terraform modules, the repository includes the following:
+
+- Example workflows to enable GitHub organizations to enforce CodeMender checks across all repositories in the organization.
+- Modular CLI building blocks and container entry points for custom CI systems.
+- Container definitions for packaging project toolchains and dependencies into a custom runner image.
+
+Further documentation, including a [Quickstart with Terraform](https://github.com/GoogleCloudPlatform/ai-security/tree/main/codemender/cicd/terraform) , is available in the [GitHub repository](https://github.com/GoogleCloudPlatform/ai-security/tree/main/codemender/cicd) .
+
+To configure a single GitHub repository manually by using the Google Cloud CLI, see [Scan pull requests with GitHub Actions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#github-actions) .
+
 ## Scan pull requests with GitHub Actions
 
-The workflow in this section scans each pull request in a repository on GitHub.com. When CodeMender finds a vulnerability with `CRITICAL` or `HIGH` severity in the pull request's changes, the workflow does the following:
+See the [CodeMender CI/CD GitHub repository](https://github.com/GoogleCloudPlatform/ai-security/tree/main/codemender/cicd) for a [Quickstart with Terraform](https://github.com/GoogleCloudPlatform/ai-security/tree/main/codemender/cicd/terraform) and instructions for deploying to multiple repositories.
+
+The workflow in this section deploys to a single repository on GitHub.com and scans each pull request. When CodeMender finds a vulnerability with `CRITICAL` or `HIGH` severity in the pull request's changes, the workflow does the following:
 
 - Fails the **CodeMender scan** check.
 - Runs `cm fix` for each finding, and opens a pull request with the fixes into the pull request's branch.
@@ -101,11 +158,13 @@ The workflow also uploads the findings to GitHub code scanning.
 
 ### Set up Workload Identity Federation
 
-The workflow authenticates to Google Cloud with [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation) , so you don't store a service account key in GitHub. Run the following commands with the Google Cloud CLI:
+If you're deploying by using the Terraform configurations, skip this section and follow [Reference implementations with Terraform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd#reference-implementations) .
+
+To configure authentication manually, set up [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation) so that you don't store a service account key in GitHub. Run the following commands by using the gcloud CLI:
 
 1.  Set shell variables for your project and repository:
 
-    ```
+    ```bash
     PROJECT_ID="PROJECT_ID"
     GITHUB_ORG="GITHUB_ORG"
     REPO="GITHUB_ORG/REPOSITORY"
@@ -119,7 +178,7 @@ The workflow authenticates to Google Cloud with [Workload Identity Federation](h
 
 2.  Enable the APIs that Workload Identity Federation uses:
 
-    ```
+    ```bash
     gcloud services enable iam.googleapis.com \
         cloudresourcemanager.googleapis.com iamcredentials.googleapis.com \
         sts.googleapis.com --project="${PROJECT_ID}"
@@ -127,7 +186,7 @@ The workflow authenticates to Google Cloud with [Workload Identity Federation](h
 
 3.  Create a service account for the workflow, and grant it the Agent Platform User IAM role ( `roles/aiplatform.user` ):
 
-    ```
+    ```bash
     gcloud iam service-accounts create codemender-ci \
         --project="${PROJECT_ID}" \
         --display-name="CodeMender CI"
@@ -139,7 +198,7 @@ The workflow authenticates to Google Cloud with [Workload Identity Federation](h
 
 4.  Create a workload identity pool. If you already have a pool for GitHub Actions, skip this step, and use your pool's ID instead of `github` in the following steps.
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools create github \
         --project="${PROJECT_ID}" \
         --location="global" \
@@ -148,7 +207,7 @@ The workflow authenticates to Google Cloud with [Workload Identity Federation](h
 
 5.  Create a provider for GitHub in the pool. The attribute condition accepts tokens only from repositories that `GITHUB_ORG` owns.
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools providers create-oidc codemender \
         --project="${PROJECT_ID}" \
         --location="global" \
@@ -161,7 +220,7 @@ The workflow authenticates to Google Cloud with [Workload Identity Federation](h
 
 6.  Let workflows in your repository use the service account:
 
-    ```
+    ```bash
     POOL_ID=$(gcloud iam workload-identity-pools describe github \
         --project="${PROJECT_ID}" \
         --location="global" \
@@ -176,7 +235,7 @@ The workflow authenticates to Google Cloud with [Workload Identity Federation](h
 
 7.  Get the provider's full name. You need it in the next section.
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools providers describe codemender \
         --project="${PROJECT_ID}" \
         --location="global" \
@@ -213,7 +272,7 @@ For more information, see [Using secrets in GitHub Actions](https://docs.github.
 
 Commit the following workflow to your repository as `.github/workflows/codemender.yml` :
 
-```
+```yaml
 name: CodeMender
 
 on:
@@ -430,7 +489,7 @@ You can customize the workflow in the following ways:
 
 - To scan pull requests into some branches only, add a `branches` filter to the `pull_request` trigger. The workflow then doesn't scan fix pull requests, because their base is a pull request branch:
 
-  ```
+  ```yaml
   on:
     pull_request:
       branches: [main]
@@ -457,7 +516,7 @@ Complete [Set up Workload Identity Federation](https://docs.cloud.google.com/gem
 
 Commit the following workflow to your repository as `.github/workflows/codemender-wiz-remediation.yml` :
 
-```
+```yaml
 name: Wiz to CodeMender remediation
 
 on:
@@ -971,7 +1030,7 @@ Before you start, do the following:
 
 2.  Enable the Cloud Build API and the IAM API in the project that has access to CodeMender. The build uses CodeMender in the project that runs the build.
 
-    ```
+    ```bash
     PROJECT_ID="PROJECT_ID"
     gcloud services enable cloudbuild.googleapis.com iam.googleapis.com \
         --project="${PROJECT_ID}"
@@ -983,7 +1042,7 @@ Before you start, do the following:
 
 Create a service account for the build. Grant it the Agent Platform User IAM role ( `roles/aiplatform.user` ) to use CodeMender, and the Logs Writer role ( `roles/logging.logWriter` ) to write build logs:
 
-```
+```bash
 SA="codemender-build@${PROJECT_ID}.iam.gserviceaccount.com"
 
 gcloud iam service-accounts create codemender-build \
@@ -1001,7 +1060,7 @@ gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
 
 To save SARIF reports in a Cloud Storage bucket, also grant the service account access to the bucket:
 
-```
+```bash
 BUCKET="BUCKET"
 
 gcloud storage buckets add-iam-policy-binding "gs://${BUCKET}" \
@@ -1015,7 +1074,7 @@ Replace `BUCKET` with the name of your Cloud Storage bucket.
 
 Commit the following build config to the root of your repository as `cloudbuild.yaml` :
 
-```
+```yaml
 # Scans a pull request with CodeMender. The build fails when CodeMender finds
 # a CRITICAL or HIGH vulnerability in the pull request's changes.
 steps:
@@ -1089,7 +1148,7 @@ options:
 
 Create a trigger that runs the build for each pull request into `main` :
 
-```
+```bash
 REGION="REGION"
 CONNECTION="CONNECTION"
 REPOSITORY="REPOSITORY"
@@ -1146,7 +1205,7 @@ Each developer who uses the hook needs the following:
 
 To add the hook, save the following script as `.git/hooks/pre-commit` in your repository:
 
-```
+```bash
 #!/bin/sh
 # Scans staged changes with CodeMender before each commit.
 cm find . --diff --staged --fail-on=CRITICAL,HIGH --yes --bypass-warning
@@ -1165,7 +1224,7 @@ fi
 
 Make the script executable, and then add `.cm_project` to your `.gitignore` file, so that you don't commit the file that CodeMender creates to track the repository:
 
-```
+```bash
 chmod +x .git/hooks/pre-commit
 echo .cm_project >> .gitignore
 ```
@@ -1215,7 +1274,7 @@ To attribute token usage across teams that share a central Google Cloud project,
 
 In a disposable container with a fresh `~/.codemender` directory per run (such as a Cloud Run job task), run `cm stats --jsonl` in an `EXIT` trap so the container writes one single-line JSON summary across all turns and multi-worker `cm find --deep` or `cm find --diff` sessions, even when `cm find` exits with status 1 because of findings:
 
-```
+```bash
 export CM_TEAM_ID="TEAM_ID"
 trap 'cm stats --jsonl' EXIT
 
@@ -1239,7 +1298,7 @@ The `cm stats --jsonl` line includes `team_id` (or `team_ids` ), `model` (or `mo
 
 If you also want individual `session_metadata` , `interaction` , and `session_summary` events in Logging, filter the local JSONL session files with `jq -c` before the container exits:
 
-```
+```bash
 shopt -s nullglob
 session_logs=(~/.codemender/logs/sessions/*/*.jsonl)
 if (( ${#session_logs[@]} > 0 )); then

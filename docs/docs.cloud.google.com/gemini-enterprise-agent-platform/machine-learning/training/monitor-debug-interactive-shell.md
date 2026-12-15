@@ -88,7 +88,7 @@ The following partial REST request bodies show where to specify the `enableWebAc
 
 The following example is a partial request body for the [`projects.locations.customJobs.create` API method](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.customJobs/create) :
 
-```
+```json
 {
   ...
   "jobSpec": {
@@ -105,7 +105,7 @@ For an example of sending an API request to create a `CustomJob` , see [Creating
 
 The following example is a partial request body for the [`projects.locations.hyperparameterTuningJobs.create` API method](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.hyperparameterTuningJobs/create) :
 
-```
+```json
 {
   ...
   "trialJobSpec": {
@@ -124,7 +124,7 @@ The following examples show partial request bodies for the [`projects.locations.
 
 ### Without hyperparameter tuning
 
-```
+```json
 {
   ...
   "trainingTaskInputs": {
@@ -137,7 +137,7 @@ The following examples show partial request bodies for the [`projects.locations.
 
 ### With hyperparameter tuning
 
-```
+```json
 {
   ...
   "trainingTaskInputs": {
@@ -212,7 +212,7 @@ The following tabs show different ways to send a `projects.locations.customJobs.
 
 Run the [`gcloud ai custom-jobs describe` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/custom-jobs/describe) :
 
-```
+```bash
 gcloud ai custom-jobs describe JOB_ID \
   --region=LOCATION \
   --format=json
@@ -272,7 +272,7 @@ Invoke-WebRequest `
 
 In the output, look for the following:
 
-```
+```json
 {
   ...
   "state": "JOB_STATE_RUNNING",
@@ -293,7 +293,7 @@ The following tabs show different ways to send a `projects.locations.hyperparame
 
 Run the [`gcloud ai hp-tuning-jobs describe` command](https://docs.cloud.google.com/sdk/gcloud/reference/ai/hp-tuning-jobs/describe) :
 
-```
+```bash
 gcloud ai hp-tuning-jobs describe JOB_ID \
   --region=LOCATION \
   --format=json
@@ -353,7 +353,7 @@ Invoke-WebRequest `
 
 In the output, look for the following:
 
-```
+```json
 {
   ...
   "state": "JOB_STATE_RUNNING",
@@ -380,7 +380,7 @@ The preceding example shows the expected output for single-replica training: one
 
 For example, if your job has a primary worker pool with one replica and a secondary worker pool with two replicas, then the `webAccessUris` field looks similar to the following:
 
-```
+```json
 {
   "workerpool0-0": "URI_FOR_PRIMARY",
   "workerpool1-0": "URI_FOR_FIRST_SECONDARY",
@@ -400,7 +400,7 @@ When Gemini platform finishes running your job or trial, you will immediately lo
 
 In some cases, you might want to purposefully make your job run longer in order to debug with an interactive shell. For example, you can add code like the following to your training code in order to make the job keep running for at least an hour after an exception occurs:
 
-```
+```python
 import time
 import traceback
 
@@ -426,7 +426,7 @@ In the shell, you can use [`bq`](https://docs.cloud.google.com/bigquery/docs/bq-
 
 1.  Install `py-spy` :
 
-    ```
+    ```bash
     pip3 install py-spy
     ```
 
@@ -436,7 +436,7 @@ In the shell, you can use [`bq`](https://docs.cloud.google.com/bigquery/docs/bq-
 
 4.  If you use `py-spy record` to create an SVG file, copy this file to a Cloud Storage bucket so you can view it later on your local computer. For example:
 
-    ```
+    ```bash
     gcloud storage cp profile.svg gs://BUCKET
     ```
 
@@ -452,7 +452,7 @@ GPU-enabled containers running on nodes with GPUs typically have several command
 
 - Use [`nvprof`](https://docs.nvidia.com/cuda/profiler-users-guide/index.html) to collect a variety of GPU profiling information. Since `nvprof` can't attach to an existing process, you might want to use the tool to start an additional process running your training code. (This means your training code will run twice on the node.) For example:
 
-  ```
+  ```bash
   nvprof -o prof.nvvp python3 -m MODULE_NAME
   ```
 
@@ -460,7 +460,7 @@ GPU-enabled containers running on nodes with GPUs typically have several command
 
   Then transfer the output file to a Cloud Storage bucket so you can analyze it later on your local computer. For example:
 
-  ```
+  ```bash
   gcloud storage cp prof.nvvp gs://BUCKET
   ```
 
@@ -472,7 +472,7 @@ GPU-enabled containers running on nodes with GPUs typically have several command
 
   Then transfer the report to a Cloud Storage bucket so you can analyze it later on your local computer or send it to NVIDIA. For example:
 
-  ```
+  ```bash
   gcloud storage cp nvidia-bug-report.log.gz gs://BUCKET
   ```
 
@@ -480,7 +480,7 @@ GPU-enabled containers running on nodes with GPUs typically have several command
 
 If `bash` can't find any of these NVIDIA commands, try adding `/usr/local/nvidia/bin` and `/usr/local/cuda/bin` to the shell's `PATH` :
 
-```
+```bash
 export PATH="/usr/local/nvidia/bin:/usr/local/cuda/bin:${PATH}"
 ```
 
@@ -488,7 +488,7 @@ export PATH="/usr/local/nvidia/bin:/usr/local/cuda/bin:${PATH}"
 
 1.  Configure `peered-dns-domains` .
 
-    ```
+    ```bash
     {
       VPC_NAME=NETWORK_NAME
       REGION=LOCATION
@@ -507,7 +507,7 @@ export PATH="/usr/local/nvidia/bin:/usr/local/cuda/bin:${PATH}"
 
 2.  Configure `DNS managed zone` .
 
-    ```
+    ```bash
     {
       PROJECT_ID=PROJECT_ID
       ZONE_NAME=$PROJECT_ID-aiplatform-training-cloud-google-com
@@ -526,7 +526,7 @@ export PATH="/usr/local/nvidia/bin:/usr/local/cuda/bin:${PATH}"
 
 3.  Record DNS transaction.
 
-    ```
+    ```bash
     {
       gcloud dns record-sets transaction start --zone=$ZONE_NAME
 

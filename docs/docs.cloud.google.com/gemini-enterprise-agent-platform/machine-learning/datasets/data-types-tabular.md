@@ -316,13 +316,13 @@ If you trained your model on data stored in BigQuery and you are using a JSON ob
 
 For example, if your training data contained `length` features of type FLOAT64, the following JSON key-value pair is correct:
 
-```
+```bash
 "length":3.6,
 ```
 
 Conversely, the following JSON key-value pair will throw an error:
 
-```
+```bash
 "length":"3.6",
 ```
 

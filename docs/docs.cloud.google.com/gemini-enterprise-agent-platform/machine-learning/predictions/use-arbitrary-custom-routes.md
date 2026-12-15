@@ -21,7 +21,7 @@ This feature is in the public preview stage and has the following restrictions:
 
 ## Uploading an invoke enabled Model
 
-```
+```python
 from google.cloud import aiplatform
 
 invoke_enabled_model = aiplatform.Model.upload(
@@ -37,7 +37,7 @@ invoke_enabled_model = aiplatform.Model.upload(
 
 ## Deploying an invoke enabled Model
 
-```
+```python
 dedicated_endpoint = aiplatform.Endpoint.create(
     display_name="dedicated-endpoint-for-invoke-enabled-model",
     dedicated_endpoint_enabled=True,
@@ -62,7 +62,7 @@ Invoke route allows access to all non-root request paths in the deployment. For 
 
 Invoke request to a dedicated endpoint will be routed to one of deployed models based on the traffic split configuration.
 
-```
+```python
 def invoke_tabular_sample(
     project: str,
     location: str,
@@ -95,7 +95,7 @@ def invoke_tabular_sample(
 
 Invoke request can be made to target a specific deployed model. It can be useful for testing and debugging.
 
-```
+```python
 def invoke_direct_deployed_model_inference_tabular_sample(
     project: str,
     location: str,

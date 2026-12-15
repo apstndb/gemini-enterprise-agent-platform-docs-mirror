@@ -33,7 +33,7 @@ Use the following instructions to view logs for your Agent Platform Pipelines jo
 
 1.  Run the following command to enable the Cloud Logging API:
 
-    ```
+    ```bash
     gcloud services enable logging.googleapis.com
     ```
 
@@ -43,7 +43,7 @@ Use the following instructions to view logs for your Agent Platform Pipelines jo
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud logging read "projects/PROJECT_ID/logs/aiplatform.googleapis.com/pipeline_job_events" \
         --limit=LIMIT
     ```
@@ -52,7 +52,7 @@ Use the following instructions to view logs for your Agent Platform Pipelines jo
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud logging read "projects/PROJECT_ID/logs/aiplatform.googleapis.com/pipeline_job_events" `
         --limit=LIMIT
     ```
@@ -61,7 +61,7 @@ Use the following instructions to view logs for your Agent Platform Pipelines jo
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud logging read "projects/PROJECT_ID/logs/aiplatform.googleapis.com/pipeline_job_events" ^
         --limit=LIMIT
     ```
@@ -89,7 +89,7 @@ Use the following instructions to view logs for your Agent Platform Pipelines ta
 
 1.  Run the following command to enable the Cloud Logging API:
 
-    ```
+    ```bash
     gcloud services enable logging.googleapis.com
     ```
 
@@ -99,7 +99,7 @@ Use the following instructions to view logs for your Agent Platform Pipelines ta
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud logging read "projects/PROJECT_ID/logs/aiplatform.googleapis.com/pipeline_job_task_events" \
         --limit=LIMIT
     ```
@@ -108,7 +108,7 @@ Use the following instructions to view logs for your Agent Platform Pipelines ta
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud logging read "projects/PROJECT_ID/logs/aiplatform.googleapis.com/pipeline_job_task_events" `
         --limit=LIMIT
     ```
@@ -117,7 +117,7 @@ Use the following instructions to view logs for your Agent Platform Pipelines ta
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud logging read "projects/PROJECT_ID/logs/aiplatform.googleapis.com/pipeline_job_task_events" ^
         --limit=LIMIT
     ```

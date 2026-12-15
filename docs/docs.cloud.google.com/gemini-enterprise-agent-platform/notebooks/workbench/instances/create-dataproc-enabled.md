@@ -146,7 +146,7 @@ If the curl command fails, check to make sure that:
 
 Agent Platform Workbench instances are created with Managed Service for Apache Spark enabled by default. You can create a Agent Platform Workbench instance with Managed Service for Apache Spark turned off by setting the `disable-mixer` `metadata` key to `true` .
 
-```
+```bash
 gcloud workbench instances create INSTANCE_NAME --metadata=disable-mixer=true
 ```
 
@@ -154,7 +154,7 @@ gcloud workbench instances create INSTANCE_NAME --metadata=disable-mixer=true
 
 You can enable Managed Service for Apache Spark on a stopped Agent Platform Workbench instance by updating the metadata value.
 
-```
+```bash
 gcloud workbench instances update INSTANCE_NAME --metadata=disable-mixer=false
 ```
 

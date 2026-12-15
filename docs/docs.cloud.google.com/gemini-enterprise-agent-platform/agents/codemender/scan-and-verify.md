@@ -24,31 +24,31 @@ To scan your codebase for vulnerabilities, run `cm find` . By default, `cm find`
 
 Scan a specific subdirectory:
 
-```
+```bash
 cm find ./src/auth/
 ```
 
 Run a faster single-session quick scan on a subdirectory:
 
-```
+```bash
 cm find ./src/auth/ --quick
 ```
 
 Scan only the modified files in a subdirectory:
 
-```
+```bash
 cm find --diff ./src/auth/
 ```
 
 Scan a single file:
 
-```
+```bash
 cm find ./src/auth/session_manager.py
 ```
 
 Skip interactive approval prompts during the scan:
 
-```
+```bash
 cm find ./src/auth/ -y
 ```
 
@@ -62,7 +62,7 @@ Once CodeMender identifies potential vulnerabilities, ask it to verify exploitab
 
 Locate the `finding-id` from the output of `cm report` or `cm find` , then run:
 
-```
+```bash
 cm verify FINDING_ID
 ```
 

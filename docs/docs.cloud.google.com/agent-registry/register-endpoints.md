@@ -56,7 +56,7 @@ The specification flags you use determine which resource collection your compone
 
 To add your endpoint to Agent Registry, create a `Service` resource with the [`gcloud agent-registry services create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/create) command and the `--endpoint-spec-type` flag set to `no-spec` :
 
-```
+```bash
 gcloud agent-registry services create ENDPOINT_NAME \
     --project=PROJECT_ID \
     --location=REGION \
@@ -82,7 +82,7 @@ The specification block you configure determines which resource collection your 
 
 To register an external endpoint, configure the `google_agent_registry_service` resource with the `endpoint_spec` block:
 
-```
+```terraform
 resource "google_agent_registry_service" "endpoint" {
   location     = "REGION"
   service_id   = "ENDPOINT_NAME"
@@ -145,7 +145,7 @@ Follow these steps to register a composite Google APIs endpoint:
 
 Register the endpoint with multiple interface URLs in the central governance project by using the [`gcloud agent-registry services create`](https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/services/create) command:
 
-```
+```bash
 gcloud agent-registry services create SERVICE_NAME \
     --project=CENTRAL_PROJECT_ID \
     --location=REGION \
@@ -170,7 +170,7 @@ Replace the following:
 
 To register the composite Google APIs endpoint using Terraform, define the `google_agent_registry_service` resource with multiple `interfaces` blocks:
 
-```
+```terraform
 resource "google_agent_registry_service" "core_gapi_services" {
   project      = "CENTRAL_PROJECT_ID"
   location     = "REGION"

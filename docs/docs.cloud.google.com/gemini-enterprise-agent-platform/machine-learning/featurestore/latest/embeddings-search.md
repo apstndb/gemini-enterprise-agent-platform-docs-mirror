@@ -45,7 +45,7 @@ To search for approximate nearest neighbors, you need to first do the following:
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -467,7 +467,7 @@ Use the following code sample to connect to the Private Service Connect endpoint
 
 ### Python
 
-```
+```python
 from google.cloud.aiplatform_v1 import FeatureOnlineStoreServiceClient
 from google.cloud.aiplatform_v1.services.feature_online_store_service.transports.grpc import FeatureOnlineStoreServiceGrpcTransport
 import grpc
@@ -494,7 +494,7 @@ Use the following sample to search for semantically related entities by specifyi
 
 ### Python
 
-```
+```python
 data_client.search_nearest_entities(
   request=feature_online_store_service_pb2.SearchNearestEntitiesRequest(
       feature_view=f"projects/PROJECT_ID/locations/LOCATION_ID/featureOnlineStores/FEATUREONLINESTORE_NAME/featureViews/FEATUREVIEW_NAME",
@@ -530,7 +530,7 @@ Use the following sample to search for semantically related entities by specifyi
 
 ### Python
 
-````
+```` python
 data_client.search_nearest_entities(
   request=feature_online_store_service_pb2.SearchNearestEntitiesRequest(
       feature_view=f"projects/PROJECT_ID/locations/LOCATION_ID/featureOnlineStores/FEATUREONLINESTORE_NAME/featureViews/FEATUREVIEW_NAME",

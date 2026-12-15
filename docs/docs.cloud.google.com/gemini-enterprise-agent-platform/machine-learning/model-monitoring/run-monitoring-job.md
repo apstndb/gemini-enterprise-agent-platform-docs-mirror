@@ -32,7 +32,7 @@ Run a one-time monitoring job. Set the target and baseline datasets as well as t
 
 ### Python SDK
 
-```
+```python
 from vertexai.resources.preview import ml_monitoring
 
 FEATURE_THRESHOLDS = {
@@ -139,7 +139,7 @@ You can set one or more schedule runs for a model monitor. To use continuous mon
 
 To set the frequency of monitoring jobs, use a [cron expression](https://docs.cloud.google.com/scheduler/docs/configuring/cron-job-schedules) .
 
-```
+```python
 my_model_monitoring_schedule=my_model_monitor.create_schedule(
   display_name=SCHEDULE_DISPLAY_NAME,
   # Every day at 0:00(midnight)
@@ -189,7 +189,7 @@ You can pause and resume a schedule to skip or temporarily halt monitoring job r
 
 ### Python SDK
 
-```
+```python
 # Pause schedule
 my_model_monitor.pause_schedule(my_monitoring_schedule.name)
 
@@ -215,7 +215,7 @@ Delete a schedule if you're not using it. Your existing data remains as well as 
 
 ### Python SDK
 
-```
+```python
 my_model_monitor.delete_schedule(my_monitoring_schedule.name)
 ```
 

@@ -30,7 +30,7 @@ Throughout this tutorial, use Google Cloud console and [Cloud Shell](https://doc
 
 2.  If Cloud Shell does not display `( `` PROJECT_ID `` )$` in its prompt (where ` PROJECT_ID ` is replaced by your Google Cloud project ID), then run the following command to configure Cloud Shell to use your project:
 
-    ```
+    ```bash
     gcloud config set project PROJECT_ID
     ```
 
@@ -44,7 +44,7 @@ Create a regional [Cloud Storage](https://docs.cloud.google.com/storage/docs) bu
 
 To create the Cloud Storage bucket, run the following command in your Cloud Shell session:
 
-```
+```bash
 gcloud storage buckets create gs://BUCKET_NAME --project=PROJECT_ID --location=us-central1
 ```
 
@@ -57,13 +57,13 @@ Replace the following:
 
 Download sample code to use for the rest of the tutorial.
 
-```
+```bash
 gcloud storage cp gs://cloud-samples-data/ai-platform/hello-custom/hello-custom-sample-v1.tar.gz - | tar -xzv
 ```
 
 To optionally view the sample code files, run the following command:
 
-```
+```bash
 ls -lpR hello-custom-sample
 ```
 

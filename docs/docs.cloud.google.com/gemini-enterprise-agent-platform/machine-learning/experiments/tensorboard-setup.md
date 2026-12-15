@@ -20,7 +20,7 @@ The Vertex AI TensorBoard integration with custom training requires [attaching a
 
 1.  Create a service account:
 
-    ```
+    ```bash
     gcloud --project=PROJECT_ID iam service-accounts create USER_SA_NAME
     ```
 
@@ -34,7 +34,7 @@ The Vertex AI TensorBoard integration with custom training requires [attaching a
 
     > **Note:** You need at least project level setIamPolicy permission to run these commands. For details, see [Required Permissions](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#required-permissions) for details.
 
-    ```
+    ```bash
     SA_EMAIL="USER_SA_NAME@PROJECT_ID.iam.gserviceaccount.com"
 
     gcloud projects add-iam-policy-binding PROJECT_ID \
@@ -56,7 +56,7 @@ A Cloud Storage bucket is required to store the Vertex AI TensorBoard logs your 
 
 You can use an existing bucket instead of following the bucket creation step described here. When using an existing bucket, the location of the bucket has to be the same location your [Vertex AI TensorBoard instance was created in](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create-tensorboard-instance) .
 
-```
+```bash
 UNIQUE_SUFFIX=$(python3 -c "import uuid; print(uuid.uuid4().hex[:8])")
 GCS_BUCKET_NAME="PROJECT_ID-tb-logs-LOCATION_ID-${UNIQUE_SUFFIX}"
 gcloud storage buckets create "gs://${GCS_BUCKET_NAME}" --location=LOCATION_ID

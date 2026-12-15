@@ -68,7 +68,7 @@ By default, Ray on Vertex AI Cloud Logging is enabled.
 
 - To disable the export of Ray logs to Cloud Logging, use the following Agent Platform SDK for Python command:
 
-  ```
+  ```python
   vertex_ray.create_ray_cluster(..., enable_logging=False, ...)
   ```
 
@@ -140,7 +140,7 @@ Once synced, you can create and add any dashboard you need based on the Ray on G
 
 By default, the Ray on Gemini platform metrics collections are enabled. Here's how to disable them using Agent Platform SDK for Python:
 
-```
+```python
 vertex_ray.create_ray_cluster(..., enable_metrics_collection=False, ...)
 ```
 

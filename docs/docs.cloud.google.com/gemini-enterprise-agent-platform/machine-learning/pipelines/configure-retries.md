@@ -10,7 +10,7 @@ You can specify whether a pipeline task must be rerun if it fails, by configurin
 
 Use the following code sample to configure the failure policy of a pipeline task named `train_op` by using the [`set_retry`](https://kubeflow-pipelines.readthedocs.io/page/source/dsl.html#kfp.dsl.PipelineTask.set_retry) method in the Kubeflow Pipelines SDK:
 
-```
+```python
 from kfp import dsl
 
 @dsl.pipeline(name='custom-container-pipeline')

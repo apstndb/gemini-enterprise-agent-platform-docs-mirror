@@ -48,7 +48,7 @@ When you create a serverless training job that mounts an NFS share, you must spe
 
 1.  To use Private Service Connect interface:
 
-    ```
+    ```bash
     pscInterfaceConfig:
          network_attachment: NETWORK_ATTACHMENT_NAME
     workerPoolSpecs:
@@ -88,7 +88,7 @@ When you create a serverless training job that mounts an NFS share, you must spe
 
 2.  Create your custom job and pass your `config.yaml` file to the `--config` parameter.
 
-    ```
+    ```bash
     gcloud ai custom-jobs create \
       --region=LOCATION \
       --display-name=JOB_NAME \
@@ -105,7 +105,7 @@ When you create a serverless training job that mounts an NFS share, you must spe
 
 1.  Use VPC Peering if you want the job to use VPC Peering/PSA on the job or not.
 
-    ```
+    ```bash
     network: projects/PROJECT_NUMBER/global/networks/NETWORK_NAME
     workerPoolSpecs:
         - machineSpec:
@@ -147,7 +147,7 @@ When you create a serverless training job that mounts an NFS share, you must spe
 
 2.  Create your custom job and pass your `config.yaml` file to the `--config` parameter.
 
-    ```
+    ```bash
     gcloud ai custom-jobs create \
       --region=LOCATION \
       --display-name=JOB_NAME \

@@ -35,7 +35,7 @@ You might also be able to get the required permissions through [custom roles](ht
 
 4.  In the first cell of the notebook file, enter the following:
 
-    ```
+    ```python
     # Import datetime
     import datetime
 

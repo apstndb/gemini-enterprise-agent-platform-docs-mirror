@@ -86,7 +86,7 @@ To create a Agent Platform Workbench instance by using the Google Cloud console,
 
 10. To verify that your end user credentials are available within JupyterLab, open a Terminal in JupyterLab, and enter the following command:
 
-    ```
+    ```bash
     gcloud auth list
     ```
 
@@ -108,7 +108,7 @@ After you can access JupyterLab on your instance, do the following:
 
 4.  In the terminal window, run the following:
 
-    ```
+    ```bash
     gcloud auth login
     ```
 
@@ -128,7 +128,7 @@ If you [created an instance with third party credentials](https://docs.cloud.goo
 
 4.  In the terminal window, run the following:
 
-    ```
+    ```bash
     gcloud auth login --cred-file="CREDENTIAL_FILE"
     ```
 
@@ -138,6 +138,6 @@ If you [created an instance with third party credentials](https://docs.cloud.goo
 
 6.  Confirm that your credentials are accessible through your instance by using the following command:
 
-    ```
+    ```bash
     gcloud auth list
     ```

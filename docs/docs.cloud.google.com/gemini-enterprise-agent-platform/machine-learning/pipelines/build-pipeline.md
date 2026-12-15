@@ -41,7 +41,7 @@ Before you build and run your pipelines, use the following instructions to set u
 
 2.  Install v2 or later of the Kubeflow Pipelines SDK.
 
-    ```
+    ```bash
     pip install --upgrade "kfp>=2,<3"
     ```
 
@@ -112,13 +112,13 @@ To set up authentication, you must create a service account key, and set an envi
 
     Replace ` [PATH] ` with the path of the JSON file that contains your service account key.
 
-    ```
+    ```bash
     export GOOGLE_APPLICATION_CREDENTIALS="[PATH]"
     ```
 
     For example:
 
-    ```
+    ```bash
     export GOOGLE_APPLICATION_CREDENTIALS="/home/user/Downloads/service-account-file.json"
     ```
 
@@ -128,19 +128,19 @@ To set up authentication, you must create a service account key, and set an envi
 
     With PowerShell:
 
-    ```
+    ```bash
     $env:GOOGLE_APPLICATION_CREDENTIALS="[PATH]"
     ```
 
     For example:
 
-    ```
+    ```bash
     $env:GOOGLE_APPLICATION_CREDENTIALS="C:\Users\username\Downloads\[FILE_NAME].json"
     ```
 
     With command prompt:
 
-    ```
+    ```bash
     set GOOGLE_APPLICATION_CREDENTIALS=[PATH]
     ```
 
@@ -152,7 +152,7 @@ Kubeflow pipeline components are factory functions that create pipeline steps. E
 
 Components are used to create pipeline steps. When a pipeline runs, steps are executed as the data they depend on becomes available. For example, a training component could take a CSV file as an input and use it to train a model.
 
-```
+```python
 import kfp
 from google.cloud import aiplatform
 from google_cloud_pipeline_components.v1.dataset import ImageDatasetCreateOp
@@ -224,7 +224,7 @@ Replace the following:
 
 After the workflow of your pipeline is defined, you can proceed to compile the pipeline into YAML format. The YAML file includes all the information for executing your pipeline on Agent Platform Pipelines.
 
-```
+```python
 from kfp import compiler
 
 compiler.Compiler().compile(
@@ -237,7 +237,7 @@ compiler.Compiler().compile(
 
 After the workflow of your pipeline is compiled into the YAML format, you can use the Gemini platform Python client to submit and run your pipeline.
 
-```
+```python
 import google.cloud.aiplatform as aip
 
 # Before initializing, make sure to set the GOOGLE_APPLICATION_CREDENTIALS
@@ -291,7 +291,7 @@ This page shows you how to define and run a pipeline that consists of two tasks.
 
 2.  Use the following code sample to define a starter pipeline:
 
-    ```
+    ```python
     from kfp import dsl
 
     # Define a component to add two numbers.
@@ -315,7 +315,7 @@ When you use `local.init()` , you must specify a runner type. The runner type in
 
 Use the following sample to specify the `DockerRunner` runner type for running each task in a container. For more information about local runners supported by KFP, see [Local runners](https://www.kubeflow.org/docs/components/pipelines/v2/local-execution/#local-runners) in the KFP documentation.
 
-```
+```python
 from kfp import local
 
 local.init(runner=local.DockerRunner())
@@ -325,7 +325,7 @@ pipeline_task = addition_pipeline(x=1, y=2, z=3)
 
 Use the following code to view the output of the pipeline task upon local execution:
 
-```
+```python
 print(f'Result: {pipeline_task.output}')
 ```
 
@@ -353,7 +353,7 @@ Use the following process to build a pipeline.
 
 4.  Use the Kubeflow Pipelines SDK compiler to compile your pipeline.
 
-    ```
+    ```python
     from kfp import compiler
 
     compiler.Compiler().compile(

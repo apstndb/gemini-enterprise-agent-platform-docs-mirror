@@ -121,7 +121,7 @@ Your Dockerfile can include additional logic, depending on your needs. For more 
 
 The logic in your Dockerfile may vary according to your needs, but in general it resembles this:
 
-```
+```bash
 # Specifies base image and tag
 FROM image:tag
 WORKDIR /root
@@ -148,7 +148,7 @@ If you want to train on Gemini platform using a TPU VM, then you must adjust you
 
 Create the correct image URI by using environment variables, and then build the Docker image:
 
-```
+```bash
 export PROJECT_ID=$(gcloud config list project --format "value(core.project)")
 export REPO_NAME=REPOSITORY_NAME
 export IMAGE_NAME=IMAGE_NAME
@@ -170,7 +170,7 @@ Learn more about [Artifact Registry's requirements for naming your container ima
 
 Verify the container image by running it as a container locally. You likely want to run your training code on a smaller dataset or for a shorter number of iterations than you plan to run on Gemini platform. For example, if the entrypoint script in your container image accepts an `--epochs` flag to control how many [epochs](https://developers.google.com/machine-learning/glossary#epoch) it runs for, you might run the following command:
 
-```
+```bash
 docker run ${IMAGE_URI} --epochs 1
 ```
 
@@ -180,7 +180,7 @@ If the local run works, you can push the container to Artifact Registry.
 
 First, run [`gcloud auth configure-docker us-central1-docker.pkg.dev`](https://docs.cloud.google.com/sdk/gcloud/reference/auth/configure-docker) if you have not already done so in your development environment. Then run the following command:
 
-```
+```bash
 docker push ${IMAGE_URI}
 ```
 
