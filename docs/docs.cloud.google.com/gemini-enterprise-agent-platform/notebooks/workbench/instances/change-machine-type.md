@@ -24,7 +24,20 @@ Each machine type and GPU configuration is billed at a different rate. Make sure
 
 ### Changing between G2 and non-G2 machine types not supported
 
-Changing between a [G2 machine type](https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines#g2-vms) and a non-G2 machine type isn't supported. If your instance has a G2 machine type, you can only change the machine type to a different G2 machine type. If your instance has a non-G2 machine type, you can change the machine type to a different non-G2 machine type, such as an E2 or N2 machine type.
+Changing between a [G2 machine type](https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines#g2-vms) and a non-G2 machine type isn't supported. If your instance has a G2 machine type, you can only change the machine type to a different G2 machine type. If your instance has a non-G2 machine type, you can change the machine type to a different non-G2 machine type that supports the same disk type, such as an E2 or N2 machine type.
+
+### Changing to Hyperdisk-only machine types (such as N4) not supported from Persistent Disk instances
+
+Agent Platform Workbench instances support the following machine series:
+
+- **General-purpose (CPU):** E2, N1, N2, N2D, and N4. Other series such as C3, C3D, C4, C4D, and N4D aren't supported.
+- **Accelerator-optimized (GPU):** A2, A3, A4, A4X, G2, and G4.
+
+The N4, G4, A4, A4X, and A3 Ultra ( `a3-ultragpu` ) machine types don't support [Persistent Disk](https://docs.cloud.google.com/compute/docs/disks/persistent-disks) types ( `pd-standard` , `pd-balanced` , or `pd-ssd` ). On Agent Platform Workbench instances, these machine types require [Hyperdisk Balanced](https://docs.cloud.google.com/compute/docs/disks/hyperdisks) boot and data disks.
+
+You can't change the machine type of an existing Persistent Disk-backed instance (such as an E2, N1, N2, or N2D instance) to N4 or another Hyperdisk-only machine type in place. To move to a Hyperdisk-only machine type, create a new Agent Platform Workbench instance with Hyperdisk Balanced disks and migrate your data—for example, by copying files from `/home/jupyter` through Cloud Storage or by [backing up and restoring from a snapshot](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/restore-snapshot) .
+
+If both the current and target machine types are supported and compatible with Persistent Disk (for example, changing from N2D to N2 in the same zone), you can change the machine type in place after shutting down the instance.
 
 ### Moving to a smaller machine type
 

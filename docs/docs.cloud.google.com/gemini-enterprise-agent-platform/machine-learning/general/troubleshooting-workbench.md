@@ -117,6 +117,35 @@ You're unable to create a Agent Platform Workbench instance with GPUs.
 
 Determine the number of GPUs available in your project by [checking the quotas page](https://console.cloud.google.com/quotas) . If GPUs aren't listed on the quotas page, or you require additional GPU quota, you can request a quota increase for Compute Engine GPUs. See [Request a higher quota limit](https://docs.cloud.google.com/docs/quota_detail/view_manage#requesting_higher_quota) .
 
+### Resource availability errors ( `ZONE_RESOURCE_POOL_EXHAUSTED` )
+
+**Issue**
+
+When you create or start a Agent Platform Workbench instance, the operation fails with a `ZONE_RESOURCE_POOL_EXHAUSTED` or `ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS` error message similar to the following:
+
+```
+The zone 'projects/PROJECT_ID/zones/ZONE' does not have
+enough resources available to fulfill the request.
+```
+
+When a Agent Platform Workbench instance is stopped—either manually or by [idle shutdown](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/idle-shutdown) , which is enabled by default after 180 inactive minutes—its vCPUs, memory, and GPUs are released back to the shared zonal resource pool. If demand in that zone is temporarily high, restarting the instance can fail until resources become available again.
+
+**Solution**
+
+Before changing your instance configuration, check whether the instance is already running in the Google Cloud console. If it is running, avoid stopping it until your active work finishes.
+
+> **Note:** A running Agent Platform Workbench instance continues to incur full compute charges (vCPU, memory, and any attached GPUs) whether or not JupyterLab is open or a notebook kernel is active. Compute charges stop only when you [shut down the instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/shut-down) ; disk storage charges and scheduled executions still apply.
+
+To work around temporary zonal resource constraints, try one of the following options:
+
+- **Wait and retry later:** If you need the same machine type in the same zone, retry starting or creating the instance later.
+- **Switch to a compatible machine type in the same zone:** If your instance uses Persistent Disks, shut it down and change in place to another Persistent Disk-compatible supported CPU series, such as changing from N2D to N2. See [Change machine type and configure GPUs of an instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/change-machine-type) .
+- **Create a new instance in another zone:** Back up the data disk using a snapshot, create a new instance in another zone in the region, and restore the data. See [Back up and restore data by using a snapshot](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/restore-snapshot) .
+- **Create a new N4 instance with Hyperdisk Balanced:** Because N4 doesn't support Persistent Disk, you can't switch an existing Persistent Disk-backed instance to N4 in place. Instead, create a new N4 instance using Hyperdisk Balanced disks and migrate your data. Note that some Compute Engine series recommended for general virtual machines (such as C3, C3D, C4, C4D, and N4D) aren't supported on Agent Platform Workbench instances. See [Changing to Hyperdisk-only machine types](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/change-machine-type#changing-hyperdisk-only) .
+- **Reserve zonal capacity:** For workloads that require assured zonal availability, use [Compute Engine reservations with Agent Platform Workbench instances](https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/reservations) . Because on-demand reservations are billed continuously until deleted, weigh reservation cost against intermittent or periodic usage.
+
+For broader mitigation guidance across Compute Engine, see [Troubleshoot resource availability errors](https://docs.cloud.google.com/compute/docs/troubleshooting/troubleshooting-resource-availability) .
+
 ### Creating Agent Platform Workbench instances
 
 This section describes how to troubleshoot issues related to creating Agent Platform Workbench instances.

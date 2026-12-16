@@ -16,6 +16,18 @@ To get the latest product updates delivered to you, add the URL of this page to 
 
 Feature
 
+**Decisions API and Gemini Decision 2 (Preview)**
+
+The [Decisions API](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions) and [Gemini Decision 2](https://docs.cloud.google.com/gemini/platform/models/gemini/decision) ( `gemini-decision-2` ) are available in [Preview](https://cloud.google.com/products#product-launch-stages) on the Gemini platform. The Decisions API provides a single-pass interface for high-throughput classification, routing, gating, and rubric-scoring workloads:
+
+- **Typed question batching with zero output tokens** : Evaluates 1 to 1,000 named yes-or-no ( `noul` ), multiple-choice ( `choice` ), and rubric-scored ( `score` ) questions against shared text, image, audio, video, and PDF document input in a single prefill pass. Supports 2 to 255 options or ordered levels and returns calibrated probabilities and confidence values with `0` generated output tokens.
+
+- **Endpoints, SDKs, and governance** : Available on the `global` , `us` ( `aiplatform.us.rep.googleapis.com` ), and `eu` ( `aiplatform.eu.rep.googleapis.com` ) endpoints ( `v1` and `v1beta1` ) with Standard PayGo on shared capacity and Priority PayGo. Accessible through REST and the Google Gen AI SDK ( `3.2.0` or later) using `decisions.create` in Python, TypeScript, and JavaScript. Supports VPC Service Controls, Cloud Audit Logs Data Access audit logging, and synchronous input safety filtering through `prompt_feedback` .
+
+To get started with `gemini-decision-2` , see the [Decisions API overview](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions) , [Evaluate structured decisions with the Decisions API](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions/developer-guide) , and [Gemini Decision 2](https://docs.cloud.google.com/gemini/platform/models/gemini/decision) .
+
+Feature
+
 **[Preview](https://cloud.google.com/products#product-launch-stages)** : Use environment-based agent evaluation in Harbor sandboxes to test agents on multi-step tasks (such as shell, file, skill, and coding tasks) inside isolated containers in your Google Cloud project. Evaluation runs grade both deterministic verifier outcomes and execution trajectories, and you can optionally score coding tasks with the [`coding_quality_v1`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details#coding-quality) metric. Environment-based evaluation is available through the `v1beta1` REST API and Google Cloud console, with dataset import in the `agentplatform` module of `google-cloud-aiplatform` 2.11.0 and later. Preview runs use the `antigravity-cli` harness, a regional endpoint ( `global` isn't supported), and a run-as service account that you manage. End-to-end customer-managed encryption keys (CMEK) and VPC Service Controls aren't supported. For more information, see [Evaluate agents in Harbor sandboxes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor) .
 
 ## December 14, 2026
@@ -66,6 +78,16 @@ Security
 | [CVE-2026-97399](https://security-tracker.debian.org/tracker/CVE-2026-97399) | Unspecified        | N/A                 | `glibc` (OS) | `2.41-12+deb13u5` |
 
 Common Vulnerabilities and Exposures (CVEs) resolved in Agent Gateway for cross-cloud 0.1.2-preview
+
+Feature
+
+**Conflict check for semantic governance policies**
+
+When you create a semantic governance policy, or change its constraint, MCP tools, or agent, Gemini checks the policy against the agent's other policies before it's saved. If the check finds a conflict, the save fails and returns an explanation that quotes the conflicting text. If a policy overrides, is overridden by, or repeats another policy, the save succeeds and returns a summary of the overlap.
+
+To save a conflicting policy anyway, override the check in the Google Cloud console, with the Google Cloud CLI, or with the REST API. When the agent has other policies, each check is billed as a Gemini request.
+
+For more information, see [Conflicting constraints](https://docs.cloud.google.com/gemini/platform/govern/policies/semantic-governance-overview#conflicting-constraints) and [Review policy conflicts](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-semantic-governance#review-policy-conflicts) .
 
 Feature
 

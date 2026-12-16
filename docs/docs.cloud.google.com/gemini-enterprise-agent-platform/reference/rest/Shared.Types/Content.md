@@ -115,6 +115,18 @@ The following is a list of mutually exclusive fields. At most one of the fields 
 
 Optional. Video metadata. The metadata should only be specified while the video data is presented in inlineData or fileData.
 
+`documentMetadata` `object ( `[`DocumentMediaMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Content#DocumentMediaMetadata)` )`
+
+Optional. Document metadata. The metadata should only be specified while the document data is presented in inlineData or fileData.
+
+`spreadsheetMetadata` `object ( `[`SpreadsheetMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Content#SpreadsheetMetadata)` )`
+
+Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inlineData or fileData.
+
+`audioMetadata` `object ( `[`AudioMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/AudioMetadata)` )`
+
+Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inlineData or fileData.
+
 End of mutually exclusive fields.
 
 **JSON representation**
@@ -159,6 +171,15 @@ End of mutually exclusive fields.
   // metadata
   "videoMetadata": {
     object (VideoMetadata)
+  },
+  "documentMetadata": {
+    object (DocumentMediaMetadata)
+  },
+  "spreadsheetMetadata": {
+    object (SpreadsheetMetadata)
+  },
+  "audioMetadata": {
+    object (AudioMetadata)
   }
   // Union type
 }
@@ -341,6 +362,10 @@ A `FunctionResponsePart` must have a fixed IANA MIME type identifying the type a
 
 Fields
 
+`mediaResolution` `object ( `[`FunctionResponseMediaResolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Content#FunctionResponseMediaResolution)` )`
+
+Optional. Media resolution for the input media.
+
 `mediaProcessing` `enum ( `[`FunctionResponsePart.MediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/FunctionResponsePart.MediaProcessing)` )`
 
 Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts ( `inlineData` or `fileData` with a video MIME type). Non-video parts ignore this field.
@@ -359,10 +384,35 @@ URI based data.
 
 End of mutually exclusive fields.
 
+`metadata` `Union type`
+
+Controls extra preprocessing of data. Set this when `inline_data` or `file_data` is present to configure per-part static media preprocessing. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
+
+`videoMetadata` `object ( `[`FunctionResponseVideoMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Content#FunctionResponseVideoMetadata)` )`
+
+Optional. Video metadata. The metadata should only be specified while the video data is presented in inlineData or fileData.
+
+`documentMetadata` `object ( `[`DocumentMediaMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Content#DocumentMediaMetadata)` )`
+
+Optional. Document metadata. The metadata should only be specified while the document data is presented in inlineData or fileData.
+
+`spreadsheetMetadata` `object ( `[`SpreadsheetMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/Content#SpreadsheetMetadata)` )`
+
+Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inlineData or fileData.
+
+`audioMetadata` `object ( `[`AudioMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/AudioMetadata)` )`
+
+Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inlineData or fileData.
+
+End of mutually exclusive fields.
+
 **JSON representation**
 
 ```
 {
+  "mediaResolution": {
+    object (FunctionResponseMediaResolution)
+  },
   "mediaProcessing": enum (FunctionResponsePart.MediaProcessing),
 
   // data
@@ -371,6 +421,21 @@ End of mutually exclusive fields.
   },
   "fileData": {
     object (FunctionResponseFileData)
+  }
+  // Union type
+
+  // metadata
+  "videoMetadata": {
+    object (FunctionResponseVideoMetadata)
+  },
+  "documentMetadata": {
+    object (DocumentMediaMetadata)
+  },
+  "spreadsheetMetadata": {
+    object (SpreadsheetMetadata)
+  },
+  "audioMetadata": {
+    object (AudioMetadata)
   }
   // Union type
 }
@@ -437,6 +502,132 @@ Used to provide a label or filename to distinguish file data, and to reference t
   "mimeType": string,
   "fileUri": string,
   "displayName": string
+}
+```
+
+## FunctionResponseVideoMetadata
+
+metadata describes the input video content of a `FunctionResponsePart` . Set this in `FunctionResponsePart.video_metadata` when `inlineData` or `fileData` contains video to configure static video preprocessing.
+
+Fields
+
+`startOffset` `string ( `[`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration)` format)`
+
+Optional. The start offset of the video.
+
+A duration in seconds with up to nine fractional digits, ending with ' `s` '. Example: `"3.5s"` .
+
+`endOffset` `string ( `[`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration)` format)`
+
+Optional. The end offset of the video.
+
+A duration in seconds with up to nine fractional digits, ending with ' `s` '. Example: `"3.5s"` .
+
+`fps` `number`
+
+Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0\].
+
+`contentLayers[]` `enum ( `[`FunctionResponseVideoMetadata.ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/FunctionResponseVideoMetadata.ContentLayer)` )`
+
+Optional. Content layers to return. If empty, defaults to \[FRAMES, AUDIO\].
+
+**JSON representation**
+
+```
+{
+  "startOffset": string,
+  "endOffset": string,
+  "fps": number,
+  "contentLayers": [
+    enum (FunctionResponseVideoMetadata.ContentLayer)
+  ]
+}
+```
+
+## DocumentMediaMetadata
+
+metadata describes the input document content. Set this in `Part.document_metadata` or `FunctionResponsePart.document_metadata` when `inlineData` or `fileData` contains a document to configure static document preprocessing.
+
+Fields
+
+`contentLayers[]` `enum ( `[`DocumentMediaMetadata.ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/DocumentMediaMetadata.ContentLayer)` )`
+
+Optional. Content layers to return. If empty, defaults to \[PAGE_IMAGE\] when DocumentMediaMetadata is set. When DocumentMediaMetadata is not set, default document processing is used (for example, page images for PDFs).
+
+`startPage` `integer`
+
+Optional. 1-indexed inclusive start page.
+
+`endPage` `integer`
+
+Optional. 1-indexed inclusive end page.
+
+**JSON representation**
+
+```
+{
+  "contentLayers": [
+    enum (DocumentMediaMetadata.ContentLayer)
+  ],
+  "startPage": integer,
+  "endPage": integer
+}
+```
+
+## SpreadsheetMetadata
+
+metadata describes the input spreadsheet content. Set this in `Part.spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `inlineData` or `fileData` contains a spreadsheet to configure static spreadsheet preprocessing.
+
+Fields
+
+`contentLayers[]` `enum ( `[`SpreadsheetMetadata.ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/SpreadsheetMetadata.ContentLayer)` )`
+
+Optional. Content layers to return. If empty, defaults to \[DATA, FORMULAS\] when SpreadsheetMetadata is set.
+
+`visibleCells` `string`
+
+Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used.
+
+`sheetIndex` `integer`
+
+Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted.
+
+**JSON representation**
+
+```
+{
+  "contentLayers": [
+    enum (SpreadsheetMetadata.ContentLayer)
+  ],
+  "visibleCells": string,
+  "sheetIndex": integer
+}
+```
+
+## FunctionResponseMediaResolution
+
+Media resolution for the input media of a `FunctionResponsePart` .
+
+Fields
+
+`value` `Union type`
+
+The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
+
+`level` `enum ( `[`FunctionResponseMediaResolution.Level`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/FunctionResponseMediaResolution.Level)` )`
+
+The tokenization quality used for given media.
+
+End of mutually exclusive fields.
+
+**JSON representation**
+
+```
+{
+
+  // value
+  "level": enum (FunctionResponseMediaResolution.Level)
+  // Union type
 }
 ```
 
@@ -552,13 +743,20 @@ A duration in seconds with up to nine fractional digits, ending with ' `s` '. Ex
 
 Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0\].
 
+`contentLayers[]` `enum ( `[`VideoMetadata.ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/VideoMetadata.ContentLayer)` )`
+
+Optional. Content layers to return. If empty, defaults to \[FRAMES, AUDIO\].
+
 **JSON representation**
 
 ```
 {
   "startOffset": string,
   "endOffset": string,
-  "fps": number
+  "fps": number,
+  "contentLayers": [
+    enum (VideoMetadata.ContentLayer)
+  ]
 }
 ```
 

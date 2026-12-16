@@ -49,12 +49,28 @@ A duration in seconds with up to nine fractional digits, ending with ' `s` '. Ex
 
 Optional. Video frame-rate sampling density.
 
+`contentLayers[]` `enum ( `[`VideoContent.StaticMediaProcessing.ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/VideoContent.MediaProcessing#VideoContent.StaticMediaProcessing.ContentLayer)` )`
+
+Optional. Content layers to extract from the video.
+
 **JSON representation**
 
 ```
 {
   "startOffset": string,
   "endOffset": string,
-  "fps": number
+  "fps": number,
+  "contentLayers": [
+    enum (VideoContent.StaticMediaProcessing.ContentLayer)
+  ]
 }
 ```
+
+## VideoContent.StaticMediaProcessing.ContentLayer
+
+| Enums                       |                                   |
+|-----------------------------|-----------------------------------|
+| `CONTENT_LAYER_UNSPECIFIED` | Default behavior, FRAMES + AUDIO. |
+| `FRAMES`                    | Frames of the video.              |
+| `AUDIO`                     | Audio of the video.               |
+| `TRANSCRIPT`                | Transcript of the audio track.    |

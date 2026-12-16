@@ -177,6 +177,16 @@ The URI of the audio.
 
 End of mutually exclusive fields.
 
+`processing` `Union type`
+
+How the model processes this audio for understanding. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
+
+`processingType` `enum ( `[`AudioContent.Processing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#AudioContent.Processing)` )`
+
+`processingConfig` `object ( `[`AudioContent.AudioMediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#AudioContent.AudioMediaProcessing)` )`
+
+End of mutually exclusive fields.
+
 **JSON representation**
 
 ```
@@ -189,6 +199,72 @@ End of mutually exclusive fields.
   "data": string,
   "uri": string
   // Union type
+
+  // processing
+  "processingType": enum (AudioContent.Processing),
+  "processingConfig": {
+    object (AudioContent.AudioMediaProcessing)
+  }
+  // Union type
+}
+```
+
+## AudioContent.Processing
+
+How the model processes input media for understanding.
+
+| Enums                    |                                          |
+|--------------------------|------------------------------------------|
+| `PROCESSING_UNSPECIFIED` | Default. uses model-specific processing. |
+| `STATIC`                 | All audio placed in context.             |
+
+## AudioContent.AudioMediaProcessing
+
+Fields
+
+`type` `Union type`
+
+The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
+
+`static` `object ( `[`AudioContent.AudioStaticMediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#AudioContent.AudioStaticMediaProcessing)` )`
+
+End of mutually exclusive fields.
+
+**JSON representation**
+
+```
+{
+
+  // type
+  "static": {
+    object (AudioContent.AudioStaticMediaProcessing)
+  }
+  // Union type
+}
+```
+
+## AudioContent.AudioStaticMediaProcessing
+
+Fields
+
+`startOffset` `string ( `[`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration)` format)`
+
+Optional. Segment start time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "10.5s". Must be non-negative.
+
+A duration in seconds with up to nine fractional digits, ending with ' `s` '. Example: `"3.5s"` .
+
+`endOffset` `string ( `[`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration)` format)`
+
+Optional. Segment end time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "30s". Must be positive and greater than `startOffset` if `startOffset` is set.
+
+A duration in seconds with up to nine fractional digits, ending with ' `s` '. Example: `"3.5s"` .
+
+**JSON representation**
+
+```
+{
+  "startOffset": string,
+  "endOffset": string
 }
 ```
 
@@ -201,6 +277,10 @@ Fields
 `mimeTypeString` `string`
 
 Flexible MIME type string of the document, superseding mimeType = 1. Note: Bespoke logic in the GAOS parser/serializer maps this to the "mimeType" JSON key.
+
+`resolution` `enum ( `[`MediaResolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/MediaResolution)` )`
+
+The resolution of the media. Applicable when PAGE_IMAGE is selected in contentLayers.
 
 `data_or_uri` `Union type`
 
@@ -218,18 +298,181 @@ The URI of the document.
 
 End of mutually exclusive fields.
 
+`processing` `Union type`
+
+How the model processes this document for understanding. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
+
+`processingType` `enum ( `[`DocumentContent.Processing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#DocumentContent.Processing)` )`
+
+`processingConfig` `object ( `[`DocumentContent.DocumentMediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#DocumentContent.DocumentMediaProcessing)` )`
+
+End of mutually exclusive fields.
+
 **JSON representation**
 
 ```
 {
   "mimeTypeString": string,
+  "resolution": enum (MediaResolution),
 
   // data_or_uri
   "data": string,
   "uri": string
   // Union type
+
+  // processing
+  "processingType": enum (DocumentContent.Processing),
+  "processingConfig": {
+    object (DocumentContent.DocumentMediaProcessing)
+  }
+  // Union type
 }
 ```
+
+## DocumentContent.Processing
+
+How the model processes input media for understanding.
+
+| Enums                    |                                          |
+|--------------------------|------------------------------------------|
+| `PROCESSING_UNSPECIFIED` | Default. uses model-specific processing. |
+| `STATIC`                 | All extracted pages placed in context.   |
+
+## DocumentContent.DocumentMediaProcessing
+
+Fields
+
+`type` `Union type`
+
+The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
+
+`static` `object ( `[`DocumentContent.DocumentStaticMediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#DocumentContent.DocumentStaticMediaProcessing)` )`
+
+End of mutually exclusive fields.
+
+**JSON representation**
+
+```
+{
+
+  // type
+  "static": {
+    object (DocumentContent.DocumentStaticMediaProcessing)
+  }
+  // Union type
+}
+```
+
+## DocumentContent.DocumentStaticMediaProcessing
+
+Fields
+
+`format_options` `Union type`
+
+Format-specific processing options. Must match the document MIME type. If not set, defaults to `page_options` with `[PAGE_IMAGE]` for paginated documents and `spreadsheet_options` with `[DATA, FORMULAS]` for spreadsheets. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
+
+`pageOptions` `object ( `[`DocumentContent.PageProcessingOptions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#DocumentContent.PageProcessingOptions)` )`
+
+Options for paginated documents. Only valid for paginated document MIME types (e.g. PDF, Office documents, and presentations).
+
+`spreadsheetOptions` `object ( `[`DocumentContent.SpreadsheetProcessingOptions`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#DocumentContent.SpreadsheetProcessingOptions)` )`
+
+Options for spreadsheets. Only valid for spreadsheet MIME types (.xlsx, .xls, .ods).
+
+End of mutually exclusive fields.
+
+**JSON representation**
+
+```
+{
+
+  // format_options
+  "pageOptions": {
+    object (DocumentContent.PageProcessingOptions)
+  },
+  "spreadsheetOptions": {
+    object (DocumentContent.SpreadsheetProcessingOptions)
+  }
+  // Union type
+}
+```
+
+## DocumentContent.PageProcessingOptions
+
+Processing options for paginated documents, such as PDFs, Office documents, and presentations.
+
+Fields
+
+`startPage` `integer`
+
+Optional. 1-indexed start page, inclusive.
+
+`endPage` `integer`
+
+Optional. 1-indexed end page, inclusive. Must be \>= `startPage` if `startPage` is set.
+
+`contentLayers[]` `enum ( `[`DocumentContent.PageProcessingOptions.ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#DocumentContent.PageProcessingOptions.ContentLayer)` )`
+
+Optional. Content layers to extract from a paginated document.
+
+**JSON representation**
+
+```
+{
+  "startPage": integer,
+  "endPage": integer,
+  "contentLayers": [
+    enum (DocumentContent.PageProcessingOptions.ContentLayer)
+  ]
+}
+```
+
+## DocumentContent.PageProcessingOptions.ContentLayer
+
+| Enums                       |                                                         |
+|-----------------------------|---------------------------------------------------------|
+| `CONTENT_LAYER_UNSPECIFIED` | Default to PAGE_IMAGE when page options are configured. |
+| `PAGE_IMAGE`                | A rendered image of the page.                           |
+| `PAGE_TEXT`                 | The text of the page.                                   |
+
+## DocumentContent.SpreadsheetProcessingOptions
+
+Processing options for spreadsheets.
+
+Fields
+
+`visibleCells` `string`
+
+Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used.
+
+`sheetIndex` `integer`
+
+Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted.
+
+`contentLayers[]` `enum ( `[`DocumentContent.SpreadsheetProcessingOptions.ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#DocumentContent.SpreadsheetProcessingOptions.ContentLayer)` )`
+
+Optional. Content layers to extract from a spreadsheet.
+
+**JSON representation**
+
+```
+{
+  "visibleCells": string,
+  "sheetIndex": integer,
+  "contentLayers": [
+    enum (DocumentContent.SpreadsheetProcessingOptions.ContentLayer)
+  ]
+}
+```
+
+## DocumentContent.SpreadsheetProcessingOptions.ContentLayer
+
+| Enums                       |                                                                        |
+|-----------------------------|------------------------------------------------------------------------|
+| `CONTENT_LAYER_UNSPECIFIED` | Default to \[DATA, FORMULAS\] when spreadsheet options are configured. |
+| `VISUAL`                    | A rendered image of the sheet.                                         |
+| `DATA`                      | Cell values, merges, and formats.                                      |
+| `FORMULAS`                  | Formula expressions and their computed results.                        |
 
 ## VideoContent
 

@@ -78,6 +78,7 @@ data_source: docs.cloud.google.com
 - [`AsyncRetrieveContextsRequest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest) (message)
 - [`AsyncRetrieveContextsResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse) (message)
 - [`Attribution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.Attribution) (message)
+- [`AudioMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.AudioMetadata) (message)
 - [`AudioResponseFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.AudioResponseFormat) (message)
 - [`AudioResponseFormat.MimeType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.AudioResponseFormat.MimeType) (enum)
 - [`AugmentPromptRequest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.AugmentPromptRequest) (message)
@@ -388,6 +389,8 @@ data_source: docs.cloud.google.com
 - [`DirectUploadSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DirectUploadSource) (message)
 - [`DiskSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DiskSpec) (message)
 - [`DnsPeeringConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DnsPeeringConfig) (message)
+- [`DocumentMediaMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DocumentMediaMetadata) (message)
+- [`DocumentMediaMetadata.ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DocumentMediaMetadata.ContentLayer) (enum)
 - [`DoubleArray`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DoubleArray) (message)
 - [`DynamicRetrievalConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DynamicRetrievalConfig) (message)
 - [`DynamicRetrievalConfig.Mode`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DynamicRetrievalConfig.Mode) (enum)
@@ -492,8 +495,8 @@ data_source: docs.cloud.google.com
 - [`FeatureOnlineStore.Bigtable`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.Bigtable) (message)
 - [`FeatureOnlineStore.Bigtable.AutoScaling`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.Bigtable.AutoScaling) (message)
 - [`FeatureOnlineStore.Bigtable.BigtableMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.Bigtable.BigtableMetadata) (message)
-- [`FeatureOnlineStore.DedicatedServingEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.DedicatedServingEndpoint) (message)
-- [`FeatureOnlineStore.Optimized`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.Optimized) (message)
+- [`FeatureOnlineStore.DedicatedServingEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.DedicatedServingEndpoint) (message) **(deprecated)**
+- [`FeatureOnlineStore.Optimized`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.Optimized) (message) **(deprecated)**
 - [`FeatureOnlineStore.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.State) (enum)
 - [`FeatureSelector`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureSelector) (message)
 - [`FeatureStatsAnomaly`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureStatsAnomaly) (message)
@@ -506,14 +509,14 @@ data_source: docs.cloud.google.com
 - [`FeatureView.BigtableMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.BigtableMetadata) (message)
 - [`FeatureView.FeatureRegistrySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.FeatureRegistrySource) (message)
 - [`FeatureView.FeatureRegistrySource.FeatureGroup`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.FeatureRegistrySource.FeatureGroup) (message)
-- [`FeatureView.IndexConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.IndexConfig) (message)
+- [`FeatureView.IndexConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.IndexConfig) (message) **(deprecated)**
 - [`FeatureView.IndexConfig.BruteForceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.IndexConfig.BruteForceConfig) (message)
 - [`FeatureView.IndexConfig.DistanceMeasureType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.IndexConfig.DistanceMeasureType) (enum)
 - [`FeatureView.IndexConfig.TreeAHConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.IndexConfig.TreeAHConfig) (message)
-- [`FeatureView.OptimizedConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.OptimizedConfig) (message)
+- [`FeatureView.OptimizedConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.OptimizedConfig) (message) **(deprecated)**
 - [`FeatureView.ServiceAgentType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.ServiceAgentType) (enum)
 - [`FeatureView.SyncConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.SyncConfig) (message)
-- [`FeatureView.VertexRagSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.VertexRagSource) (message)
+- [`FeatureView.VertexRagSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.VertexRagSource) (message) **(deprecated)**
 - [`FeatureViewDataFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureViewDataFormat) (enum)
 - [`FeatureViewDataKey`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureViewDataKey) (message)
 - [`FeatureViewDataKey.CompositeKey`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureViewDataKey.CompositeKey) (message)
@@ -558,8 +561,12 @@ data_source: docs.cloud.google.com
 - [`FunctionResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponse) (message)
 - [`FunctionResponseBlob`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseBlob) (message)
 - [`FunctionResponseFileData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseFileData) (message)
+- [`FunctionResponseMediaResolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseMediaResolution) (message)
+- [`FunctionResponseMediaResolution.Level`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseMediaResolution.Level) (enum)
 - [`FunctionResponsePart`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponsePart) (message)
 - [`FunctionResponsePart.MediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponsePart.MediaProcessing) (enum)
+- [`FunctionResponseVideoMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseVideoMetadata) (message)
+- [`FunctionResponseVideoMetadata.ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseVideoMetadata.ContentLayer) (enum)
 - [`GatewayConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.GatewayConfig) (message)
 - [`GatewayConfig.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.GatewayConfig.State) (enum)
 - [`GcsDestination`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.GcsDestination) (message)
@@ -931,7 +938,7 @@ data_source: docs.cloud.google.com
 - [`NasTrial`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NasTrial) (message)
 - [`NasTrial.State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NasTrial.State) (enum)
 - [`NasTrialDetail`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NasTrialDetail) (message)
-- [`NearestNeighborQuery`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NearestNeighborQuery) (message)
+- [`NearestNeighborQuery`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NearestNeighborQuery) (message) **(deprecated)**
 - [`NearestNeighborQuery.Embedding`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NearestNeighborQuery.Embedding) (message)
 - [`NearestNeighborQuery.NumericFilter`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NearestNeighborQuery.NumericFilter) (message)
 - [`NearestNeighborQuery.NumericFilter.Operator`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NearestNeighborQuery.NumericFilter.Operator) (enum)
@@ -941,7 +948,7 @@ data_source: docs.cloud.google.com
 - [`NearestNeighborSearchOperationMetadata.ContentValidationStats`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.ContentValidationStats) (message)
 - [`NearestNeighborSearchOperationMetadata.RecordError`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError) (message)
 - [`NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NearestNeighborSearchOperationMetadata.RecordError.RecordErrorType) (enum)
-- [`NearestNeighbors`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NearestNeighbors) (message)
+- [`NearestNeighbors`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NearestNeighbors) (message) **(deprecated)**
 - [`NearestNeighbors.Neighbor`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NearestNeighbors.Neighbor) (message)
 - [`Neighbor`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.Neighbor) (message)
 - [`NetworkSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.NetworkSpec) (message)
@@ -1247,8 +1254,8 @@ data_source: docs.cloud.google.com
 - [`SearchModelDeploymentMonitoringStatsAnomaliesRequest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest) (message)
 - [`SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesRequest.StatsAnomaliesObjective) (message)
 - [`SearchModelDeploymentMonitoringStatsAnomaliesResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SearchModelDeploymentMonitoringStatsAnomaliesResponse) (message)
-- [`SearchNearestEntitiesRequest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SearchNearestEntitiesRequest) (message)
-- [`SearchNearestEntitiesResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SearchNearestEntitiesResponse) (message)
+- [`SearchNearestEntitiesRequest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SearchNearestEntitiesRequest) (message) **(deprecated)**
+- [`SearchNearestEntitiesResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SearchNearestEntitiesResponse) (message) **(deprecated)**
 - [`SecretEnvVar`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SecretEnvVar) (message)
 - [`SecretRef`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SecretRef) (message)
 - [`Segment`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.Segment) (message)
@@ -1284,6 +1291,8 @@ data_source: docs.cloud.google.com
 - [`SpeculativeDecodingSpec.DraftModelSpeculation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SpeculativeDecodingSpec.DraftModelSpeculation) (message)
 - [`SpeculativeDecodingSpec.NgramSpeculation`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SpeculativeDecodingSpec.NgramSpeculation) (message)
 - [`SpeechConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SpeechConfig) (message)
+- [`SpreadsheetMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SpreadsheetMetadata) (message)
+- [`SpreadsheetMetadata.ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SpreadsheetMetadata.ContentLayer) (enum)
 - [`StartNotebookRuntimeOperationMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.StartNotebookRuntimeOperationMetadata) (message)
 - [`StartNotebookRuntimeRequest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.StartNotebookRuntimeRequest) (message)
 - [`StartNotebookRuntimeResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.StartNotebookRuntimeResponse) (message)
@@ -1535,6 +1544,7 @@ data_source: docs.cloud.google.com
 - [`VertexRagStore`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.VertexRagStore) (message)
 - [`VertexRagStore.RagResource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.VertexRagStore.RagResource) (message)
 - [`VideoMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.VideoMetadata) (message)
+- [`VideoMetadata.ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.VideoMetadata.ContentLayer) (enum)
 - [`VideoResponseFormat`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.VideoResponseFormat) (message)
 - [`VideoResponseFormat.AspectRatio`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.VideoResponseFormat.AspectRatio) (enum)
 - [`VoiceActivity`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.VoiceActivity) (message)
@@ -2736,9 +2746,11 @@ For more information, see the [IAM documentation](https://cloud.google.com/iam/d
 
 **SearchNearestEntities**
 
+> This item is deprecated!
+
 `rpc SearchNearestEntities( `[`SearchNearestEntitiesRequest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SearchNearestEntitiesRequest)` ) returns ( `[`SearchNearestEntitiesResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SearchNearestEntitiesResponse)` )`
 
-Search the nearest entities under a FeatureView. Search only works for indexable feature view; if a feature view isn't indexable, returns Invalid argument response.
+Deprecated: Vector search via FeatureOnlineStoreService is deprecated along with Optimized Feature Online Store. Search the nearest entities under a FeatureView. Search only works for indexable feature view; if a feature view isn't indexable, returns Invalid argument response.
 
 Authorization scopes  
 Requires the following OAuth scope:
@@ -9383,7 +9395,7 @@ For more information, see the [Authentication Overview](https://docs.cloud.googl
 IAM Permissions  
 Requires the following [IAM](https://cloud.google.com/iam/docs) permission on the `parent` resource:
 
-- `aiplatform.ragCorpora.list`
+- `aiplatform.ragCorpora.query`
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
@@ -9406,7 +9418,7 @@ For more information, see the [Authentication Overview](https://docs.cloud.googl
 IAM Permissions  
 Requires the following [IAM](https://cloud.google.com/iam/docs) permission on the `parent` resource:
 
-- `aiplatform.ragCorpora.list`
+- `aiplatform.ragCorpora.query`
 
 For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .
 
@@ -10300,6 +10312,15 @@ Attribution that explains a particular prediction output.
 </tr>
 </tbody>
 </table>
+
+## AudioMetadata
+
+Metadata describes the input audio content. Set this in `Part.audio_metadata` or `FunctionResponsePart.audio_metadata` when `inline_data` or `file_data` contains audio to configure static audio preprocessing.
+
+| Fields         |                                                                                                                                                                     |
+|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `start_offset` | [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration) Optional. The start offset of the audio, relative to the start of the audio stream. |
+| `end_offset`   | [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration) Optional. The end offset of the audio, relative to the start of the audio stream.   |
 
 ## AudioResponseFormat
 
@@ -14090,6 +14111,26 @@ DNS peering configuration. These configurations are used to create DNS peering z
 | `target_project` | `string` Required. The project ID hosting the Cloud DNS managed zone that contains the 'domain'. The Agent Platform Service Agent requires the dns.peer role on this project. |
 | `target_network` | `string` Required. The VPC network name in the target_project where the DNS zone specified by 'domain' is visible.                                                            |
 
+## DocumentMediaMetadata
+
+Metadata describes the input document content. Set this in `Part.document_metadata` or `FunctionResponsePart.document_metadata` when `inline_data` or `file_data` contains a document to configure static document preprocessing.
+
+| Fields             |                                                                                                                                                                                                                                                                                                                                                                                                                     |
+|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `content_layers[]` | [`ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DocumentMediaMetadata.ContentLayer) Optional. Content layers to return. If empty, defaults to \[PAGE_IMAGE\] when DocumentMediaMetadata is set. When DocumentMediaMetadata is not set, default document processing is used (for example, page images for PDFs). |
+| `start_page`       | `int32` Optional. 1-indexed inclusive start page.                                                                                                                                                                                                                                                                                                                                                                   |
+| `end_page`         | `int32` Optional. 1-indexed inclusive end page.                                                                                                                                                                                                                                                                                                                                                                     |
+
+## ContentLayer
+
+Content layers that can be extracted from a document.
+
+| Enums                       |                       |
+|-----------------------------|-----------------------|
+| `CONTENT_LAYER_UNSPECIFIED` | Default value.        |
+| `PAGE_IMAGE`                | Rendered page images. |
+| `PAGE_TEXT`                 | Extracted page text.  |
+
 ## DoubleArray
 
 A list of double values.
@@ -15552,21 +15593,93 @@ Noise sigma for a single feature.
 
 Agent Platform Feature Online Store provides a centralized repository for serving ML features and embedding indexes at low latency. The Feature Online Store is a top-level container.
 
-| Fields                                                                        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|-------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `name`                                                                        | `string` Identifier. Name of the FeatureOnlineStore. Format: `projects/{project}/locations/{location}/featureOnlineStores/{featureOnlineStore}`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `create_time`                                                                 | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) Output only. Timestamp when this FeatureOnlineStore was created.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `update_time`                                                                 | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) Output only. Timestamp when this FeatureOnlineStore was last updated.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `etag`                                                                        | `string` Optional. Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `labels`                                                                      | `map<string, string>` Optional. The labels with user-defined metadata to organize your FeatureOnlineStore. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See <https://goo.gl/xmQnxf> for more information on and examples of labels. No more than 64 user labels can be associated with one FeatureOnlineStore(System labels are excluded)." System reserved label keys are prefixed with "aiplatform.googleapis.com/" and are immutable.                                                                                                                                                                                 |
-| `state`                                                                       | [`State`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.State) Output only. State of the featureOnlineStore.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `dedicated_serving_endpoint`                                                  | [`DedicatedServingEndpoint`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.DedicatedServingEndpoint) Optional. The dedicated serving endpoint for this FeatureOnlineStore, which is different from common Vertex service endpoint.                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `encryption_spec`                                                             | [`EncryptionSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.EncryptionSpec) Optional. Customer-managed encryption key spec for data storage. If set, online store will be secured by this key.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `satisfies_pzs`                                                               | `bool` Output only. Reserved for future use.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `satisfies_pzi`                                                               | `bool` Output only. Reserved for future use.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Union field `storage_type` . `storage_type` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `bigtable`                                                                    | [`Bigtable`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.Bigtable) Contains settings for the Cloud Bigtable instance that will be created to serve featureValues for all FeatureViews under this FeatureOnlineStore.                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `optimized`                                                                   | [`Optimized`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.Optimized) Contains settings for the Optimized store that will be created to serve featureValues for all FeatureViews under this FeatureOnlineStore. When choose Optimized storage type, need to set [`PrivateServiceConnectConfig.enable_private_service_connect`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.PrivateServiceConnectConfig.FIELDS.bool.google.cloud.aiplatform.v1.PrivateServiceConnectConfig.enable_private_service_connect) to use private endpoint. Otherwise will use public endpoint by default. |
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fields</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>name</code></td>
+<td><p><code>string</code></p>
+<p>Identifier. Name of the FeatureOnlineStore. Format: <code>projects/{project}/locations/{location}/featureOnlineStores/{featureOnlineStore}</code></p></td>
+</tr>
+<tr class="even">
+<td><code>create_time</code></td>
+<td><p><a href="https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp"><code>Timestamp</code></a></p>
+<p>Output only. Timestamp when this FeatureOnlineStore was created.</p></td>
+</tr>
+<tr class="odd">
+<td><code>update_time</code></td>
+<td><p><a href="https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp"><code>Timestamp</code></a></p>
+<p>Output only. Timestamp when this FeatureOnlineStore was last updated.</p></td>
+</tr>
+<tr class="even">
+<td><code>etag</code></td>
+<td><p><code>string</code></p>
+<p>Optional. Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens.</p></td>
+</tr>
+<tr class="odd">
+<td><code>labels</code></td>
+<td><p><code>map&lt;string, string&gt;</code></p>
+<p>Optional. The labels with user-defined metadata to organize your FeatureOnlineStore.</p>
+<p>Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed.</p>
+<p>See <a href="https://goo.gl/xmQnxf">https://goo.gl/xmQnxf</a> for more information on and examples of labels. No more than 64 user labels can be associated with one FeatureOnlineStore(System labels are excluded)." System reserved label keys are prefixed with "aiplatform.googleapis.com/" and are immutable.</p></td>
+</tr>
+<tr class="even">
+<td><code>state</code></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.State"><code>State</code></a></p>
+<p>Output only. State of the featureOnlineStore.</p></td>
+</tr>
+<tr class="odd">
+<td><code>dedicated_serving_endpoint </code><strong><code>(deprecated)</code></strong></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.DedicatedServingEndpoint"><code>DedicatedServingEndpoint</code></a></p>
+<blockquote>
+<p>This item is deprecated!</p>
+</blockquote>
+<p>Optional. Deprecated: Dedicated serving endpoint is deprecated along with Optimized Feature Online Store. The dedicated serving endpoint for this FeatureOnlineStore, which is different from common Vertex service endpoint.</p></td>
+</tr>
+<tr class="even">
+<td><code>encryption_spec</code></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.EncryptionSpec"><code>EncryptionSpec</code></a></p>
+<p>Optional. Customer-managed encryption key spec for data storage. If set, online store will be secured by this key.</p></td>
+</tr>
+<tr class="odd">
+<td><code>satisfies_pzs</code></td>
+<td><p><code>bool</code></p>
+<p>Output only. Reserved for future use.</p></td>
+</tr>
+<tr class="even">
+<td><code>satisfies_pzi</code></td>
+<td><p><code>bool</code></p>
+<p>Output only. Reserved for future use.</p></td>
+</tr>
+<tr class="odd">
+<td><p>Union field <code>storage_type</code> .</p>
+<p><code>storage_type</code> can be only one of the following:</p></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>bigtable</code></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.Bigtable"><code>Bigtable</code></a></p>
+<p>Contains settings for the Cloud Bigtable instance that will be created to serve featureValues for all FeatureViews under this FeatureOnlineStore.</p></td>
+</tr>
+<tr class="odd">
+<td><code>optimized </code><strong><code>(deprecated)</code></strong></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.Optimized"><code>Optimized</code></a></p>
+<blockquote>
+<p>This item is deprecated!</p>
+</blockquote>
+<p>Deprecated: Optimized storage type is no longer supported for new stores; use <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.FIELDS.google.cloud.aiplatform.v1.FeatureOnlineStore.Bigtable.google.cloud.aiplatform.v1.FeatureOnlineStore.bigtable"><code>FeatureOnlineStore.bigtable</code></a> instead. Contains settings for the Optimized store that will be created to serve featureValues for all FeatureViews under this FeatureOnlineStore. When choose Optimized storage type, need to set <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.PrivateServiceConnectConfig.FIELDS.bool.google.cloud.aiplatform.v1.PrivateServiceConnectConfig.enable_private_service_connect"><code>PrivateServiceConnectConfig.enable_private_service_connect</code></a> to use private endpoint. Otherwise will use public endpoint by default.</p></td>
+</tr>
+</tbody>
+</table>
 
 ## Bigtable
 
@@ -15597,7 +15710,9 @@ Metadata of the Bigtable instance. This is used by direct read access to the Big
 
 ## DedicatedServingEndpoint
 
-The dedicated serving endpoint for this FeatureOnlineStore. Only need to set when you choose Optimized storage type. Public endpoint is provisioned by default.
+> This item is deprecated!
+
+Deprecated: Dedicated serving endpoint is deprecated along with Optimized Feature Online Store. The dedicated serving endpoint for this FeatureOnlineStore. Only need to set when you choose Optimized storage type. Public endpoint is provisioned by default.
 
 | Fields                           |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -15609,7 +15724,9 @@ The dedicated serving endpoint for this FeatureOnlineStore. Only need to set whe
 
 This type has no fields.
 
-Optimized storage type
+> This item is deprecated!
+
+Deprecated: Optimized storage type is no longer supported for new stores; use [`FeatureOnlineStore.Bigtable`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStore.Bigtable) instead. Optimized storage type
 
 ## State
 
@@ -15728,25 +15845,116 @@ Container for list of values.
 
 FeatureView is representation of values that the FeatureOnlineStore will serve based on its syncConfig.
 
-| Fields                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|-------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `name`                                                            | `string` Identifier. Name of the FeatureView. Format: `projects/{project}/locations/{location}/featureOnlineStores/{feature_online_store}/featureViews/{feature_view}`                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `create_time`                                                     | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) Output only. Timestamp when this FeatureView was created.                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `update_time`                                                     | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) Output only. Timestamp when this FeatureView was last updated.                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `etag`                                                            | `string` Optional. Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `labels`                                                          | `map<string, string>` Optional. The labels with user-defined metadata to organize your FeatureViews. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See <https://goo.gl/xmQnxf> for more information on and examples of labels. No more than 64 user labels can be associated with one FeatureOnlineStore(System labels are excluded)." System reserved label keys are prefixed with "aiplatform.googleapis.com/" and are immutable. |
-| `sync_config`                                                     | [`SyncConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.SyncConfig) Configures when data is to be synced/updated for this FeatureView. At the end of the sync the latest featureValues for each entityId of this FeatureView are made ready for online serving.                                                                                                                                                                                                                       |
-| `index_config`                                                    | [`IndexConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.IndexConfig) Optional. Configuration for index preparation for vector search. It contains the required configurations to create an index from source data, so that approximate nearest neighbor (a.k.a ANN) algorithms search can be performed during online serving.                                                                                                                                                        |
-| `optimized_config`                                                | [`OptimizedConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.OptimizedConfig) Optional. Configuration for FeatureView created under Optimized FeatureOnlineStore.                                                                                                                                                                                                                                                                                                                     |
-| `service_agent_type`                                              | [`ServiceAgentType`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.ServiceAgentType) Optional. Service agent type used during data sync. By default, the Agent Platform Service Agent is used. When using an IAM Policy to isolate this FeatureView within a project, a separate service account should be provisioned by setting this field to `SERVICE_AGENT_TYPE_FEATURE_VIEW` . This will generate a separate service account to access the BigQuery source table.                     |
-| `service_account_email`                                           | `string` Output only. A Service Account unique to this FeatureView. The role bigquery.dataViewer should be granted to this service account to allow Agent Platform Feature Store to sync data to the online store.                                                                                                                                                                                                                                                                                                                                                                          |
-| `satisfies_pzs`                                                   | `bool` Output only. Reserved for future use.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `satisfies_pzi`                                                   | `bool` Output only. Reserved for future use.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `bigtable_metadata`                                               | [`BigtableMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.BigtableMetadata) Output only. Metadata containing information about the Cloud Bigtable.                                                                                                                                                                                                                                                                                                                                |
-| Union field `source` . `source` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `big_query_source`                                                | [`BigQuerySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.BigQuerySource) Optional. Configures how data is supposed to be extracted from a BigQuery source to be loaded onto the FeatureOnlineStore.                                                                                                                                                                                                                                                                                |
-| `feature_registry_source`                                         | [`FeatureRegistrySource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.FeatureRegistrySource) Optional. Configures the features from a Feature Registry source that need to be loaded onto the FeatureOnlineStore.                                                                                                                                                                                                                                                                        |
-| `vertex_rag_source`                                               | [`VertexRagSource`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.VertexRagSource) Optional. The Vertex RAG Source that the FeatureView is linked to.                                                                                                                                                                                                                                                                                                                                      |
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fields</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>name</code></td>
+<td><p><code>string</code></p>
+<p>Identifier. Name of the FeatureView. Format: <code>projects/{project}/locations/{location}/featureOnlineStores/{feature_online_store}/featureViews/{feature_view}</code></p></td>
+</tr>
+<tr class="even">
+<td><code>create_time</code></td>
+<td><p><a href="https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp"><code>Timestamp</code></a></p>
+<p>Output only. Timestamp when this FeatureView was created.</p></td>
+</tr>
+<tr class="odd">
+<td><code>update_time</code></td>
+<td><p><a href="https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp"><code>Timestamp</code></a></p>
+<p>Output only. Timestamp when this FeatureView was last updated.</p></td>
+</tr>
+<tr class="even">
+<td><code>etag</code></td>
+<td><p><code>string</code></p>
+<p>Optional. Used to perform consistent read-modify-write updates. If not set, a blind "overwrite" update happens.</p></td>
+</tr>
+<tr class="odd">
+<td><code>labels</code></td>
+<td><p><code>map&lt;string, string&gt;</code></p>
+<p>Optional. The labels with user-defined metadata to organize your FeatureViews.</p>
+<p>Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed.</p>
+<p>See <a href="https://goo.gl/xmQnxf">https://goo.gl/xmQnxf</a> for more information on and examples of labels. No more than 64 user labels can be associated with one FeatureOnlineStore(System labels are excluded)." System reserved label keys are prefixed with "aiplatform.googleapis.com/" and are immutable.</p></td>
+</tr>
+<tr class="even">
+<td><code>sync_config</code></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.SyncConfig"><code>SyncConfig</code></a></p>
+<p>Configures when data is to be synced/updated for this FeatureView. At the end of the sync the latest featureValues for each entityId of this FeatureView are made ready for online serving.</p></td>
+</tr>
+<tr class="odd">
+<td><code>index_config </code><strong><code>(deprecated)</code></strong></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.IndexConfig"><code>IndexConfig</code></a></p>
+<blockquote>
+<p>This item is deprecated!</p>
+</blockquote>
+<p>Optional. Deprecated: Vector search indexing is deprecated along with Optimized Feature Online Store. Configuration for index preparation for vector search. It contains the required configurations to create an index from source data, so that approximate nearest neighbor (a.k.a ANN) algorithms search can be performed during online serving.</p></td>
+</tr>
+<tr class="even">
+<td><code>optimized_config </code><strong><code>(deprecated)</code></strong></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.OptimizedConfig"><code>OptimizedConfig</code></a></p>
+<blockquote>
+<p>This item is deprecated!</p>
+</blockquote>
+<p>Optional. Deprecated: Optimized Feature Online Store is deprecated. Configuration for FeatureView created under Optimized FeatureOnlineStore.</p></td>
+</tr>
+<tr class="odd">
+<td><code>service_agent_type</code></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.ServiceAgentType"><code>ServiceAgentType</code></a></p>
+<p>Optional. Service agent type used during data sync. By default, the Agent Platform Service Agent is used. When using an IAM Policy to isolate this FeatureView within a project, a separate service account should be provisioned by setting this field to <code>SERVICE_AGENT_TYPE_FEATURE_VIEW</code> . This will generate a separate service account to access the BigQuery source table.</p></td>
+</tr>
+<tr class="even">
+<td><code>service_account_email</code></td>
+<td><p><code>string</code></p>
+<p>Output only. A Service Account unique to this FeatureView. The role bigquery.dataViewer should be granted to this service account to allow Agent Platform Feature Store to sync data to the online store.</p></td>
+</tr>
+<tr class="odd">
+<td><code>satisfies_pzs</code></td>
+<td><p><code>bool</code></p>
+<p>Output only. Reserved for future use.</p></td>
+</tr>
+<tr class="even">
+<td><code>satisfies_pzi</code></td>
+<td><p><code>bool</code></p>
+<p>Output only. Reserved for future use.</p></td>
+</tr>
+<tr class="odd">
+<td><code>bigtable_metadata</code></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.BigtableMetadata"><code>BigtableMetadata</code></a></p>
+<p>Output only. Metadata containing information about the Cloud Bigtable.</p></td>
+</tr>
+<tr class="even">
+<td><p>Union field <code>source</code> .</p>
+<p><code>source</code> can be only one of the following:</p></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>big_query_source</code></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.BigQuerySource"><code>BigQuerySource</code></a></p>
+<p>Optional. Configures how data is supposed to be extracted from a BigQuery source to be loaded onto the FeatureOnlineStore.</p></td>
+</tr>
+<tr class="even">
+<td><code>feature_registry_source</code></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.FeatureRegistrySource"><code>FeatureRegistrySource</code></a></p>
+<p>Optional. Configures the features from a Feature Registry source that need to be loaded onto the FeatureOnlineStore.</p></td>
+</tr>
+<tr class="odd">
+<td><code>vertex_rag_source </code><strong><code>(deprecated)</code></strong></td>
+<td><p><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureView.VertexRagSource"><code>VertexRagSource</code></a></p>
+<blockquote>
+<p>This item is deprecated!</p>
+</blockquote>
+<p>Optional. Deprecated: Vertex RAG source is deprecated along with Optimized Feature Online Store. The Vertex RAG Source that the FeatureView is linked to.</p></td>
+</tr>
+</tbody>
+</table>
 
 ## BigQuerySource
 
@@ -15783,7 +15991,9 @@ Features belonging to a single feature group that will be synced to Online Store
 
 ## IndexConfig
 
-Configuration for vector indexing.
+> This item is deprecated!
+
+Deprecated: Vector search indexing is deprecated along with Optimized Feature Online Store. Configuration for vector indexing.
 
 | Fields                                                                                                                                                           |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -15823,7 +16033,9 @@ Configuration options for the tree-AH algorithm.
 
 ## OptimizedConfig
 
-Configuration for FeatureViews created in Optimized FeatureOnlineStore.
+> This item is deprecated!
+
+Deprecated: Optimized Feature Online Store is deprecated. Configuration for FeatureViews created in Optimized FeatureOnlineStore.
 
 | Fields                |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 |-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -15850,7 +16062,9 @@ Configuration for Sync. Only one option is set.
 
 ## VertexRagSource
 
-A Vertex Rag source for features that need to be synced to Online Store.
+> This item is deprecated!
+
+Deprecated: Vertex RAG source is deprecated along with Optimized Feature Online Store. A Vertex Rag source for features that need to be synced to Online Store.
 
 | Fields          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -16354,6 +16568,27 @@ URI based data for function response.
 | `file_uri`     | `string` Required. URI.                                                                                                                                                                                                 |
 | `display_name` | `string` Optional. Display name of the file. Used to provide a label or filename to distinguish file data, and to reference the file from `FunctionResponse.response` (for example, via `{"$ref": "<display_name>"}` ). |
 
+## FunctionResponseMediaResolution
+
+Media resolution for the input media of a `FunctionResponsePart` .
+
+| Fields                                                          |                                                                                                                                                                                                                                    |
+|-----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Union field `value` . `value` can be only one of the following: |                                                                                                                                                                                                                                    |
+| `level`                                                         | [`Level`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseMediaResolution.Level) The tokenization quality used for given media. |
+
+## Level
+
+The media resolution level.
+
+| Enums                          |                                                             |
+|--------------------------------|-------------------------------------------------------------|
+| `MEDIA_RESOLUTION_UNSPECIFIED` | Media resolution has not been set.                          |
+| `MEDIA_RESOLUTION_LOW`         | Media resolution set to low.                                |
+| `MEDIA_RESOLUTION_MEDIUM`      | Media resolution set to medium.                             |
+| `MEDIA_RESOLUTION_HIGH`        | Media resolution set to high.                               |
+| `MEDIA_RESOLUTION_ULTRA_HIGH`  | Media resolution set to ultra high. This is for image only. |
+
 ## FunctionResponsePart
 
 A datatype containing media that is part of a `FunctionResponse` message.
@@ -16362,12 +16597,18 @@ A `FunctionResponsePart` consists of data which has an associated datatype. A `F
 
 A `FunctionResponsePart` must have a fixed IANA MIME type identifying the type and subtype of the media if the `inline_data` field is filled with raw bytes.
 
-| Fields                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                              |
-|-------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `media_processing`                                                                                    | [`MediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponsePart.MediaProcessing) Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts ( `inline_data` or `file_data` with a video MIME type). Non-video parts ignore this field. |
-| Union field `data` . The data of the function response part. `data` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `inline_data`                                                                                         | [`FunctionResponseBlob`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseBlob) Inline media bytes.                                                                                                                                                                                                        |
-| `file_data`                                                                                           | [`FunctionResponseFileData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseFileData) URI based data.                                                                                                                                                                                                    |
+| Fields                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                                                              |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `media_resolution`                                                                                                                                                                                                  | [`FunctionResponseMediaResolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseMediaResolution) Optional. Media resolution for the input media.                                                                                                                                                      |
+| `media_processing`                                                                                                                                                                                                  | [`MediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponsePart.MediaProcessing) Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts ( `inline_data` or `file_data` with a video MIME type). Non-video parts ignore this field. |
+| Union field `data` . The data of the function response part. `data` can be only one of the following:                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `inline_data`                                                                                                                                                                                                       | [`FunctionResponseBlob`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseBlob) Inline media bytes.                                                                                                                                                                                                        |
+| `file_data`                                                                                                                                                                                                         | [`FunctionResponseFileData`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseFileData) URI based data.                                                                                                                                                                                                    |
+| Union field `metadata` . Controls extra preprocessing of data. Set this when `inline_data` or `file_data` is present to configure per-part static media preprocessing. `metadata` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `video_metadata`                                                                                                                                                                                                    | [`FunctionResponseVideoMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseVideoMetadata) Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data.                                                                           |
+| `document_metadata`                                                                                                                                                                                                 | [`DocumentMediaMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DocumentMediaMetadata) Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data.                                                                                     |
+| `spreadsheet_metadata`                                                                                                                                                                                              | [`SpreadsheetMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SpreadsheetMetadata) Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data.                                                                                   |
+| `audio_metadata`                                                                                                                                                                                                    | [`AudioMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.AudioMetadata) Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data.                                                                                                           |
 
 ## MediaProcessing
 
@@ -16378,6 +16619,28 @@ The strategy used by the model to process input media for understanding.
 | `MEDIA_PROCESSING_UNSPECIFIED` | Default value. The model uses its specific default processing strategy.                                             |
 | `STATIC`                       | Fixed-rate frame extraction. The model extracts frames at a fixed rate and places all of them into the context.     |
 | `AGENTIC`                      | Model-driven dynamic navigation. The model dynamically navigates the media. This is recommended for most use cases. |
+
+## FunctionResponseVideoMetadata
+
+Metadata describes the input video content of a `FunctionResponsePart` . Set this in `FunctionResponsePart.video_metadata` when `inline_data` or `file_data` contains video to configure static video preprocessing.
+
+| Fields             |                                                                                                                                                                                                                                                                              |
+|--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `start_offset`     | [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration) Optional. The start offset of the video.                                                                                                                                                     |
+| `end_offset`       | [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration) Optional. The end offset of the video.                                                                                                                                                       |
+| `fps`              | `double` Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0\].                                                                                                                               |
+| `content_layers[]` | [`ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FunctionResponseVideoMetadata.ContentLayer) Optional. Content layers to return. If empty, defaults to \[FRAMES, AUDIO\]. |
+
+## ContentLayer
+
+The content layers to extract from the video.
+
+| Enums                       |                           |
+|-----------------------------|---------------------------|
+| `CONTENT_LAYER_UNSPECIFIED` | Default value.            |
+| `FRAMES`                    | Extract video frames.     |
+| `AUDIO`                     | Extract audio track.      |
+| `TRANSCRIPT`                | Extract audio transcript. |
 
 ## GatewayConfig
 
@@ -22880,7 +23143,9 @@ Represents a NasTrial details along with its parameters. If there is a correspon
 
 ## NearestNeighborQuery
 
-A query to find a number of similar entities.
+> This item is deprecated!
+
+Deprecated: Vector search via FeatureOnlineStoreService is deprecated along with Optimized Feature Online Store. A query to find a number of similar entities.
 
 | Fields                                                                |                                                                                                                                                                                                                                                                                       |
 |-----------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -23004,7 +23269,9 @@ Runtime operation metadata with regard to Matching Engine Index.
 
 ## NearestNeighbors
 
-Nearest neighbors for one query.
+> This item is deprecated!
+
+Deprecated: Vector search via FeatureOnlineStoreService is deprecated along with Optimized Feature Online Store. Nearest neighbors for one query.
 
 | Fields        |                                                                                                                                                                                               |
 |---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -23712,6 +23979,9 @@ For media types that are not text, `Part` must have a fixed IANA MIME type ident
 | `tool_response`                                                                                                    | [`ToolResponse`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.Part.ToolResponse) Optional. The output from a server-side `ToolCall` execution. The server populates this field with the results of executing the corresponding `ToolCall` . The client should pass this message back to the API in a subsequent turn along with the corresponding `ToolCall` . |
 | Union field `metadata` . `metadata` can be only one of the following:                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `video_metadata`                                                                                                   | [`VideoMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.VideoMetadata) Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data.                                                                                                                                                   |
+| `document_metadata`                                                                                                | [`DocumentMediaMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.DocumentMediaMetadata) Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data.                                                                                                                             |
+| `spreadsheet_metadata`                                                                                             | [`SpreadsheetMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SpreadsheetMetadata) Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data.                                                                                                                           |
+| `audio_metadata`                                                                                                   | [`AudioMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.AudioMetadata) Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data.                                                                                                                                                   |
 
 ## MediaProcessing
 
@@ -27207,7 +27477,9 @@ Response message for [`JobService.SearchModelDeploymentMonitoringStatsAnomalies`
 
 ## SearchNearestEntitiesRequest
 
-The request message for [`FeatureOnlineStoreService.SearchNearestEntities`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStoreService.SearchNearestEntities) .
+> This item is deprecated!
+
+Deprecated: Vector search via FeatureOnlineStoreService is deprecated along with Optimized Feature Online Store. The request message for [`FeatureOnlineStoreService.SearchNearestEntities`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStoreService.SearchNearestEntities) .
 
 | Fields               |                                                                                                                                                                                                                                                                                                           |
 |----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -27217,7 +27489,9 @@ The request message for [`FeatureOnlineStoreService.SearchNearestEntities`](http
 
 ## SearchNearestEntitiesResponse
 
-Response message for [`FeatureOnlineStoreService.SearchNearestEntities`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStoreService.SearchNearestEntities)
+> This item is deprecated!
+
+Deprecated: Vector search via FeatureOnlineStoreService is deprecated along with Optimized Feature Online Store. Response message for [`FeatureOnlineStoreService.SearchNearestEntities`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.FeatureOnlineStoreService.SearchNearestEntities)
 
 | Fields              |                                                                                                                                                                                                                      |
 |---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -27614,6 +27888,27 @@ Configuration for speech generation.
 | `voice_config`               | [`VoiceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.VoiceConfig) The configuration for the voice to use.                                                                                                      |
 | `language_code`              | `string` Optional. The language code (ISO 639-1) for the speech synthesis.                                                                                                                                                                                                                                   |
 | `multi_speaker_voice_config` | [`MultiSpeakerVoiceConfig`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.MultiSpeakerVoiceConfig) The configuration for a multi-speaker text-to-speech request. This field is mutually exclusive with `voice_config` . |
+
+## SpreadsheetMetadata
+
+Metadata describes the input spreadsheet content. Set this in `Part.spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `inline_data` or `file_data` contains a spreadsheet to configure static spreadsheet preprocessing.
+
+| Fields             |                                                                                                                                                                                                                                                                                                     |
+|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `content_layers[]` | [`ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.SpreadsheetMetadata.ContentLayer) Optional. Content layers to return. If empty, defaults to \[DATA, FORMULAS\] when SpreadsheetMetadata is set. |
+| `visible_cells`    | `string` Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used.                                                                                                                                                          |
+| `sheet_index`      | `int32` Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted.                                                                                                                                                                             |
+
+## ContentLayer
+
+Content layers that can be extracted from a spreadsheet.
+
+| Enums                       |                                                 |
+|-----------------------------|-------------------------------------------------|
+| `CONTENT_LAYER_UNSPECIFIED` | Default value.                                  |
+| `DATA`                      | Cell values, merges, and formats.               |
+| `FORMULAS`                  | Formula expressions and their computed results. |
+| `VISUAL`                    | A rendered image of the sheet.                  |
 
 ## StartNotebookRuntimeOperationMetadata
 
@@ -29896,7 +30191,7 @@ Request message for [`FeatureOnlineStoreAdminService.UpdateFeatureView`](https:/
 <li><code>feature_registry_source.feature_groups</code></li>
 <li><code>sync_config</code></li>
 <li><code>sync_config.cron</code></li>
-<li><code>optimized_config.automatic_resources</code></li>
+<li><code>optimized_config.automatic_resources</code> (deprecated)</li>
 </ul></td>
 </tr>
 </tbody>
@@ -30583,11 +30878,23 @@ The definition of the Rag resource.
 
 Provides metadata for a video, including the start and end offsets for clipping and the frame rate.
 
-| Fields         |                                                                                                                                                |
-|----------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| `start_offset` | [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration) Optional. The start offset of the video.                       |
-| `end_offset`   | [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration) Optional. The end offset of the video.                         |
-| `fps`          | `double` Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0\]. |
+| Fields             |                                                                                                                                                                                                                                                              |
+|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `start_offset`     | [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration) Optional. The start offset of the video.                                                                                                                                     |
+| `end_offset`       | [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration) Optional. The end offset of the video.                                                                                                                                       |
+| `fps`              | `double` Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0\].                                                                                                               |
+| `content_layers[]` | [`ContentLayer`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1#google.cloud.aiplatform.v1.VideoMetadata.ContentLayer) Optional. Content layers to return. If empty, defaults to \[FRAMES, AUDIO\]. |
+
+## ContentLayer
+
+The content layers to extract from the video.
+
+| Enums                       |                           |
+|-----------------------------|---------------------------|
+| `CONTENT_LAYER_UNSPECIFIED` | Default value.            |
+| `FRAMES`                    | Extract video frames.     |
+| `AUDIO`                     | Extract audio track.      |
+| `TRANSCRIPT`                | Extract audio transcript. |
 
 ## VideoResponseFormat
 
