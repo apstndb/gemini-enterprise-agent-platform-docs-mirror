@@ -20,7 +20,14 @@ CodeMender lets you proactively scan your codebase for software weaknesses and e
 
 ## Scan for vulnerabilities
 
-To scan your codebase for vulnerabilities, run `cm find` . By default, `cm find` runs a concurrent file-by-file deep scan across the target path. For a faster single-session scan, pass the `--quick` flag.
+To scan your codebase for vulnerabilities, run `cm find` and pass a target path ( `.` for the current directory, a relative path such as `./src/auth/` , or an absolute path). By default, `cm find` runs a concurrent file-by-file deep scan across the target path. For a faster single-session scan, pass the `--quick` flag.
+
+Change to your repository root and scan the entire project:
+
+```bash
+cd PATH_TO_REPO
+cm find .
+```
 
 Scan a specific subdirectory:
 
@@ -28,7 +35,7 @@ Scan a specific subdirectory:
 cm find ./src/auth/
 ```
 
-Run a faster single-session quick scan on a subdirectory:
+Run a faster single-session scan on a subdirectory:
 
 ```bash
 cm find ./src/auth/ --quick
@@ -46,13 +53,13 @@ Scan a single file:
 cm find ./src/auth/session_manager.py
 ```
 
-Skip interactive approval prompts during the scan:
+Skip interactive approval prompts during the scan with `-y` (or `--yes` ):
 
 ```bash
 cm find ./src/auth/ -y
 ```
 
-For more information about default deep scans, scanning pull requests with `--diff` , or running single-session scans with `--quick` , see [CodeMender find modes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/find-modes) and [Integrate with CI/CD](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd) .
+After `cm find` reports findings, proceed to [Verify vulnerabilities](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/scan-and-verify#verify-vulnerabilities) to confirm exploitability before patching. For more information about default deep scans, scanning pull requests with `--diff` , or running single-session scans with `--quick` , see [CodeMender find modes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/find-modes) and [Integrate with CI/CD](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd) .
 
 ## Verify vulnerabilities
 
@@ -80,3 +87,16 @@ The following flags configure `cm verify` :
 | `-y, --yes`                                            | `false`          | Skip interactive confirmation prompts ( `[Y/n]` ) for tool actions and PoC exploit execution. Commands remain contained within the OS-level sandbox container ( `exebox` ) unless you also pass `--sandbox=false` .                                                                                                                                                          |
 | `--bypass-warning`                                     | `false`          | Skip the warning prompt shown when running commands on the host without the OS-level sandbox or interactive confirmation prompts.                                                                                                                                                                                                                                            |
 | `--duration `` DURATION` (or `--timeout `` DURATION` ) | `0s` (unlimited) | Set a maximum wall-clock execution duration for verification (for example, `15m` or `30m` ). You can also set the `CM_DURATION` environment variable or `execution.duration` in `config.yaml` . If the session stops at its budget limit before confirming exploitability, the finding stays `OPEN` (it isn't marked `DISMISSED` ), and `cm verify` exits with status `50` . |
+
+### Inspect verification artifacts and audit logs
+
+While `cm verify` runs, the agent writes temporary working files (such as `PLAN.md` , `LOG.md` , `REPORT.md` , `info.yaml` , and `exploit.sh` ) under `.exploit/` in your repository.
+
+When verification finishes, `cm verify` copies those artifacts to `~/.codemender/artifacts/` `SESSION_ID `` /` (or under `$CM_HOME/artifacts/` `SESSION_ID `` /` ) and removes the temporary `.exploit/` directory from your repository so your working tree stays clean.
+
+To list saved artifact paths from a verification session, run `cm report --artifacts` :
+
+```bash
+cm report --artifacts
+cm report --artifacts --session SESSION_ID
+```

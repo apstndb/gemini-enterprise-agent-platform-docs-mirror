@@ -53,6 +53,13 @@ cm session cancel SESSION_ID
 
 Display session findings, verification statuses, and patch details using `cm report` .
 
+By default, `cm report` prints a summary table to your terminal. To export a shareable report file for teammates or security reviews, run `cm report --format html --open` , or pass `--format` ( `md` , `json` , `sarif` , or `csv` ) with `--output` :
+
+```bash
+cm report --format html --open
+cm report --format md --output REPORT_FILE.md
+```
+
 ### Output formats
 
 ### Terminal table (default)

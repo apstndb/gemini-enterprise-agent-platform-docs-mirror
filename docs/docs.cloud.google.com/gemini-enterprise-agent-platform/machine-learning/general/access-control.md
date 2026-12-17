@@ -74,10 +74,7 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform. agentExamples. update</code></li>
 </ul>
 <p><code>aiplatform.agents.create</code></p>
-<p><code>aiplatform.agents.delete</code></p>
-<p><code>aiplatform.agents.get</code></p>
-<p><code>aiplatform.agents.list</code></p>
-<p><code>aiplatform.agents.update</code></p>
+<p><code>aiplatform.agents.search</code></p>
 <p><code>aiplatform. analyzedInvocations.*</code></p>
 <ul>
 <li><code>aiplatform. analyzedInvocations. get</code></li>
@@ -121,6 +118,12 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.artifacts.list</code></li>
 <li><code>aiplatform.artifacts.update</code></li>
 </ul>
+<p><code>aiplatform.backtests.*</code></p>
+<ul>
+<li><code>aiplatform.backtests.create</code></li>
+<li><code>aiplatform.backtests.get</code></li>
+<li><code>aiplatform.backtests.list</code></li>
+</ul>
 <p><code>aiplatform. batchPredictionJobs.*</code></p>
 <ul>
 <li><code>aiplatform. batchPredictionJobs. cancel</code></li>
@@ -141,6 +144,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.cachedContents.get</code></li>
 <li><code>aiplatform.cachedContents.list</code></li>
 <li><code>aiplatform. cachedContents. update</code></li>
+</ul>
+<p><code>aiplatform.claudeFiles.*</code></p>
+<ul>
+<li><code>aiplatform.claudeFiles.create</code></li>
+<li><code>aiplatform.claudeFiles.delete</code></li>
+<li><code>aiplatform. claudeFiles. download</code></li>
+<li><code>aiplatform.claudeFiles.get</code></li>
+<li><code>aiplatform.claudeFiles.list</code></li>
 </ul>
 <p><code>aiplatform.consents.*</code></p>
 <ul>
@@ -241,11 +252,13 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.endpoints.delete</code></li>
 <li><code>aiplatform.endpoints.deploy</code></li>
 <li><code>aiplatform.endpoints.explain</code></li>
+<li><code>aiplatform. endpoints. fetchPublisherModelConfig</code></li>
 <li><code>aiplatform.endpoints.get</code></li>
 <li><code>aiplatform. endpoints. getIamPolicy</code></li>
 <li><code>aiplatform.endpoints.list</code></li>
 <li><code>aiplatform.endpoints.predict</code></li>
 <li><code>aiplatform. endpoints. setIamPolicy</code></li>
+<li><code>aiplatform. endpoints. setPublisherModelConfig</code></li>
 <li><code>aiplatform.endpoints.undeploy</code></li>
 <li><code>aiplatform.endpoints.update</code></li>
 </ul>
@@ -480,6 +493,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.memories.retrieve</code></li>
 <li><code>aiplatform.memories.update</code></li>
 </ul>
+<p><code>aiplatform.memoryBanks.*</code></p>
+<ul>
+<li><code>aiplatform.memoryBanks.create</code></li>
+<li><code>aiplatform.memoryBanks.delete</code></li>
+<li><code>aiplatform.memoryBanks.get</code></li>
+<li><code>aiplatform.memoryBanks.list</code></li>
+<li><code>aiplatform.memoryBanks.update</code></li>
+</ul>
 <p><code>aiplatform.memoryRevisions.*</code></p>
 <ul>
 <li><code>aiplatform.memoryRevisions.get</code></li>
@@ -684,6 +705,11 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform. reasoningEngines. setIamPolicy</code></li>
 <li><code>aiplatform. reasoningEngines. update</code></li>
 </ul>
+<p><code>aiplatform.responses.*</code></p>
+<ul>
+<li><code>aiplatform.responses.delete</code></li>
+<li><code>aiplatform.responses.get</code></li>
+</ul>
 <p><code>aiplatform. sandboxEnvironments.*</code></p>
 <ul>
 <li><code>aiplatform. sandboxEnvironments. create</code></li>
@@ -742,15 +768,6 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.studies.get</code></li>
 <li><code>aiplatform.studies.list</code></li>
 <li><code>aiplatform.studies.update</code></li>
-</ul>
-<p><code>aiplatform.tasks.*</code></p>
-<ul>
-<li><code>aiplatform.tasks.cancel</code></li>
-<li><code>aiplatform.tasks.create</code></li>
-<li><code>aiplatform.tasks.delete</code></li>
-<li><code>aiplatform.tasks.get</code></li>
-<li><code>aiplatform.tasks.list</code></li>
-<li><code>aiplatform.tasks.update</code></li>
 </ul>
 <p><code>aiplatform. tensorboardExperiments.*</code></p>
 <ul>
@@ -818,6 +835,21 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform. tuningJobs. validateReinforcementTuningReward</code></li>
 <li><code>aiplatform. tuningJobs. vertexTune</code></li>
 </ul>
+<p><code>aiplatform.voices.*</code></p>
+<ul>
+<li><code>aiplatform.voices.create</code></li>
+<li><code>aiplatform.voices.delete</code></li>
+<li><code>aiplatform.voices.get</code></li>
+<li><code>aiplatform.voices.list</code></li>
+</ul>
+<p><code>cloudkms.keyHandles.*</code></p>
+<ul>
+<li><code>cloudkms.keyHandles.create</code></li>
+<li><code>cloudkms.keyHandles.get</code></li>
+<li><code>cloudkms.keyHandles.list</code></li>
+</ul>
+<p><code>cloudkms.operations.get</code></p>
+<p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>
 </tr>
@@ -841,11 +873,7 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform. agentExamples. update</code></li>
 </ul>
 <p><code>aiplatform.agents.create</code></p>
-<p><code>aiplatform.agents.delete</code></p>
-<p><code>aiplatform.agents.get</code></p>
-<p><code>aiplatform.agents.getIamPolicy</code></p>
-<p><code>aiplatform.agents.list</code></p>
-<p><code>aiplatform.agents.update</code></p>
+<p><code>aiplatform.agents.search</code></p>
 <p><code>aiplatform. analyzedInvocations.*</code></p>
 <ul>
 <li><code>aiplatform. analyzedInvocations. get</code></li>
@@ -889,6 +917,12 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.artifacts.list</code></li>
 <li><code>aiplatform.artifacts.update</code></li>
 </ul>
+<p><code>aiplatform.backtests.*</code></p>
+<ul>
+<li><code>aiplatform.backtests.create</code></li>
+<li><code>aiplatform.backtests.get</code></li>
+<li><code>aiplatform.backtests.list</code></li>
+</ul>
 <p><code>aiplatform. batchPredictionJobs.*</code></p>
 <ul>
 <li><code>aiplatform. batchPredictionJobs. cancel</code></li>
@@ -909,6 +943,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.cachedContents.get</code></li>
 <li><code>aiplatform.cachedContents.list</code></li>
 <li><code>aiplatform. cachedContents. update</code></li>
+</ul>
+<p><code>aiplatform.claudeFiles.*</code></p>
+<ul>
+<li><code>aiplatform.claudeFiles.create</code></li>
+<li><code>aiplatform.claudeFiles.delete</code></li>
+<li><code>aiplatform. claudeFiles. download</code></li>
+<li><code>aiplatform.claudeFiles.get</code></li>
+<li><code>aiplatform.claudeFiles.list</code></li>
 </ul>
 <p><code>aiplatform.consents.*</code></p>
 <ul>
@@ -1007,10 +1049,12 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform.endpoints.delete</code></p>
 <p><code>aiplatform.endpoints.deploy</code></p>
 <p><code>aiplatform.endpoints.explain</code></p>
+<p><code>aiplatform. endpoints. fetchPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.get</code></p>
 <p><code>aiplatform. endpoints. getIamPolicy</code></p>
 <p><code>aiplatform.endpoints.list</code></p>
 <p><code>aiplatform.endpoints.predict</code></p>
+<p><code>aiplatform. endpoints. setPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.undeploy</code></p>
 <p><code>aiplatform.endpoints.update</code></p>
 <p><code>aiplatform.entityTypes.create</code></p>
@@ -1223,6 +1267,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.memories.list</code></li>
 <li><code>aiplatform.memories.retrieve</code></li>
 <li><code>aiplatform.memories.update</code></li>
+</ul>
+<p><code>aiplatform.memoryBanks.*</code></p>
+<ul>
+<li><code>aiplatform.memoryBanks.create</code></li>
+<li><code>aiplatform.memoryBanks.delete</code></li>
+<li><code>aiplatform.memoryBanks.get</code></li>
+<li><code>aiplatform.memoryBanks.list</code></li>
+<li><code>aiplatform.memoryBanks.update</code></li>
 </ul>
 <p><code>aiplatform.memoryRevisions.*</code></p>
 <ul>
@@ -1420,6 +1472,11 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform. reasoningEngines. list</code></p>
 <p><code>aiplatform. reasoningEngines. query</code></p>
 <p><code>aiplatform. reasoningEngines. update</code></p>
+<p><code>aiplatform.responses.*</code></p>
+<ul>
+<li><code>aiplatform.responses.delete</code></li>
+<li><code>aiplatform.responses.get</code></li>
+</ul>
 <p><code>aiplatform. sandboxEnvironments.*</code></p>
 <ul>
 <li><code>aiplatform. sandboxEnvironments. create</code></li>
@@ -1478,15 +1535,6 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.studies.get</code></li>
 <li><code>aiplatform.studies.list</code></li>
 <li><code>aiplatform.studies.update</code></li>
-</ul>
-<p><code>aiplatform.tasks.*</code></p>
-<ul>
-<li><code>aiplatform.tasks.cancel</code></li>
-<li><code>aiplatform.tasks.create</code></li>
-<li><code>aiplatform.tasks.delete</code></li>
-<li><code>aiplatform.tasks.get</code></li>
-<li><code>aiplatform.tasks.list</code></li>
-<li><code>aiplatform.tasks.update</code></li>
 </ul>
 <p><code>aiplatform. tensorboardExperiments.*</code></p>
 <ul>
@@ -1550,6 +1598,13 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform. tuningJobs. validateReinforcementTuningReward</code></li>
 <li><code>aiplatform. tuningJobs. vertexTune</code></li>
 </ul>
+<p><code>aiplatform.voices.*</code></p>
+<ul>
+<li><code>aiplatform.voices.create</code></li>
+<li><code>aiplatform.voices.delete</code></li>
+<li><code>aiplatform.voices.get</code></li>
+<li><code>aiplatform.voices.list</code></li>
+</ul>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>
 </tr>
@@ -1582,6 +1637,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.memories.retrieve</code></li>
 <li><code>aiplatform.memories.update</code></li>
 </ul>
+<p><code>aiplatform.memoryBanks.*</code></p>
+<ul>
+<li><code>aiplatform.memoryBanks.create</code></li>
+<li><code>aiplatform.memoryBanks.delete</code></li>
+<li><code>aiplatform.memoryBanks.get</code></li>
+<li><code>aiplatform.memoryBanks.list</code></li>
+<li><code>aiplatform.memoryBanks.update</code></li>
+</ul>
 <p><code>aiplatform.operations.list</code></p>
 <p><code>aiplatform. reasoningEngines. create</code></p>
 <p><code>aiplatform. reasoningEngines. delete</code></p>
@@ -1589,6 +1652,11 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform. reasoningEngines. list</code></p>
 <p><code>aiplatform. reasoningEngines. query</code></p>
 <p><code>aiplatform. reasoningEngines. update</code></p>
+<p><code>aiplatform.responses.*</code></p>
+<ul>
+<li><code>aiplatform.responses.delete</code></li>
+<li><code>aiplatform.responses.get</code></li>
+</ul>
 <p><code>aiplatform. sandboxEnvironments.*</code></p>
 <ul>
 <li><code>aiplatform. sandboxEnvironments. create</code></li>
@@ -1628,10 +1696,7 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform. agentExamples. update</code></li>
 </ul>
 <p><code>aiplatform.agents.create</code></p>
-<p><code>aiplatform.agents.delete</code></p>
-<p><code>aiplatform.agents.get</code></p>
-<p><code>aiplatform.agents.list</code></p>
-<p><code>aiplatform.agents.update</code></p>
+<p><code>aiplatform.agents.search</code></p>
 <p><code>aiplatform. analyzedInvocations.*</code></p>
 <ul>
 <li><code>aiplatform. analyzedInvocations. get</code></li>
@@ -1675,6 +1740,12 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.artifacts.list</code></li>
 <li><code>aiplatform.artifacts.update</code></li>
 </ul>
+<p><code>aiplatform.backtests.*</code></p>
+<ul>
+<li><code>aiplatform.backtests.create</code></li>
+<li><code>aiplatform.backtests.get</code></li>
+<li><code>aiplatform.backtests.list</code></li>
+</ul>
 <p><code>aiplatform. batchPredictionJobs.*</code></p>
 <ul>
 <li><code>aiplatform. batchPredictionJobs. cancel</code></li>
@@ -1691,6 +1762,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.cachedContents.get</code></li>
 <li><code>aiplatform.cachedContents.list</code></li>
 <li><code>aiplatform. cachedContents. update</code></li>
+</ul>
+<p><code>aiplatform.claudeFiles.*</code></p>
+<ul>
+<li><code>aiplatform.claudeFiles.create</code></li>
+<li><code>aiplatform.claudeFiles.delete</code></li>
+<li><code>aiplatform. claudeFiles. download</code></li>
+<li><code>aiplatform.claudeFiles.get</code></li>
+<li><code>aiplatform.claudeFiles.list</code></li>
 </ul>
 <p><code>aiplatform.consents.get</code></p>
 <p><code>aiplatform.contexts.*</code></p>
@@ -1785,10 +1864,12 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform.endpoints.delete</code></p>
 <p><code>aiplatform.endpoints.deploy</code></p>
 <p><code>aiplatform.endpoints.explain</code></p>
+<p><code>aiplatform. endpoints. fetchPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.get</code></p>
 <p><code>aiplatform. endpoints. getIamPolicy</code></p>
 <p><code>aiplatform.endpoints.list</code></p>
 <p><code>aiplatform.endpoints.predict</code></p>
+<p><code>aiplatform. endpoints. setPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.undeploy</code></p>
 <p><code>aiplatform.endpoints.update</code></p>
 <p><code>aiplatform.entityTypes.create</code></p>
@@ -2002,6 +2083,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.memories.retrieve</code></li>
 <li><code>aiplatform.memories.update</code></li>
 </ul>
+<p><code>aiplatform.memoryBanks.*</code></p>
+<ul>
+<li><code>aiplatform.memoryBanks.create</code></li>
+<li><code>aiplatform.memoryBanks.delete</code></li>
+<li><code>aiplatform.memoryBanks.get</code></li>
+<li><code>aiplatform.memoryBanks.list</code></li>
+<li><code>aiplatform.memoryBanks.update</code></li>
+</ul>
 <p><code>aiplatform.memoryRevisions.*</code></p>
 <ul>
 <li><code>aiplatform.memoryRevisions.get</code></li>
@@ -2171,6 +2260,11 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform. reasoningEngines. list</code></p>
 <p><code>aiplatform. reasoningEngines. query</code></p>
 <p><code>aiplatform. reasoningEngines. update</code></p>
+<p><code>aiplatform.responses.*</code></p>
+<ul>
+<li><code>aiplatform.responses.delete</code></li>
+<li><code>aiplatform.responses.get</code></li>
+</ul>
 <p><code>aiplatform. sandboxEnvironments.*</code></p>
 <ul>
 <li><code>aiplatform. sandboxEnvironments. create</code></li>
@@ -2229,15 +2323,6 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.studies.get</code></li>
 <li><code>aiplatform.studies.list</code></li>
 <li><code>aiplatform.studies.update</code></li>
-</ul>
-<p><code>aiplatform.tasks.*</code></p>
-<ul>
-<li><code>aiplatform.tasks.cancel</code></li>
-<li><code>aiplatform.tasks.create</code></li>
-<li><code>aiplatform.tasks.delete</code></li>
-<li><code>aiplatform.tasks.get</code></li>
-<li><code>aiplatform.tasks.list</code></li>
-<li><code>aiplatform.tasks.update</code></li>
 </ul>
 <p><code>aiplatform. tensorboardExperiments.*</code></p>
 <ul>
@@ -2301,6 +2386,21 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform. tuningJobs. validateReinforcementTuningReward</code></li>
 <li><code>aiplatform. tuningJobs. vertexTune</code></li>
 </ul>
+<p><code>aiplatform.voices.*</code></p>
+<ul>
+<li><code>aiplatform.voices.create</code></li>
+<li><code>aiplatform.voices.delete</code></li>
+<li><code>aiplatform.voices.get</code></li>
+<li><code>aiplatform.voices.list</code></li>
+</ul>
+<p><code>cloudkms.keyHandles.*</code></p>
+<ul>
+<li><code>cloudkms.keyHandles.create</code></li>
+<li><code>cloudkms.keyHandles.get</code></li>
+<li><code>cloudkms.keyHandles.list</code></li>
+</ul>
+<p><code>cloudkms.operations.get</code></p>
+<p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>
 </tr>
@@ -2312,8 +2412,7 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform. agentAnomalyDetectionScopes. list</code></p>
 <p><code>aiplatform.agentExamples.get</code></p>
 <p><code>aiplatform.agentExamples.list</code></p>
-<p><code>aiplatform.agents.get</code></p>
-<p><code>aiplatform.agents.list</code></p>
+<p><code>aiplatform.agents.search</code></p>
 <p><code>aiplatform. analyzedInvocations.*</code></p>
 <ul>
 <li><code>aiplatform. analyzedInvocations. get</code></li>
@@ -2333,11 +2432,16 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform.apps.list</code></p>
 <p><code>aiplatform.artifacts.get</code></p>
 <p><code>aiplatform.artifacts.list</code></p>
+<p><code>aiplatform.backtests.get</code></p>
+<p><code>aiplatform.backtests.list</code></p>
 <p><code>aiplatform. batchPredictionJobs. get</code></p>
 <p><code>aiplatform. batchPredictionJobs. list</code></p>
 <p><code>aiplatform.cacheConfigs.get</code></p>
 <p><code>aiplatform.cachedContents.get</code></p>
 <p><code>aiplatform.cachedContents.list</code></p>
+<p><code>aiplatform. claudeFiles. download</code></p>
+<p><code>aiplatform.claudeFiles.get</code></p>
+<p><code>aiplatform.claudeFiles.list</code></p>
 <p><code>aiplatform.consents.get</code></p>
 <p><code>aiplatform.contexts.get</code></p>
 <p><code>aiplatform.contexts.list</code></p>
@@ -2363,6 +2467,7 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform.edgeDevices.get</code></p>
 <p><code>aiplatform.edgeDevices.list</code></p>
 <p><code>aiplatform.endpoints.explain</code></p>
+<p><code>aiplatform. endpoints. fetchPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.get</code></p>
 <p><code>aiplatform. endpoints. getIamPolicy</code></p>
 <p><code>aiplatform.endpoints.list</code></p>
@@ -2437,6 +2542,8 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 </ul>
 <p><code>aiplatform.memories.get</code></p>
 <p><code>aiplatform.memories.list</code></p>
+<p><code>aiplatform.memoryBanks.get</code></p>
+<p><code>aiplatform.memoryBanks.list</code></p>
 <p><code>aiplatform.memoryRevisions.get</code></p>
 <p><code>aiplatform. memoryRevisions. list</code></p>
 <p><code>aiplatform.metadataSchemas.get</code></p>
@@ -2501,6 +2608,7 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform. reasoningEngines. get</code></p>
 <p><code>aiplatform. reasoningEngines. list</code></p>
 <p><code>aiplatform. reasoningEngines. query</code></p>
+<p><code>aiplatform.responses.get</code></p>
 <p><code>aiplatform. sandboxEnvironments. get</code></p>
 <p><code>aiplatform. sandboxEnvironments. list</code></p>
 <p><code>aiplatform.schedules.get</code></p>
@@ -2516,8 +2624,6 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform. specialistPools. update</code></p>
 <p><code>aiplatform.studies.get</code></p>
 <p><code>aiplatform.studies.list</code></p>
-<p><code>aiplatform.tasks.get</code></p>
-<p><code>aiplatform.tasks.list</code></p>
 <p><code>aiplatform. tensorboardExperiments. get</code></p>
 <p><code>aiplatform. tensorboardExperiments. list</code></p>
 <p><code>aiplatform.tensorboardRuns.get</code></p>
@@ -2534,13 +2640,15 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform.trials.list</code></p>
 <p><code>aiplatform.tuningJobs.get</code></p>
 <p><code>aiplatform.tuningJobs.list</code></p>
+<p><code>aiplatform.voices.get</code></p>
+<p><code>aiplatform.voices.list</code></p>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>
 </tr>
 <tr class="even">
 <td>Agent Platform Agents Admin Role <sup>Beta</sup>
 <p>( <code>roles/ aiplatform.agentsAdmin</code> )</p>
-<p>Grants full administrative access to Agent Platform agents, including reading and managing their memories and their access control policies.</p></td>
+<p>Grants full administrative access to Agent Platform agents and collaborative projects, including reading and managing their memories and their access control policies.</p></td>
 <td><p><code>agentidentity. authProviders. get</code></p>
 <p><code>agentidentity. authProviders. list</code></p>
 <p><code>aiplatform.agentMemories.*</code></p>
@@ -2558,6 +2666,7 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.agents.get</code></li>
 <li><code>aiplatform.agents.getIamPolicy</code></li>
 <li><code>aiplatform.agents.list</code></li>
+<li><code>aiplatform.agents.search</code></li>
 <li><code>aiplatform.agents.suspend</code></li>
 <li><code>aiplatform.agents.unsuspend</code></li>
 <li><code>aiplatform.agents.update</code></li>
@@ -2572,14 +2681,16 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <td><p><code>agentidentity. authProviders. get</code></p>
 <p><code>agentidentity. authProviders. list</code></p>
 <p><code>aiplatform.agents.create</code></p>
-<p><code>aiplatform.agents.list</code></p></td>
+<p><code>aiplatform.agents.list</code></p>
+<p><code>aiplatform.agents.search</code></p></td>
 </tr>
 <tr class="even">
 <td>Agent Platform Agents User Role <sup>Beta</sup>
 <p>( <code>roles/ aiplatform.agentsUser</code> )</p>
-<p>Grants access to view agents and to create, update, cancel, and delete their tasks.</p></td>
+<p>Grants access to view agents and to create, update, cancel, and delete their tasks, and to work in collaborative projects and their memories.</p></td>
 <td><p><code>aiplatform.agents.get</code></p>
 <p><code>aiplatform.agents.list</code></p>
+<p><code>aiplatform.agents.search</code></p>
 <p><code>aiplatform.tasks.*</code></p>
 <ul>
 <li><code>aiplatform.tasks.cancel</code></li>
@@ -2593,9 +2704,10 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <tr class="odd">
 <td>Agent Platform Agents Viewer Role <sup>Beta</sup>
 <p>( <code>roles/ aiplatform.agentsViewer</code> )</p>
-<p>Grants read-only access to Agent Platform agents.</p></td>
+<p>Grants read-only access to Agent Platform agents and collaborative projects, including project memories.</p></td>
 <td><p><code>aiplatform.agents.get</code></p>
-<p><code>aiplatform.agents.list</code></p></td>
+<p><code>aiplatform.agents.list</code></p>
+<p><code>aiplatform.agents.search</code></p></td>
 </tr>
 <tr class="even">
 <td>Colab Enterprise Admin
@@ -2641,6 +2753,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.schedules.list</code></li>
 <li><code>aiplatform.schedules.update</code></li>
 </ul>
+<p><code>cloudkms.keyHandles.*</code></p>
+<ul>
+<li><code>cloudkms.keyHandles.create</code></li>
+<li><code>cloudkms.keyHandles.get</code></li>
+<li><code>cloudkms.keyHandles.list</code></li>
+</ul>
+<p><code>cloudkms.operations.get</code></p>
+<p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
 <p><code>compute.reservations.get</code></p>
 <p><code>compute.reservations.list</code></p>
 <p><code>dataform.*</code></p>
@@ -2908,6 +3028,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform.memories.retrieve</code></li>
 <li><code>aiplatform.memories.update</code></li>
 </ul>
+<p><code>aiplatform.memoryBanks.*</code></p>
+<ul>
+<li><code>aiplatform.memoryBanks.create</code></li>
+<li><code>aiplatform.memoryBanks.delete</code></li>
+<li><code>aiplatform.memoryBanks.get</code></li>
+<li><code>aiplatform.memoryBanks.list</code></li>
+<li><code>aiplatform.memoryBanks.update</code></li>
+</ul>
 <p><code>aiplatform.operations.list</code></p>
 <p><code>aiplatform. reasoningEngines. create</code></p>
 <p><code>aiplatform. reasoningEngines. delete</code></p>
@@ -2915,6 +3043,11 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform. reasoningEngines. list</code></p>
 <p><code>aiplatform. reasoningEngines. query</code></p>
 <p><code>aiplatform. reasoningEngines. update</code></p>
+<p><code>aiplatform.responses.*</code></p>
+<ul>
+<li><code>aiplatform.responses.delete</code></li>
+<li><code>aiplatform.responses.get</code></li>
+</ul>
 <p><code>aiplatform. sandboxEnvironments.*</code></p>
 <ul>
 <li><code>aiplatform. sandboxEnvironments. create</code></li>
@@ -3035,6 +3168,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform. featurestores. writeFeatures</code></li>
 </ul>
 <p><code>aiplatform.operations.list</code></p>
+<p><code>cloudkms.keyHandles.*</code></p>
+<ul>
+<li><code>cloudkms.keyHandles.create</code></li>
+<li><code>cloudkms.keyHandles.get</code></li>
+<li><code>cloudkms.keyHandles.list</code></li>
+</ul>
+<p><code>cloudkms.operations.get</code></p>
+<p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>
 </tr>
@@ -3123,7 +3264,15 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <p><code>aiplatform. featurestores. delete</code></p>
 <p><code>aiplatform.featurestores.get</code></p>
 <p><code>aiplatform.featurestores.list</code></p>
-<p><code>aiplatform. featurestores. update</code></p></td>
+<p><code>aiplatform. featurestores. update</code></p>
+<p><code>cloudkms.keyHandles.*</code></p>
+<ul>
+<li><code>cloudkms.keyHandles.create</code></li>
+<li><code>cloudkms.keyHandles.get</code></li>
+<li><code>cloudkms.keyHandles.list</code></li>
+</ul>
+<p><code>cloudkms.operations.get</code></p>
+<p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p></td>
 </tr>
 <tr class="even">
 <td>Agent Platform Feature Store Resource Viewer
@@ -3202,6 +3351,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform. featurestores. writeFeatures</code></li>
 </ul>
 <p><code>aiplatform.operations.list</code></p>
+<p><code>cloudkms.keyHandles.*</code></p>
+<ul>
+<li><code>cloudkms.keyHandles.create</code></li>
+<li><code>cloudkms.keyHandles.get</code></li>
+<li><code>cloudkms.keyHandles.list</code></li>
+</ul>
+<p><code>cloudkms.operations.get</code></p>
+<p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>
 </tr>
@@ -3306,6 +3463,14 @@ For example, you can create a custom role with the `aiplatform.endpoints.predict
 <li><code>aiplatform. notebookRuntimes. upgrade</code></li>
 </ul>
 <p><code>aiplatform.operations.list</code></p>
+<p><code>cloudkms.keyHandles.*</code></p>
+<ul>
+<li><code>cloudkms.keyHandles.create</code></li>
+<li><code>cloudkms.keyHandles.get</code></li>
+<li><code>cloudkms.keyHandles.list</code></li>
+</ul>
+<p><code>cloudkms.operations.get</code></p>
+<p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
 <p><code>compute.reservations.get</code></p>
 <p><code>compute.reservations.list</code></p></td>
 </tr>
@@ -3540,10 +3705,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform. agentExamples. update</code></li>
 </ul>
 <p><code>aiplatform.agents.create</code></p>
-<p><code>aiplatform.agents.delete</code></p>
-<p><code>aiplatform.agents.get</code></p>
-<p><code>aiplatform.agents.list</code></p>
-<p><code>aiplatform.agents.update</code></p>
+<p><code>aiplatform.agents.search</code></p>
 <p><code>aiplatform. analyzedInvocations.*</code></p>
 <ul>
 <li><code>aiplatform. analyzedInvocations. get</code></li>
@@ -3587,6 +3749,12 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.artifacts.list</code></li>
 <li><code>aiplatform.artifacts.update</code></li>
 </ul>
+<p><code>aiplatform.backtests.*</code></p>
+<ul>
+<li><code>aiplatform.backtests.create</code></li>
+<li><code>aiplatform.backtests.get</code></li>
+<li><code>aiplatform.backtests.list</code></li>
+</ul>
 <p><code>aiplatform. batchPredictionJobs.*</code></p>
 <ul>
 <li><code>aiplatform. batchPredictionJobs. cancel</code></li>
@@ -3603,6 +3771,14 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.cachedContents.get</code></li>
 <li><code>aiplatform.cachedContents.list</code></li>
 <li><code>aiplatform. cachedContents. update</code></li>
+</ul>
+<p><code>aiplatform.claudeFiles.*</code></p>
+<ul>
+<li><code>aiplatform.claudeFiles.create</code></li>
+<li><code>aiplatform.claudeFiles.delete</code></li>
+<li><code>aiplatform. claudeFiles. download</code></li>
+<li><code>aiplatform.claudeFiles.get</code></li>
+<li><code>aiplatform.claudeFiles.list</code></li>
 </ul>
 <p><code>aiplatform.consents.get</code></p>
 <p><code>aiplatform.contexts.*</code></p>
@@ -3697,10 +3873,12 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>aiplatform.endpoints.delete</code></p>
 <p><code>aiplatform.endpoints.deploy</code></p>
 <p><code>aiplatform.endpoints.explain</code></p>
+<p><code>aiplatform. endpoints. fetchPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.get</code></p>
 <p><code>aiplatform. endpoints. getIamPolicy</code></p>
 <p><code>aiplatform.endpoints.list</code></p>
 <p><code>aiplatform.endpoints.predict</code></p>
+<p><code>aiplatform. endpoints. setPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.undeploy</code></p>
 <p><code>aiplatform.endpoints.update</code></p>
 <p><code>aiplatform.entityTypes.create</code></p>
@@ -3914,6 +4092,14 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.memories.retrieve</code></li>
 <li><code>aiplatform.memories.update</code></li>
 </ul>
+<p><code>aiplatform.memoryBanks.*</code></p>
+<ul>
+<li><code>aiplatform.memoryBanks.create</code></li>
+<li><code>aiplatform.memoryBanks.delete</code></li>
+<li><code>aiplatform.memoryBanks.get</code></li>
+<li><code>aiplatform.memoryBanks.list</code></li>
+<li><code>aiplatform.memoryBanks.update</code></li>
+</ul>
 <p><code>aiplatform.memoryRevisions.*</code></p>
 <ul>
 <li><code>aiplatform.memoryRevisions.get</code></li>
@@ -4083,6 +4269,11 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>aiplatform. reasoningEngines. list</code></p>
 <p><code>aiplatform. reasoningEngines. query</code></p>
 <p><code>aiplatform. reasoningEngines. update</code></p>
+<p><code>aiplatform.responses.*</code></p>
+<ul>
+<li><code>aiplatform.responses.delete</code></li>
+<li><code>aiplatform.responses.get</code></li>
+</ul>
 <p><code>aiplatform. sandboxEnvironments.*</code></p>
 <ul>
 <li><code>aiplatform. sandboxEnvironments. create</code></li>
@@ -4141,15 +4332,6 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.studies.get</code></li>
 <li><code>aiplatform.studies.list</code></li>
 <li><code>aiplatform.studies.update</code></li>
-</ul>
-<p><code>aiplatform.tasks.*</code></p>
-<ul>
-<li><code>aiplatform.tasks.cancel</code></li>
-<li><code>aiplatform.tasks.create</code></li>
-<li><code>aiplatform.tasks.delete</code></li>
-<li><code>aiplatform.tasks.get</code></li>
-<li><code>aiplatform.tasks.list</code></li>
-<li><code>aiplatform.tasks.update</code></li>
 </ul>
 <p><code>aiplatform. tensorboardExperiments.*</code></p>
 <ul>
@@ -4212,6 +4394,13 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform. tuningJobs. optimizePrompt</code></li>
 <li><code>aiplatform. tuningJobs. validateReinforcementTuningReward</code></li>
 <li><code>aiplatform. tuningJobs. vertexTune</code></li>
+</ul>
+<p><code>aiplatform.voices.*</code></p>
+<ul>
+<li><code>aiplatform.voices.create</code></li>
+<li><code>aiplatform.voices.delete</code></li>
+<li><code>aiplatform.voices.get</code></li>
+<li><code>aiplatform.voices.list</code></li>
 </ul>
 <p><code>artifactregistry. repositories. downloadArtifacts</code></p>
 <p><code>artifactregistry. repositories. get</code></p>
@@ -4647,10 +4836,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform. agentExamples. update</code></li>
 </ul>
 <p><code>aiplatform.agents.create</code></p>
-<p><code>aiplatform.agents.delete</code></p>
-<p><code>aiplatform.agents.get</code></p>
-<p><code>aiplatform.agents.list</code></p>
-<p><code>aiplatform.agents.update</code></p>
+<p><code>aiplatform.agents.search</code></p>
 <p><code>aiplatform. analyzedInvocations.*</code></p>
 <ul>
 <li><code>aiplatform. analyzedInvocations. get</code></li>
@@ -4694,6 +4880,12 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.artifacts.list</code></li>
 <li><code>aiplatform.artifacts.update</code></li>
 </ul>
+<p><code>aiplatform.backtests.*</code></p>
+<ul>
+<li><code>aiplatform.backtests.create</code></li>
+<li><code>aiplatform.backtests.get</code></li>
+<li><code>aiplatform.backtests.list</code></li>
+</ul>
 <p><code>aiplatform. batchPredictionJobs.*</code></p>
 <ul>
 <li><code>aiplatform. batchPredictionJobs. cancel</code></li>
@@ -4710,6 +4902,14 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.cachedContents.get</code></li>
 <li><code>aiplatform.cachedContents.list</code></li>
 <li><code>aiplatform. cachedContents. update</code></li>
+</ul>
+<p><code>aiplatform.claudeFiles.*</code></p>
+<ul>
+<li><code>aiplatform.claudeFiles.create</code></li>
+<li><code>aiplatform.claudeFiles.delete</code></li>
+<li><code>aiplatform. claudeFiles. download</code></li>
+<li><code>aiplatform.claudeFiles.get</code></li>
+<li><code>aiplatform.claudeFiles.list</code></li>
 </ul>
 <p><code>aiplatform.consents.get</code></p>
 <p><code>aiplatform.contexts.*</code></p>
@@ -4804,10 +5004,12 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>aiplatform.endpoints.delete</code></p>
 <p><code>aiplatform.endpoints.deploy</code></p>
 <p><code>aiplatform.endpoints.explain</code></p>
+<p><code>aiplatform. endpoints. fetchPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.get</code></p>
 <p><code>aiplatform. endpoints. getIamPolicy</code></p>
 <p><code>aiplatform.endpoints.list</code></p>
 <p><code>aiplatform.endpoints.predict</code></p>
+<p><code>aiplatform. endpoints. setPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.undeploy</code></p>
 <p><code>aiplatform.endpoints.update</code></p>
 <p><code>aiplatform.entityTypes.create</code></p>
@@ -5021,6 +5223,14 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.memories.retrieve</code></li>
 <li><code>aiplatform.memories.update</code></li>
 </ul>
+<p><code>aiplatform.memoryBanks.*</code></p>
+<ul>
+<li><code>aiplatform.memoryBanks.create</code></li>
+<li><code>aiplatform.memoryBanks.delete</code></li>
+<li><code>aiplatform.memoryBanks.get</code></li>
+<li><code>aiplatform.memoryBanks.list</code></li>
+<li><code>aiplatform.memoryBanks.update</code></li>
+</ul>
 <p><code>aiplatform.memoryRevisions.*</code></p>
 <ul>
 <li><code>aiplatform.memoryRevisions.get</code></li>
@@ -5190,6 +5400,11 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>aiplatform. reasoningEngines. list</code></p>
 <p><code>aiplatform. reasoningEngines. query</code></p>
 <p><code>aiplatform. reasoningEngines. update</code></p>
+<p><code>aiplatform.responses.*</code></p>
+<ul>
+<li><code>aiplatform.responses.delete</code></li>
+<li><code>aiplatform.responses.get</code></li>
+</ul>
 <p><code>aiplatform. sandboxEnvironments.*</code></p>
 <ul>
 <li><code>aiplatform. sandboxEnvironments. create</code></li>
@@ -5248,15 +5463,6 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.studies.get</code></li>
 <li><code>aiplatform.studies.list</code></li>
 <li><code>aiplatform.studies.update</code></li>
-</ul>
-<p><code>aiplatform.tasks.*</code></p>
-<ul>
-<li><code>aiplatform.tasks.cancel</code></li>
-<li><code>aiplatform.tasks.create</code></li>
-<li><code>aiplatform.tasks.delete</code></li>
-<li><code>aiplatform.tasks.get</code></li>
-<li><code>aiplatform.tasks.list</code></li>
-<li><code>aiplatform.tasks.update</code></li>
 </ul>
 <p><code>aiplatform. tensorboardExperiments.*</code></p>
 <ul>
@@ -5319,6 +5525,13 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform. tuningJobs. optimizePrompt</code></li>
 <li><code>aiplatform. tuningJobs. validateReinforcementTuningReward</code></li>
 <li><code>aiplatform. tuningJobs. vertexTune</code></li>
+</ul>
+<p><code>aiplatform.voices.*</code></p>
+<ul>
+<li><code>aiplatform.voices.create</code></li>
+<li><code>aiplatform.voices.delete</code></li>
+<li><code>aiplatform.voices.get</code></li>
+<li><code>aiplatform.voices.list</code></li>
 </ul>
 <p><code>artifactregistry. repositories. create</code></p>
 <p><code>artifactregistry. repositories. downloadArtifacts</code></p>
@@ -5469,6 +5682,14 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>monitoring.timeSeries.create</code></p>
 <p><code>networkservices. agentGateways. get</code></p>
 <p><code>networkservices. agentGateways. use</code></p>
+<p><code>networkservices. extensionBindings.*</code></p>
+<ul>
+<li><code>networkservices. extensionBindings. create</code></li>
+<li><code>networkservices. extensionBindings. delete</code></li>
+<li><code>networkservices. extensionBindings. get</code></li>
+<li><code>networkservices. extensionBindings. list</code></li>
+<li><code>networkservices. extensionBindings. update</code></li>
+</ul>
 <p><code>networkservices.operations.get</code></p>
 <p><code>notebooks.instances.create</code></p>
 <p><code>notebooks.instances.delete</code></p>
@@ -5825,13 +6046,7 @@ Gives Vertex AI the permissions it needs to function.
 
 `aiplatform.agents.create`
 
-`aiplatform.agents.delete`
-
-`aiplatform.agents.get`
-
-`aiplatform.agents.list`
-
-`aiplatform.agents.update`
+`aiplatform.agents.search`
 
 `aiplatform. analyzedInvocations.*`
 
@@ -5876,6 +6091,12 @@ Gives Vertex AI the permissions it needs to function.
 - `aiplatform.artifacts.list`
 - `aiplatform.artifacts.update`
 
+`aiplatform.backtests.*`
+
+- `aiplatform.backtests.create`
+- `aiplatform.backtests.get`
+- `aiplatform.backtests.list`
+
 `aiplatform. batchPredictionJobs.*`
 
 - `aiplatform. batchPredictionJobs. cancel`
@@ -5893,6 +6114,14 @@ Gives Vertex AI the permissions it needs to function.
 - `aiplatform.cachedContents.get`
 - `aiplatform.cachedContents.list`
 - `aiplatform. cachedContents. update`
+
+`aiplatform.claudeFiles.*`
+
+- `aiplatform.claudeFiles.create`
+- `aiplatform.claudeFiles.delete`
+- `aiplatform. claudeFiles. download`
+- `aiplatform.claudeFiles.get`
+- `aiplatform.claudeFiles.list`
 
 `aiplatform.consents.get`
 
@@ -5993,6 +6222,8 @@ Gives Vertex AI the permissions it needs to function.
 
 `aiplatform.endpoints.explain`
 
+`aiplatform. endpoints. fetchPublisherModelConfig`
+
 `aiplatform.endpoints.get`
 
 `aiplatform. endpoints. getIamPolicy`
@@ -6000,6 +6231,8 @@ Gives Vertex AI the permissions it needs to function.
 `aiplatform.endpoints.list`
 
 `aiplatform.endpoints.predict`
+
+`aiplatform. endpoints. setPublisherModelConfig`
 
 `aiplatform.endpoints.undeploy`
 
@@ -6262,6 +6495,14 @@ Gives Vertex AI the permissions it needs to function.
 - `aiplatform.memories.retrieve`
 - `aiplatform.memories.update`
 
+`aiplatform.memoryBanks.*`
+
+- `aiplatform.memoryBanks.create`
+- `aiplatform.memoryBanks.delete`
+- `aiplatform.memoryBanks.get`
+- `aiplatform.memoryBanks.list`
+- `aiplatform.memoryBanks.update`
+
 `aiplatform.memoryRevisions.*`
 
 - `aiplatform.memoryRevisions.get`
@@ -6455,6 +6696,11 @@ Gives Vertex AI the permissions it needs to function.
 
 `aiplatform. reasoningEngines. update`
 
+`aiplatform.responses.*`
+
+- `aiplatform.responses.delete`
+- `aiplatform.responses.get`
+
 `aiplatform. sandboxEnvironments.*`
 
 - `aiplatform. sandboxEnvironments. create`
@@ -6513,15 +6759,6 @@ Gives Vertex AI the permissions it needs to function.
 - `aiplatform.studies.get`
 - `aiplatform.studies.list`
 - `aiplatform.studies.update`
-
-`aiplatform.tasks.*`
-
-- `aiplatform.tasks.cancel`
-- `aiplatform.tasks.create`
-- `aiplatform.tasks.delete`
-- `aiplatform.tasks.get`
-- `aiplatform.tasks.list`
-- `aiplatform.tasks.update`
 
 `aiplatform. tensorboardExperiments.*`
 
@@ -6589,6 +6826,13 @@ Gives Vertex AI the permissions it needs to function.
 - `aiplatform. tuningJobs. optimizePrompt`
 - `aiplatform. tuningJobs. validateReinforcementTuningReward`
 - `aiplatform. tuningJobs. vertexTune`
+
+`aiplatform.voices.*`
+
+- `aiplatform.voices.create`
+- `aiplatform.voices.delete`
+- `aiplatform.voices.get`
+- `aiplatform.voices.list`
 
 `artifactregistry. repositories. create`
 
@@ -6855,6 +7099,14 @@ Gives Vertex AI the permissions it needs to function.
 `networkservices. agentGateways. get`
 
 `networkservices. agentGateways. use`
+
+`networkservices. extensionBindings.*`
+
+- `networkservices. extensionBindings. create`
+- `networkservices. extensionBindings. delete`
+- `networkservices. extensionBindings. get`
+- `networkservices. extensionBindings. list`
+- `networkservices. extensionBindings. update`
 
 `networkservices.operations.get`
 
@@ -7125,13 +7377,7 @@ Gives Vertex AI Custom Code the proper permissions. The aiplatform.customJobs.cr
 
 `aiplatform.agents.create`
 
-`aiplatform.agents.delete`
-
-`aiplatform.agents.get`
-
-`aiplatform.agents.list`
-
-`aiplatform.agents.update`
+`aiplatform.agents.search`
 
 `aiplatform. analyzedInvocations.*`
 
@@ -7176,6 +7422,12 @@ Gives Vertex AI Custom Code the proper permissions. The aiplatform.customJobs.cr
 - `aiplatform.artifacts.list`
 - `aiplatform.artifacts.update`
 
+`aiplatform.backtests.*`
+
+- `aiplatform.backtests.create`
+- `aiplatform.backtests.get`
+- `aiplatform.backtests.list`
+
 `aiplatform. batchPredictionJobs.*`
 
 - `aiplatform. batchPredictionJobs. cancel`
@@ -7193,6 +7445,14 @@ Gives Vertex AI Custom Code the proper permissions. The aiplatform.customJobs.cr
 - `aiplatform.cachedContents.get`
 - `aiplatform.cachedContents.list`
 - `aiplatform. cachedContents. update`
+
+`aiplatform.claudeFiles.*`
+
+- `aiplatform.claudeFiles.create`
+- `aiplatform.claudeFiles.delete`
+- `aiplatform. claudeFiles. download`
+- `aiplatform.claudeFiles.get`
+- `aiplatform.claudeFiles.list`
 
 `aiplatform.consents.get`
 
@@ -7293,6 +7553,8 @@ Gives Vertex AI Custom Code the proper permissions. The aiplatform.customJobs.cr
 
 `aiplatform.endpoints.explain`
 
+`aiplatform. endpoints. fetchPublisherModelConfig`
+
 `aiplatform.endpoints.get`
 
 `aiplatform. endpoints. getIamPolicy`
@@ -7300,6 +7562,8 @@ Gives Vertex AI Custom Code the proper permissions. The aiplatform.customJobs.cr
 `aiplatform.endpoints.list`
 
 `aiplatform.endpoints.predict`
+
+`aiplatform. endpoints. setPublisherModelConfig`
 
 `aiplatform.endpoints.undeploy`
 
@@ -7562,6 +7826,14 @@ Gives Vertex AI Custom Code the proper permissions. The aiplatform.customJobs.cr
 - `aiplatform.memories.retrieve`
 - `aiplatform.memories.update`
 
+`aiplatform.memoryBanks.*`
+
+- `aiplatform.memoryBanks.create`
+- `aiplatform.memoryBanks.delete`
+- `aiplatform.memoryBanks.get`
+- `aiplatform.memoryBanks.list`
+- `aiplatform.memoryBanks.update`
+
 `aiplatform.memoryRevisions.*`
 
 - `aiplatform.memoryRevisions.get`
@@ -7755,6 +8027,11 @@ Gives Vertex AI Custom Code the proper permissions. The aiplatform.customJobs.cr
 
 `aiplatform. reasoningEngines. update`
 
+`aiplatform.responses.*`
+
+- `aiplatform.responses.delete`
+- `aiplatform.responses.get`
+
 `aiplatform. sandboxEnvironments.*`
 
 - `aiplatform. sandboxEnvironments. create`
@@ -7813,15 +8090,6 @@ Gives Vertex AI Custom Code the proper permissions. The aiplatform.customJobs.cr
 - `aiplatform.studies.get`
 - `aiplatform.studies.list`
 - `aiplatform.studies.update`
-
-`aiplatform.tasks.*`
-
-- `aiplatform.tasks.cancel`
-- `aiplatform.tasks.create`
-- `aiplatform.tasks.delete`
-- `aiplatform.tasks.get`
-- `aiplatform.tasks.list`
-- `aiplatform.tasks.update`
 
 `aiplatform. tensorboardExperiments.*`
 
@@ -7889,6 +8157,13 @@ Gives Vertex AI Custom Code the proper permissions. The aiplatform.customJobs.cr
 - `aiplatform. tuningJobs. optimizePrompt`
 - `aiplatform. tuningJobs. validateReinforcementTuningReward`
 - `aiplatform. tuningJobs. vertexTune`
+
+`aiplatform.voices.*`
+
+- `aiplatform.voices.create`
+- `aiplatform.voices.delete`
+- `aiplatform.voices.get`
+- `aiplatform.voices.list`
 
 `artifactregistry. repositories. downloadArtifacts`
 
@@ -8624,6 +8899,11 @@ Provide access for notebooks service agent to manage notebook instances in user 
 - `compute. networkEndpointGroups. listTagBindings`
 - `compute. networkEndpointGroups. use`
 
+`compute. networkLocationBindings.*`
+
+- `compute. networkLocationBindings. get`
+- `compute. networkLocationBindings. list`
+
 `compute.networkProfiles.*`
 
 - `compute.networkProfiles.get`
@@ -9254,22 +9534,6 @@ Provide access for notebooks service agent to manage notebook instances in user 
 - `notebooks.operations.delete`
 - `notebooks.operations.get`
 - `notebooks.operations.list`
-
-`notebooks.runtimes.*`
-
-- `notebooks.runtimes.create`
-- `notebooks.runtimes.delete`
-- `notebooks.runtimes.diagnose`
-- `notebooks.runtimes.get`
-- `notebooks. runtimes. getIamPolicy`
-- `notebooks.runtimes.list`
-- `notebooks.runtimes.reset`
-- `notebooks. runtimes. setIamPolicy`
-- `notebooks.runtimes.start`
-- `notebooks.runtimes.stop`
-- `notebooks.runtimes.switch`
-- `notebooks.runtimes.update`
-- `notebooks.runtimes.upgrade`
 
 `notebooks.schedules.*`
 

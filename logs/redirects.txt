@@ -14,6 +14,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/skill-regis
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/skill-registry/create-manage https://docs.cloud.google.com/gemini/platform/build/skill-registry/create-manage
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/codemender https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview https://docs.cloud.google.com/gemini/platform/govern/agent-identity-overview
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry https://docs.cloud.google.com/gemini/platform/govern/agent-registry
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/configure-model-armor https://docs.cloud.google.com/gemini/platform/govern/configure-model-armor
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview https://docs.cloud.google.com/gemini/platform/govern/gateways/agent-gateway-overview
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/deploy-agents https://docs.cloud.google.com/gemini/platform/govern/gateways/cross-cloud/deploy-agents
@@ -28,7 +29,6 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/s
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/monitor-content-security https://docs.cloud.google.com/gemini/platform/govern/monitor-content-security
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-iam-policies https://docs.cloud.google.com/gemini/platform/govern/policies/configure-iam-policies
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-iam-policies-uap https://docs.cloud.google.com/gemini/platform/govern/policies/configure-iam-policies-uap
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance https://docs.cloud.google.com/gemini/platform/govern/policies/configure-semantic-governance
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/iam-overview-uap https://docs.cloud.google.com/gemini/platform/govern/policies/iam-overview-uap
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/monitor-semantic-governance https://docs.cloud.google.com/gemini/platform/govern/policies/monitor-semantic-governance
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/overview https://docs.cloud.google.com/gemini/platform/govern/policies
@@ -144,6 +144,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisione
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/purchase-provisioned-throughput https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput/purchase-provisioned-throughput
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/supported-models https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput/supported-models
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/use-provisioned-throughput https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput/use-provisioned-throughput
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas https://docs.cloud.google.com/gemini/platform/models/quotas
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai https://docs.cloud.google.com/gemini/platform/models/safety/responsible-ai
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details https://docs.cloud.google.com/gemini/platform/models/rubric-metric-details
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/standard-paygo https://docs.cloud.google.com/gemini/platform/models/consumption-options/paygo/standard
@@ -189,6 +190,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/profiles https://docs.cloud.google.com/gemini/platform/scale/memory-bank/profiles
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/revisions https://docs.cloud.google.com/gemini/platform/scale/memory-bank/revisions
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/setup https://docs.cloud.google.com/gemini/platform/scale/memory-bank/setup
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy https://docs.cloud.google.com/gemini/platform/scale/runtime/agent-gateway-runtime-deploy
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity https://docs.cloud.google.com/gemini/platform/scale/runtime/agent-identity
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent https://docs.cloud.google.com/gemini/platform/scale/runtime/deploy-an-agent
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/logging https://docs.cloud.google.com/gemini/platform/scale/runtime/logging

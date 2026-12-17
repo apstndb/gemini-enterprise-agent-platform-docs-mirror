@@ -683,6 +683,8 @@ Now you can send your predict requests to the fully qualified custom domain:
 https://example.com/v1/projects/VERTEX_AI_PROJECT_ID/locations/REGION/endpoints/ENDPOINT_ID:predict
 ```
 
+For a tutorial that puts a load balancer and a custom TLS certificate in front of Model Garden endpoints, see [Load balance private Model Garden endpoints](https://docs.cloud.google.com/gemini/platform/models/model-garden/load-balance-private-endpoints) .
+
 ## Examples of getting online inferences
 
 The following sections provide examples of how you can send the [predict](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.PrivateEndpoint#google_cloud_aiplatform_PrivateEndpoint_predict) request using Python.

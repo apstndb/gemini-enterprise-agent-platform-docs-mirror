@@ -21,7 +21,13 @@ CodeMender uses a **local-first execution model** :
 
 ## Environment setup
 
-To begin using CodeMender, set up your Google Cloud project, download and install the CLI, configure your credentials and target project, and initialize your workspace.
+To begin using CodeMender, set up your Google Cloud project, download and install the `cm` CLI binary, configure your credentials and target project, and initialize your workspace.
+
+Choose your starting point based on what you already have set up:
+
+- **Starting from a fresh Google Cloud project** : Begin with [Project setup and IAM permissions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#gcp-project-setup-iam-permissions) .
+- **Project APIs and IAM roles already configured** : Skip to [Download and install CodeMender CLI](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#download-cli) .
+- **The `cm` CLI already installed** : Skip to [Configure Google Cloud credentials and project](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#configure-credentials) or [Initialize the workspace](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#initialize-workspace) .
 
 ### Project setup and IAM permissions
 
@@ -285,21 +291,23 @@ Because the CodeMender CLI interacts with the cloud-hosted reasoning engine over
 
 ## Initialize the workspace
 
-After configuring your credentials and target project, your next step is to initialize CodeMender in your local environment. Initializing CodeMender prepares your local workspace by creating state-tracking files and establishing connection settings to the cloud-hosted reasoning engine.
+After configuring your credentials and target project, initialize CodeMender in your local environment. Initializing CodeMender prepares your local workspace by creating state-tracking files and establishing connection settings to the cloud-hosted reasoning engine.
 
-Run `cm init` from the root directory of your codebase to create local state tracking files and establish baseline configurations in `~/.codemender/config.yaml` :
+Run `cm init` once to create the hidden `~/.codemender/` workspace directory and your baseline configuration at `~/.codemender/config.yaml` :
 
 ```bash
 cm init
 ```
 
-To create a repository-scoped `.codemender/config.yaml` file in your [project root](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#project-root) that you can commit to version control and share with your team, run `cm init --project` :
+Because `~/.codemender/` starts with a dot ( `.` ), file managers hide it by default. To inspect the directory from a terminal, run `ls -la ~/.codemender` .
+
+Optional: To create a repository-scoped `.codemender/config.yaml` file in your [project root](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#project-root) that you can commit to version control and share with your team, run `cm init --project` :
 
 ```bash
 cm init --project
 ```
 
-Use the `--verify` flag to test connectivity to the cloud-hosted reasoning engine and verify workspace and project configuration settings:
+Optional: Use the `--verify` flag to test connectivity to the cloud-hosted reasoning engine and verify workspace and project configuration settings:
 
 ```bash
 cm init --verify
@@ -350,7 +358,7 @@ Since the hosted AI agent executes local commands (like building code, running t
 
 ### Usage
 
-- **Location:** By default, the CLI reads your user-level configuration from `~/.codemender/config.yaml` . You can override the workspace and configuration directory by setting the `CM_HOME` environment variable (for example, `CM_HOME=/path/to/custom/dir` , which reads `/path/to/custom/dir/config.yaml` ). In addition, when you run CodeMender inside a repository that contains a `.codemender/config.yaml` file at its project root, the CLI overlays that [project-scoped configuration](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#project-configuration) onto your user configuration using directional security merge rules.
+- **Location:** By default, the CLI reads your user-level configuration from the hidden `~/.codemender/config.yaml` file (run `ls -la ~/.codemender` to list files in that directory). You can override the workspace and configuration directory by setting the `CM_HOME` environment variable (for example, `CM_HOME=/path/to/custom/dir` , which reads `/path/to/custom/dir/config.yaml` ). In addition, when you run CodeMender inside a repository that contains a `.codemender/config.yaml` file at its project root, the CLI overlays that [project-scoped configuration](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#project-configuration) onto your user configuration using directional security merge rules.
 - **Execution:** When you run commands such as `cm find` , `cm verify` , or `cm fix` , the local client reads these files to set up safety parameters, apply system bypasses, and specify which files or directories to ignore. To ignore `.codemender/config.yaml` for a run, pass `--no-project-config` or set `CM_IGNORE_PROJECT_CONFIG=true` .
 
 ### Core default settings
@@ -359,18 +367,18 @@ Here is what the core default parameters mean:
 
 - **`tools.confirm_commands: true`**
 
-  - **What it means:** By default, CodeMender prompts you for a `[Y/n]` confirmation in the terminal before executing shell commands ( `run_command` ). When `cm find` runs with the OS-level sandbox enabled ( `sandbox.enabled: true` ) and default network isolation ( `permissive-closed` ), the workspace is mounted read-only and command confirmation prompts are skipped automatically.
-  - **Why this is the default:** CodeMender may run build commands, test suites, or exploit scripts during verification and patching. Requiring confirmation when the workspace is writable or unsandboxed helps prevent unintended command execution in your local environment.
-  - **Bypass:** Pass `-y` (or `--yes` ) for a single run, or set `tools.confirm_commands: false` in `config.yaml` for non-interactive CI/CD pipelines.
+  - **What it means:** By default, CodeMender prompts you for a `[y/N]` confirmation in the terminal before running shell commands ( `run_command` ). When `cm find` runs with the OS-level sandbox enabled ( `sandbox.enabled: true` ) and default network isolation ( `permissive-closed` ), the workspace is mounted read-only and command confirmation prompts are skipped automatically.
+  - **Why this is the default:** CodeMender might run build commands, test suites, or exploit scripts during verification and patching. Requiring confirmation when the workspace is writable or unsandboxed helps prevent unintended command execution in your local environment.
+  - **Bypass:** Pass `-y` ( `--yes` ) for a single run to skip both command and file-write prompts. Setting `tools.confirm_commands: false` turns off only shell command prompts; to turn off all prompts permanently in `config.yaml` , also set `tools.confirm_writes: false` or set `execution.interactive_mode: false` . For precedence rules, see [Confirmation prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#confirmation-prompts) .
 
 - **`tools.confirm_writes: true`**
 
-  - **What it means:** Prompts you for a `[Y/n]` confirmation in the terminal before the CodeMender agent writes or modifies files on disk ( `write_to_file` and `search_and_replace` ).
-  - **Why this is the default:** Requiring manual confirmation prevents the agent from making speculative or unintended modifications to your source files during `cm fix` or `cm verify` . Only set this to `false` (or pass `-y` / `--yes` ) when running in isolated, disposable environments or automated CI/CD pipelines.
+  - **What it means:** Prompts you for a `[y/N]` confirmation in the terminal before the CodeMender agent writes or modifies files on disk ( `write_to_file` and `search_and_replace` ).
+  - **Why this is the default:** Requiring manual confirmation helps prevent speculative or unintended modifications to your source files during `cm fix` or `cm verify` . Only set this to `false` (or pass `-y` / `--yes` ) in isolated, disposable environments or automated CI/CD pipelines. See [Confirmation prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#confirmation-prompts) .
 
 - **`execution.interactive_mode: true`**
 
-  - **What it means:** Enables interactive terminal prompts during tool execution. Set this to `false` (or pass `-y` / `--yes` ) in headless CI/CD environments where no terminal is attached.
+  - **What it means:** Enables interactive terminal prompts during tool execution. Set this to `false` (or pass `-y` / `--yes` ) to turn off both `tools.confirm_commands` and `tools.confirm_writes` prompts in headless CI/CD environments or non-interactive runs. See [Confirmation prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#confirmation-prompts) .
 
 - **`execution.duration: ""`**
 
@@ -401,7 +409,7 @@ Here is what the core default parameters mean:
 
   - **What it means:** Configuration block for the process-level sandbox environment.
   - **Sub-parameters:**
-    - **`enabled: true`** : (Boolean) Enables or disables the sandbox. If you set this to `true` (default), the agent runs tools inside the local sandbox. If you set it to `false` (or pass `--sandbox=false` ), the agent runs tools directly on the host system without OS-level isolation.
+    - **`enabled: true`** : (Boolean) Enables or disables the sandbox. If you set this to `true` (default), the agent runs tools inside the local sandbox. If you set it to `false` (or pass `--sandbox=false` ), the agent runs tools directly on the host system without OS-level isolation. Disabling the sandbox doesn't turn off confirmation prompts; to manage prompts, see [Confirmation prompts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/set-up-environment#confirmation-prompts) .
     - **`mounts`** : (Object)
       - **`target_dir: "."`** : (String) The directory to mount as the active workspace inside the sandbox. The CLI resolves relative paths against the workspace root.
     - **`network`** : (Object)

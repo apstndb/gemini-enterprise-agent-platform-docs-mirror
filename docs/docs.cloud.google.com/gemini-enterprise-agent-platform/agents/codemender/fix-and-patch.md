@@ -43,7 +43,7 @@ By default, CodeMender prompts you to confirm each file modification before writ
   cm fix FINDING_ID -y
   ```
 
-  **Note:** You can also disable interactive confirmation prompts in your `config.yaml` by setting `tools.confirm_writes: false` and `tools.confirm_commands: false` . When confirmation prompts are disabled, review test results before staging or committing changes.
+  **Note:** You can also disable all interactive confirmation prompts in `config.yaml` by setting `execution.interactive_mode: false` (or setting both `tools.confirm_writes: false` and `tools.confirm_commands: false` ). When confirmation prompts are disabled, review test results before staging or committing changes.
 
 - **Control sandboxing ( `--sandbox` )** : Explicitly enable or disable the OS-level sandbox for this run (for example, `--sandbox=false` to disable):
 
@@ -104,3 +104,17 @@ CodeMender includes built-in VCS commands to help you inspect, stage, and manage
   ```bash
   cm vcs reset
   ```
+
+## Confirm fix status and export reports
+
+After `cm fix` applies a validated patch to disk, CodeMender updates the finding's status to `FIXED` in your local state database.
+
+To confirm the updated status, inspect saved patches, or generate a shareable HTML report, run `cm report` :
+
+```bash
+cm report FINDING_ID
+cm report --patches
+cm report --format html --open
+```
+
+For filtering options and additional export formats ( `md` , `json` , `sarif` , and `csv` ), see [View reports and export patches](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/manage-sessions#view-reports) .

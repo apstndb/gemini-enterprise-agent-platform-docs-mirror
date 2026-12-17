@@ -189,3 +189,9 @@ The following flag configures `cm find --quick` scans:
 | Flag      | Default | Description                                                                                                                     |
 |-----------|---------|---------------------------------------------------------------------------------------------------------------------------------|
 | `--quick` | `false` | Run a single-session quick scan instead of the default concurrent per-file deep scan. Can't be used with `--deep` or `--diff` . |
+
+## What's next
+
+- [Verify vulnerabilities](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/scan-and-verify#verify-vulnerabilities) to confirm exploitability with proof-of-concept exploits.
+- [Fix code vulnerabilities and manage diffs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/fix-and-patch) to generate, validate, and apply patches.
+- [Manage sessions and export reports](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/manage-sessions#view-reports) to view findings and export shareable reports.

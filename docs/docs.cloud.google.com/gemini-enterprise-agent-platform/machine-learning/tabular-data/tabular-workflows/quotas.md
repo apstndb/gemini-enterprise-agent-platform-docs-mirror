@@ -6,7 +6,17 @@ description: Review quotas and limits for Tabular Workflows.
 data_source: docs.cloud.google.com
 ---
 
+Tabular Workflows uses quotas and system limits to help maintain fairness and reduce spikes in resource use. Quotas and system limits restrict how much of a resource your Google Cloud projects, folders, and organizations can use.
+
+*Quotas* have default values, but you can typically request adjustments. *System limits* are fixed values that can't be changed.
+
+In most cases, if you try to use more of a resource than its quota or system limit allows, the system blocks access, and your task fails.
+
+For more information about quotas and system limits, see the [Cloud Quotas overview](https://docs.cloud.google.com/docs/quotas/overview) .
+
 If you receive a quota-related error while running the Tabular Workflow for End-to-End AutoML, request a higher quota. To learn more, see [View and manage quotas](https://docs.cloud.google.com/docs/quotas/view-manage) .
+
+## Recommended quotas
 
 The following table shows our recommended quota values. We recommend setting the quota values as a function of the number of concurrent training jobs ( `num_concurrent_pipeline` ) and the number of CPUs in the requested region. The recommended values are valid only if you use the default Compute Engine resource configuration for your workflow.
 

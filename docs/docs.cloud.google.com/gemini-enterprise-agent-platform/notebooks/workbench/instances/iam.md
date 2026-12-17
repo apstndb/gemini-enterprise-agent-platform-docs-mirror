@@ -301,6 +301,11 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 <p><code>compute. networkEndpointGroups. list</code></p>
 <p><code>compute. networkEndpointGroups. listEffectiveTags</code></p>
 <p><code>compute. networkEndpointGroups. listTagBindings</code></p>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -607,19 +612,6 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 <li><code>notebooks.operations.delete</code></li>
 <li><code>notebooks.operations.get</code></li>
 <li><code>notebooks.operations.list</code></li>
-<li><code>notebooks.runtimes.create</code></li>
-<li><code>notebooks.runtimes.delete</code></li>
-<li><code>notebooks.runtimes.diagnose</code></li>
-<li><code>notebooks.runtimes.get</code></li>
-<li><code>notebooks. runtimes. getIamPolicy</code></li>
-<li><code>notebooks.runtimes.list</code></li>
-<li><code>notebooks.runtimes.reset</code></li>
-<li><code>notebooks. runtimes. setIamPolicy</code></li>
-<li><code>notebooks.runtimes.start</code></li>
-<li><code>notebooks.runtimes.stop</code></li>
-<li><code>notebooks.runtimes.switch</code></li>
-<li><code>notebooks.runtimes.update</code></li>
-<li><code>notebooks.runtimes.upgrade</code></li>
 <li><code>notebooks.schedules.create</code></li>
 <li><code>notebooks.schedules.delete</code></li>
 <li><code>notebooks.schedules.get</code></li>
@@ -877,6 +869,11 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 <p><code>compute. networkEndpointGroups. list</code></p>
 <p><code>compute. networkEndpointGroups. listEffectiveTags</code></p>
 <p><code>compute. networkEndpointGroups. listTagBindings</code></p>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -1182,18 +1179,6 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 <li><code>notebooks.operations.get</code></li>
 <li><code>notebooks.operations.list</code></li>
 </ul>
-<p><code>notebooks.runtimes.create</code></p>
-<p><code>notebooks.runtimes.delete</code></p>
-<p><code>notebooks.runtimes.diagnose</code></p>
-<p><code>notebooks.runtimes.get</code></p>
-<p><code>notebooks. runtimes. getIamPolicy</code></p>
-<p><code>notebooks.runtimes.list</code></p>
-<p><code>notebooks.runtimes.reset</code></p>
-<p><code>notebooks.runtimes.start</code></p>
-<p><code>notebooks.runtimes.stop</code></p>
-<p><code>notebooks.runtimes.switch</code></p>
-<p><code>notebooks.runtimes.update</code></p>
-<p><code>notebooks.runtimes.upgrade</code></p>
 <p><code>notebooks.schedules.create</code></p>
 <p><code>notebooks.schedules.delete</code></p>
 <p><code>notebooks.schedules.get</code></p>
@@ -1453,6 +1438,11 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 <p><code>compute. networkEndpointGroups. list</code></p>
 <p><code>compute. networkEndpointGroups. listEffectiveTags</code></p>
 <p><code>compute. networkEndpointGroups. listTagBindings</code></p>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -1735,9 +1725,6 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 </ul>
 <p><code>notebooks.operations.get</code></p>
 <p><code>notebooks.operations.list</code></p>
-<p><code>notebooks.runtimes.get</code></p>
-<p><code>notebooks. runtimes. getIamPolicy</code></p>
-<p><code>notebooks.runtimes.list</code></p>
 <p><code>notebooks.schedules.get</code></p>
 <p><code>notebooks. schedules. getIamPolicy</code></p>
 <p><code>notebooks.schedules.list</code></p>
@@ -2304,6 +2291,8 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 <li><code>compute. networkEndpointGroups. listEffectiveTags</code></li>
 <li><code>compute. networkEndpointGroups. listTagBindings</code></li>
 <li><code>compute. networkEndpointGroups. use</code></li>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
 <li><code>compute.networkProfiles.get</code></li>
 <li><code>compute.networkProfiles.list</code></li>
 <li><code>compute.networks.access</code></li>
@@ -2952,19 +2941,6 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 <li><code>notebooks.operations.delete</code></li>
 <li><code>notebooks.operations.get</code></li>
 <li><code>notebooks.operations.list</code></li>
-<li><code>notebooks.runtimes.create</code></li>
-<li><code>notebooks.runtimes.delete</code></li>
-<li><code>notebooks.runtimes.diagnose</code></li>
-<li><code>notebooks.runtimes.get</code></li>
-<li><code>notebooks. runtimes. getIamPolicy</code></li>
-<li><code>notebooks.runtimes.list</code></li>
-<li><code>notebooks.runtimes.reset</code></li>
-<li><code>notebooks. runtimes. setIamPolicy</code></li>
-<li><code>notebooks.runtimes.start</code></li>
-<li><code>notebooks.runtimes.stop</code></li>
-<li><code>notebooks.runtimes.switch</code></li>
-<li><code>notebooks.runtimes.update</code></li>
-<li><code>notebooks.runtimes.upgrade</code></li>
 <li><code>notebooks.schedules.create</code></li>
 <li><code>notebooks.schedules.delete</code></li>
 <li><code>notebooks.schedules.get</code></li>
@@ -3218,6 +3194,11 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 <p><code>compute. networkEndpointGroups. list</code></p>
 <p><code>compute. networkEndpointGroups. listEffectiveTags</code></p>
 <p><code>compute. networkEndpointGroups. listTagBindings</code></p>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -3500,9 +3481,6 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 </ul>
 <p><code>notebooks.operations.get</code></p>
 <p><code>notebooks.operations.list</code></p>
-<p><code>notebooks.runtimes.get</code></p>
-<p><code>notebooks. runtimes. getIamPolicy</code></p>
-<p><code>notebooks.runtimes.list</code></p>
 <p><code>notebooks.schedules.get</code></p>
 <p><code>notebooks. schedules. getIamPolicy</code></p>
 <p><code>notebooks.schedules.list</code></p>
@@ -3769,6 +3747,11 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 <p><code>compute. networkEndpointGroups. list</code></p>
 <p><code>compute. networkEndpointGroups. listEffectiveTags</code></p>
 <p><code>compute. networkEndpointGroups. listTagBindings</code></p>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -4053,10 +4036,6 @@ Agent Platform Workbench resources are managed through the Notebooks API. Theref
 </ul>
 <p><code>notebooks.operations.get</code></p>
 <p><code>notebooks.operations.list</code></p>
-<p><code>notebooks.runtimes.create</code></p>
-<p><code>notebooks.runtimes.get</code></p>
-<p><code>notebooks. runtimes. getIamPolicy</code></p>
-<p><code>notebooks.runtimes.list</code></p>
 <p><code>notebooks.schedules.create</code></p>
 <p><code>notebooks.schedules.get</code></p>
 <p><code>notebooks. schedules. getIamPolicy</code></p>
@@ -4546,6 +4525,11 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>compute. networkEndpointGroups. listTagBindings</code></li>
 <li><code>compute. networkEndpointGroups. use</code></li>
 </ul>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -4927,22 +4911,6 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>notebooks.operations.delete</code></li>
 <li><code>notebooks.operations.get</code></li>
 <li><code>notebooks.operations.list</code></li>
-</ul>
-<p><code>notebooks.runtimes.*</code></p>
-<ul>
-<li><code>notebooks.runtimes.create</code></li>
-<li><code>notebooks.runtimes.delete</code></li>
-<li><code>notebooks.runtimes.diagnose</code></li>
-<li><code>notebooks.runtimes.get</code></li>
-<li><code>notebooks. runtimes. getIamPolicy</code></li>
-<li><code>notebooks.runtimes.list</code></li>
-<li><code>notebooks.runtimes.reset</code></li>
-<li><code>notebooks. runtimes. setIamPolicy</code></li>
-<li><code>notebooks.runtimes.start</code></li>
-<li><code>notebooks.runtimes.stop</code></li>
-<li><code>notebooks.runtimes.switch</code></li>
-<li><code>notebooks.runtimes.update</code></li>
-<li><code>notebooks.runtimes.upgrade</code></li>
 </ul>
 <p><code>notebooks.schedules.*</code></p>
 <ul>

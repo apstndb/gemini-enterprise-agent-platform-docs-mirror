@@ -12,6 +12,47 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/gemini-enterprise-agent-platform-release-notes.xml) directly.
 
+## December 16, 2026
+
+Security
+
+**Agent Gateway for cross-cloud `0.1.3-preview` (Limited Preview) security updates**
+
+[Agent Gateway for cross-cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/cross-cloud/overview) `0.1.3-preview` includes the following security updates:
+
+| CVE                                                                            | Effective severity | CVSS                | Package       | Fixed version     |
+|--------------------------------------------------------------------------------|--------------------|---------------------|---------------|-------------------|
+| [CVE-2026-136270](https://security-tracker.debian.org/tracker/CVE-2026-136270) | High               | 7.8                 | `glibc` (OS)  | `2.41-12+deb13u6` |
+| [CVE-2026-84243](https://security-tracker.debian.org/tracker/CVE-2026-84243)   | High               | 7.0                 | `glibc` (OS)  | `2.41-12+deb13u6` |
+| [CVE-2026-124024](https://security-tracker.debian.org/tracker/CVE-2026-124024) | Medium             | 5.9                 | `glibc` (OS)  | `2.41-12+deb13u6` |
+| [CVE-2026-121758](https://security-tracker.debian.org/tracker/CVE-2026-121758) | Medium             | 5.9                 | `glibc` (OS)  | `2.41-12+deb13u6` |
+| [CVE-2026-121757](https://security-tracker.debian.org/tracker/CVE-2026-121757) | Medium             | 5.9                 | `glibc` (OS)  | `2.41-12+deb13u6` |
+| [CVE-2026-115819](https://security-tracker.debian.org/tracker/CVE-2026-115819) | Medium             | 4.8                 | `glibc` (OS)  | `2.41-12+deb13u6` |
+| [CVE-2026-126765](https://security-tracker.debian.org/tracker/CVE-2026-126765) | Low                | 3.7                 | `glibc` (OS)  | `2.41-12+deb13u6` |
+| [CVE-2026-100290](https://security-tracker.debian.org/tracker/CVE-2026-100290) | Low                | 3.7                 | `glibc` (OS)  | `2.41-12+deb13u6` |
+| [CVE-2026-97053](https://pkg.go.dev/vuln/GO-2026-7049)                         | Unspecified        | Not available (N/A) | `stdlib` (Go) | `1.27.5`          |
+| [CVE-2026-97050](https://pkg.go.dev/vuln/GO-2026-7038)                         | Unspecified        | N/A                 | `stdlib` (Go) | `1.27.5`          |
+| [CVE-2026-97049](https://pkg.go.dev/vuln/GO-2026-7039)                         | Unspecified        | N/A                 | `stdlib` (Go) | `1.27.5`          |
+| [CVE-2026-97048](https://pkg.go.dev/vuln/GO-2026-7037)                         | Unspecified        | N/A                 | `stdlib` (Go) | `1.27.5`          |
+| [CVE-2026-97047](https://pkg.go.dev/vuln/GO-2026-7052)                         | Unspecified        | N/A                 | `stdlib` (Go) | `1.27.5`          |
+| [CVE-2026-97044](https://pkg.go.dev/vuln/GO-2026-7051)                         | Unspecified        | N/A                 | `stdlib` (Go) | `1.27.5`          |
+
+Common Vulnerabilities and Exposures (CVEs) resolved in Agent Gateway for cross-cloud 0.1.3-preview
+
+Feature
+
+**Dry run an individual semantic governance policy**
+
+You can now mark a single semantic governance policy as **dry run** . A policy in dry run is evaluated and its verdict is logged, but it never blocks an action, while every other policy on the same request keeps enforcing. This lets you tune one new or changed constraint against live traffic without lowering the guardrails your other policies provide.
+
+This is narrower than the existing engine-wide [dry run mode](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#enabling-dry-run-mode) ( `sgpEnforcementMode: DRY_RUN` ), which suspends enforcement for every policy at once.
+
+You can enable dry run when creating or editing a policy in the Google Cloud console, or by setting `dryRun` to `true` on the policy resource with the REST API. Dry-run evaluations produce a second log entry carrying `sgpDryRunPolicyEvaluation: true` and the `enforcingVerdict` that actually gated the request, so you can compare what would have happened against what did. Each tool-calling response that matches one or more dry-run policies adds one billed judge evaluation, regardless of how many policies are in dry run.
+
+Dry-run evaluations are sampled: they run off the request path on a bounded worker pool, so under sustained load some samples are dropped rather than delaying the request.
+
+For more information, see [Dry run a single policy](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#per-policy-dry-run) .
+
 ## December 15, 2026
 
 Feature
