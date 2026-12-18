@@ -57,11 +57,11 @@ def log_metrics_sample(
 
 ### Time series metrics
 
-To log time series metrics, Vertex AI Experiments requires a backing Vertex AI TensorBoard instance.
+To log time series metrics, Vertex AI Experiments requires a backing TensorBoard in Gemini instance.
 
-#### Assign backing Vertex AI TensorBoard resource for Time Series Metric Logging.
+#### Assign backing TensorBoard in Gemini resource for Time Series Metric Logging.
 
-All metrics logged through [`log_time_series_metrics`](https://cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform#google_cloud_aiplatform_log_time_series_metrics) are stored as time series metrics . Vertex AI TensorBoard is the backing time series metric store.
+All metrics logged through [`log_time_series_metrics`](https://cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform#google_cloud_aiplatform_log_time_series_metrics) are stored as time series metrics . TensorBoard in Gemini is the backing time series metric store.
 
 The `experiment_tensorboard` can be set at both the experiment and experiment run levels. Setting the `experiment_tensorboard` at the run level overrides the setting at the experiment level. Once the `experiment_tensorboard` is set in a run, the run's `experiment_tensorboard` can't be changed.
 

@@ -1,26 +1,26 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training
-title: Use Vertex AI TensorBoard with custom training
-description: Set up your custom training job to train models, and set up your training job to automatically upload your Vertex AI TensorBoard logs to Vertex AI TensorBoard.
+title: Use TensorBoard in Gemini with custom training
+description: Set up your custom training job to train models, and set up your training job to automatically upload your TensorBoard logs to TensorBoard in Gemini.
 data_source: docs.cloud.google.com
 ---
 
 > To see examples of enabling TensorBoard for a custom training job that uses custom containers, run the following notebooks in the environment of your choice:
 >
-> - "Vertex AI TensorBoard custom training with prebuilt containers":
+> - "TensorBoard in Gemini custom training with prebuilt containers":
 >
 >   [Open in Colab](https://colab.research.google.com/github/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_custom_training_with_prebuilt_container.ipynb) \| [Open in Colab Enterprise](https://console.cloud.google.com/agent-platform/colab/import/https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Ftensorboard%2Ftensorboard_custom_training_with_prebuilt_container.ipynb) \| [Open in Agent Platform Workbench](https://console.cloud.google.com/agent-platform/workbench/deploy-notebook?download_url=https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Ftensorboard%2Ftensorboard_custom_training_with_prebuilt_container.ipynb) \| [View on GitHub](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_custom_training_with_prebuilt_container.ipynb)
 >
-> - "Vertex AI TensorBoard custom training with custom containers":
+> - "TensorBoard in Gemini custom training with custom containers":
 >
 >   [Open in Colab](https://colab.research.google.com/github/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_custom_training_with_custom_container.ipynb) \| [Open in Colab Enterprise](https://console.cloud.google.com/agent-platform/colab/import/https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Ftensorboard%2Ftensorboard_custom_training_with_custom_container.ipynb) \| [Open in Agent Platform Workbench](https://console.cloud.google.com/agent-platform/workbench/deploy-notebook?download_url=https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Ftensorboard%2Ftensorboard_custom_training_with_custom_container.ipynb) \| [View on GitHub](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_custom_training_with_custom_container.ipynb)
 
-When using custom training to train models, you can set up your training job to automatically upload your Vertex AI TensorBoard logs to Vertex AI TensorBoard.
+When using custom training to train models, you can set up your training job to automatically upload your TensorBoard logs to TensorBoard in Gemini.
 
-You can use this integration to monitor your training in near real time as Vertex AI TensorBoard streams in Vertex AI TensorBoard logs as they're written to Cloud Storage.
+You can use this integration to monitor your training in near real time as TensorBoard in Gemini streams in TensorBoard logs as they're written to Cloud Storage.
 
-For initial setup see [Set up for Vertex AI TensorBoard](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup) .
+For initial setup see [Set up TensorBoard in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup) .
 
 ### Changes to your training script
 
@@ -53,7 +53,7 @@ The following example shows how to create your own custom training job.
 
 For a detailed example of how to create a custom training job, see [Hello custom training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/tutorials/image-classification-custom/overview) . For steps to build custom training containers, see [Create a custom container image for training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/create-custom-container) .
 
-To create a custom training job use either Vertex AI SDK for Python or REST.
+To create a custom training job, use either the Agent Platform SDK for Python or REST.
 
 ### Python
 
@@ -136,7 +136,7 @@ def create_training_pipeline_custom_job_sample(
 - `validation_fraction_split` : The fraction of the dataset to use to validate your model.
 - `test_fraction_split` : The fraction of the dataset to use to evaluate your model.
 - `sync` : Whether to execute this method synchronously.
-- `tensorboard_resource_name` : The resource name of the Vertex TensorBoard instance to which CustomJob will upload TensorBoard logs.
+- `tensorboard_resource_name` : The resource name of the TensorBoard in Gemini instance to which CustomJob will upload TensorBoard logs.
 - `service_account` : Required when running with TensorBoard. See [Create a service account with required permissions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create-service-account) .
 
 ### REST
@@ -145,7 +145,7 @@ Before using any of the request data, make the following replacements:
 
 - ` LOCATION_ID ` : The location to run the `CustomJob` in, for example, us-central1. This should be the same location as the provided TensorBoard instance.
 - ` PROJECT_ID ` : Your [project ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifiers) . .
-- ` TENSORBOARD_INSTANCE_NAME ` : (Obligatory) The full name of the existing Vertex AI TensorBoard instance storing your Vertex AI TensorBoard logs:  
+- ` TENSORBOARD_INSTANCE_NAME ` : (Obligatory) The full name of the existing TensorBoard in Gemini instance storing your TensorBoard logs:  
   `projects/ ``PROJECT_ID`` /locations/ ``LOCATION_ID`` /tensorboards/TENSORBOARD_INSTANCE_ID`  
   Note: If the tensorboard instance is not an existing one, the customJobs creation throws a 404.
 - ` GCS_BUCKET_NAME ` : The name of the Cloud Storage bucket created during [setup](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create_storage_bucket) . Use a unique, non-predictable name (for example, include a random suffix).  
@@ -316,5 +316,5 @@ You should receive a JSON response similar to the following:
 
 ## What's next
 
-- Check out [View Vertex AI TensorBoard](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-view#custom-training) .
+- Check out [View TensorBoard in Gemini data](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-view#custom-training) .
 - Learn how to optimize the performance of your custom training jobs using [Cloud Profiler](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/tensorboard-profiler) .

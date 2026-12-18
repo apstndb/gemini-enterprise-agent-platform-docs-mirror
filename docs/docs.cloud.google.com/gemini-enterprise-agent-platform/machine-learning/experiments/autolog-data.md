@@ -50,7 +50,7 @@ def autologging_with_auto_run_creation_sample(
 ```
 
 - `experiment_name` : Provide a name for your experiment. You can find your list of experiments in the Google Cloud console by selecting **Experiments** in the section nav.
-- `experiment_tensorboard` : (Optional) Provide a name for your Vertex AI TensorBoard instance.
+- `experiment_tensorboard` : (Optional) Provide a name for your TensorBoard in Gemini instance.
 - `project` : . You can find these Project IDs in the Google Cloud console [welcome](https://console.cloud.google.com/welcome) page.
 - `location` : See [List of available locations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations)
 
@@ -97,7 +97,7 @@ def autologging_with_manual_run_creation_sample(
 - `run_name` : Provide a name for your experiment run. You can find your list of experiments in the Google Cloud console by selecting **Experiments** in the section nav.
 - `project` : . You can find these Project IDs in the Google Cloud console [welcome](https://console.cloud.google.com/welcome) page.
 - `location` : See [List of available locations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations)
-- `experiment_tensorboard` : (Optional) Provide a name for your Vertex AI TensorBoard instance.
+- `experiment_tensorboard` : (Optional) Provide a name for your TensorBoard in Gemini instance.
 
 Vertex AI SDK autologging uses MLFlow's autologging in its implementation. Evaluation metrics and parameters from the following frameworks are logged to your ExperimentRun when autologging is enabled.
 

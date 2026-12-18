@@ -6,7 +6,7 @@ description: Gemini platform is a central console designed for platform and secu
 data_source: docs.cloud.google.com
 ---
 
-As a Data Scientist, this is a common workflow: Train a model locally (in my Notebook), log the parameters, log the training time series metrics to Vertex AI TensorBoard , and log the evaluation metrics.
+As a Data Scientist, this is a common workflow: Train a model locally (in my Notebook), log the parameters, log the training time series metrics to TensorBoard in Gemini , and log the evaluation metrics.
 
 As a Data Scientist, I want to be able to reuse data pre-processing code that others within my company have written to simplify and standardize all the complex data wrangling that we do. I want to be able to:
 
@@ -15,7 +15,7 @@ As a Data Scientist, I want to be able to reuse data pre-processing code that ot
 
 ## Notebook: Model experimentation with preprocessed data
 
-> To see an example of building a Vertex AI Experiments lineage for custom training, run the "Build Experiment lineage for custom training" notebook in one of the following environments:
+> To see an example of building a Vertex AI Experiments lineage for custom training, run the "Build Gemini platform Experiment lineage for custom training" notebook in one of the following environments:
 >
 > [Open in Colab](https://colab.research.google.com/github/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/experiments/build_model_experimentation_lineage_with_prebuild_code.ipynb) \| [Open in Colab Enterprise](https://console.cloud.google.com/agent-platform/colab/import/https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Fexperiments%2Fbuild_model_experimentation_lineage_with_prebuild_code.ipynb) \| [Open in Agent Platform Workbench](https://console.cloud.google.com/agent-platform/workbench/deploy-notebook?download_url=https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Fexperiments%2Fbuild_model_experimentation_lineage_with_prebuild_code.ipynb) \| [View on GitHub](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/experiments/build_model_experimentation_lineage_with_prebuild_code.ipynb)
 

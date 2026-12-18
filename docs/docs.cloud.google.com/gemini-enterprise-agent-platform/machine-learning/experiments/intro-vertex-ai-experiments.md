@@ -6,7 +6,7 @@ description: Find the best model for your problem by tracking and analyzing diff
 data_source: docs.cloud.google.com
 ---
 
-> To see an example of getting started with Gemini platform Experiments, run the "Get started with " notebook in one of the following environments:
+> To see an example of getting started with Gemini platform Experiments, run the "Get started with Gemini platform Experiments" notebook in one of the following environments:
 >
 > [Open in Colab](https://colab.research.google.com/github/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/experiments/get_started_with_vertex_experiments.ipynb) \| [Open in Colab Enterprise](https://console.cloud.google.com/agent-platform/colab/import/https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Fexperiments%2Fget_started_with_vertex_experiments.ipynb) \| [Open in Agent Platform Workbench](https://console.cloud.google.com/agent-platform/workbench/deploy-notebook?download_url=https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Fexperiments%2Fget_started_with_vertex_experiments.ipynb) \| [View on GitHub](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/experiments/get_started_with_vertex_experiments.ipynb)
 
@@ -37,7 +37,7 @@ For user journey examples, check out:
 
 ## Analyze model performance
 
-Gemini platform Experiments lets you track and evaluate how the model performed in aggregate, against test datasets, and during the training run. This ability helps to understand the performance characteristics of the models -- how well a particular model works overall, where it fails, and where the model excels.
+Gemini platform Experiments lets you track and evaluate how the model performed in aggregate, against test datasets, and during the training run. This ability helps to understand the performance characteristics of the models—how well a particular model works overall, where it fails, and where the model excels.
 
 For user journey examples, check out:
 
@@ -61,11 +61,11 @@ Gemini platform Experiments, along with [Gemini platform ML Metadata](https://do
 
 ## Scope of support
 
-Gemini platform Experiments supports development of models using Gemini platform custom training, Gemini Enterprise Agent Platform Workbench notebooks, Notebooks, and all Python ML Frameworks across most ML Frameworks. For some ML frameworks, such as TensorFlow, Gemini platform Experiments provides deep integrations into the framework that makes the user experience automagical. For other ML frameworks, Gemini platform Experiments provides a framework neutral Agent Platform SDK for Python that you can use. (see: [Prebuilt containers](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/pre-built-containers) for TensorFlow, scikit-learn, PyTorch, XGBoost).
+Gemini platform Experiments supports developing models using Gemini platform custom training, Gemini Enterprise Agent Platform Workbench notebooks, and Python ML frameworks. For some ML frameworks, such as TensorFlow, Gemini platform Experiments provides deep integrations into the framework that streamline your workflow. For other ML frameworks, Gemini platform Experiments provides a framework-neutral Agent Platform SDK for Python that you can use (see [Prebuilt containers](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/pre-built-containers) for TensorFlow, scikit-learn, PyTorch, and XGBoost).
 
 ## Data models and concepts
 
-Gemini platform Experiments is a context in [Gemini platform ML Metadata](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/ml-metadata/introduction) where an experiment can contain *n* experiment runs in addition to *n* pipeline runs. An experiment run consists of parameters, summary metrics, time series metrics, and [`PipelineJob`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.PipelineJob) , [`Artifact`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Artifact) , and [`Execution`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Execution) Gemini platform resources. [Vertex AI TensorBoard](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-introduction) , a managed version of open source TensorBoard, is used for time-series metrics storage. Executions and artifacts of a pipeline run are viewable in the [Google Cloud console](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/visualize-pipeline#visualize_pipeline_runs_using) .
+Gemini platform Experiments is a context in [Gemini platform ML Metadata](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/ml-metadata/introduction) where an experiment can contain *n* experiment runs in addition to *n* pipeline runs. An experiment run consists of parameters, summary metrics, time series metrics, and [`PipelineJob`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.PipelineJob) , [`Artifact`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Artifact) , and [`Execution`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Execution) Gemini platform resources. [TensorBoard in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-introduction) , a managed version of open source TensorBoard, is used for time-series metrics storage. Executions and artifacts of a pipeline run are viewable in the [Google Cloud console](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/visualize-pipeline#visualize_runs) .
 
 ## Gemini platform Experiments terms
 
@@ -85,13 +85,17 @@ See [Create and manage experiment runs](https://docs.cloud.google.com/gemini-ent
 
 ##### pipeline run
 
-- One or more Vertex PipelineJobs can be associated with an experiment where each PipelineJob is represented as a single run. In this context, the parameters of the run are inferred by the parameters of the PipelineJob. The metrics are inferred from the system.Metric artifacts produced by that PipelineJob. The artifacts of the run are inferred from artifacts produced by that PipelineJob.
-
-One or more Gemini platform [`PipelineJob`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.PipelineJob) resource can be associated with an [`ExperimentRun`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.ExperimentRun) resource. In this context, the parameters, metrics, and artifacts are not inferred.
+- An execution instance of an ML pipeline, represented by a Gemini platform [`PipelineJob`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.PipelineJob) resource. You can associate `PipelineJob` resources with Gemini platform Experiments in two ways:
+  - **Directly with an experiment (one-to-one per run).** You can associate one or more `PipelineJob` resources directly with an experiment, where each `PipelineJob` appears as its own separate run. In this case, the run's parameters (from the `PipelineJob` parameters), metrics (from `system.Metric` artifacts), and artifacts are inferred automatically from that `PipelineJob` .
+  - **With an existing [`ExperimentRun`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.ExperimentRun) (many-to-one within a run).** You can associate one or more `PipelineJob` resources with a single `ExperimentRun` resource—for example, to group a training run with an evaluation pipeline or pipeline reruns. In this case, parameters, metrics, and artifacts aren't inferred automatically; log them manually using the [logging APIs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/log-data) .
 
 See [Associate a pipeline with an experiment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/add-pipelinerun-experiment) .
 
 ### Parameters and metrics
+
+##### parameter
+
+- Parameters are keyed input values that configure a run, regulate the behavior of the run, and affect the results of the run. Examples include learning rate, dropout rate, and number of training steps.
 
 See [Log parameters](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/log-data#parameters) .
 
@@ -125,4 +129,4 @@ Gemini platform Experiments lets you use a schema to define the type of artifact
 
 ## What's next
 
-- [Set up to get started with Vertex AI Experiments](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/setup)
+- [Set up to get started with Gemini platform Experiments](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/setup)

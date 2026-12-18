@@ -118,7 +118,7 @@ def delete_experiment_run_sample(
 - `run_name` : Specify name of run that you want to delete.
 - `project` : . You can find these in the Google Cloud console [welcome](https://console.cloud.google.com/welcome) page.
 - `location` : See [List of available locations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations)
-- `delete_backing_tensorboard_run` : Whether to delete the backing Vertex AI TensorBoard run that stores time series metrics for this run.
+- `delete_backing_tensorboard_run` : Whether to delete the backing TensorBoard in Gemini run that stores time series metrics for this run.
 
 ### Manage status
 

@@ -124,11 +124,14 @@ The following example uses the Python client library to target the `us-central1`
 from google.api_core import client_options
 from google.cloud import agentregistry_v1
 
-endpoint = "agentregistry.us-central1.rep.googleapis.com"
-options = client_options.ClientOptions(api_endpoint=endpoint)
 
-# Instantiate the client
-client = agentregistry_v1.AgentRegistryClient(client_options=options)
+def configure_regional_endpoint(
+    endpoint: str = "agentregistry.us-central1.rep.googleapis.com",
+) -> agentregistry_v1.AgentRegistryClient:
+    """Creates a client for a regional or multi-regional API endpoint."""
+    options = client_options.ClientOptions(api_endpoint=endpoint)
+    client = agentregistry_v1.AgentRegistryClient(client_options=options)
+    return client
 ```
 
 ## Restrict global API endpoint usage

@@ -106,7 +106,10 @@ For information about features and their respective metadata keys, see the follo
 </tr>
 <tr class="even">
 <td>File downloading</td>
-<td><p>Lets you download files from JupyterLab.</p></td>
+<td><p>Lets you download files from JupyterLab.</p>
+<blockquote>
+<strong>Warning:</strong> Turning off file downloading only hides the JupyterLab download UI controls and is not a security boundary against data exfiltration for users who can execute code in a notebook. To protect against data exfiltration, use network and perimeter controls such as <a href="https://docs.cloud.google.com/vpc-service-controls/docs/overview">VPC Service Controls</a> and least-privilege IAM roles.
+</blockquote></td>
 <td><code>notebook-disable-downloads</code></td>
 <td><ul>
 <li><code>true</code> : Turns off file downloading.</li>

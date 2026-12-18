@@ -10,7 +10,7 @@ The Agent Platform SDK for Python includes classes to help with visualization, m
 
 - Classes that use metadata to track resources in your machine learning (ML) workflow
 - Classes that are used for Experiments on Agent Platform
-- Classes that are used for a Gemini platform Vertex AI TensorBoard
+- Classes that are used for a Gemini platform TensorBoard in Gemini
 
 The following topics provide an overview of the classes related to tracking and monitoring an ML workflow in Agent Platform SDK for Python.
 
@@ -126,22 +126,22 @@ with aiplatform.start_run(RUN_NAME, resume=True) as run:
      run.delete()
 ```
 
-## Vertex AI TensorBoard classes
+## TensorBoard in Gemini classes
 
-The Agent Platform SDK for Python includes classes to work with a managed version of the open source [Vertex AI TensorBoard](https://www.tensorflow.org/tensorboard/get_started) . Vertex AI TensorBoard is a tool used to monitor measurements and visualizations during your ML workflow. For more information, see [Get started with Vertex AI TensorBoard](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-introduction) .
+The Agent Platform SDK for Python includes classes to work with a managed version of the open source [TensorBoard in Gemini](https://www.tensorflow.org/tensorboard/get_started) . TensorBoard in Gemini is a tool used to monitor measurements and visualizations during your ML workflow. For more information, see [Get started with TensorBoard in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-introduction) .
 
-To learn more about using the Agent Platform SDK for Python to work with Vertex AI TensorBoard, try one of the following notebook tutorials:
+To learn more about using the Agent Platform SDK for Python to work with TensorBoard in Gemini, try one of the following notebook tutorials:
 
 - [Profile model training performance using Cloud Profiler](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/custom/custom_training_tensorboard_profiler.ipynb)
-- [Vertex AI TensorBoard custom training with a custom container.](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_custom_training_with_custom_container.ipynb)
-- [Vertex AI TensorBoard custom training with prebuilt container](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_custom_training_with_prebuilt_container.ipynb)
-- [Vertex AI TensorBoard hyperparameter tuning with the HParams Dashboard](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_hyperparameter_tuning_with_hparams.ipynb)
+- [TensorBoard in Gemini custom training with a custom container.](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_custom_training_with_custom_container.ipynb)
+- [TensorBoard in Gemini custom training with prebuilt container](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_custom_training_with_prebuilt_container.ipynb)
+- [TensorBoard in Gemini hyperparameter tuning with the HParams Dashboard](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_hyperparameter_tuning_with_hparams.ipynb)
 - [Profile a model's training performance using Cloud Profiler](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_profiler_custom_training.ipynb)
 - [Profile a model's training performance using Cloud Profiler in custom training with a prebuilt container](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_profiler_custom_training_with_prebuilt_container.ipynb)
 
 ### [`Tensorboard`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Tensorboard)
 
-The [`Tensorboard`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Tensorboard) class represents a managed resource that stores Vertex AI TensorBoard experiments. You need to create a [`Tensorboard`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Tensorboard) instance before the experiments can be visualized. You can create more than one [`Tensorboard`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Tensorboard) instance in a Google Cloud project.
+The [`Tensorboard`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Tensorboard) class represents a managed resource that stores TensorBoard in Gemini experiments. You need to create a [`Tensorboard`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Tensorboard) instance before the experiments can be visualized. You can create more than one [`Tensorboard`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Tensorboard) instance in a Google Cloud project.
 
 The following sample code shows how to create a [`Tensorboard`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform.Tensorboard) instance:
 

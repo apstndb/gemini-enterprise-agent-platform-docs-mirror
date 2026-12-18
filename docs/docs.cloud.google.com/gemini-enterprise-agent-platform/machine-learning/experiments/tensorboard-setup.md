@@ -1,20 +1,20 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup
-title: Set up Vertex AI TensorBoard
-description: This page walks the user through the set up of Vertex AI TensorBoard
+title: Set up TensorBoard in Gemini
+description: This page walks the user through the set up of TensorBoard in Gemini
 data_source: docs.cloud.google.com
 ---
 
-The following are required to setup Vertex AI TensorBoard:
+The following are required to set up TensorBoard in Gemini:
 
 1.  [Create a service account with required permissions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create-service-account) .
-2.  [Create a Cloud Storage bucket to store Vertex AI TensorBoard logs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create_storage_bucket) .
-3.  [Create a Vertex AI TensorBoard instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create-tensorboard-instance) .
+2.  [Create a Cloud Storage bucket to store TensorBoard in Gemini logs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create_storage_bucket) .
+3.  [Create a TensorBoard in Gemini instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create-tensorboard-instance) .
 
 ### Create a service account with required permissions
 
-The Vertex AI TensorBoard integration with custom training requires [attaching a service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/custom-service-account) .
+The TensorBoard in Gemini integration with custom training requires [attaching a service account](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/custom-service-account) .
 
 > **Note:** If you already have a service account that you use for custom training, you can skip this step. Make sure the service account has the [Storage Admin role](https://docs.cloud.google.com/storage/docs/access-control/iam-roles) ( `roles/storage.admin` ) and [Agent Platform User role](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control#predefined-roles) ( `roles/aiplatform.user` ) associated with it.
 
@@ -46,15 +46,15 @@ The Vertex AI TensorBoard integration with custom training requires [attaching a
        --role="roles/aiplatform.user"
     ```
 
-### Create a Cloud Storage bucket to store Vertex AI TensorBoard logs
+### Create a Cloud Storage bucket to store TensorBoard in Gemini logs
 
-A Cloud Storage bucket is required to store the Vertex AI TensorBoard logs your training script generates. The bucket must be [regional](https://docs.cloud.google.com/storage/docs/locations#location-r) that is, not multi-region or dual-region, and the following resources must be in same region:
+A Cloud Storage bucket is required to store the TensorBoard in Gemini logs your training script generates. The bucket must be [regional](https://docs.cloud.google.com/storage/docs/locations#location-r) that is, not multi-region or dual-region, and the following resources must be in same region:
 
 - Cloud Storage bucket
 - Gemini platform training job
-- Vertex AI TensorBoard instance
+- TensorBoard in Gemini instance
 
-You can use an existing bucket instead of following the bucket creation step described here. When using an existing bucket, the location of the bucket has to be the same location your [Vertex AI TensorBoard instance was created in](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create-tensorboard-instance) .
+You can use an existing bucket instead of following the bucket creation step described here. When using an existing bucket, the location of the bucket has to be the same location your [TensorBoard in Gemini instance was created in](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create-tensorboard-instance) .
 
 ```bash
 UNIQUE_SUFFIX=$(python3 -c "import uuid; print(uuid.uuid4().hex[:8])")
@@ -64,23 +64,23 @@ gcloud storage buckets create "gs://${GCS_BUCKET_NAME}" --location=LOCATION_ID
 
 Replace the following:
 
-- ` LOCATION_ID ` : the location that your Vertex AI TensorBoard instance was created in, for example `us-central1` .
+- ` LOCATION_ID ` : the location that your TensorBoard in Gemini instance was created in, for example `us-central1` .
 
 > **Note:** Using a unique suffix when naming your bucket helps prevent [bucket squatting](https://cloud.google.com/storage/docs/best-practices#naming) , where an attacker pre-creates a bucket with a predictable name. Always verify that you own the bucket before writing data to it.
 
 `GCS_BUCKET_NAME` is used to [create a custom training job](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training#aiplatform_sdk_create_training_pipeline_custom_job_sample-drest) with REST.
 
-### Create a Vertex AI TensorBoard instance
+### Create a TensorBoard in Gemini instance
 
-A Vertex AI TensorBoard instance, which is a regionalized resource storing your Vertex AI TensorBoard experiments, must be present before experiments can be visualized. There are two options. You can either use a default instance, or manually create one. You *can* create multiple instances within a project and region, however most users only need a single instance.
+A TensorBoard in Gemini instance, which is a regionalized resource storing your TensorBoard in Gemini experiments, must be present before experiments can be visualized. There are two options. You can either use a default instance, or manually create one. You *can* create multiple instances within a project and region, however most users only need a single instance.
 
-#### Use the default Vertex AI TensorBoard instance
+#### Use the default TensorBoard in Gemini instance
 
-A default TensorBoard instance is automatically created when initializing a [Gemini platform experiment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/create-experiment#vertex-ai-sdk-for-python) . This backing TensorBoard is associated with the Gemini platform experiment and is used with all subsequent Gemini platform Experiments runs. The `tensorboard_resource_name` can be reterived directly from the experiment. This is the easiest way to get started with Vertex AI TensorBoard and should meet most users needs.
+A default TensorBoard instance is automatically created when initializing a [Gemini platform experiment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/create-experiment#vertex-ai-sdk-for-python) . This backing TensorBoard is associated with the Gemini platform experiment and is used with all subsequent Gemini platform Experiments runs. The `tensorboard_resource_name` can be reterived directly from the experiment. This is the easiest way to get started with TensorBoard in Gemini and should meet most users' needs.
 
 ### Agent Platform SDK for Python
 
-Create a Vertex AI TensorBoard experiment with a default instance using the Agent Platform SDK for Python. Retrieve the `tensorboard_resource_name` from the experiment. See [init](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform#google_cloud_aiplatform_init) and [Experiment](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform#google_cloud_aiplatform_Experiment) in the Agent Platform SDK reference documentation.
+Create a TensorBoard in Gemini experiment with a default instance using the Agent Platform SDK for Python. Retrieve the `tensorboard_resource_name` from the experiment. See [init](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform#google_cloud_aiplatform_init) and [Experiment](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform#google_cloud_aiplatform_Experiment) in the Agent Platform SDK reference documentation.
 
 ### Python
 
@@ -110,15 +110,15 @@ experiment_name: str, experiment_description: str, project: str, location: str,
 - `experiment_name` : The name of your experiment.
 - `experiment_description` : A description of your experiment.
 - `project` : The `PROJECT_ID` of project that you want to create the TensorBoard instance in.
-- `location` : The location to create your TensorBoard instance in. Vertex AI TensorBoard location is regional. Be sure to [select a region](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations) that supports Vertex AI TensorBoard.
+- `location` : The location to create your TensorBoard instance in. TensorBoard in Gemini location is regional. Be sure to [select a region](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations) that supports TensorBoard in Gemini.
 
-#### Manually create a Vertex AI TensorBoard instance
+#### Manually create a TensorBoard in Gemini instance
 
-You can manually create a Vertex AI TensorBoard. This is useful for users more comfortable with the Google Cloud console, users that need a CMEK enabled TensorBoard (see [CMEK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) ), or users who want to use multiple TensorBoards. This instance can then be specified directly when initializing a Gemini platform experiment, starting an Experiment Run, or configuring the training code.
+You can manually create a TensorBoard in Gemini instance. This is useful for users more comfortable with the Google Cloud console, users that need a CMEK enabled TensorBoard (see [CMEK](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) ), or users who want to use multiple TensorBoards. This instance can then be specified directly when initializing a Gemini platform experiment, starting an Experiment Run, or configuring the training code.
 
 ### Agent Platform SDK for Python
 
-Create a Vertex AI TensorBoard instance using the Agent Platform SDK for Python.
+Create a TensorBoard in Gemini instance using the Agent Platform SDK for Python.
 
 ### Python
 
@@ -146,12 +146,12 @@ def create_tensorboard_sample(
 ```
 
 - `project` : The `PROJECT_ID` of the project that you want to create the TensorBoard instance in.
-- `display_name` : A descriptive name for the Vertex AI TensorBoard instance.
-- `location` : The location to create your TensorBoard instance in. Vertex AI TensorBoard location is regional. Be sure to [select a region](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations) that supports Vertex AI TensorBoard
+- `display_name` : A descriptive name for the TensorBoard in Gemini instance.
+- `location` : The location to create your TensorBoard instance in. TensorBoard in Gemini location is regional. Be sure to [select a region](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations) that supports TensorBoard in Gemini
 
 ### Google Cloud CLI
 
-Use Google Cloud CLI to create a Vertex AI TensorBoard instance.
+Use Google Cloud CLI to create a TensorBoard in Gemini instance.
 
 1.  [Install the gcloud CLI](https://cloud.google.com/sdk/docs/install)
 
@@ -172,7 +172,7 @@ Use Google Cloud CLI to create a Vertex AI TensorBoard instance.
     gcloud auth application-default login
     ```
 
-5.  Create a Vertex AI TensorBoard instance by providing a project name and a display name. This step might take a few minutes to complete for the first time in a project. Make note of the Vertex AI TensorBoard instance name (for example: `projects/123/locations/us-central1/tensorboards/456` ) that is printed at the end of the following command. You will need it in the later steps.  
+5.  Create a TensorBoard in Gemini instance by providing a project name and a display name. This step might take a few minutes to complete for the first time in a project. Make note of the TensorBoard in Gemini instance name (for example: `projects/123/locations/us-central1/tensorboards/456` ) that is printed at the end of the following command. You will need it in the later steps.  
 
     ```python
     gcloud ai tensorboards create --display-name DISPLAY_NAME \
@@ -188,9 +188,9 @@ Use Google Cloud CLI to create a Vertex AI TensorBoard instance.
 
 ### Google Cloud console
 
-If you want your Vertex AI TensorBoard data encrypted, you must enable the [CMEK key](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) when creating the instance.
+If you want your TensorBoard in Gemini data encrypted, you must enable the [CMEK key](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) when creating the instance.
 
-Follow these steps to create a Vertex AI TensorBoard CMEK enabled instance using the Google Cloud console.
+Follow these steps to create a TensorBoard in Gemini CMEK enabled instance using the Google Cloud console.
 
 1.  If you're new to Gemini platform or starting a new project, [set up your project and development environment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/cloud-environment) .
 2.  In the Gemini platform section of the Google Cloud console, go to the **Experiments** page.  
@@ -206,7 +206,7 @@ Follow these steps to create a Vertex AI TensorBoard CMEK enabled instance using
 
 ### Terraform
 
-The following sample uses the [`google_vertex_ai_tensorboard`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/vertex_ai_tensorboard) Terraform resource to create a non-encrypted Vertex AI TensorBoard instance.
+The following sample uses the [`google_vertex_ai_tensorboard`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/vertex_ai_tensorboard) Terraform resource to create a non-encrypted TensorBoard in Gemini instance.
 
 To learn how to apply or remove a Terraform configuration, see [Basic Terraform commands](https://docs.cloud.google.com/docs/terraform/basic-commands) .
 
@@ -221,13 +221,13 @@ resource "google_vertex_ai_tensorboard" "default" {
 
 ### Delete a TensorBoard instance
 
-Deleting a TensorBoard instance deletes that TensorBoard and all associated TensorBoard experiments and TensorBoard runs. The Vertex AI Experiments the instance is associated with isn't deleted.
+Deleting a TensorBoard instance deletes that TensorBoard and all associated TensorBoard experiments and TensorBoard runs. The Gemini platform experiment the instance is associated with isn't deleted.
 
-To delete a Vertex AI Experiments and it's associated Vertex AI TensorBoard experiments, see [Delete an experiment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/create-experiment#delete_experiment) .
+To delete a Gemini platform experiment and its associated TensorBoard in Gemini experiments, see [Delete an experiment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/create-experiment#delete_experiment) .
 
 ### Agent Platform SDK for Python
 
-Delete a Vertex AI TensorBoard instance using the Agent Platform SDK for Python.
+Delete a TensorBoard in Gemini instance using the Agent Platform SDK for Python.
 
 ### Python
 
@@ -252,7 +252,7 @@ def delete_tensorboard_instance_sample(
 
 ### Google Cloud console
 
-Follow these steps to delete a Vertex AI TensorBoard instance using the Google Cloud console.
+Follow these steps to delete a TensorBoard in Gemini instance using the Google Cloud console.
 
 1.  In the Gemini platform section of the Google Cloud console, go to the **Experiments** page.  
       
@@ -267,15 +267,15 @@ These terms, "TensorBoard resource name", and "TensorBoard instance ID" are refe
 
 #### TensorBoard resource name
 
-The TensorBoard Resource name is used to fully identify the Vertex AI TensorBoard instance. The format is as follows:
+The TensorBoard Resource name is used to fully identify the TensorBoard in Gemini instance. The format is as follows:
 
 `projects/ `` PROJECT_ID_OR_NUMBER `` /locations/ `` REGION `` /tensorboards/ `` TENSORBOARD_INSTANCE_ID`
 
-The TensorBoard resource name is printed in the log messages when created using gcloud CLI or Vertex AI SDK, or can be created by providing the appropriate values for the placeholders.
+The TensorBoard resource name is printed in the log messages when created using gcloud CLI or the Agent Platform SDK for Python, or can be created by providing the appropriate values for the placeholders.
 
 ### Agent Platform SDK for Python
 
-The TensorBoard resource name can be retrieved from an Vertex AI Experiments using the Vertex AI SDK.
+The TensorBoard resource name can be retrieved from a Gemini platform experiment using the Agent Platform SDK for Python.
 
 ### Python
 
@@ -306,3 +306,7 @@ def get_experiment_backing_tensorboard_sample(
 The TensorBoard instance ID is a generated ID value associated with a TensorBoard instance. To find the `TENSORBOARD_INSTANCE_ID` , go to the Experiments page Gemini platform section of the Google Cloud console, and select the **TensorBoard Instances** tab.
 
 You can also retrieve the instance ID from the [TensorBoard resource name](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#tensorboard_resource_name) . ![TensorBoard ID](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/machine-learning/experiments/images/tensorboard-id.png)
+
+## What's next
+
+- [Use TensorBoard in Gemini with custom training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training)

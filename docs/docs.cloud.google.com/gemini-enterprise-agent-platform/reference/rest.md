@@ -1049,6 +1049,12 @@ See [Feature availability](https://docs.cloud.google.com/gemini-enterprise-agent
 | [`delete`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets.savedQueries/delete) | `DELETE /v1beta1/{name}` Deletes a SavedQuery.                        |
 | [`list`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets.savedQueries/list)     | `GET /v1beta1/{parent}/savedQueries` Lists SavedQueries in a Dataset. |
 
+## REST Resource: [v1beta1.projects.locations.decisions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.decisions)
+
+| Methods                                                                                                                               |                                                                                                                              |
+|---------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| [`create`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.decisions/create) | `POST /v1beta1/{parent}/decisions:create` Evaluates a batch of structured decision questions against a shared context state. |
+
 ## REST Resource: [v1beta1.projects.locations.deploymentResourcePools](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.deploymentResourcePools)
 
 | Methods                                                                                                                                                                       |                                                                                                                                         |

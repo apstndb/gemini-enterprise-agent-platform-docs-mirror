@@ -457,7 +457,7 @@ Some Gemini platform APIs are *resourceless* (request-based): they serve inferen
 
 A serving profile is a Gemini platform resource that links a Cloud KMS key to a project, location, and API scope. While a serving profile exists for a request's project, location, and scope, Gemini platform automatically encrypts that scope's persistent data with your key. Your inference request format doesn't change.
 
-> **Caution:** A serving profile applies to an entire project, location, and API scope—not to an individual user or request. An Gemini platform user can create, update, or delete a serving profile, or disable or revoke its Cloud KMS key, and any such change affects all users and workloads that use that API in the project.
+> **Caution:** A serving profile applies to an entire project, location, and API scope—not to an individual user or request. Creating, updating, or deleting a serving profile, or disabling its Cloud KMS key or revoking access to it, affects all users and workloads that use that API in that project and location.
 
 > **Note:** Serving profile CMEK support is available for Gemini Live API and the Interactions API, in the `us` and `eu` multi-regions.
 
@@ -488,7 +488,7 @@ A serving profile is a Gemini platform resource that links a Cloud KMS key to a 
 1.  Enable the Cloud KMS API and the Agent Platform API on your project.
 2.  Create or identify a Cloud KMS key in a supported multi-region ( `us` or `eu` ); don't use the global region. See [Create a key ring and key](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek#creating-key-ring-and-key) .
 3.  Grant the Gemini platform service agent the `roles/cloudkms.cryptoKeyEncrypterDecrypter` role on the key. See [Grant Gemini platform permissions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek#grant-permissions) .
-4.  Make sure you have the IAM permissions to manage serving profiles ( `aiplatform.servingProfiles.create` , `get` , `list` , `update` , and `delete` ).
+4.  Make sure you have the IAM permissions to manage serving profiles ( `aiplatform.servingProfiles.create` , `get` , `list` , `update` , and `delete` ). The [Agent Platform Administrator role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.admin) ( `roles/aiplatform.admin` ) contains all of these permissions. For read-only access to serving profiles ( `get` and `list` ), use the [Agent Platform Viewer role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.viewer) ( `roles/aiplatform.viewer` ). The [Agent Platform User role](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` ) also contains these read-only serving profile permissions.
 
 The examples in the following sections use these values:
 

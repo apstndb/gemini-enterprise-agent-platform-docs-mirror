@@ -12,6 +12,18 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/gemini-enterprise-agent-platform-release-notes.xml) directly.
 
+## December 17, 2026
+
+Feature
+
+**Data residency support for the Security page in the US jurisdictional console (GA)**
+
+The **Security** page in Gemini platform is [generally available](https://cloud.google.com/products#product-launch-stages) in the United States (US) [jurisdictional console](https://docs.cloud.google.com/security-command-center/docs/regional-endpoints#jurisdictional-console) .
+
+Organizations that require data residency can view Security Command Center findings, review AI risk posture, and monitor threats for deployed agents in the US jurisdictional console. To use the **Security** page in the US jurisdictional console, Security Command Center must first be activated for your organization in the US jurisdictional console.
+
+For more information, see [View security findings](https://docs.cloud.google.com/gemini/platform/govern/view-security-findings) and [Plan for data residency](https://docs.cloud.google.com/security-command-center/docs/data-residency-support) .
+
 ## December 16, 2026
 
 Security

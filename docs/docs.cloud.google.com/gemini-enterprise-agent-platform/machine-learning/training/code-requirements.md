@@ -138,7 +138,7 @@ If you specify the [`baseOutputDirectory` API field](https://docs.cloud.google.c
 
 - `AIP_MODEL_DIR` : a Cloud Storage URI of a directory intended for [saving model artifacts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/code-requirements#export) .
 - `AIP_CHECKPOINT_DIR` : a Cloud Storage URI of a directory intended for [saving checkpoints](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/code-requirements#resilience) .
-- `AIP_TENSORBOARD_LOG_DIR` : a Cloud Storage URI of a directory intended for saving [TensorBoard](https://www.tensorflow.org/tensorboard) logs. See [Using Vertex AI TensorBoard with custom training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training) .
+- `AIP_TENSORBOARD_LOG_DIR` : a Cloud Storage URI of a directory intended for saving [TensorBoard](https://www.tensorflow.org/tensorboard) logs. See [Using TensorBoard in Gemini with custom training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training) .
 
 The values of these environment variables differ slightly depending on whether you are using hyperparameter tuning. To learn more, see the [API reference for `baseOutputDirectory`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CustomJobSpec#FIELDS.base_output_directory) .
 
@@ -164,7 +164,7 @@ To learn more about how Gemini platform manages VMs, see [Understand the custom 
 
 ## Best practices for optional serverless training features
 
-If you want to use certain optional serverless training features, you might need to make additional changes to your training code. This section describes code best practices for hyperparameter tuning, GPUs, distributed training, and Vertex AI TensorBoard.
+If you want to use certain optional serverless training features, you might need to make additional changes to your training code. This section describes code best practices for hyperparameter tuning, GPUs, distributed training, and TensorBoard in Gemini.
 
 ### Write code to enable autologging
 
@@ -307,19 +307,19 @@ Some ML frameworks, like [TensorFlow](https://www.tensorflow.org/guide/distribut
 
 Alternatively, you can run a different container on each of several *worker pools* . A worker pool is a group of VMs that you configure to use the same compute options and container. In this case, you still probably want to rely on the environment variables set by Gemini platform to coordinate communication between the VMs. You can customize the training code of each worker pool to perform whatever arbitrary tasks you want; how you do this depends on your goal and which ML framework you use.
 
-### Track and visualize serverless training experiments using Vertex AI TensorBoard
+### Track and visualize serverless training experiments using TensorBoard in Gemini
 
-[Vertex AI TensorBoard](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-introduction) is a managed version of [TensorBoard](https://www.tensorflow.org/tensorboard/get_started) , a Google Open Source project for visualizing machine learning experiments. With Vertex AI TensorBoard you can track, visualize, and compare ML experiments and then share them with your team. You can also use [Cloud Profiler](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/tensorboard-profiler) to pinpoint and fix performance bottlenecks to train models faster and cheaper.
+[TensorBoard in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-introduction) is a managed version of [TensorBoard](https://www.tensorflow.org/tensorboard/get_started) , a Google Open Source project for visualizing machine learning experiments. With TensorBoard in Gemini you can track, visualize, and compare ML experiments and then share them with your team. You can also use [Cloud Profiler](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/tensorboard-profiler) to pinpoint and fix performance bottlenecks to train models faster and cheaper.
 
-To use Vertex AI TensorBoard with serverless training, you must do the following:
+To use TensorBoard in Gemini with serverless training, you must do the following:
 
-- Create a Vertex AI TensorBoard instance in your project to store your experiments (see [Create a TensorBoard instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create-tensorboard-instance) ).
+- Create a TensorBoard in Gemini instance in your project to store your experiments (see [Create a TensorBoard instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#create-tensorboard-instance) ).
 
 - Configure a service account to run the serverless training job with appropriate permissions.
 
 - Adjust your serverless training code to write out TensorBoard compatible logs to Cloud Storage (see [Changes to your training script](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training#script_changes) )
 
-For a step-by-step guide, see [Using Vertex AI TensorBoard with serverless training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training) .
+For a step-by-step guide, see [Using TensorBoard in Gemini with serverless training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training) .
 
 ## What's next
 

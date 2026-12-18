@@ -1,12 +1,12 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-view
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-view
-title: View Vertex AI TensorBoard data
-description: Use the Vertex AI TensorBoard web app to visualize logs and use the {{dynamic_data.site_values.cloud_name_short}} console to access web app visualizations.
+title: View TensorBoard in Gemini data
+description: Use the TensorBoard in Gemini web app to visualize logs and use the {{dynamic_data.site_values.cloud_name_short}} console to access web app visualizations.
 data_source: docs.cloud.google.com
 ---
 
-The Vertex AI TensorBoard web app provides a visualization of logs associated with a Vertex AI TensorBoard experiment. This web application offers several tools and dashboards to visualize and compare data across experiment runs, and to [profile model training performance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/tensorboard-profiler) .
+The TensorBoard in Gemini web app provides a visualization of logs associated with a TensorBoard in Gemini experiment. This web application offers several tools and dashboards to visualize and compare data across experiment runs, and to [profile model training performance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/tensorboard-profiler) .
 
 ```
 Note: If you are having trouble viewing results, make sure your user account
@@ -17,9 +17,9 @@ has the [Agent Platform Viewer](/gemini-enterprise-agent-platform/machine-learni
 
 To learn more about each dashboard, see the [README](https://github.com/tensorflow/tensorboard/blob/master/README.md#the-visualizations) for "The Visualization".
 
-## Access a Vertex AI TensorBoard web app
+## Access a TensorBoard in Gemini web app
 
-The Vertex AI TensorBoard web app is accessed using the following address format:
+The TensorBoard in Gemini web app is accessed using the following address format:
 
 `https:// `` REGION `` .tensorboard.googleusercontent.com/experiment/projects+ `` PROJECT_NAME_OR_ID `` +locations+ `` REGION `` +tensorboards+ `` TENSORBOARD_ID `` +experiments+ `` EXPERIMENT_NAME`
 
@@ -34,7 +34,7 @@ You can navigate here directly by inserting the appropriate values, or by follow
 
 ### gcloud CLI and Agent Platform SDK for Python
 
-When creating or uploading logs to a Vertex AI TensorBoard, the gcloud CLI and SDK output a link to the Vertex AI TensorBoard instance.
+When creating or uploading logs to a TensorBoard in Gemini instance, the gcloud CLI and SDK output a link to the TensorBoard in Gemini instance.
 
 ### Google Cloud console
 
@@ -42,11 +42,11 @@ You can access the TensorBoard web app using the Google Cloud console.
 
 ### Experiments
 
-If your Vertex AI TensorBoard is associated with a Gemini platform Experiment, which is automatic when a [default instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#use_default_instance) is involved, you can access the TensorBoard web app directly from the Experiments page. ![tensorboard view](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/machine-learning/experiments/images/experiments-tb-view.png)
+If your TensorBoard in Gemini instance is associated with a Gemini platform Experiment, which is automatic when a [default instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#use_default_instance) is involved, you can access the TensorBoard web app directly from the Experiments page. ![tensorboard view](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/machine-learning/experiments/images/experiments-tb-view.png)
 
 ### Custom training
 
-If you used Vertex AI TensorBoard with [custom training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training) you can access the TensorBoard web app directly from the custom training job.
+If you used TensorBoard in Gemini with [custom training](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training) you can access the TensorBoard web app directly from the custom training job.
 
 1.  In the Gemini platform section of the Google Cloud console, go to the **Training** page.
 2.  Click **Custom Jobs** tab.
@@ -56,7 +56,7 @@ If you used Vertex AI TensorBoard with [custom training](https://docs.cloud.goog
 
 ### Gemini Enterprise Agent Platform Pipelines
 
-If you used Vertex AI TensorBoard with [Agent Platform Pipelines](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-with-pipelines) , the TensorBoard web app can be accessed directly from the component information display.
+If you used TensorBoard in Gemini with [Agent Platform Pipelines](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-with-pipelines) , the TensorBoard web app can be accessed directly from the component information display.
 
 1.  In the Gemini platform section of the Google Cloud console, go to the **Pipelines** page.
 2.  From the pipelines tab, scroll or filter the pipeline list to find your pipeline.
@@ -64,9 +64,9 @@ If you used Vertex AI TensorBoard with [Agent Platform Pipelines](https://docs.c
 4.  Select the **Open TensorBoard** button in the upper right.  
     ![tensorboard view for classification](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/machine-learning/experiments/images/image-classification-pipeline.png)
 
-## Visualize Vertex AI TensorBoard metrics in the Google Cloud console
+## Visualize TensorBoard in Gemini metrics in the Google Cloud console
 
-If your TensorBoard instance is associated with a Vertex AI Experiments, which is automatic when using a [default TensorBoard instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#use_default_instance) , certain metrics can be visualized directly in the Google Cloud console, without using the web application.
+If your TensorBoard instance is associated with Gemini platform Experiments, which is automatic when using a [default TensorBoard instance](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup#use_default_instance) , certain metrics can be visualized directly in the Google Cloud console, without using the web application.
 
 The [Compare and analyze runs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/compare-analyze-runs#console-compare-analyze-runs) document describes how to view details of your experiment runs and compare the experiment runs to each other in the Google Cloud console. TensorBoard timeseries metrics appear under the **Charts** tab in the navigation bar of the Gemini platform Experiments console.
 

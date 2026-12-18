@@ -14,7 +14,7 @@ You can use either the Agent Platform SDK for Python or the Google Cloud console
 
 ### Agent Platform SDK for Python
 
-Create an experiment and, optionally, associate a Vertex AI TensorBoard instance using the Agent Platform SDK for Python. Add a description for the experiment to document its purpose. See [`init`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform#google_cloud_aiplatform_init) in the Agent Platform SDK reference documentation.  
+Create an experiment and, optionally, associate a TensorBoard in Gemini instance using the Agent Platform SDK for Python. Add a description for the experiment to document its purpose. See [`init`](https://docs.cloud.google.com/python/docs/reference/aiplatform/latest/google.cloud.aiplatform#google_cloud_aiplatform_init) in the Agent Platform SDK reference documentation.  
 
 ### Python
 
@@ -42,7 +42,7 @@ def create_experiment_sample(
 
 - `experiment_name` : Provide a name for your experiment.
 - `experiment_description` : Provide a description for your experiment.
-- `experiment_tensorboard` : Optional. The Vertex TensorBoard instance to use as a backing TensorBoard for the provided experiment. If no `experiment_tensorboard` is provided, a default TB instance is created and used by this experiment. Note: If CMEK (encryption keys) need to be associated with the TensorBoard instance, then `experiment_tensorboard` is no longer optional.
+- `experiment_tensorboard` : Optional. The TensorBoard in Gemini instance to use as a backing TensorBoard for the provided experiment. If no `experiment_tensorboard` is provided, a default TB instance is created and used by this experiment. Note: If CMEK (encryption keys) need to be associated with the TensorBoard instance, then `experiment_tensorboard` is no longer optional.
 - `project` : . You can find these IDs in the Google Cloud console [welcome](https://console.cloud.google.com/welcome) page.  
 - `location` : See [List of available locations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations) Be sure to use a region that supports TensorBoard if creating a TensorBoard instance.
 
@@ -92,7 +92,7 @@ def create_experiment_without_default_tensorboard_sample(
 
 ## Delete experiment
 
-Deleting an experiment deletes that experiment and all experiment runs associated with the experiment. The Vertex AI TensorBoard experiment associated with the experiment is not deleted. To delete a TensorBoard experiment, see [Delete outdated Vertex AI TensorBoard experiment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/user-journey/uj-delete-outdated-tb-experiments) .
+Deleting an experiment deletes that experiment and all experiment runs associated with the experiment. The TensorBoard in Gemini experiment associated with the experiment is not deleted. To delete a TensorBoard experiment, see [Delete outdated TensorBoard in Gemini experiments](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/user-journey/uj-delete-outdated-tb-experiments) .
 
 Also, any pipeline runs, artifacts, and executions associated with the deleted experiment are not removed. These can be found in the Google Cloud console. For artifacts and executions, a \$10/GB monthly charge is handled by the Vertex ML Metadata service.
 
@@ -122,7 +122,7 @@ def delete_experiment_sample(
 - `experiment_name` : Provide a name for your experiment.
 - `project` : . You can find these IDs in the Google Cloud console [welcome](https://console.cloud.google.com/welcome) page.
 - `location` : See [List of available locations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations)
-- `delete_backing_tensorboard_runs` : If True will also delete the Vertex AI TensorBoard runs associated with the experiment runs under this experiment that we used to store time series metrics.
+- `delete_backing_tensorboard_runs` : If True will also delete the TensorBoard in Gemini runs associated with the experiment runs under this experiment that we used to store time series metrics.
 
 ### Console
 
@@ -140,14 +140,14 @@ Use the following instructions to delete an experiment.
 2.  Check to be sure you are in the correct project.
 
 3.  A list of experiments for your project appears in the **Experiment tracking** view.  
-    If you associated a Vertex AI TensorBoard instance with your experiment it shows up in the list as " *your-experiment* Backing TensorBoard Experiment".
+    If you associated a TensorBoard in Gemini instance with your experiment it shows up in the list as " *your-experiment* Backing TensorBoard Experiment".
 
 ![Gemini platform List of experiments](https://docs.cloud.google.com/static/gemini-enterprise-agent-platform/machine-learning/experiments/images/experiments-list-console.png)
 
 ## What's next
 
 - [Create and manage experiment runs](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/create-manage-exp-run)
-- [Delete outdated Vertex AI TensorBoard experiment](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/user-journey/uj-delete-outdated-tb-experiments)
+- [Delete outdated TensorBoard in Gemini experiments](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/user-journey/uj-delete-outdated-tb-experiments)
 
 ### Relevant notebook sample
 

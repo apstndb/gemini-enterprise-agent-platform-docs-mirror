@@ -1,18 +1,18 @@
 ---
 name: documents/docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-with-pipelines
 uri: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-with-pipelines
-title: Use Vertex AI TensorBoard with Gemini Enterprise Agent Platform Pipelines
+title: Use TensorBoard in Gemini with pipelines
 description: Use the Agent Platform SDK for Python or {{dynamic_data.site_values.cloud_name_short}} console to either create or delete an experiment.
 data_source: docs.cloud.google.com
 ---
 
-> To see an example of TensorBoard integration with pipelines, run the " TensorBoard integration with Pipelines" notebook in one of the following environments:
+> To see an example of TensorBoard integration with pipelines, run the "TensorBoard in Gemini integration with pipelines" notebook in one of the following environments:
 >
 > [Open in Colab](https://colab.research.google.com/github/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_vertex_ai_pipelines_integration.ipynb) \| [Open in Colab Enterprise](https://console.cloud.google.com/agent-platform/colab/import/https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Ftensorboard%2Ftensorboard_vertex_ai_pipelines_integration.ipynb) \| [Open in Agent Platform Workbench](https://console.cloud.google.com/agent-platform/workbench/deploy-notebook?download_url=https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Ftensorboard%2Ftensorboard_vertex_ai_pipelines_integration.ipynb) \| [View on GitHub](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/tensorboard/tensorboard_vertex_ai_pipelines_integration.ipynb)
 
-Your training code can be packaged into a custom training component and run in a pipeline job. TensorBoard logs are automatically streamed to your Vertex AI TensorBoard experiment. You can use this integration to monitor your training in near real time as Vertex AI TensorBoard streams in Vertex AI TensorBoard logs as they are written to Cloud Storage.
+Your training code can be packaged into a custom training component and run in a pipeline job. TensorBoard logs are automatically streamed to your TensorBoard in Gemini experiment. You can use this integration to monitor your training in near real time as TensorBoard in Gemini streams in TensorBoard logs as they are written to Cloud Storage.
 
-For initial setup see [Set up for Vertex AI TensorBoard](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup) .
+For initial setup see [Set up TensorBoard in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-setup) .
 
 ### Changes to your training script
 
@@ -169,5 +169,5 @@ def log_pipeline_job_to_experiment_sample(
 
 ## What's next
 
-- View your results: [View TensorBoard for Gemini Enterprise Agent Platform Pipelines](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-view#vertex-ai-pipelines) .
+- View your results: [View TensorBoard for pipelines](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-view#pipelines) .
 - Learn how to optimize the performance of your custom training jobs using [Cloud Profiler](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/tensorboard-profiler) .
