@@ -30,6 +30,10 @@ Required. The id to use for the SemanticGovernancePolicy, which will become the 
 
 This value may be up to 63 characters, and valid characters are `[a-z0-9-]` . The first character cannot be a number or hyphen. The last character must be a letter or a number.
 
+`validateOnly` `boolean`
+
+Optional. If true, validate the request as creating the policy would, and fail as creating it would fail, but don't create it. The project's policy quota isn't checked, so a create that passes validation can still fail with `RESOURCE_EXHAUSTED` . The conflict check doesn't run, so a request that passes validation can still fail with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND. On success, returns a done operation whose response is the policy that would have been created. The operation is not stored, so getting it by name returns `NOT_FOUND` .
+
 `ignoreConflicts` `boolean`
 
 Optional. Optional. If true, the policy is saved without running the conflict check, even if it conflicts with other policies on its agent. `policyAnalysis.state` is then SKIPPED, because the check didn't run. If false, the check runs when it's enabled for the project, and a conflict fails the operation. The check compares only policies that set `naturalLanguageConstraint` . Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.

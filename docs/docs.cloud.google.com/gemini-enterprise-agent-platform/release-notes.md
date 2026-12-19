@@ -12,6 +12,36 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/gemini-enterprise-agent-platform-release-notes.xml) directly.
 
+## December 18, 2026
+
+Feature
+
+**CEL policies for semantic governance (Preview)**
+
+CEL policies for semantic governance are available in [Preview](https://cloud.google.com/products#product-launch-stages) . You can write a business policy (a semantic governance policy) whose rule is a Common Expression Language (CEL) expression instead of a natural-language constraint. A CEL policy checks the arguments of each call to one MCP tool and is deterministic: it returns the same allow or deny verdict for the same arguments and prompt. Use CEL policies for thresholds, allowlists, format checks, and other rules decided by argument values.
+
+Create a CEL policy in the Google Cloud console ( **Add business policy** \> **CEL policy** ) or by setting `toolCallRule` on the policy resource with the REST API. Like a natural-language policy, a CEL policy can run in dry run to log violations without blocking calls.
+
+For more information, see [Configure CEL policies](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies) .
+
+Feature
+
+**Gemini Helium in CodeMender (Preview)**
+
+CodeMender now supports Gemini Helium. To use it, pass `--model gemini-helium` to `cm find` , `cm verify` , or `cm fix` . Gemini 3.8 Flash remains the default model.
+
+Starting January 12, 2027, CodeMender sessions on Gemini Helium also bill cache writes. For prices, see the [CodeMender pricing](https://cloud.google.com/model-garden/pricing#codemender) .
+
+For more information, see [Specifying the model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender#specifying-the-model) .
+
+Feature
+
+**Gemini Helium (GA)**
+
+[Gemini Helium](https://docs.cloud.google.com/gemini/platform/models/gemini/helium) ( `gemini-helium` ) is [generally available (GA)](https://cloud.google.com/products#product-launch-stages) on the Gemini platform to verified enterprise customers in select regions. Alongside [Gemini Hydrogen](https://docs.cloud.google.com/gemini/platform/models/gemini/4-hydrogen) , Gemini Helium is a Google Frontier Model subject to Section 34 of the [Service Specific Terms](https://cloud.google.com/terms/service-terms) (see [Abuse monitoring](https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring#google-frontier-models) ) designed for high-volume coding, document analysis, mixed-length video processing, and parallel subagent workflows.
+
+For model specifications, quickstart examples, and migration guidance, see [Gemini Helium](https://docs.cloud.google.com/gemini/platform/models/gemini/helium) and the [developer's guide to Gemini Helium](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium) .
+
 ## December 17, 2026
 
 Feature
@@ -25,6 +55,10 @@ Organizations that require data residency can view Security Command Center findi
 For more information, see [View security findings](https://docs.cloud.google.com/gemini/platform/govern/view-security-findings) and [Plan for data residency](https://docs.cloud.google.com/security-command-center/docs/data-residency-support) .
 
 ## December 16, 2026
+
+Security
+
+A security vulnerability tracked as [CVE-2026-137925](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-137925) in custom training jobs has been addressed, and no customer action is required. For more information, see the [GCP-2026-099 security bulletin](https://docs.cloud.google.com/gemini/platform/machine-learning/security-bulletins#gcp-2026-099) .
 
 Security
 
@@ -57,13 +91,13 @@ Feature
 
 You can now mark a single semantic governance policy as **dry run** . A policy in dry run is evaluated and its verdict is logged, but it never blocks an action, while every other policy on the same request keeps enforcing. This lets you tune one new or changed constraint against live traffic without lowering the guardrails your other policies provide.
 
-This is narrower than the existing engine-wide [dry run mode](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#enabling-dry-run-mode) ( `sgpEnforcementMode: DRY_RUN` ), which suspends enforcement for every policy at once.
+This is narrower than the existing engine-wide [dry run mode](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-semantic-governance#enabling-dry-run-mode) ( `sgpEnforcementMode: DRY_RUN` ), which suspends enforcement for every policy at once.
 
 You can enable dry run when creating or editing a policy in the Google Cloud console, or by setting `dryRun` to `true` on the policy resource with the REST API. Dry-run evaluations produce a second log entry carrying `sgpDryRunPolicyEvaluation: true` and the `enforcingVerdict` that actually gated the request, so you can compare what would have happened against what did. Each tool-calling response that matches one or more dry-run policies adds one billed judge evaluation, regardless of how many policies are in dry run.
 
 Dry-run evaluations are sampled: they run off the request path on a bounded worker pool, so under sustained load some samples are dropped rather than delaying the request.
 
-For more information, see [Dry run a single policy](https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance#per-policy-dry-run) .
+For more information, see [Dry run a single policy](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-semantic-governance#per-policy-dry-run) .
 
 ## December 15, 2026
 

@@ -42,7 +42,11 @@ Optional. The description of the SemanticGovernancePolicy.
 
 `naturalLanguageConstraint` `string`
 
-Optional. The natural language constraint of the SemanticGovernancePolicy.
+Optional. The natural language constraint of the SemanticGovernancePolicy. Exactly one of this field and `toolCallRule` must be set.
+
+`toolCallRule` `object ( `[`ToolCallRule`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.semanticGovernancePolicies#ToolCallRule)` )`
+
+Optional. A rule, written in Common Expression Language (CEL), that allows or blocks each call the agent makes to the MCP tool named in `mcpTools` . A policy that sets this field must have exactly one `mcpTools` entry, and that entry's `tools` must list exactly one tool. Exactly one of this field and `naturalLanguageConstraint` must be set.
 
 `agent` `string`
 
@@ -81,6 +85,9 @@ This setting applies only to this policy. If the SemanticGovernancePolicyEngine 
   "displayName": string,
   "description": string,
   "naturalLanguageConstraint": string,
+  "toolCallRule": {
+    object (ToolCallRule)
+  },
   "agent": string,
   "mcpTools": [
     {
@@ -95,6 +102,111 @@ This setting applies only to this policy. If the SemanticGovernancePolicyEngine 
 }
 ```
 
+## ToolCallRule
+
+A rule, written in Common Expression Language (CEL), over the arguments of each call to the MCP tool that the policy's `mcpTools` names. Calls are matched by tool name, so a tool with the same name on another MCP server is governed too. On every call to the tool, the runtime evaluates `normalizedExpression` : `true` allows the call and `false` denies it. If evaluation fails, the call is blocked. Evaluation fails, for example, when a call omits an argument that the expression reads and the tool's schema marks as required, or sends such an argument with the wrong type.
+
+Fields
+
+`parameters[]` `object ( `[`ToolCallRule.ParameterDeclaration`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.semanticGovernancePolicies#ToolCallRule.ParameterDeclaration)` )`
+
+Output only. A declaration for each tool argument that `expression` reads, derived from `toolDefinition` . Arguments the expression doesn't read are not declared and are not checked.
+
+`expression` `string`
+
+Required. The CEL expression, as written. It must evaluate to a boolean: `true` allows the call and `false` denies it. It reads an argument of the tool defined in `toolDefinition` as `toolCall.<name>` , and the text of the latest user turn that has text as `request.prompt` . An argument is readable only if its name is a valid CEL identifier, so an argument such as `user-id` can't be read. For example: `toolCall.amount <= 100 && toolCall.currency == "USD"` .
+
+`normalizedExpression` `string`
+
+Output only. The expression the runtime evaluates: `expression` with each integer literal that is compared with a `DOUBLE` value rewritten as a double (for example, `100` becomes `100.0` ). Equal to `expression` when nothing needs rewriting.
+
+`tool_schema` `Union type`
+
+Where the tool's schema comes from. Required: a rule must set one member. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
+
+`toolDefinition` `object ( `[`Struct`](https://protobuf.dev/reference/protobuf/google.protobuf/#struct)` format)`
+
+Optional. The definition of the tool the rule governs, as the MCP server returns it in a `tools/list` result: an object with the tool's `name` and its `inputSchema` , a JSON Schema. `name` must match the tool in the policy's `mcpTools` . The server reads `inputSchema` to derive `parameters` , and stores the definition so that an update can change `expression` alone. Other members of the object are kept but not read.
+
+End of mutually exclusive fields.
+
+**JSON representation**
+
+```
+{
+  "parameters": [
+    {
+      object (ToolCallRule.ParameterDeclaration)
+    }
+  ],
+  "expression": string,
+  "normalizedExpression": string,
+
+  // tool_schema
+  "toolDefinition": {
+    object
+  }
+  // Union type
+}
+```
+
+## ToolCallRule.ParameterDeclaration
+
+The declaration of one tool argument that `expression` reads, derived from the tool's input schema in `toolDefinition` .
+
+Fields
+
+`name` `string`
+
+Output only. The argument's name in the tool's input schema. The expression reads a top-level argument as `toolCall.<name>` , and a property of an object argument as `toolCall.<argument>.<name>` .
+
+`type` `enum ( `[`ToolCallRule.ParameterDeclaration.Type`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.semanticGovernancePolicies#ToolCallRule.ParameterDeclaration.Type)` )`
+
+Output only. The type the argument must have.
+
+`elementType` `enum ( `[`ToolCallRule.ParameterDeclaration.Type`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.semanticGovernancePolicies#ToolCallRule.ParameterDeclaration.Type)` )`
+
+Output only. The type of the elements of a `LIST` : `STRING` , `INT` , `DOUBLE` , `BOOL` , or `TIMESTAMP` . Set only when `type` is `LIST` .
+
+`fields[]` `object ( `[`ToolCallRule.ParameterDeclaration`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.semanticGovernancePolicies#ToolCallRule.ParameterDeclaration)` )`
+
+Output only. The properties of an object that the expression reads. Set only when `type` is `MESSAGE` .
+
+`required` `boolean`
+
+Output only. Whether a tool call must send a non-null value for the argument. `true` only when the tool's input schema lists the argument as required and its schema doesn't allow null. When `false` , a call can omit the argument or send it as null, so the expression must use `has()` before it reads the argument, for example `!has(toolCall.limit) || toolCall.limit <= 10` . When `true` , a call that omits the argument or sends null is blocked.
+
+**JSON representation**
+
+```
+{
+  "name": string,
+  "type": enum (ToolCallRule.ParameterDeclaration.Type),
+  "elementType": enum (ToolCallRule.ParameterDeclaration.Type),
+  "fields": [
+    {
+      object (ToolCallRule.ParameterDeclaration)
+    }
+  ],
+  "required": boolean
+}
+```
+
+## ToolCallRule.ParameterDeclaration.Type
+
+The type of a declared argument, named for the Common Expression Language (CEL) type that `expression` sees. More values can be added in the future.
+
+| Enums              |                                                           |
+|--------------------|-----------------------------------------------------------|
+| `TYPE_UNSPECIFIED` | Not specified. A declaration must set a type.             |
+| `STRING`           | A string.                                                 |
+| `INT`              | A 64-bit signed integer.                                  |
+| `DOUBLE`           | A double-precision floating-point number.                 |
+| `BOOL`             | A boolean.                                                |
+| `TIMESTAMP`        | A timestamp, sent in the tool call as an RFC 3339 string. |
+| `LIST`             | A list. `elementType` gives the type of its elements.     |
+| `MESSAGE`          | An object. `fields` declares its properties.              |
+
 ## SemanticGovernancePolicy.McpTool
 
 Represents a governance policy applied to MCP tools used by an Agent.
@@ -107,7 +219,7 @@ Required. The resource name of the McpServer in Agent Registry that is affected 
 
 `tools[]` `string`
 
-Required. The resource names of the tools used by the Agent that is affected by this policy. Currently, exactly one tool must be specified.
+Required. The names of the tools on `mcpServer` that this policy governs, as the MCP server returns them in a `tools/list` result (for example, `issue_refund` ). These are tool names, not resource names. Exactly one tool must be specified. For a policy with `toolCallRule` , the name can't contain `/` or leading or trailing whitespace, and must match the `name` in the rule's `toolDefinition` .
 
 **JSON representation**
 
