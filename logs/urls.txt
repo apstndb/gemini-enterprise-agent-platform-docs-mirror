@@ -359,7 +359,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/gcpc-label-propagation	2026-12-11T20:22:14Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/gcpc-list	2026-12-08T19:43:55Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/interfaces	2026-12-08T15:28:52Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction	2026-12-07T16:51:51Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction	2026-12-18T21:40:14Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/lineage	2026-12-07T16:51:45Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/logging	2026-12-11T20:22:19Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/metrics	2026-10-01T19:22:57Z
@@ -547,7 +547,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workben
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/notebook-solution	2026-12-07T16:51:38Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference	2026-10-01T19:22:34Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/authentication	2026-12-10T20:40:02Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/libraries	2026-12-15T05:43:26Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/libraries	2026-12-19T22:34:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/rest	2026-06-09T17:56:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/rest/Shared.Types/GetIamPolicyRequest	2026-06-09T17:57:02Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/rest/Shared.Types/ListLocationsRequest	2026-10-05T21:10:09Z
