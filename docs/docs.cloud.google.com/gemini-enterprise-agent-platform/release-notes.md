@@ -12,6 +12,20 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/gemini-enterprise-agent-platform-release-notes.xml) directly.
 
+## December 21, 2026
+
+Feature
+
+**Anthropic's Claude Opus 5.6**
+
+[Claude Opus 5.6](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude/opus-5-6) ( `claude-opus-5-6` ) is available in [General Availability (GA)](https://cloud.google.com/products#product-launch-stages) in Model Garden, including support for [fast mode](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude/fast-mode) ( `"speed": "fast"` ).
+
+Feature
+
+**Anthropic's Claude Sonnet 5.6**
+
+[Claude Sonnet 5.6](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude/sonnet-5-6) ( `claude-sonnet-5-6` ) is available in Model Garden.
+
 ## December 18, 2026
 
 Feature
@@ -54,6 +68,12 @@ Organizations that require data residency can view Security Command Center findi
 
 For more information, see [View security findings](https://docs.cloud.google.com/gemini/platform/govern/view-security-findings) and [Plan for data residency](https://docs.cloud.google.com/security-command-center/docs/data-residency-support) .
 
+Feature
+
+Standard and Priority PayGo throughput threshold, burndown-adjusted token consumption, and request count metrics ( `paygo_limit` , `paygo_token_count` , and `paygo_request_count` ) are available in [Preview](https://cloud.google.com/products#product-launch-stages) in Cloud Monitoring on the `aiplatform.googleapis.com/PublisherModel` resource.
+
+For label definitions, units, and monitoring instructions, see [Monitor PayGo throughput and usage](https://docs.cloud.google.com/gemini/platform/models/model-observability#monitor-paygo) .
+
 ## December 16, 2026
 
 Security
@@ -93,7 +113,7 @@ You can now mark a single semantic governance policy as **dry run** . A policy i
 
 This is narrower than the existing engine-wide [dry run mode](https://docs.cloud.google.com/gemini/platform/govern/policies/configure-semantic-governance#enabling-dry-run-mode) ( `sgpEnforcementMode: DRY_RUN` ), which suspends enforcement for every policy at once.
 
-You can enable dry run when creating or editing a policy in the Google Cloud console, or by setting `dryRun` to `true` on the policy resource with the REST API. Dry-run evaluations produce a second log entry carrying `sgpDryRunPolicyEvaluation: true` and the `enforcingVerdict` that actually gated the request, so you can compare what would have happened against what did. Each tool-calling response that matches one or more dry-run policies adds one billed judge evaluation, regardless of how many policies are in dry run.
+You can enable dry run by setting `dryRun` to `true` on the policy resource with the REST API, which is available in all projects. You can also enable it when creating or editing a policy in the Google Cloud console, but that control is still rolling out and isn't visible to all users yet. Dry-run evaluations produce a second log entry carrying `sgpDryRunPolicyEvaluation: true` and the `enforcingVerdict` that actually gated the request, so you can compare what would have happened against what did. Each tool-calling response that matches one or more dry-run policies adds one billed judge evaluation, regardless of how many policies are in dry run.
 
 Dry-run evaluations are sampled: they run off the request path on a bounded worker pool, so under sustained load some samples are dropped rather than delaying the request.
 
