@@ -280,11 +280,11 @@ End of mutually exclusive fields.
 
 How the model processes input media for understanding.
 
-| Enums                    |                                                                                           |
-|--------------------------|-------------------------------------------------------------------------------------------|
-| `PROCESSING_UNSPECIFIED` | Default. uses model-specific processing (3.5 Pro+ --\> AGENTIC, older models --\> STATIC) |
-| `STATIC`                 | Fixed-rate frame extraction. All frames placed in context.                                |
-| `AGENTIC`                | Model-driven dynamic navigation.                                                          |
+| Enums                    |                                                            |
+|--------------------------|------------------------------------------------------------|
+| `PROCESSING_UNSPECIFIED` | Defaults to model-specific processing.                     |
+| `STATIC`                 | Fixed-rate frame extraction. All frames placed in context. |
+| `AGENTIC`                | Model-driven dynamic navigation.                           |
 
 ## VideoContent.MediaProcessing
 

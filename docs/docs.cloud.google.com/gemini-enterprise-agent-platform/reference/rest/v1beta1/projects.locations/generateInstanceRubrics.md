@@ -71,3 +71,11 @@ Output only. A list of generated rubrics.
   ]
 }
 ```
+
+### IAM Permissions
+
+Requires the following [IAM](https://cloud.google.com/iam/docs) permission on the `metricResourceName` resource:
+
+- `aiplatform.evaluationMetrics.get`
+
+For more information, see the [IAM documentation](https://cloud.google.com/iam/docs) .

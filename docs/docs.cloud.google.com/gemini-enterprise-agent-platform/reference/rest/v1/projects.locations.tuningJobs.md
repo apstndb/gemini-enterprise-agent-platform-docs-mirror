@@ -90,6 +90,10 @@ The service account that the tuningJob workload runs as. If not specified, the A
 
 Users starting the pipeline must have the `iam.serviceAccounts.actAs` permission on this service account.
 
+`tuningJobMetadata` `object ( `[`TuningJobMetadata`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#TuningJobMetadata)` )`
+
+Output only. Tuning Job metadata.
+
 `evaluateDatasetRuns[]` `object ( `[`EvaluateDatasetRun`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs#EvaluateDatasetRun)` )`
 
 Output only. Evaluation runs for the Tuning Job.
@@ -149,6 +153,9 @@ End of mutually exclusive fields.
     object (EncryptionSpec)
   },
   "serviceAccount": string,
+  "tuningJobMetadata": {
+    object (TuningJobMetadata)
+  },
   "evaluateDatasetRuns": [
     {
       object (EvaluateDatasetRun)
@@ -1949,6 +1956,24 @@ Output only. Right bound of the bucket.
   "count": number,
   "left": number,
   "right": number
+}
+```
+
+## TuningJobMetadata
+
+Tuning job metadata.
+
+Fields
+
+`completedEpochCount` `string ( `[`int64`](https://developers.google.com/discovery/v1/type-format)` format)`
+
+Output only. The number of epochs that have been completed.
+
+**JSON representation**
+
+```
+{
+  "completedEpochCount": string
 }
 ```
 

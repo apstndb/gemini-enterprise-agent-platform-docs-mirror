@@ -80,6 +80,10 @@ The sample rate of the audio.
 
 Flexible MIME type string of the document, superseding mimeType = 1. Note: Bespoke logic in the GAOS parser/serializer maps this to the "mimeType" JSON key.
 
+`input[].document.resolution` `enum ( `[`MediaResolution`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/MediaResolution)` )`
+
+The resolution of the media. Applicable when PAGE_IMAGE is selected in contentLayers.
+
 `input[].video.mimeTypeString` `string`
 
 Flexible MIME type string of the video, superseding mimeType = 1. Note: Bespoke logic in the GAOS parser/serializer maps this to the "mimeType" JSON key.
@@ -150,6 +154,16 @@ The URI of the audio.
 
 End of mutually exclusive fields.
 
+`processing` `Union type`
+
+How the model processes this audio for understanding. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
+
+`input[].audio.processingType` `enum ( `[`AudioContent.Processing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#AudioContent.Processing)` )`
+
+`input[].audio.processingConfig` `object ( `[`AudioContent.AudioMediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#AudioContent.AudioMediaProcessing)` )`
+
+End of mutually exclusive fields.
+
 `data_or_uri` `Union type`
 
 The document content. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
@@ -163,6 +177,16 @@ A base64-encoded string.
 `input[].document.uri` `string`
 
 The URI of the document.
+
+End of mutually exclusive fields.
+
+`processing` `Union type`
+
+How the model processes this document for understanding. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
+
+`input[].document.processingType` `enum ( `[`DocumentContent.Processing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#DocumentContent.Processing)` )`
+
+`input[].document.processingConfig` `object ( `[`DocumentContent.DocumentMediaProcessing`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Content#DocumentContent.DocumentMediaProcessing)` )`
 
 End of mutually exclusive fields.
 
@@ -383,7 +407,7 @@ Fields
 
 `confidence` `number`
 
-Required. Output only. Closed-world confidence score in `[0, 1]` , equal to the calibrated probability of the winning outcome: - `NoulAnswer` : `max(noul, 1 - noul)` - `ChoiceAnswer` : `p_max` (the probability of `choice` ) - `ScoreAnswer` : `p_max` (the highest probability in `probabilities` ).
+Required. Output only. Closed-world confidence score in `[0, 1]` : - `NoulAnswer` : `max(noul, 1 - noul)` - `ChoiceAnswer` : `p_max` (the probability of `choice` ) - `ScoreAnswer` : depending on the model, either how tightly predictions cluster around `score` , or `p_max` (the highest probability in `probabilities` ).
 
 `type` `Union type`
 
@@ -431,7 +455,7 @@ Fields
 
 `noul` `number`
 
-Required. Output only. Calibrated probability `P(true)` in `[0.01, 0.99]` .
+Required. Output only. Calibrated probability `P(true)` in `[0, 1]` .
 
 **JSON representation**
 

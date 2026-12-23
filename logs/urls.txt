@@ -745,7 +745,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/CheckTrialEarlyStoppingStateResponse	2026-06-09T17:57:11Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Chunk	2026-07-10T18:06:00Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ComputeTokensResponse	2026-06-09T17:56:50Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Content	2026-12-11T18:59:03Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/Content	2026-12-23T02:23:48Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/CountTokensResponse	2026-06-09T17:57:24Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/CsvSource	2026-06-09T17:56:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/DataItem	2026-06-09T17:56:50Z
@@ -1296,7 +1296,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.trainingPipelines/delete	2026-10-22T16:02:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.trainingPipelines/get	2026-10-22T16:02:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.trainingPipelines/list	2026-10-22T16:02:47Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs	2026-12-11T18:59:03Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs	2026-12-23T02:22:25Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs/cancel	2026-10-22T16:02:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs/create	2026-10-22T16:02:37Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.tuningJobs/get	2026-10-22T16:02:37Z
@@ -1467,7 +1467,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/Value	2026-09-01T18:06:28Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/VideoContent.MediaProcessing	2026-12-15T18:25:31Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/VideoContent.MimeType	2026-12-11T18:58:56Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/VideoContent.Processing	2026-12-11T18:59:03Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/VideoContent.Processing	2026-12-23T02:23:48Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/interactions	2026-08-01T02:42:00Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/interactions/cancel	2026-10-22T16:02:37Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/interactions/getPoll	2026-10-22T16:02:32Z
@@ -1536,7 +1536,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/patch	2026-10-22T16:02:42Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.datasets/searchDataItems	2026-12-11T18:58:56Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.decisions	2026-12-18T01:57:40Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.decisions/create	2026-12-18T01:57:40Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.decisions/create	2026-12-23T02:23:48Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.deploymentResourcePools	2026-06-09T17:57:20Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.deploymentResourcePools/create	2026-10-22T16:02:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.deploymentResourcePools/delete	2026-10-22T16:02:37Z
@@ -2078,7 +2078,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/deployPublisherModel	2026-10-22T16:02:37Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateDataset	2026-06-09T17:56:45Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/evaluateInstances	2026-12-11T18:58:56Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/generateInstanceRubrics	2026-12-11T18:59:03Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/generateInstanceRubrics	2026-12-23T02:23:48Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/generateLossClusters	2026-12-11T18:58:56Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/generateSyntheticData	2026-12-11T18:59:03Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/getRagEngineConfig	2026-10-22T16:02:42Z
@@ -2098,7 +2098,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/publishers.models/get	2026-06-09T17:56:58Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/publishers.models/list	2026-06-09T17:56:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.api	2026-06-09T17:57:34Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1	2026-12-18T21:05:27Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1	2026-12-23T02:22:25Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.cloud.aiplatform.v1/schema/trainingjob.definition	2026-06-09T17:56:22Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.longrunning	2026-12-01T21:37:31Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rpc/google.rpc	2026-06-09T17:56:54Z
