@@ -12,6 +12,14 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/gemini-enterprise-agent-platform-release-notes.xml) directly.
 
+## December 26, 2026
+
+Feature
+
+The `x-goog-request-id` HTTP response header is [generally available](https://cloud.google.com/products#product-launch-stages) in Gemini Enterprise Agent Platform for Gemini API `generateContent` backend responses and `streamGenerateContent` backend errors before the first chunk. This header returns the same opaque identifier as `responseId` for troubleshooting with Cloud Customer Care. On `streamGenerateContent` , successful responses and mid-stream errors omit the header, and streamed response chunks received before any error include `responseId` instead.
+
+For more information, see [Identify requests for support](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/api-errors#identify-requests) .
+
 ## December 23, 2026
 
 Feature
