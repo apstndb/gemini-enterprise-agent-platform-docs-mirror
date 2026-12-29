@@ -38,7 +38,7 @@ Optional. If true, validate the request as the update would, and fail as the upd
 
 `ignoreConflicts` `boolean`
 
-Optional. Optional. If true, the policy is updated without running the conflict check, even if the result conflicts with other policies on its agent. `policyAnalysis.state` is then SKIPPED, because the check didn't run. If false, the check runs when it's enabled for the project and the update changes `naturalLanguageConstraint` , `mcpTools` or `agent` , and a conflict fails the operation. The check compares only policies that set `naturalLanguageConstraint` . Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+Optional. If true, the policy is updated without running the conflict check, even if the result conflicts with other policies on its agent. `policyAnalysis.state` is then SKIPPED, because the check didn't run. If false, the check runs when it's enabled for the project and the update changes `naturalLanguageConstraint` , `mcpTools` or `agent` , and a conflict fails the operation. The check compares only policies that set `naturalLanguageConstraint` . Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
 
 ### Request body
 

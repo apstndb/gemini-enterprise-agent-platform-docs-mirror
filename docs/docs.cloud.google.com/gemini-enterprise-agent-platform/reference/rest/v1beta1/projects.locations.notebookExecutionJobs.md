@@ -64,7 +64,7 @@ The name of the kernel to use during notebook execution. If unset, the default k
 
 `encryptionSpec` `object ( `[`EncryptionSpec`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/EncryptionSpec)` )`
 
-Customer-managed encryption key spec for the notebook execution job. This field is auto-populated if the [`NotebookRuntimeTemplate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.notebookRuntimeTemplates#NotebookRuntimeTemplate) has an encryption spec.
+Customer-managed encryption key spec for the notebook execution job. Must not be set when `notebookRuntimeTemplateResourceName` is set. In that case, the job uses the encryption spec of the [`NotebookRuntimeTemplate`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.notebookRuntimeTemplates#NotebookRuntimeTemplate) , and responses populate this field from it.
 
 `notebook_source` `Union type`
 
