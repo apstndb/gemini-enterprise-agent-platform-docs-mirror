@@ -26,7 +26,7 @@ Otherwise, you can do one of the following:
 
 NVIDIA NIM can be used together with [Artifact Registry](https://docs.cloud.google.com/artifact-registry/docs/overview) and Gemini platform to deploy generative AI models for online inference.
 
-> To see an example of using NVIDIA NIM, run the "NVIDIA NIM on Google Cloud " notebook in one of the following environments:
+> To see an example of using NVIDIA NIM, run the "NVIDIA NIM on Google Cloud Gemini platform" notebook in one of the following environments:
 >
 > [Open in Colab](https://colab.research.google.com/github/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/generative_ai/nvidia_nim_vertexai.ipynb) \| [Open in Colab Enterprise](https://console.cloud.google.com/agent-platform/colab/import/https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Fgenerative_ai%2Fnvidia_nim_vertexai.ipynb) \| [Open in Agent Platform Workbench](https://console.cloud.google.com/agent-platform/workbench/deploy-notebook?download_url=https%3A%2F%2Fraw.githubusercontent.com%2FGoogleCloudPlatform%2Fvertex-ai-samples%2Fmain%2Fnotebooks%2Fofficial%2Fgenerative_ai%2Fnvidia_nim_vertexai.ipynb) \| [View on GitHub](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/generative_ai/nvidia_nim_vertexai.ipynb)
 
