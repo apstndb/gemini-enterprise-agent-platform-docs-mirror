@@ -546,7 +546,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workben
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction	2026-12-08T15:28:57Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/notebook-solution	2026-12-07T16:51:38Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference	2026-10-01T19:22:34Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/authentication	2026-12-10T20:40:02Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/authentication	2026-12-30T14:28:17Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/libraries	2026-12-19T22:34:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/rest	2026-06-09T17:56:40Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/reference/rest/Shared.Types/GetIamPolicyRequest	2026-06-09T17:57:02Z
@@ -1904,7 +1904,7 @@ https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora/get	2026-10-22T16:02:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora/list	2026-10-22T16:02:32Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora/patch	2026-10-22T16:02:42Z
-https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines	2026-12-11T18:59:03Z
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines	2026-12-30T15:45:04Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.feedbackEntries	2026-12-11T18:58:56Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.feedbackEntries/create	2026-07-07T08:59:22Z
 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines.feedbackEntries/delete	2026-07-07T08:59:22Z

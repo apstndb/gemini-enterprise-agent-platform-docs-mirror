@@ -60,6 +60,10 @@ Labels for the ReasoningEngine.
 
 Optional. Traffic distribution configuration for the Reasoning Engine.
 
+`revisionGarbageCollectionStrategy` `object ( `[`ReasoningEngine.RevisionGarbageCollectionStrategy`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#ReasoningEngine.RevisionGarbageCollectionStrategy)` )`
+
+Optional. Configures garbage collection of Runtime Revisions.
+
 **JSON representation**
 
 ```
@@ -85,6 +89,9 @@ Optional. Traffic distribution configuration for the Reasoning Engine.
   },
   "trafficConfig": {
     object (ReasoningEngine.TrafficConfig)
+  },
+  "revisionGarbageCollectionStrategy": {
+    object (ReasoningEngine.RevisionGarbageCollectionStrategy)
   }
 }
 ```
@@ -511,6 +518,57 @@ Required. Specifies percent of the traffic to this Runtime Revision.
 This type has no fields.
 
 Traffic distribution configuration, where all traffic is sent to the latest Runtime Revision.
+
+## ReasoningEngine.RevisionGarbageCollectionStrategy
+
+Configures garbage collection of Runtime Revisions.
+
+Fields
+
+`strategy` `Union type`
+
+Configures specific strategy for garbage collection of Runtime Revisions. New engines are created with `KeepNLatest` and `max_revisions = 100` . An engine that has no strategy stored falls back to `950` , the Runtime Revisions per engine hard limit. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:
+
+`keepNLatest` `object ( `[`ReasoningEngine.RevisionGarbageCollectionStrategy.KeepNLatest`](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.reasoningEngines#ReasoningEngine.RevisionGarbageCollectionStrategy.KeepNLatest)` )`
+
+Optional. Keeps only the latest N Runtime Revisions active.
+
+End of mutually exclusive fields.
+
+**JSON representation**
+
+```
+{
+
+  // strategy
+  "keepNLatest": {
+    object (ReasoningEngine.RevisionGarbageCollectionStrategy.KeepNLatest)
+  }
+  // Union type
+}
+```
+
+## ReasoningEngine.RevisionGarbageCollectionStrategy.KeepNLatest
+
+Keeps only the latest N Runtime Revisions active.
+
+Fields
+
+`maxRevisions` `integer`
+
+Required. Specifies the maximum number of Runtime Revisions to keep active.
+
+If an update to Reasoning Engine would result in exceeding this number of active Runtime Revisions, a new Runtime Revision will be created, while the oldest Runtime Revision will be automatically deleted, providing it's not configured to serve traffic via `trafficConfig` .
+
+If the oldest Runtime Revision is configured to serve traffic, the update will fail validation. No changes will be made to the Reasoning Engine, existing Runtime Revisions, and no new Runtime Revision will be created.
+
+**JSON representation**
+
+```
+{
+  "maxRevisions": integer
+}
+```
 
 | Methods                                                                                                                                                              |                                                                  |
 |----------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|
